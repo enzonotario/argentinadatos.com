@@ -20,6 +20,7 @@ import { crawlViajes } from '../viajes/crawlViajes.ts'
 import { crawlPeriodos } from '../periodos/crawlPeriodos.ts'
 import { fillMissingFotosFromNomina, localDiputadoFotoUrl } from './scrapeNominaFotos.ts'
 import { fillBancasFromRecinto } from './scrapeRecinto.ts'
+import { fetchDiputadosFromR2Fallback } from './fetchFallbackR2.ts'
 
 export interface Diputado {
   id: string
@@ -174,13 +175,27 @@ export async function crawlDiputados(): Promise<Diputado[]> {
   return diputados
 }
 
-/** Clave estable de mandato: mismo id + mismo inicio de periodoMandato. */
+/**
+ * Clave estable de mandato: mismo id + mismo año de fin de mandato (o inicio YYYY-MM-DD si no hay fin).
+ * Evita duplicar el mismo mandato cuando PocketBase o una fuente fallback tienen distinta
+ * zona horaria (`Z` vs `-03:00`) o distinta fecha de inicio (p. ej. jura real vs `YYYY-12-10`).
+ */
 function mandatoKey(d: Diputado): string {
-  return `${d.id}|${d.periodoMandato?.inicio || ''}`
+  const finYear = String(d.periodoMandato?.fin || '').slice(0, 4)
+  if (/^\d{4}$/.test(finYear)) {
+    return `${d.id}|fin:${finYear}`
+  }
+  return `${d.id}|ini:${String(d.periodoMandato?.inicio || '').slice(0, 10)}`
 }
 
 function bloqueInicioMs(d: Diputado): number {
   return new Date(d.periodoBloque?.inicio || 0).getTime()
+}
+
+function isFutureIso(iso?: string | null): boolean {
+  if (!iso) return false
+  const ms = new Date(iso).getTime()
+  return Number.isFinite(ms) && ms > Date.now()
 }
 
 function uniqueByMandato(rows: Diputado[]): Diputado[] {
@@ -189,15 +204,42 @@ function uniqueByMandato(rows: Diputado[]): Diputado[] {
     if (!row?.id || !row.periodoMandato?.inicio) continue
     const key = mandatoKey(row)
     const prev = byKey.get(key)
-    if (!prev || bloqueInicioMs(row) >= bloqueInicioMs(prev)) {
+    if (!prev) {
       byKey.set(key, row)
+      continue
     }
+
+    const rowIsNewer = bloqueInicioMs(row) >= bloqueInicioMs(prev)
+    const newer = rowIsNewer ? row : prev
+    const older = rowIsNewer ? prev : row
+
+    const inicio = !isFutureIso(newer.periodoMandato?.inicio) && newer.periodoMandato?.inicio
+      ? newer.periodoMandato.inicio
+      : (older.periodoMandato?.inicio || newer.periodoMandato.inicio)
+
+    byKey.set(key, {
+      ...older,
+      ...newer,
+      periodoMandato: {
+        inicio,
+        fin: newer.periodoMandato?.fin || older.periodoMandato?.fin || null,
+      },
+      juramentoFecha: newer.juramentoFecha || older.juramentoFecha || '',
+      foto: newer.foto || older.foto || null,
+      banca: newer.banca ?? older.banca,
+    })
   }
   return Array.from(byKey.values())
 }
 
 async function generateEndpointEstatico(db: DiputadosDatabaseService) {
-  const todosLosDatos = await db.getAllDiputados()
+  const todosLosDatos = uniqueByMandato(await db.getAllDiputados()).sort((a, b) => {
+    const idCmp = String(a.id).localeCompare(String(b.id))
+    if (idCmp !== 0) return idCmp
+    return String(a.periodoMandato?.inicio || '').localeCompare(
+      String(b.periodoMandato?.inicio || ''),
+    )
+  })
 
   writeEndpoint('diputados/diputados', todosLosDatos)
 }
@@ -207,37 +249,57 @@ async function generateEndpointEstatico(db: DiputadosDatabaseService) {
  * columna ID (8 cols). El histórico con ID sigue en el JSON de
  * “Composición Actual…”. Preferimos ese schema; si no hay, parseamos el
  * CSV nuevo y reusamos IDs del endpoint local por nombre+distrito.
+ * Si datos.hcdn.gob.ar no está disponible (p. ej. 403), usa el mirror JSON en R2.
  */
 async function fetchLegisladores(): Promise<Diputado[]> {
-  const downloadUrls = await listLegisladoresDownloadUrls()
   const tried: string[] = []
 
-  for (const url of downloadUrls) {
-    tried.push(url)
-    try {
-      if (/\.json(?:$|\?)/i.test(url)) {
-        const rows = parseHistorialJson(await getJson(url))
-        if (rows.length) return rows
-        continue
-      }
+  try {
+    const downloadUrls = await listLegisladoresDownloadUrls()
 
-      const csv = await getCsv(url)
-      if (hasHistorialCsvSchema(csv)) {
-        const rows = parseHistorialCsv(csv)
-        if (rows.length) return rows
+    for (const url of downloadUrls) {
+      tried.push(url)
+      try {
+        if (/\.json(?:$|\?)/i.test(url)) {
+          const rows = parseHistorialJson(await getJson(url))
+          if (rows.length) return rows
+          continue
+        }
+
+        const csv = await getCsv(url)
+        if (hasHistorialCsvSchema(csv)) {
+          const rows = parseHistorialCsv(csv)
+          if (rows.length) return rows
+        }
+        if (hasActualCsvSchema(csv)) {
+          const rows = parseActualCsv(csv)
+          if (rows.length) return rows
+        }
       }
-      if (hasActualCsvSchema(csv)) {
-        const rows = parseActualCsv(csv)
-        if (rows.length) return rows
+      catch (error) {
+        console.warn('No se pudo leer recurso de legisladores', { url, error })
       }
     }
-    catch (error) {
-      console.warn('No se pudo leer recurso de legisladores', { url, error })
+  }
+  catch (error) {
+    console.warn('Error al listar recursos de datos.hcdn.gob.ar', { error })
+  }
+
+  try {
+    const fallbackRows = await fetchDiputadosFromR2Fallback(currentValues)
+    if (fallbackRows.length) {
+      console.warn(
+        `HCDN datos abiertos no disponible; usando fallback R2 (${fallbackRows.length} diputados)`,
+      )
+      return fallbackRows
     }
+  }
+  catch (error) {
+    console.warn('Fallback R2 de diputados también falló', { error })
   }
 
   throw new Error(
-    `No se encontró un recurso de legisladores usable (histórico con ID o CSV actual). Intentados: ${tried.join(', ') || 'ninguno'}`,
+    `No se encontró un recurso de legisladores usable (histórico con ID, CSV actual o fallback R2). Intentados: ${tried.join(', ') || 'ninguno'}`,
   )
 }
 
