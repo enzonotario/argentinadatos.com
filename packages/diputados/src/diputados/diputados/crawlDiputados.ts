@@ -175,27 +175,13 @@ export async function crawlDiputados(): Promise<Diputado[]> {
   return diputados
 }
 
-/**
- * Clave estable de mandato: mismo id + mismo año de fin de mandato (o inicio YYYY-MM-DD si no hay fin).
- * Evita duplicar el mismo mandato cuando PocketBase o una fuente fallback tienen distinta
- * zona horaria (`Z` vs `-03:00`) o distinta fecha de inicio (p. ej. jura real vs `YYYY-12-10`).
- */
+/** Clave estable de mandato: mismo id + mismo inicio de periodoMandato. */
 function mandatoKey(d: Diputado): string {
-  const finYear = String(d.periodoMandato?.fin || '').slice(0, 4)
-  if (/^\d{4}$/.test(finYear)) {
-    return `${d.id}|fin:${finYear}`
-  }
-  return `${d.id}|ini:${String(d.periodoMandato?.inicio || '').slice(0, 10)}`
+  return `${d.id}|${d.periodoMandato?.inicio || ''}`
 }
 
 function bloqueInicioMs(d: Diputado): number {
   return new Date(d.periodoBloque?.inicio || 0).getTime()
-}
-
-function isFutureIso(iso?: string | null): boolean {
-  if (!iso) return false
-  const ms = new Date(iso).getTime()
-  return Number.isFinite(ms) && ms > Date.now()
 }
 
 function uniqueByMandato(rows: Diputado[]): Diputado[] {
@@ -204,43 +190,15 @@ function uniqueByMandato(rows: Diputado[]): Diputado[] {
     if (!row?.id || !row.periodoMandato?.inicio) continue
     const key = mandatoKey(row)
     const prev = byKey.get(key)
-    if (!prev) {
+    if (!prev || bloqueInicioMs(row) >= bloqueInicioMs(prev)) {
       byKey.set(key, row)
-      continue
     }
-
-    const rowIsNewer = bloqueInicioMs(row) >= bloqueInicioMs(prev)
-    const newer = rowIsNewer ? row : prev
-    const older = rowIsNewer ? prev : row
-
-    // Preferir inicio de mandato real (no futuro); si ambos son válidos, conservar el más antiguo/estable.
-    const inicio = isFutureIso(newer.periodoMandato?.inicio) && !isFutureIso(older.periodoMandato?.inicio)
-      ? older.periodoMandato.inicio
-      : (older.periodoMandato?.inicio || newer.periodoMandato.inicio)
-
-    byKey.set(key, {
-      ...older,
-      ...newer,
-      periodoMandato: {
-        inicio,
-        fin: newer.periodoMandato?.fin || older.periodoMandato?.fin || null,
-      },
-      juramentoFecha: newer.juramentoFecha || older.juramentoFecha || '',
-      foto: newer.foto || older.foto || null,
-      banca: newer.banca ?? older.banca,
-    })
   }
   return Array.from(byKey.values())
 }
 
 async function generateEndpointEstatico(db: DiputadosDatabaseService) {
-  const todosLosDatos = uniqueByMandato(await db.getAllDiputados()).sort((a, b) => {
-    const idCmp = String(a.id).localeCompare(String(b.id))
-    if (idCmp !== 0) return idCmp
-    return String(a.periodoMandato?.inicio || '').localeCompare(
-      String(b.periodoMandato?.inicio || ''),
-    )
-  })
+  const todosLosDatos = await db.getAllDiputados()
 
   writeEndpoint('diputados/diputados', todosLosDatos)
 }

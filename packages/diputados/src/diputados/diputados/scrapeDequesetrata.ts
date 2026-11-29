@@ -124,20 +124,11 @@ function parseIsoDate(raw: string): string | null {
   return isValid(d) ? formatISO(d) : null
 }
 
-function parseMandatoYears(
-  mandato: string,
-  now = new Date(),
-): { inicio: string | null, fin: string | null } {
+function parseMandatoYears(mandato: string): { inicio: string | null, fin: string | null } {
   const match = String(mandato || '').match(/(\d{4})\s*[-–—]\s*(\d{4})/)
   if (!match) return { inicio: null, fin: null }
-  const startYear = Number(match[1])
-  const defaultInicio = parseISO(`${startYear}-12-10`)
-  // Si es reemplazo en curso (p. ej. "2026 – 2029" antes del 10/12/2026), no poner fecha futura.
-  const inicio = isValid(defaultInicio) && defaultInicio.getTime() > now.getTime()
-    ? parseIsoDate(`${startYear}-01-01`)
-    : parseIsoDate(`${startYear}-12-10`)
   return {
-    inicio,
+    inicio: parseIsoDate(`${match[1]}-12-10`),
     fin: parseIsoDate(`${match[2]}-12-09`),
   }
 }
@@ -281,7 +272,7 @@ export function mapDequesetrataRowsToDiputados(
   const out: Diputado[] = []
 
   for (const row of rows) {
-    const { inicio, fin } = parseMandatoYears(row.mandato, now)
+    const { inicio, fin } = parseMandatoYears(row.mandato)
     const matched = matchExistingDiputado(row, candidates)
     const bloque = row.bloque ? titleCaseSpanish(row.bloque.toLowerCase()) : ''
 
@@ -290,16 +281,7 @@ export function mapDequesetrataRowsToDiputados(
       const mandatoFin = fin || matched.periodoMandato?.fin || null
       if (!mandatoInicio) continue
 
-      const sameStartYear = Boolean(
-        matched.periodoMandato?.inicio
-        && matched.periodoMandato.inicio.slice(0, 4) === mandatoInicio.slice(0, 4),
-      )
-      const sameEndYear = Boolean(
-        mandatoFin
-        && matched.periodoMandato?.fin
-        && matched.periodoMandato.fin.slice(0, 4) === mandatoFin.slice(0, 4),
-      )
-      const sameMandato = sameStartYear || sameEndYear
+      const sameMandato = matched.periodoMandato?.inicio?.slice(0, 4) === mandatoInicio.slice(0, 4)
       const bloqueCambio = Boolean(
         bloque && normalizeCompact(bloque) !== normalizeCompact(matched.bloque || ''),
       )
@@ -308,9 +290,9 @@ export function mapDequesetrataRowsToDiputados(
         ...matched,
         periodoMandato: {
           inicio: sameMandato ? matched.periodoMandato.inicio : mandatoInicio,
-          fin: sameMandato ? (matched.periodoMandato.fin || mandatoFin) : mandatoFin,
+          fin: mandatoFin,
         },
-        ceseFecha: (sameMandato ? matched.ceseFecha : null) || mandatoFin || matched.ceseFecha || '',
+        ceseFecha: mandatoFin || matched.ceseFecha || '',
         bloque: bloque || matched.bloque,
         periodoBloque: bloqueCambio
           ? { inicio: nowIso, fin: mandatoFin }
