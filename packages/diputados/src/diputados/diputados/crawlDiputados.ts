@@ -20,7 +20,6 @@ import { crawlViajes } from '../viajes/crawlViajes.ts'
 import { crawlPeriodos } from '../periodos/crawlPeriodos.ts'
 import { fillMissingFotosFromNomina, localDiputadoFotoUrl } from './scrapeNominaFotos.ts'
 import { fillBancasFromRecinto } from './scrapeRecinto.ts'
-import { fetchDiputadosFromDequesetrata } from './scrapeDequesetrata.ts'
 
 export interface Diputado {
   id: string
@@ -210,15 +209,8 @@ async function generateEndpointEstatico(db: DiputadosDatabaseService) {
  * CSV nuevo y reusamos IDs del endpoint local por nombre+distrito.
  */
 async function fetchLegisladores(): Promise<Diputado[]> {
+  const downloadUrls = await listLegisladoresDownloadUrls()
   const tried: string[] = []
-  let downloadUrls: string[] = []
-
-  try {
-    downloadUrls = await listLegisladoresDownloadUrls()
-  }
-  catch (error: any) {
-    console.warn('No se pudo listar dataset oficial de legisladores HCDN', error?.message || error)
-  }
 
   for (const url of downloadUrls) {
     tried.push(url)
@@ -244,21 +236,8 @@ async function fetchLegisladores(): Promise<Diputado[]> {
     }
   }
 
-  try {
-    const fallbackRows = await fetchDiputadosFromDequesetrata(currentValues)
-    if (fallbackRows.length) {
-      console.warn(
-        `HCDN datos abiertos no disponible; usando fallback dequesetrata.org (${fallbackRows.length} diputados)`,
-      )
-      return fallbackRows
-    }
-  }
-  catch (error: any) {
-    console.warn('Fallback dequesetrata.org falló', error?.message || error)
-  }
-
   throw new Error(
-    `No se encontró un recurso de legisladores usable (histórico con ID, CSV actual ni fallback dequesetrata.org). Intentados: ${tried.join(', ') || 'ninguno'}`,
+    `No se encontró un recurso de legisladores usable (histórico con ID o CSV actual). Intentados: ${tried.join(', ') || 'ninguno'}`,
   )
 }
 
