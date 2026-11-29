@@ -130,6 +130,55 @@ describe('scrapeDequesetrata', () => {
     expect(mapped[1]!.id).toMatch(/^HCDN-GEN-/)
   })
 
+  it('reutiliza el inicio del mandato existente cuando coincide el año de fin y no genera fechas futuras para reemplazos nuevos', () => {
+    const existing: Diputado[] = [
+      {
+        id: 'HCDN0646',
+        nombre: 'Juan',
+        apellido: 'Schiaretti',
+        genero: 'M',
+        provincia: 'Córdoba',
+        periodoMandato: {
+          inicio: '2025-12-10T00:00:00-03:00',
+          fin: '2029-12-09T00:00:00-03:00',
+        },
+        juramentoFecha: '',
+        ceseFecha: '2029-12-09T00:00:00-03:00',
+        bloque: 'Provincias Unidas',
+        periodoBloque: {
+          inicio: '2025-12-10T00:00:00-03:00',
+          fin: '2029-12-09T00:00:00-03:00',
+        },
+        foto: null,
+      },
+    ]
+
+    const now = new Date('2026-07-01T12:00:00Z')
+    const mapped = mapDequesetrataRowsToDiputados(
+      [
+        {
+          nombreCompleto: 'Juan Schiaretti',
+          bloque: 'Provincias Unidas',
+          provincia: 'Córdoba',
+          mandato: '2026 – 2029',
+          foto: null,
+        },
+        {
+          nombreCompleto: 'Martín Matzkin',
+          bloque: 'La Libertad Avanza',
+          provincia: 'La Pampa',
+          mandato: '2026 – 2029',
+          foto: null,
+        },
+      ],
+      existing,
+      now,
+    )
+
+    expect(mapped[0]!.periodoMandato.inicio).toBe('2025-12-10T00:00:00-03:00')
+    expect(mapped[1]!.periodoMandato.inicio.startsWith('2026-01-01')).toBe(true)
+  })
+
   it('normaliza provincias y divide apellidos compuestos', () => {
     expect(normalizeProvinciaDequesetrata('Ciudad Autónoma de Buenos Aires')).toBe('Ciudad de Buenos Aires')
     expect(normalizeProvinciaDequesetrata('Tierra del Fuego, Antártida e Islas del Atlántico Sur')).toBe('Tierra del Fuego')
