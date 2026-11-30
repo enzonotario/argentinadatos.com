@@ -125,4 +125,65 @@ describe('fetchFallbackR2', () => {
     expect(mapped[2]!.periodoMandato.inicio?.startsWith('2026-06-24')).toBe(true)
     expect(mapped[2]!.periodoMandato.fin?.startsWith('2029-12-09')).toBe(true)
   })
+
+  it('prioriza al diputado activo ante homónimos históricos (Montenegro LLA vs PRO 2017)', () => {
+    const existing: Diputado[] = [
+      {
+        id: 'HCDN2396',
+        nombre: 'Guillermo Tristan',
+        apellido: 'Montenegro',
+        genero: 'M',
+        provincia: 'Buenos Aires',
+        periodoMandato: {
+          inicio: '2017-12-10T00:00:00-03:00',
+          fin: '2021-12-09T00:00:00-03:00',
+        },
+        juramentoFecha: '',
+        ceseFecha: '2019-12-04T00:00:00-03:00',
+        bloque: 'Pro',
+        periodoBloque: {
+          inicio: '2017-12-10T00:00:00-03:00',
+          fin: '2019-12-04T00:00:00-03:00',
+        },
+        foto: null,
+      },
+      {
+        id: 'HCDN3095',
+        nombre: 'Guillermo',
+        apellido: 'Montenegro',
+        genero: 'M',
+        provincia: 'Buenos Aires',
+        periodoMandato: {
+          inicio: '2023-12-10T00:00:00-03:00',
+          fin: '2027-12-09T00:00:00-03:00',
+        },
+        juramentoFecha: '',
+        ceseFecha: '2027-12-09T00:00:00-03:00',
+        bloque: 'La Libertad Avanza',
+        periodoBloque: {
+          inicio: '2023-12-10T00:00:00-03:00',
+          fin: '2027-12-09T00:00:00-03:00',
+        },
+        foto: null,
+      },
+    ]
+
+    const mapped = mapR2LegisladoresToDiputados(
+      [
+        {
+          apellido: 'MONTENEGRO',
+          nombre: 'Guillermo Tristan',
+          provincia: 'Buenos Aires',
+          bloque: 'LA LIBERTAD AVANZA',
+          iniciaMandato: '10/12/2023',
+          finalizaMandato: '09/12/2027',
+        },
+      ],
+      existing,
+      new Date('2026-11-29T12:00:00Z'),
+    )
+
+    expect(mapped).toHaveLength(1)
+    expect(mapped[0]!.id).toBe('HCDN3095')
+  })
 })

@@ -1,6 +1,6 @@
 import { titleCaseSpanish } from '@argentinadatos/core/src/utils/titleCaseSpanish.ts'
 import axios from 'axios'
-import { formatISO, isValid, parse, parseISO, startOfDay } from 'date-fns'
+import { formatISO, isValid, parse, parseISO, startOfDay, subDays } from 'date-fns'
 import { USER_AGENT } from '../../constants.ts'
 import type { Diputado } from './crawlDiputados.ts'
 
@@ -94,13 +94,13 @@ function latestById(existing: Diputado[]): Diputado[] {
   return Array.from(byId.values())
 }
 
-function matchExistingDiputado(
+function matchInPool(
   row: { apellido: string, nombre: string, provincia: string, officialId?: string },
-  candidates: Diputado[],
+  pool: Diputado[],
 ): Diputado | null {
   const officialId = String(row.officialId || '').trim()
   if (officialId) {
-    const byId = candidates.find(c => c.id === officialId)
+    const byId = pool.find(c => c.id === officialId)
     if (byId) return byId
   }
 
@@ -109,7 +109,7 @@ function matchExistingDiputado(
   const provNorm = normalizeCompact(row.provincia)
 
   // 1. Exacto: apellido + nombre + provincia
-  const exact = candidates.find(
+  const exact = pool.find(
     c => normalizeCompact(c.apellido) === apNorm
       && normalizeCompact(c.nombre) === nomNorm
       && normalizeCompact(c.provincia) === provNorm,
@@ -117,7 +117,7 @@ function matchExistingDiputado(
   if (exact) return exact
 
   // 2. Exacto: apellido + nombre (cualquier provincia)
-  const byFullName = candidates.filter(
+  const byFullName = pool.filter(
     c => normalizeCompact(c.apellido) === apNorm && normalizeCompact(c.nombre) === nomNorm,
   )
   if (byFullName.length === 1) return byFullName[0]!
@@ -125,7 +125,7 @@ function matchExistingDiputado(
   // 3. Mismo apellido + misma provincia + primer nombre coincidente (cubre segundos nombres/apodos)
   const rowFirstName = tokenize(row.nombre)[0]
   if (rowFirstName) {
-    const byFirstName = candidates.filter((c) => {
+    const byFirstName = pool.filter((c) => {
       if (normalizeCompact(c.apellido) !== apNorm) return false
       if (normalizeCompact(c.provincia) !== provNorm) return false
       const candFirstName = tokenize(c.nombre)[0]
@@ -137,11 +137,37 @@ function matchExistingDiputado(
   return null
 }
 
+function isDiputadoActivo(d: Diputado, nowMs: number): boolean {
+  const ini = new Date(d.periodoMandato?.inicio || 0).getTime()
+  const cese = new Date(d.ceseFecha || d.periodoMandato?.fin || 0).getTime()
+  return Number.isFinite(ini) && Number.isFinite(cese) && ini <= nowMs && cese >= nowMs
+}
+
+function matchExistingDiputado(
+  row: { apellido: string, nombre: string, provincia: string, officialId?: string, finYear?: string },
+  candidates: Diputado[],
+  nowMs: number,
+): Diputado | null {
+  // Priorizar candidatos con mandato vigente o mismo año de fin de mandato
+  // para evitar cruzar homónimos con ex-diputados de mandatos anteriores
+  // (ej. Guillermo Montenegro LLA 2023-2027 vs Guillermo Tristán Montenegro PRO 2017-2021).
+  const activePool = candidates.filter(
+    c => isDiputadoActivo(c, nowMs)
+      || (row.finYear && String(c.periodoMandato?.fin || '').slice(0, 4) === row.finYear),
+  )
+  const activeMatch = matchInPool(row, activePool)
+  if (activeMatch) return activeMatch
+
+  return matchInPool(row, candidates)
+}
+
 function synthesizeId(apellido: string, nombre: string, provincia: string, inicio: string): string {
   const base = [apellido, nombre, provincia].map(normalizeCompact).join('|').slice(0, 40) || 'diputado'
   const year = (inicio.match(/\d{4}/) || ['0000'])[0]
   return `HCDN-GEN-${base}-${year}`
 }
+
+const MIN_FULL_ROSTER_SIZE = 240
 
 export function mapR2LegisladoresToDiputados(
   rows: R2LegisladorRow[],
@@ -149,8 +175,13 @@ export function mapR2LegisladoresToDiputados(
   now = new Date(),
 ): Diputado[] {
   const candidates = latestById(existing)
+  const nowMs = now.getTime()
   const nowIso = formatISO(startOfDay(now))
   const out: Diputado[] = []
+  const activeIdsFromR2 = new Set<string>()
+  const existingActiveIds = new Set(
+    existing.filter(d => isDiputadoActivo(d, nowMs)).map(d => d.id),
+  )
 
   for (const row of rows) {
     const apellidoRaw = String(row.apellido || '').trim()
@@ -163,10 +194,12 @@ export function mapR2LegisladoresToDiputados(
     const bloque = row.bloque ? titleCaseSpanish(row.bloque.toLowerCase()) : ''
     const inicioParsed = parseFechaR2(row.iniciaMandato)
     const finParsed = parseFechaR2(row.finalizaMandato)
+    const finYear = String(finParsed || '').slice(0, 4)
 
     const matched = matchExistingDiputado(
-      { apellido, nombre, provincia, officialId: row.officialId },
+      { apellido, nombre, provincia, officialId: row.officialId, finYear },
       candidates,
+      nowMs,
     )
 
     if (matched) {
@@ -178,6 +211,7 @@ export function mapR2LegisladoresToDiputados(
         bloque && normalizeCompact(bloque) !== normalizeCompact(matched.bloque || ''),
       )
 
+      activeIdsFromR2.add(matched.id)
       out.push({
         ...matched,
         periodoMandato: {
@@ -199,6 +233,7 @@ export function mapR2LegisladoresToDiputados(
     const id = String(row.officialId || '').trim()
       || synthesizeId(apellido, nombre, provincia, inicioParsed)
 
+    activeIdsFromR2.add(id)
     out.push({
       id,
       nombre,
@@ -218,6 +253,37 @@ export function mapR2LegisladoresToDiputados(
       },
       foto: row.foto || null,
     })
+  }
+
+  // Si recibimos la nómina completa (~257 diputados), cerrar ceseFecha de quienes
+  // figuraban activos en existing pero ya no integran la Cámara (renuncias/rotaciones).
+  if (rows.length >= MIN_FULL_ROSTER_SIZE) {
+    const replacements = out.filter(d => !existingActiveIds.has(d.id))
+    const yesterdayIso = formatISO(startOfDay(subDays(now, 1)))
+
+    for (const prev of existing) {
+      if (!isDiputadoActivo(prev, nowMs)) continue
+      if (activeIdsFromR2.has(prev.id)) continue
+
+      const prevProv = normalizeCompact(prev.provincia)
+      const prevFinYear = String(prev.periodoMandato?.fin || '').slice(0, 4)
+      const replacement = replacements.find(
+        r => normalizeCompact(r.provincia) === prevProv
+          && String(r.periodoMandato?.fin || '').slice(0, 4) === prevFinYear,
+      )
+      const ceseIso = replacement?.periodoMandato?.inicio
+        ? formatISO(startOfDay(subDays(parseISO(replacement.periodoMandato.inicio), 1)))
+        : yesterdayIso
+
+      out.push({
+        ...prev,
+        ceseFecha: ceseIso,
+        periodoBloque: {
+          inicio: prev.periodoBloque?.inicio || prev.periodoMandato?.inicio || null,
+          fin: ceseIso,
+        },
+      })
+    }
   }
 
   return out
