@@ -12,6 +12,7 @@ import { parsearMacroFal } from '@/finanzas/fal/extraccion/extraerMacroFal.js'
 import { parsearMarivaFal } from '@/finanzas/fal/extraccion/extraerMarivaFal.js'
 import { parsearMaxFal } from '@/finanzas/fal/extraccion/extraerMaxFal.js'
 import { parsearSantanderFal } from '@/finanzas/fal/extraccion/extraerSantanderFal.js'
+import { parsearUalaFal } from '@/finanzas/fal/extraccion/extraerUalaFal.js'
 import { parsearWiseFal } from '@/finanzas/fal/extraccion/extraerWiseFal.js'
 
 describe('parsear alternativas FAL', () => {
@@ -160,6 +161,19 @@ describe('parsear alternativas FAL', () => {
     expect(fila.comisionAnual).toBeNull()
   })
 
+  it('no pierde el body si un comentario HTML menciona <script>', () => {
+    const html = `
+      <!-- Ver FORM_CONFIG en el <script>. -->
+      <style>.x{color:red}</style>
+      <p>Ualintec FAL. Ualá Fondos S.A.U. Fondo de Asistencia Laboral.</p>
+      <p>Es un fondo común de inversión. Honorario de 1% anual.</p>
+      <script>const x = 1</script>
+    `
+
+    expect(textoPlano(html)).toMatch(/Ualintec FAL/)
+    expect(parsearUalaFal(textoPlano(html))).toHaveLength(1)
+  })
+
   it('no usa el ejemplo de tasa del FAQ de Max como comisión', () => {
     const [fila] = parsearMaxFal(`
       Fondo de Asistencia Laboral (FAL). Max Capital Asset Management.
@@ -261,6 +275,43 @@ describe('parsear alternativas FAL', () => {
     expect(parsearAdcapFal('Adcap Asset Management. Fondos Comunes de Inversión.')).toEqual(
       [],
     )
+  })
+
+  it('arma Ualintec FAL con honorario 1% publicado por Ualá Fondos', () => {
+    const [fila] = parsearUalaFal(`
+      Ualintec FAL. Fondo de Asistencia Laboral.
+      Ualá Fondos S.A.U. administra la familia de fondos Ualintec.
+      Sociedad Depositaria: Banco de Valores S.A.
+      Es un fondo común de inversión administrado por Ualá Fondos.
+      Con el objetivo de rendir por encima de la inflación.
+      Honorario de 1% anual. Es el tope máximo que fija la ley.
+      ¿Cuánto cobra Ualintec FAL? Un honorario de administración del 1% anual.
+      Dejanos tus datos y te contactamos.
+    `)
+
+    expect(fila).toMatchObject({
+      entidad: 'uala-fondos',
+      nombreComercial: 'Ualá Fondos',
+      plan: 'ualintec-fal',
+      nombrePlan: 'Ualintec FAL',
+      vehiculo: 'fci_abierto',
+      sociedadGerente: 'Ualá Fondos S.A.U.',
+      sociedadDepositaria: 'Banco de Valores S.A.',
+      comisionAnual: 0.01,
+      horizonte: 'inflacion',
+      canal: 'formulario',
+      enlace: 'https://ualafondos.com.ar/ualintec-fal',
+    })
+    expect(fila.metadata.topeLegalAnual).toBe(0.01)
+  })
+
+  it('no publica Ualá si falta el honorario propio', () => {
+    expect(
+      parsearUalaFal(`
+        Ualintec FAL. Fondo de Asistencia Laboral.
+        Ualá Fondos S.A.U. Fondo común de inversión.
+      `),
+    ).toEqual([])
   })
 
   it('arma los tres FAL del BNA sin convertir el reintegro en una comisión 0', () => {

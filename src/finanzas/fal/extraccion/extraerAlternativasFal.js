@@ -11,6 +11,7 @@ import { extraerMacroFal } from './extraerMacroFal.js'
 import { extraerMarivaFal } from './extraerMarivaFal.js'
 import { extraerMaxFal } from './extraerMaxFal.js'
 import { extraerSantanderFal } from './extraerSantanderFal.js'
+import { extraerUalaFal } from './extraerUalaFal.js'
 import { extraerWiseFal } from './extraerWiseFal.js'
 
 const log = logGrupo({
@@ -33,6 +34,7 @@ const FUENTES = [
   { nombre: 'galicia', extraer: extraerGaliciaFal },
   { nombre: 'gst', extraer: extraerGstFal },
   { nombre: 'adcap', extraer: extraerAdcapFal },
+  { nombre: 'uala-fondos', extraer: extraerUalaFal },
 ]
 
 export async function extraerAlternativasFal() {

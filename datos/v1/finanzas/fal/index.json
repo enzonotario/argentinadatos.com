@@ -1,5 +1,5 @@
 {
-  "fechaActualizacion": "2026-11-11T18:19:55.237Z",
+  "fechaActualizacion": "2026-12-01T21:00:00.000Z",
   "alternativas": [
     {
       "entidad": "bbva",
@@ -553,6 +553,34 @@
       "condiciones": "Estructura vehículos FAL a medida. La página no publica la comisión ni el nombre de un fondo FAL concreto.",
       "metadata": {
         "fuenteUrl": "https://asset.ad-cap.com.ar/fal"
+      }
+    },
+    {
+      "entidad": "uala-fondos",
+      "nombreComercial": "Ualá Fondos",
+      "plan": "ualintec-fal",
+      "nombrePlan": "Ualintec FAL",
+      "vehiculo": "fci_abierto",
+      "sociedadGerente": "Ualá Fondos S.A.U.",
+      "sociedadDepositaria": "Banco de Valores S.A.",
+      "comisionAnual": 0.01,
+      "comisionEsTope": false,
+      "incluyeIva": null,
+      "ivaAdicional": null,
+      "comisionVigenciaHasta": null,
+      "comisionPosteriorAnual": null,
+      "horizonte": "inflacion",
+      "vidaPromedioMesesMin": null,
+      "vidaPromedioMesesMax": null,
+      "moneda": "ARS",
+      "reintegroAportes": null,
+      "canal": "formulario",
+      "vigenciaDeclarada": null,
+      "enlace": "https://ualafondos.com.ar/ualintec-fal",
+      "condiciones": "Honorario de administración 1% anual sobre el patrimonio, descontado del valor de la cuota. Coincide con el tope legal.",
+      "metadata": {
+        "fuenteUrl": "https://ualafondos.com.ar/ualintec-fal",
+        "topeLegalAnual": 0.01
       }
     }
   ],

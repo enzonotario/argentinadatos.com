@@ -14,6 +14,8 @@ const HEADERS = {
  */
 export function textoPlano(valor) {
   const html = String(valor)
+    // Comentarios con menciones a <script> no deben vaciar el resto de la página.
+    .replace(/<!--[\s\S]*?-->/g, ' ')
   const jsonLd = [
     ...html.matchAll(
       /<script[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi,
