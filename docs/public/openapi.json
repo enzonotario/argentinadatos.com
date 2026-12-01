@@ -5730,7 +5730,7 @@
       "RendimientosHistoricoFondo": {
         "title": "RendimientosHistoricoFondo",
         "type": "object",
-        "description": "Retornos de período en % (planilla CNV / lookback VCP). Los campos `dias*` son los días reales usados en cada ventana (el lookback admite tolerancia). `tnaEstimada` es TNA simple `(retorno/días)*365` con fallback unMes → ultimos7Dias → variacionDiariaPct.",
+        "description": "Retornos de período en % (planilla CNV / lookback VCP). Los campos `dias*` son los días reales usados en cada ventana (el lookback admite tolerancia). `tnaEstimada` es TNA simple `(retorno/días)*365`: ARS usa ~7D; USD money market (riesgo bajo) ~30D; demás USD (moderado/alto) ~90D; con fallbacks a ventanas más cortas y finalmente `variacionDiariaPct`.",
         "properties": {
           "valorCuotaparte": {
             "type": "number",
@@ -5794,7 +5794,7 @@
           "tnaEstimada": {
             "type": "number",
             "nullable": true,
-            "description": "TNA simple estimada: (retorno de período / días) × 365. Prioridad unMes → ultimos7Dias → variacionDiariaPct"
+            "description": "TNA simple estimada: (retorno de período / días) × 365. ARS: ultimos7Dias; USD money market: unMes (~30D); demás USD: noventaDias (~90D); con fallbacks a ventanas más cortas y variacionDiariaPct"
           },
           "tnaEstimadaDias": {
             "type": "integer",
@@ -5805,6 +5805,7 @@
             "type": "string",
             "nullable": true,
             "enum": [
+              "noventaDias",
               "unMes",
               "ultimos7Dias",
               "variacionDiariaPct"

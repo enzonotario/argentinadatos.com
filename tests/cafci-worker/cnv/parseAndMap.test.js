@@ -273,6 +273,49 @@ describe('computeRendimientosFromHistory', () => {
     expect(rendimientos.unMes).toBeNull()
     expect(rendimientos.tnaEstimadaPeriodo).toBe('ultimos7Dias')
   })
+
+  it('estima TNA USD money market con ~30D (riesgo bajo)', () => {
+    const rendimientos = computeRendimientosFromHistory({
+      fecha: '2026-08-14',
+      valorCuotaparte: 110,
+      moneda: 'Dolar Estadounidense',
+      tipoRenta: 'Mercado de Dinero',
+      history: [
+        { fecha: '2026-08-07', valorCuotaparte: 109.5 },
+        { fecha: '2026-07-15', valorCuotaparte: 108 },
+      ],
+    })
+
+    expect(rendimientos.diasUnMes).toBe(30)
+    expect(rendimientos.tnaEstimadaPeriodo).toBe('unMes')
+    expect(rendimientos.tnaEstimadaDias).toBe(30)
+    expect(rendimientos.tnaEstimada).toBeCloseTo(
+      annualizePeriodReturnPercent(rendimientos.unMes, 30),
+      3,
+    )
+  })
+
+  it('estima TNA USD no money market con ~90D (riesgo moderado/alto)', () => {
+    const rendimientos = computeRendimientosFromHistory({
+      fecha: '2026-08-14',
+      valorCuotaparte: 120,
+      moneda: 'USD',
+      tipoRenta: 'Renta Fija',
+      history: [
+        { fecha: '2026-08-07', valorCuotaparte: 119 },
+        { fecha: '2026-07-15', valorCuotaparte: 116 },
+        { fecha: '2026-05-16', valorCuotaparte: 110 },
+      ],
+    })
+
+    expect(rendimientos.diasNoventaDias).toBe(90)
+    expect(rendimientos.tnaEstimadaPeriodo).toBe('noventaDias')
+    expect(rendimientos.tnaEstimadaDias).toBe(90)
+    expect(rendimientos.tnaEstimada).toBeCloseTo(
+      annualizePeriodReturnPercent(rendimientos.noventaDias, 90),
+      3,
+    )
+  })
 })
 
 describe('mapCnvRowToPayload', () => {

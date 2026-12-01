@@ -82,6 +82,112 @@ function lookbackToleranceDays(targetDays) {
   return Math.max(LOOKBACK_TOLERANCE_DAYS, Math.ceil(targetDays * 0.1))
 }
 
+/** True si la cuotaparte / moneda de inversión es USD (incluye typos CNV). */
+export function isUsdMoneda(moneda) {
+  if (!moneda) return false
+  const upper = String(moneda)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase()
+  return (
+    upper === 'USD' ||
+    upper === 'USB' ||
+    upper.includes('DOLAR') ||
+    upper.includes('DOLLAR')
+  )
+}
+
+function normalizeTipoRentaKey(tipoRenta) {
+  return String(tipoRenta || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+}
+
+/** Money market USD = riesgo bajo; el resto de USD = moderado/alto. */
+export function isUsdMoneyMarketTipoRenta(tipoRenta) {
+  const key = normalizeTipoRentaKey(tipoRenta)
+  return (
+    key === 'mercado de dinero' ||
+    key === 'money market' ||
+    key === 'moneymarket'
+  )
+}
+
+/**
+ * Ventanas preferidas para `tnaEstimada`.
+ * ARS: 7D (Com. A 8497). USD bajo: 30D. USD moderado/alto: 90D.
+ * Cada entrada tiene fallbacks más cortos si falta la ventana.
+ */
+export function tnaEstimadaWindowPlan({ moneda, tipoRenta } = {}) {
+  if (isUsdMoneda(moneda)) {
+    if (isUsdMoneyMarketTipoRenta(tipoRenta)) {
+      return [
+        { field: 'unMes', daysField: 'diasUnMes', periodo: 'unMes' },
+        {
+          field: 'ultimos7Dias',
+          daysField: 'diasUltimos7Dias',
+          periodo: 'ultimos7Dias',
+        },
+      ]
+    }
+
+    return [
+      {
+        field: 'noventaDias',
+        daysField: 'diasNoventaDias',
+        periodo: 'noventaDias',
+      },
+      { field: 'unMes', daysField: 'diasUnMes', periodo: 'unMes' },
+      {
+        field: 'ultimos7Dias',
+        daysField: 'diasUltimos7Dias',
+        periodo: 'ultimos7Dias',
+      },
+    ]
+  }
+
+  return [
+    {
+      field: 'ultimos7Dias',
+      daysField: 'diasUltimos7Dias',
+      periodo: 'ultimos7Dias',
+    },
+  ]
+}
+
+export function pickTnaEstimada(rendimientos, context = {}) {
+  for (const window of tnaEstimadaWindowPlan(context)) {
+    const value = rendimientos?.[window.field]
+    const days = rendimientos?.[window.daysField]
+    if (typeof value !== 'number' || typeof days !== 'number' || !(days > 0)) {
+      continue
+    }
+
+    const annualized = annualizePeriodReturnPercent(value, days)
+    if (annualized == null) continue
+
+    return {
+      value: annualized,
+      days,
+      periodo: window.periodo,
+    }
+  }
+
+  const daily = rendimientos?.variacionDiariaPct
+  if (typeof daily === 'number') {
+    return {
+      value: annualizePeriodReturnPercent(daily, 1),
+      days: 1,
+      periodo: 'variacionDiariaPct',
+    }
+  }
+
+  return null
+}
+
 /**
  * Retornos de período (no anualizados) desde la serie de VCP:
  * 7D/30D/90D/180D/1Y rolling y YTD.
@@ -92,7 +198,8 @@ function lookbackToleranceDays(targetDays) {
  * usarlos como período.
  *
  * Además expone `dias*` (días reales del lookback) y `tnaEstimada` (TNA
- * simple: 7D → variación diaria, alineada a esos días).
+ * simple según moneda/riesgo: ARS 7D; USD money market 30D; demás USD 90D;
+ * con fallbacks más cortos y finalmente variación diaria).
  */
 export function computeRendimientosFromHistory({
   fecha,
@@ -101,6 +208,8 @@ export function computeRendimientosFromHistory({
   variacionUnMesPct = null,
   variacionEnElAnioPct = null,
   variacionDoceMesesPct = null,
+  moneda = null,
+  tipoRenta = null,
   history = [],
 }) {
   const sorted = [...history]
@@ -214,25 +323,7 @@ export function computeRendimientosFromHistory({
   const daily =
     typeof variacionDiariaPct === 'number' ? variacionDiariaPct : null
 
-  const tnaEstimadaPick =
-    ultimos7Dias != null && diasUltimos7Dias != null
-      ? {
-          value: annualizePeriodReturnPercent(
-            ultimos7Dias,
-            diasUltimos7Dias,
-          ),
-          days: diasUltimos7Dias,
-          periodo: 'ultimos7Dias',
-        }
-      : daily != null
-        ? {
-            value: annualizePeriodReturnPercent(daily, 1),
-            days: 1,
-            periodo: 'variacionDiariaPct',
-          }
-        : null
-
-  return {
+  const base = {
     valorCuotaparte: valorCuotaparte ?? null,
     variacionDiariaPct: daily,
     ultimos7Dias,
@@ -253,7 +344,12 @@ export function computeRendimientosFromHistory({
         ? variacionDoceMesesPct
         : null),
     diasDoceMeses: twelveMonths?.days ?? null,
-    // TNA simple alineada a los días reales del lookback (7D → 1D).
+  }
+
+  const tnaEstimadaPick = pickTnaEstimada(base, { moneda, tipoRenta })
+
+  return {
+    ...base,
     tnaEstimada: tnaEstimadaPick?.value ?? null,
     tnaEstimadaDias: tnaEstimadaPick?.days ?? null,
     tnaEstimadaPeriodo: tnaEstimadaPick?.periodo ?? null,
@@ -271,6 +367,8 @@ export function mapCnvRowToPayload(row, { fondoId, history = [] } = {}) {
     variacionUnMesPct: row.variacionUnMesPct,
     variacionEnElAnioPct: row.variacionEnElAnioPct,
     variacionDoceMesesPct: row.variacionDoceMesesPct,
+    moneda: row.moneda,
+    tipoRenta: row.tipoRenta,
     history,
   })
 

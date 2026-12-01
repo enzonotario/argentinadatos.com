@@ -37,6 +37,8 @@ function applyRollingRendimientos(fondo, historico) {
     variacionUnMesPct: fondo.rendimientos.unMes,
     variacionEnElAnioPct: fondo.rendimientos.enElAnio,
     variacionDoceMesesPct: fondo.rendimientos.doceMeses,
+    moneda: fondo.moneda ?? fondo.monedaInversion,
+    tipoRenta: fondo.tipoRenta,
     history,
   })
 
