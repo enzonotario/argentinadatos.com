@@ -2,7 +2,7 @@
   "fondoId": "662",
   "claseId": "1368",
   "nombre": "Consultatio Retorno Absoluto - Clase B",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "consultatio-retorno-absoluto-clase-b",
@@ -26610,6 +26610,22 @@
       "retornoDiario": 0.032743,
       "retornoAcumulado": 7301.574223,
       "flujoEstimado": 0.006601,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "consultatio-retorno-absoluto-clase-b",
+      "fondoId": "662",
+      "claseId": "1368",
+      "nombre": "Consultatio Retorno Absoluto - Clase B",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Mixta",
+      "categoriaKey": "rentaMixta",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 259592.645,
+      "patrimonio": 1593989.7,
+      "retornoDiario": -1.057072,
+      "retornoAcumulado": 7223.334226,
+      "flujoEstimado": -0.005642,
       "origen": "cnv-excel"
     }
   ]

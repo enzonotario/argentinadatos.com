@@ -2,7 +2,7 @@
   "fondoId": "281",
   "claseId": "1075",
   "nombre": "Consultatio Deuda Argentina - Clase C",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "consultatio-deuda-argentina-clase-c",
@@ -26642,6 +26642,22 @@
       "retornoDiario": 0.223293,
       "retornoAcumulado": 11782.816244,
       "flujoEstimado": -36.408134,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "consultatio-deuda-argentina-clase-c",
+      "fondoId": "281",
+      "claseId": "1075",
+      "nombre": "Consultatio Deuda Argentina - Clase C",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 4033965.886,
+      "patrimonio": 36322109937.83,
+      "retornoDiario": -0.104298,
+      "retornoAcumulado": 11770.422752,
+      "flujoEstimado": 155.648766,
       "origen": "cnv-excel"
     }
   ]

@@ -2,7 +2,7 @@
   "fondoId": "1281",
   "claseId": "3569",
   "nombre": "Consultatio Fondo de Dinero - Clase B",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "consultatio-fondo-de-dinero-clase-b",
@@ -19618,6 +19618,22 @@
       "retornoDiario": 0.078959,
       "retornoAcumulado": 446.1597,
       "flujoEstimado": 1.862263,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "consultatio-fondo-de-dinero-clase-b",
+      "fondoId": "1281",
+      "claseId": "3569",
+      "nombre": "Consultatio Fondo de Dinero - Clase B",
+      "fecha": "2026-12-01",
+      "categoria": "Mercado de Dinero",
+      "categoriaKey": "mercadoDinero",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 5426.395,
+      "patrimonio": 11071026.6,
+      "retornoDiario": -0.644537,
+      "retornoAcumulado": 442.6395,
+      "flujoEstimado": -0.87662,
       "origen": "cnv-excel"
     }
   ]

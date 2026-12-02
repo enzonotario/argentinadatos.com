@@ -2,7 +2,7 @@
   "fondoId": "1890",
   "claseId": "6531",
   "nombre": "Puente Liquidez Pesos - Clase B",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "puente-liquidez-pesos-clase-b",
@@ -1618,6 +1618,22 @@
       "retornoDiario": 0.152141,
       "retornoAcumulado": 7.8927,
       "flujoEstimado": -1693677265.310974,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "puente-liquidez-pesos-clase-b",
+      "fondoId": "1890",
+      "claseId": "6531",
+      "nombre": "Puente Liquidez Pesos - Clase B",
+      "fecha": "2026-12-01",
+      "categoria": "Mercado de Dinero",
+      "categoriaKey": "mercadoDinero",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 1079.531,
+      "patrimonio": 71114888965.31,
+      "retornoDiario": 0.055982,
+      "retornoAcumulado": 7.9531,
+      "flujoEstimado": -1540241229.401688,
       "origen": "cnv-excel"
     }
   ]

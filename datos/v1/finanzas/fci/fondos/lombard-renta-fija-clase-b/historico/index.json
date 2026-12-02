@@ -2,7 +2,7 @@
   "fondoId": "186",
   "claseId": "6905",
   "nombre": "Lombard Renta Fija - Clase B",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "lombard-renta-fija-clase-b",
@@ -146,6 +146,22 @@
       "retornoDiario": 1.263241,
       "retornoAcumulado": 3.016699,
       "flujoEstimado": -15450278.979332,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "lombard-renta-fija-clase-b",
+      "fondoId": "186",
+      "claseId": "6905",
+      "nombre": "Lombard Renta Fija - Clase B",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 800835.717,
+      "patrimonio": 47177244093.45,
+      "retornoDiario": -0.070168,
+      "retornoAcumulado": 2.944414,
+      "flujoEstimado": 77856373.778923,
       "origen": "cnv-excel"
     }
   ]

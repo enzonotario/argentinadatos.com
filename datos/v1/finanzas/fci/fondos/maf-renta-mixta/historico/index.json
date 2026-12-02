@@ -2,7 +2,7 @@
   "fondoId": "576",
   "claseId": "1169",
   "nombre": "MAF Renta Mixta",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "maf-renta-mixta",
@@ -26738,6 +26738,22 @@
       "retornoDiario": 0.956255,
       "retornoAcumulado": 4850.992883,
       "flujoEstimado": -18522463.733723,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "maf-renta-mixta",
+      "fondoId": "576",
+      "claseId": "1169",
+      "nombre": "MAF Renta Mixta",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Mixta",
+      "categoriaKey": "rentaMixta",
+      "horizonte": null,
+      "valorCuotaparte": 216246.132,
+      "patrimonio": 10946001048.37,
+      "retornoDiario": -0.222078,
+      "retornoAcumulado": 4839.997816,
+      "flujoEstimado": 43.072586,
       "origen": "cnv-excel"
     }
   ]

@@ -2,7 +2,7 @@
   "fondoId": "539",
   "claseId": "1091",
   "nombre": "Consultatio Renta Balanceada - Clase C",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "consultatio-renta-balanceada-clase-c",
@@ -26642,6 +26642,22 @@
       "retornoDiario": 0.362889,
       "retornoAcumulado": 8450.64444,
       "flujoEstimado": -21.050468,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "consultatio-renta-balanceada-clase-c",
+      "fondoId": "539",
+      "claseId": "1091",
+      "nombre": "Consultatio Renta Balanceada - Clase C",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 817945.208,
+      "patrimonio": 50783902163.22,
+      "retornoDiario": -0.183122,
+      "retornoAcumulado": 8434.986324,
+      "flujoEstimado": -45.088654,
       "origen": "cnv-excel"
     }
   ]

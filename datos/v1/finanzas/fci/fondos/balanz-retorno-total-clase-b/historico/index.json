@@ -2,7 +2,7 @@
   "fondoId": "498",
   "claseId": "1005",
   "nombre": "Balanz Retorno Total - Clase B",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "balanz-retorno-total-clase-b",
@@ -26690,6 +26690,22 @@
       "retornoDiario": 0.453462,
       "retornoAcumulado": 4947.064727,
       "flujoEstimado": -20.016306,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "balanz-retorno-total-clase-b",
+      "fondoId": "498",
+      "claseId": "1005",
+      "nombre": "Balanz Retorno Total - Clase B",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Mixta",
+      "categoriaKey": "rentaMixta",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 765954.708,
+      "patrimonio": 6441624027.83,
+      "retornoDiario": -0.373148,
+      "retornoAcumulado": 4928.231698,
+      "flujoEstimado": -3.503316,
       "origen": "cnv-excel"
     }
   ]

@@ -2,7 +2,7 @@
   "fondoId": "497",
   "claseId": "1002",
   "nombre": "MAF Renta - Clase A",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "maf-renta-clase-a",
@@ -26722,6 +26722,22 @@
       "retornoDiario": 0.304183,
       "retornoAcumulado": 4296.734749,
       "flujoEstimado": -16.392004,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "maf-renta-clase-a",
+      "fondoId": "497",
+      "claseId": "1002",
+      "nombre": "MAF Renta - Clase A",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 356076.626,
+      "patrimonio": 2930418115.27,
+      "retornoDiario": -0.216361,
+      "retornoAcumulado": 4287.22191,
+      "flujoEstimado": -10.676531,
       "origen": "cnv-excel"
     }
   ]

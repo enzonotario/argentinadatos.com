@@ -2,7 +2,7 @@
   "fondoId": "1898",
   "claseId": "6563",
   "nombre": "GMC Retorno Total V - Clase F",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "gmc-retorno-total-v-clase-f",
@@ -1634,6 +1634,22 @@
       "retornoDiario": 0.445492,
       "retornoAcumulado": 0.824526,
       "flujoEstimado": -26895.096222,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "gmc-retorno-total-v-clase-f",
+      "fondoId": "1898",
+      "claseId": "6563",
+      "nombre": "GMC Retorno Total V - Clase F",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Mixta",
+      "categoriaKey": "rentaMixta",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 1004.454,
+      "patrimonio": 45464005912.11,
+      "retornoDiario": -0.203477,
+      "retornoAcumulado": 0.619371,
+      "flujoEstimado": 12488.801643,
       "origen": "cnv-excel"
     }
   ]

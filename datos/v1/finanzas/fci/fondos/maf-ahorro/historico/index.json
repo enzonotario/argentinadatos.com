@@ -2,7 +2,7 @@
   "fondoId": "641",
   "claseId": "1300",
   "nombre": "MAF Ahorro",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "maf-ahorro",
@@ -26722,6 +26722,22 @@
       "retornoDiario": 0.244897,
       "retornoAcumulado": 3071.695854,
       "flujoEstimado": -5285612.675907,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "maf-ahorro",
+      "fondoId": "641",
+      "claseId": "1300",
+      "nombre": "MAF Ahorro",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 91782.796,
+      "patrimonio": 11438484773.66,
+      "retornoDiario": -0.087619,
+      "retornoAcumulado": 3068.916835,
+      "flujoEstimado": -33.239325,
       "origen": "cnv-excel"
     }
   ]

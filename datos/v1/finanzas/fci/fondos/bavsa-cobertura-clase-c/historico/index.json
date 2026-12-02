@@ -2,7 +2,7 @@
   "fondoId": "1937",
   "claseId": "6780",
   "nombre": "BAVSA Cobertura - Clase C",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "bavsa-cobertura-clase-c",
@@ -578,6 +578,22 @@
       "retornoDiario": 0.538758,
       "retornoAcumulado": 6.033,
       "flujoEstimado": 387677336.609265,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "bavsa-cobertura-clase-c",
+      "fondoId": "1937",
+      "claseId": "6780",
+      "nombre": "BAVSA Cobertura - Clase C",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 1061.723,
+      "patrimonio": 1924602226.92,
+      "retornoDiario": 0.131374,
+      "retornoAcumulado": 6.1723,
+      "flujoEstimado": -263.948423,
       "origen": "cnv-excel"
     }
   ]

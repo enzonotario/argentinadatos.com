@@ -2,7 +2,7 @@
   "fondoId": "711",
   "claseId": "1525",
   "nombre": "MAF Gestión Activa - Clase B",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "maf-gestion-activa-clase-b",
@@ -26738,6 +26738,22 @@
       "retornoDiario": 0.405681,
       "retornoAcumulado": 5432.190827,
       "flujoEstimado": 0.023457,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "maf-gestion-activa-clase-b",
+      "fondoId": "711",
+      "claseId": "1525",
+      "nombre": "MAF Gestión Activa - Clase B",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Mixta",
+      "categoriaKey": "rentaMixta",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 85333.244,
+      "patrimonio": 31834020.42,
+      "retornoDiario": -0.186974,
+      "retornoAcumulado": 5421.84706,
+      "flujoEstimado": -0.190398,
       "origen": "cnv-excel"
     }
   ]

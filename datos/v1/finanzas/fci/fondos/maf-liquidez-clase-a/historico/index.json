@@ -2,7 +2,7 @@
   "fondoId": "1500",
   "claseId": "4486",
   "nombre": "MAF Liquidez - Clase A",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "maf-liquidez-clase-a",
@@ -9746,6 +9746,22 @@
       "retornoDiario": 0.174641,
       "retornoAcumulado": 107.4148,
       "flujoEstimado": 217102818.238672,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "maf-liquidez-clase-a",
+      "fondoId": "1500",
+      "claseId": "4486",
+      "nombre": "MAF Liquidez - Clase A",
+      "fecha": "2026-12-01",
+      "categoria": "Mercado de Dinero",
+      "categoriaKey": "mercadoDinero",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 2075.425,
+      "patrimonio": 2602198879.55,
+      "retornoDiario": 0.061567,
+      "retornoAcumulado": 107.5425,
+      "flujoEstimado": -201909436.354851,
       "origen": "cnv-excel"
     }
   ]

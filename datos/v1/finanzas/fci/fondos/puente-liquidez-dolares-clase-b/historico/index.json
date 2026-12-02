@@ -2,7 +2,7 @@
   "fondoId": "1909",
   "claseId": "6596",
   "nombre": "Puente Liquidez Dólares - Clase B",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "puente-liquidez-dolares-clase-b",
@@ -1410,6 +1410,22 @@
       "retornoDiario": 0.003294,
       "retornoAcumulado": 0.1977,
       "flujoEstimado": 522954.886919,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "puente-liquidez-dolares-clase-b",
+      "fondoId": "1909",
+      "claseId": "6596",
+      "nombre": "Puente Liquidez Dólares - Clase B",
+      "fecha": "2026-12-01",
+      "categoria": "Mercado de Dinero",
+      "categoriaKey": "mercadoDinero",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 1001.987,
+      "patrimonio": 8005154.87,
+      "retornoDiario": 0.000998,
+      "retornoAcumulado": 0.1987,
+      "flujoEstimado": -4.950698,
       "origen": "cnv-excel"
     }
   ]

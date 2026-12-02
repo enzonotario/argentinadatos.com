@@ -2,7 +2,7 @@
   "fondoId": "723",
   "claseId": "6236",
   "nombre": "CMA Renta Dólar - Clase F",
-  "fechaActualizacion": "2026-12-01T16:50:18.000Z",
+  "fechaActualizacion": "2026-12-01T23:23:50.000Z",
   "historico": [
     {
       "slug": "cma-renta-dolar-clase-f",
@@ -2770,6 +2770,22 @@
       "retornoDiario": 0.326022,
       "retornoAcumulado": 0.073,
       "flujoEstimado": 0.039961,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "cma-renta-dolar-clase-f",
+      "fondoId": "723",
+      "claseId": "6236",
+      "nombre": "CMA Renta Dólar - Clase F",
+      "fecha": "2026-12-01",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 1000.36,
+      "patrimonio": 285736.38,
+      "retornoDiario": -0.036973,
+      "retornoAcumulado": 0.036,
+      "flujoEstimado": -0.155556,
       "origen": "cnv-excel"
     }
   ]
