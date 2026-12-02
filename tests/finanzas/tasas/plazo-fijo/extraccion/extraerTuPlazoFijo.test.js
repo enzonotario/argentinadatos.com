@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import {
   URL_TU_PLAZO_FIJO_HOMEBANKING,
+  enriquecerPlazoFijoConTuPlazoFijo,
+  entidadUsaExtraccionPropiaPlazoFijo,
   extraerTuPlazoFijoHomebanking,
   parsearTasasHomebankingTuPlazoFijo,
 } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerTuPlazoFijo.js'
@@ -22,6 +24,93 @@ window.V2_TASAS = {
 };
 </script>
 `
+
+describe('entidadUsaExtraccionPropiaPlazoFijo', () => {
+  it('marca entidades con extractor propio (incluye Cocos)', () => {
+    expect(entidadUsaExtraccionPropiaPlazoFijo('Cocos')).toBe(true)
+    expect(entidadUsaExtraccionPropiaPlazoFijo('UALA')).toBe(true)
+    expect(entidadUsaExtraccionPropiaPlazoFijo('Banco Galicia')).toBe(false)
+  })
+})
+
+describe('enriquecerPlazoFijoConTuPlazoFijo', () => {
+  it('no agrega Cocos desde TuPlazoFijo si ya hay extracción propia', () => {
+    const items = [
+      {
+        entidad: 'Cocos',
+        logo: 'https://api.argentinadatos.com/static/logos/cocos.png',
+        tnaClientes: 0.24,
+        tnaNoClientes: 0.24,
+        enlace: 'https://cocos.capital/',
+        tasas: [
+          {
+            montoMinimo: null,
+            montoMaximo: null,
+            plazoMinDias: 30,
+            plazoMaxDias: 30,
+            tna: 0.24,
+          },
+        ],
+      },
+    ]
+    const registrosTuPlazoFijo = [
+      {
+        entidad: 'Cocos',
+        logo: 'https://www.tuplazofijo.com.ar/img/bancos/cocos-round-65x65.png',
+        enlace: 'https://www.tuplazofijo.com.ar/plazos-fijos/bancos/cocos/',
+        tasas: [
+          {
+            montoMinimo: null,
+            montoMaximo: null,
+            plazoMinDias: 30,
+            plazoMaxDias: 30,
+            tna: 0.24,
+          },
+          {
+            montoMinimo: null,
+            montoMaximo: null,
+            plazoMinDias: 60,
+            plazoMaxDias: 60,
+            tna: 0.245,
+          },
+        ],
+      },
+    ]
+
+    const resultado = enriquecerPlazoFijoConTuPlazoFijo(
+      items,
+      registrosTuPlazoFijo,
+    )
+    const cocos = resultado.filter(item => item.entidad === 'Cocos')
+
+    expect(cocos).toHaveLength(1)
+    expect(cocos[0].enlace).toBe('https://cocos.capital/')
+  })
+
+  it('no appendea Cocos solo desde TuPlazoFijo', () => {
+    const resultado = enriquecerPlazoFijoConTuPlazoFijo(
+      [],
+      [
+        {
+          entidad: 'Cocos',
+          logo: 'https://www.tuplazofijo.com.ar/img/bancos/cocos-round-65x65.png',
+          enlace: 'https://www.tuplazofijo.com.ar/plazos-fijos/bancos/cocos/',
+          tasas: [
+            {
+              montoMinimo: null,
+              montoMaximo: null,
+              plazoMinDias: 30,
+              plazoMaxDias: 30,
+              tna: 0.24,
+            },
+          ],
+        },
+      ],
+    )
+
+    expect(resultado.find(item => item.entidad === 'Cocos')).toBeUndefined()
+  })
+})
 
 describe('parsearTasasHomebankingTuPlazoFijo', () => {
   it('parsea window.V2_TASAS con tasas por plazo', () => {
