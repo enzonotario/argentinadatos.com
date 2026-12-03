@@ -1,5 +1,5 @@
 {
-  "fechaActualizacion": "2026-09-02T01:21:59.142Z",
+  "fechaActualizacion": "2026-12-03T16:12:56.910Z",
   "comisiones": [
     {
       "entidad": "getnet",
@@ -1540,6 +1540,75 @@
       "metadata": {
         "fuenteUrl": "https://www.sipago.coop/cuotas",
         "celdaOriginal": "Adelanto fondos 12 pagos 29% + IVA"
+      }
+    },
+    {
+      "entidad": "chytapay",
+      "nombreComercial": "Chytapay",
+      "producto": "Cobro por transferencia",
+      "canal": "link",
+      "medioPago": "otro",
+      "arancel": 0.01,
+      "arancelEsTope": false,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "inmediata",
+      "acreditacionPlazoHabiles": 0,
+      "acreditacionLabel": "Acreditación inmediata",
+      "moneda": "ARS",
+      "condiciones": "Sin abono mensual, sin costo de alta y sin mínimos. La comisión se cobra al momento del retiro; el cobro se acredita completo. Acreditación inmediata; retiro inmediato a cuentas de la misma titularidad. Cobro por transferencia a CVU (Chytapay / Chyta Empresa). Medio: transferencia bancaria o billetera.",
+      "enlace": "https://chytapay.com.ar/llm-info/",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://chytapay.com.ar/llm-info/",
+        "celdaOriginal": "Cobro por transferencia 1% + IVA"
+      }
+    },
+    {
+      "entidad": "chytapay",
+      "nombreComercial": "Chytapay",
+      "producto": "Cobro por transferencia + facturación ARCA",
+      "canal": "link",
+      "medioPago": "otro",
+      "arancel": 0.0175,
+      "arancelEsTope": false,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "inmediata",
+      "acreditacionPlazoHabiles": 0,
+      "acreditacionLabel": "Acreditación inmediata",
+      "moneda": "ARS",
+      "condiciones": "Sin abono mensual, sin costo de alta y sin mínimos. La comisión se cobra al momento del retiro; el cobro se acredita completo. Acreditación inmediata; retiro inmediato a cuentas de la misma titularidad. Incluye servicio de facturación automática en ARCA (0,75% + IVA adicional sobre el 1% base).",
+      "enlace": "https://chytapay.com.ar/llm-info/",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://chytapay.com.ar/llm-info/",
+        "celdaOriginal": "Cobro por transferencia + facturación ARCA 1,75% + IVA"
+      }
+    },
+    {
+      "entidad": "chytapay",
+      "nombreComercial": "Chytapay",
+      "producto": "Chyta API / widget checkout",
+      "canal": "checkout",
+      "medioPago": "otro",
+      "arancel": 0.008,
+      "arancelEsTope": false,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "inmediata",
+      "acreditacionPlazoHabiles": 0,
+      "acreditacionLabel": "Acreditación inmediata",
+      "moneda": "ARS",
+      "condiciones": "Sin abono mensual, sin costo de alta y sin mínimos. La comisión se cobra al momento del retiro; el cobro se acredita completo. Acreditación inmediata; retiro inmediato a cuentas de la misma titularidad. Tarifa para cobros vía Chyta API o widget de checkout (transferencia).",
+      "enlace": "https://chytapay.com.ar/llm-info/",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://chytapay.com.ar/llm-info/",
+        "celdaOriginal": "Chyta API / widget checkout 0,8% + IVA"
       }
     }
   ]

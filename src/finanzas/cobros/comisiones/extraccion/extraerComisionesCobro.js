@@ -11,6 +11,7 @@ import { extraerMaspagos } from './extraerMaspagos.js'
 import { extraerNaranjaX } from './extraerNaranjaX.js'
 import { extraerBezza } from './extraerBezza.js'
 import { extraerSipago } from './extraerSipago.js'
+import { extraerChytapay } from './extraerChytapay.js'
 import { logGrupo, logError, logMensaje } from '@/log.js'
 
 const log = logGrupo({
@@ -34,6 +35,7 @@ export async function extraerComisionesCobro() {
       extraerNaranjaX(),
       extraerBezza(),
       extraerSipago(),
+      extraerChytapay(),
     ])
 
     const comisiones = resultados.flat()

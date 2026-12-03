@@ -37,6 +37,11 @@ import {
   parsearSipagoCuotas,
 } from '@/finanzas/cobros/comisiones/extraccion/extraerSipago.js'
 import {
+  parsearChytapay,
+  parsearChytapayHome,
+  parsearChytapayLlmInfo,
+} from '@/finanzas/cobros/comisiones/extraccion/extraerChytapay.js'
+import {
   parseArancelTexto,
   inferirAcreditacionTipo,
 } from '@/finanzas/cobros/comisiones/extraccion/parseArancel.js'
@@ -842,5 +847,46 @@ describe('parsearSipago', () => {
     expect(
       filas.find(f => f.producto === 'Adelanto fondos 12 pagos'),
     ).toMatchObject({ arancel: 0.29 })
+  })
+})
+
+describe('parsearChytapay', () => {
+  it('extrae 1%, ARCA 1,75% e integraciones 0,8% desde llm-info', () => {
+    const llm = readFileSync(join(fixturesDir, 'chytapay-llm-info.html'), 'utf8')
+    const filas = parsearChytapayLlmInfo(llm)
+
+    expect(filas).toHaveLength(3)
+    expect(filas.every(f => f.entidad === 'chytapay')).toBe(true)
+    expect(filas.every(f => f.ivaAdicional)).toBe(true)
+    expect(filas.every(f => f.acreditacionTipo === 'inmediata')).toBe(true)
+
+    expect(
+      filas.find(f => f.producto === 'Cobro por transferencia'),
+    ).toMatchObject({
+      canal: 'link',
+      medioPago: 'otro',
+      arancel: 0.01,
+    })
+    expect(
+      filas.find(f =>
+        f.producto.includes('facturación ARCA'),
+      ),
+    ).toMatchObject({ arancel: 0.0175 })
+    expect(
+      filas.find(f => f.producto.includes('API')),
+    ).toMatchObject({
+      canal: 'checkout',
+      arancel: 0.008,
+    })
+  })
+
+  it('usa home como fallback si llm-info no tiene tarifas', () => {
+    const home = readFileSync(join(fixturesDir, 'chytapay-home.html'), 'utf8')
+    expect(parsearChytapayHome(home)).toHaveLength(1)
+    expect(parsearChytapay('', home)[0]).toMatchObject({
+      entidad: 'chytapay',
+      arancel: 0.01,
+      producto: 'Cobro por transferencia',
+    })
   })
 })
