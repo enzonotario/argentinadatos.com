@@ -663,7 +663,7 @@
           "Finanzas",
           "Tasas"
         ],
-        "description": "Tasas Nominales Anuales (TNA) de criptopesos por entidad.",
+        "description": "Tasas de criptopesos por entidad (TNA publicada o convertida). Incluye billeteras (Belo, Ripio, Capyfi) y vaults Morpho (KPK / ARGt Prime); Morpho usa netApy on-chain sin conversión APY→TNA.",
         "responses": {
           "200": {
             "description": "Devuelve una lista de tasas de criptopesos",
