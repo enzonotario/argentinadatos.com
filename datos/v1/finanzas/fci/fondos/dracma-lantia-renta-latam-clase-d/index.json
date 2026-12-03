@@ -2,7 +2,7 @@
   "fondoId": "2033",
   "claseId": "6877",
   "nombre": "Dracma Lantia Renta Latam - Clase D",
-  "fecha": "2026-12-01",
+  "fecha": "2026-12-02",
   "administradora": "Dracma Asset Management S.A.",
   "depositaria": "Banco Comafi S.A.",
   "tipoRenta": "Renta Fija",
@@ -37,7 +37,20 @@
     "tnaEstimadaDias": 7,
     "tnaEstimadaPeriodo": "ultimos7Dias"
   },
-  "composicionCartera": [],
+  "composicionCartera": [
+    {
+      "nombre": "ON Transp Gas Sur Cl 3",
+      "porcentaje": 7.28
+    },
+    {
+      "nombre": "Bono del Tesoro Nacional AO27",
+      "porcentaje": 7.03
+    },
+    {
+      "nombre": "Caucion Colocadora U$S Merval",
+      "porcentaje": 85.69
+    }
+  ],
   "calificaciones": [],
   "honorarios": {
     "honorarioGerente": 1.02,

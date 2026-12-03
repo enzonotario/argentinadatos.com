@@ -2,7 +2,7 @@
   "fondoId": "1632",
   "claseId": "5512",
   "nombre": "Axis Efire Productivo Abierto Pymes - Clase B",
-  "fecha": "2026-12-01",
+  "fecha": "2026-12-02",
   "administradora": "Axis S.G.F.C.I.S.A.",
   "depositaria": "Banco Comafi S.A.",
   "tipoRenta": "PyMEs",
@@ -13,18 +13,18 @@
   "duracion": null,
   "moneda": "Peso Argentino",
   "codigoCNV": "1632",
-  "patrimonio": 46757118.47,
+  "patrimonio": 46787447.56,
   "cantidadCuotapartes": 46303931.05,
-  "inversionMinima": 10000,
+  "inversionMinima": 1,
   "monedaInversion": "Peso Argentino",
   "plazoLiquidacionDias": 1,
   "rendimientos": {
-    "valorCuotaparte": 1009.787,
-    "variacionDiariaPct": 0.05,
-    "ultimos7Dias": 0.4347,
+    "valorCuotaparte": 1010.442,
+    "variacionDiariaPct": 0.065,
+    "ultimos7Dias": 0.4437,
     "diasUltimos7Dias": 7,
-    "unMes": 0.9787,
-    "diasUnMes": 26,
+    "unMes": 1.0442,
+    "diasUnMes": 27,
     "noventaDias": null,
     "diasNoventaDias": null,
     "cientoOchentaDias": null,
@@ -33,11 +33,68 @@
     "diasEnElAnio": null,
     "doceMeses": null,
     "diasDoceMeses": null,
-    "tnaEstimada": 22.6665,
+    "tnaEstimada": 23.1358,
     "tnaEstimadaDias": 7,
     "tnaEstimadaPeriodo": "ultimos7Dias"
   },
-  "composicionCartera": [],
+  "composicionCartera": [
+    {
+      "nombre": "Cheque E *MAV181201987",
+      "porcentaje": 22.24
+    },
+    {
+      "nombre": "Cheque E *FID210100036",
+      "porcentaje": 17.74
+    },
+    {
+      "nombre": "Cheque E *ARP181200388",
+      "porcentaje": 9.54
+    },
+    {
+      "nombre": "Lecap S30N6",
+      "porcentaje": 9.33
+    },
+    {
+      "nombre": "Cheque E *INP190100093",
+      "porcentaje": 8.88
+    },
+    {
+      "nombre": "Bono Boncer TZXD6",
+      "porcentaje": 5.94
+    },
+    {
+      "nombre": "Cheque E *INP210100070",
+      "porcentaje": 4.43
+    },
+    {
+      "nombre": "Cheque E *RES010200011",
+      "porcentaje": 4.4
+    },
+    {
+      "nombre": "Cheque E *INP100200086",
+      "porcentaje": 4.37
+    },
+    {
+      "nombre": "Cheque E *ACI120200321",
+      "porcentaje": 3.49
+    },
+    {
+      "nombre": "Cheque E *ACI120300306",
+      "porcentaje": 2.04
+    },
+    {
+      "nombre": "Cheque E *INP050100055",
+      "porcentaje": 1.79
+    },
+    {
+      "nombre": "Cheque E *RES300100035",
+      "porcentaje": 1.63
+    },
+    {
+      "nombre": "FCI MEGAQM Pesos - Clase B",
+      "porcentaje": 3.72
+    }
+  ],
   "calificaciones": [],
   "honorarios": {
     "honorarioGerente": 2.5,
@@ -45,7 +102,7 @@
     "comisionIngreso": 0,
     "comisionEgreso": 0,
     "comisionTransferencia": 0,
-    "gastosOrdinariosGestion": 0,
+    "gastosOrdinariosGestion": 0.3,
     "comisionExito": null,
     "otros": null
   },

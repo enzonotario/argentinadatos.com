@@ -2,7 +2,7 @@
   "fondoId": "1995",
   "claseId": "7074",
   "nombre": "Argenfunds Abierto Pymes V - Clase B",
-  "fecha": "2026-12-01",
+  "fecha": "2026-12-02",
   "administradora": "Argenfunds S.A.",
   "depositaria": "Banco Macro S.A.",
   "tipoRenta": "PyMEs",
@@ -20,7 +20,7 @@
   "plazoLiquidacionDias": 1,
   "rendimientos": {
     "valorCuotaparte": 1000,
-    "variacionDiariaPct": null,
+    "variacionDiariaPct": 0,
     "ultimos7Dias": null,
     "diasUltimos7Dias": null,
     "unMes": null,
@@ -33,9 +33,9 @@
     "diasEnElAnio": null,
     "doceMeses": null,
     "diasDoceMeses": null,
-    "tnaEstimada": null,
-    "tnaEstimadaDias": null,
-    "tnaEstimadaPeriodo": null
+    "tnaEstimada": 0,
+    "tnaEstimadaDias": 1,
+    "tnaEstimadaPeriodo": "variacionDiariaPct"
   },
   "composicionCartera": [],
   "calificaciones": [],
