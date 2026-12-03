@@ -2,7 +2,7 @@
   "fondoId": "1916",
   "claseId": "6625",
   "nombre": "Fundcorp Renta Pesos - Clase C",
-  "fechaActualizacion": "2026-12-02T23:48:09.000Z",
+  "fechaActualizacion": "2026-12-03T16:33:45.000Z",
   "historico": [
     {
       "slug": "fundcorp-renta-pesos-clase-c",
@@ -1314,6 +1314,22 @@
       "retornoDiario": -0.105463,
       "retornoAcumulado": 7.034,
       "flujoEstimado": 0.000004,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "fundcorp-renta-pesos-clase-c",
+      "fondoId": "1916",
+      "claseId": "6625",
+      "nombre": "Fundcorp Renta Pesos - Clase C",
+      "fecha": "2026-12-02",
+      "categoria": "Renta Mixta",
+      "categoriaKey": "rentaMixta",
+      "horizonte": null,
+      "valorCuotaparte": 1071.35,
+      "patrimonio": 1071.35,
+      "retornoDiario": 0.094363,
+      "retornoAcumulado": 7.135,
+      "flujoEstimado": -0.000005,
       "origen": "cnv-excel"
     }
   ]
