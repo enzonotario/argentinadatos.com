@@ -3,7 +3,7 @@ import { load } from 'cheerio'
 import { logGrupo, logError } from '@/log.js'
 import {
   URL_MASVENTAS_PLAZO_FIJO_WEB,
-  parsearMasventasUvaPrecancelable,
+  extraerMasventasUvaPrecancelableDetalle,
 } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerMasventas.js'
 
 const log = logGrupo({
@@ -29,17 +29,7 @@ export async function extraerPlazoFijoPrecancelable() {
 
 async function extraerMasventas() {
   try {
-    const enlace = URL_MASVENTAS_PLAZO_FIJO_WEB
-    const respuesta = await axios.get(enlace, {
-      timeout: 30000,
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (compatible; ArgentinaDatos/1.0; +https://argentinadatos.com)',
-        Accept: 'text/html,*/*',
-      },
-    })
-
-    const uva = parsearMasventasUvaPrecancelable(String(respuesta.data ?? ''))
+    const uva = await extraerMasventasUvaPrecancelableDetalle()
     if (!uva) return []
 
     return [
@@ -47,15 +37,15 @@ async function extraerMasventas() {
         id: 'banco-masventas',
         entidad: 'Banco Masventas',
         logo: 'https://api.argentinadatos.com/static/logos/banco-masventas.jpeg',
-        enlace,
-        canal: 'Plazo Fijo Web',
+        enlace: URL_MASVENTAS_PLAZO_FIJO_WEB,
+        canal: 'Plazo Fijo Web / Home Banking',
         moneda: 'ARS',
         plazoMinDias: uva.plazoMinDias,
-        plazoMaxDias: uva.plazoMinDias,
-        plazoPrecancelacionDias: null,
-        avisoPrecancelacionDias: null,
-        montoMinimo: null,
-        montoMaximo: null,
+        plazoMaxDias: uva.plazoMaxDias ?? uva.plazoMinDias,
+        plazoPrecancelacionDias: uva.plazoPrecancelacionDias,
+        avisoPrecancelacionDias: uva.avisoPrecancelacionDias,
+        montoMinimo: uva.montoMinimo,
+        montoMaximo: uva.montoMaximo,
         modalidad: null,
         tna: uva.tna,
         tea: uva.tea,

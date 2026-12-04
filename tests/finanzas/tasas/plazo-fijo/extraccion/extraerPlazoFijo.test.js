@@ -68,18 +68,26 @@ describe('extraerPlazoFijo', () => {
       expect(brubank).toBeDefined()
       expect(masventas).toBeDefined()
       expect(masventas.tasas).toBeInstanceOf(Array)
-      expect(masventas.tasas.length).toBeGreaterThanOrEqual(4)
+      expect(masventas.tasas.length).toBeGreaterThanOrEqual(8)
       expect(
         masventas.tasas.some(
-          tramo => tramo.plazoMinDias === 30 && tramo.tna === 0.19,
+          tramo =>
+            tramo.etiqueta === 'Web' &&
+            tramo.plazoMinDias === 30 &&
+            tramo.tna === 0.19,
         ),
       ).toBe(true)
       expect(
         masventas.tasas.some(
-          tramo => tramo.plazoMinDias === 365 && tramo.tna === 0.19,
+          tramo =>
+            tramo.etiqueta === 'Electrónico' &&
+            tramo.plazoMinDias === 30 &&
+            tramo.tna === 0.21,
         ),
       ).toBe(true)
+      expect(masventas.tnaClientes).toBe(0.21)
       expect(masventas.tnaNoClientes).toBe(0.19)
+      expect(masventas.condicionesCorto).toMatch(/Electrónico/)
       expect(masventas.enlace).toMatch(/bancomasventas\.com\.ar/)
       expect(uala.tasas).toBeInstanceOf(Array)
       expect(uala.tasas.length).toBeGreaterThanOrEqual(6)

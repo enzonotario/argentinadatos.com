@@ -3455,6 +3455,12 @@
             "type": "number",
             "description": "Tasa Nominal Anual del tramo",
             "format": "float"
+          },
+          "etiqueta": {
+            "type": "string",
+            "nullable": true,
+            "description": "Etiqueta de canal o variante del tramo (p. ej. Web, Electrónico)",
+            "example": "Electrónico"
           }
         },
         "required": [

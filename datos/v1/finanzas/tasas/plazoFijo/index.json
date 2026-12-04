@@ -531,56 +531,119 @@
     "tasas": [
       {
         "montoMinimo": null,
+        "montoMaximo": 10000000,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.21,
+        "etiqueta": "Electrónico"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 10000000,
+        "plazoMinDias": 45,
+        "plazoMaxDias": 45,
+        "tna": 0.21,
+        "etiqueta": "Electrónico"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 10000000,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.21,
+        "etiqueta": "Electrónico"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 10000000,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.21,
+        "etiqueta": "Electrónico"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 10000000,
+        "plazoMinDias": 120,
+        "plazoMaxDias": 120,
+        "tna": 0.21,
+        "etiqueta": "Electrónico"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 10000000,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.21,
+        "etiqueta": "Electrónico"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 10000000,
+        "plazoMinDias": 365,
+        "plazoMaxDias": 365,
+        "tna": 0.21,
+        "etiqueta": "Electrónico"
+      },
+      {
+        "montoMinimo": null,
         "montoMaximo": null,
         "plazoMinDias": 30,
         "plazoMaxDias": 30,
-        "tna": 0.19
+        "tna": 0.19,
+        "etiqueta": "Web"
       },
       {
         "montoMinimo": null,
         "montoMaximo": null,
         "plazoMinDias": 45,
         "plazoMaxDias": 45,
-        "tna": 0.19
+        "tna": 0.19,
+        "etiqueta": "Web"
       },
       {
         "montoMinimo": null,
         "montoMaximo": null,
         "plazoMinDias": 60,
         "plazoMaxDias": 60,
-        "tna": 0.19
+        "tna": 0.19,
+        "etiqueta": "Web"
       },
       {
         "montoMinimo": null,
         "montoMaximo": null,
         "plazoMinDias": 90,
         "plazoMaxDias": 90,
-        "tna": 0.19
+        "tna": 0.19,
+        "etiqueta": "Web"
       },
       {
         "montoMinimo": null,
         "montoMaximo": null,
         "plazoMinDias": 120,
         "plazoMaxDias": 120,
-        "tna": 0.19
+        "tna": 0.19,
+        "etiqueta": "Web"
       },
       {
         "montoMinimo": null,
         "montoMaximo": null,
         "plazoMinDias": 180,
         "plazoMaxDias": 180,
-        "tna": 0.19
+        "tna": 0.19,
+        "etiqueta": "Web"
       },
       {
         "montoMinimo": null,
         "montoMaximo": null,
         "plazoMinDias": 365,
         "plazoMaxDias": 365,
-        "tna": 0.19
+        "tna": 0.19,
+        "etiqueta": "Web"
       }
     ],
-    "condiciones": "Tasas Plazo Fijo Web en pesos publicadas en bancomasventas.com.ar. Orientativas; consultar vigencia al operar.",
-    "condicionesCorto": "Plazo Fijo Web"
+    "condiciones": "Tasas Plazo Fijo Web y Electrónico (HB) en pesos publicadas en bancomasventas.com.ar. Orientativas; consultar vigencia al operar.",
+    "condicionesCorto": "Web / Electrónico"
   },
   {
     "entidad": "BANCO MERIDIAN S.A.",

@@ -52,12 +52,18 @@ describe('extraerPlazoFijoPrecancelable', () => {
       id: 'banco-masventas',
       entidad: 'Banco Masventas',
       moneda: 'ARS',
-      plazoMinDias: 90,
-      plazoMaxDias: 90,
+      plazoMinDias: 180,
+      plazoMaxDias: 180,
+      plazoPrecancelacionDias: 30,
+      avisoPrecancelacionDias: 5,
+      montoMinimo: 1000,
+      montoMaximo: 5_000_000,
       tna: 0.01,
       tea: 0.01,
-      canal: 'Plazo Fijo Web',
     })
     expect(masventas.enlace).toMatch(/bancomasventas\.com\.ar/)
+    expect(masventas.plazoPrecancelacionDias).toBeLessThanOrEqual(
+      masventas.plazoMinDias,
+    )
   }, 30000)
 })
