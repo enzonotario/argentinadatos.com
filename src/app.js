@@ -9,6 +9,7 @@ import confianzaGobierno from '@/politica/indices/confianza-gobierno/confianzaGo
 import rendimientos from '@/finanzas/rendimientos/rendimientos.comando.js'
 import criptopesos from '@/finanzas/criptopesos/criptopesos.comando.js'
 import plazoFijoComando from '@/finanzas/tasas/plazo-fijo/plazoFijo.comando.js'
+import plazoFijoPrecancelableComando from '@/finanzas/tasas/plazo-fijo-precancelable/plazoFijoPrecancelable.comando.js'
 import plazoFijoUvaPagoPeriodicoComando from '@/finanzas/tasas/plazo-fijo-uva-pago-periodico/plazoFijoUvaPagoPeriodico.comando.js'
 import letrasComando from '@/finanzas/letras/letras.comando.js'
 import ejecutarBonosCer from '@/finanzas/bonos-cer/bonosCer.comando.js'
@@ -131,6 +132,10 @@ export async function iniciar(comando) {
 
     case '/v1/finanzas/plazo-fijo':
       await plazoFijoComando()
+      break
+
+    case '/v1/finanzas/tasas/plazo-fijo-precancelable':
+      await plazoFijoPrecancelableComando()
       break
 
     case '/v1/finanzas/tasas/plazo-fijo-uva-pago-periodico':
