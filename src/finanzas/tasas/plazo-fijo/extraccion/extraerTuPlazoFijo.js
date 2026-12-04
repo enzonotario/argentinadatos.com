@@ -177,7 +177,8 @@ export function entidadUsaExtraccionPropiaPlazoFijo(entidad) {
     normalizada.includes('VOII') ||
     normalizada.includes('UALA') ||
     normalizada.includes('MACRO') ||
-    normalizada.includes('COCOS')
+    normalizada.includes('COCOS') ||
+    normalizada.includes('MASVENTAS')
   )
 }
 

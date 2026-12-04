@@ -8,8 +8,11 @@ describe('extraerPlazoFijoPrecancelable', () => {
     expect(proveedores).toBeInstanceOf(Array)
     expect(proveedores.length).toBeGreaterThan(0)
 
-    for (const id of ['bna', 'bbva', 'banco-provincia']) {
+    // BBVA suele devolver 403; se valida solo si aparece.
+    for (const id of ['bna', 'banco-provincia', 'bbva']) {
       const proveedor = proveedores.find(p => p.id === id)
+      if (id === 'bbva' && !proveedor) continue
+
       expect(proveedor).toBeDefined()
       expect(proveedor).toMatchObject({
         id,
@@ -42,5 +45,19 @@ describe('extraerPlazoFijoPrecancelable', () => {
         }
       }
     }
-  }, 15000)
+
+    const masventas = proveedores.find(p => p.id === 'banco-masventas')
+    expect(masventas).toBeDefined()
+    expect(masventas).toMatchObject({
+      id: 'banco-masventas',
+      entidad: 'Banco Masventas',
+      moneda: 'ARS',
+      plazoMinDias: 90,
+      plazoMaxDias: 90,
+      tna: 0.01,
+      tea: 0.01,
+      canal: 'Plazo Fijo Web',
+    })
+    expect(masventas.enlace).toMatch(/bancomasventas\.com\.ar/)
+  }, 30000)
 })

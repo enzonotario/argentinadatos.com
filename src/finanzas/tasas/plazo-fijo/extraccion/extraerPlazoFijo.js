@@ -7,6 +7,10 @@ import {
   enriquecerPlazoFijoConMacro,
   extraerMacroPlazoFijo,
 } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerMacro.js'
+import {
+  enriquecerPlazoFijoConMasventas,
+  extraerMasventasPlazoFijo,
+} from '@/finanzas/tasas/plazo-fijo/extraccion/extraerMasventas.js'
 import { extraerUalaPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerUala.js'
 import { extraerVoiiPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerVoii.js'
 import { extraerCocosPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerCocos.js'
@@ -46,20 +50,32 @@ function agregarSiValido(lista, item) {
 }
 
 export async function extraerPlazoFijo() {
-  const [items, uala, cocos, detalleVoii, detalleMacro, registrosTuPlazoFijo] =
-    await Promise.all([
-      obtenerRespuesta(),
-      extraerUalaPlazoFijo(),
-      extraerCocosPlazoFijo(),
-      extraerVoiiPlazoFijo(),
-      extraerMacroPlazoFijo(),
-      extraerTuPlazoFijoHomebanking(),
-    ])
+  const [
+    items,
+    uala,
+    cocos,
+    detalleVoii,
+    detalleMacro,
+    detalleMasventas,
+    registrosTuPlazoFijo,
+  ] = await Promise.all([
+    obtenerRespuesta(),
+    extraerUalaPlazoFijo(),
+    extraerCocosPlazoFijo(),
+    extraerVoiiPlazoFijo(),
+    extraerMacroPlazoFijo(),
+    extraerMasventasPlazoFijo(),
+    extraerTuPlazoFijoHomebanking(),
+  ])
 
   const conVoii = enriquecerPlazoFijoConVoii(items, detalleVoii)
   const conMacro = enriquecerPlazoFijoConMacro(conVoii, detalleMacro)
-  const enriquecidos = enriquecerPlazoFijoConTuPlazoFijo(
+  const conMasventas = enriquecerPlazoFijoConMasventas(
     conMacro,
+    detalleMasventas,
+  )
+  const enriquecidos = enriquecerPlazoFijoConTuPlazoFijo(
+    conMasventas,
     registrosTuPlazoFijo,
   )
 

@@ -26,9 +26,12 @@ window.V2_TASAS = {
 `
 
 describe('entidadUsaExtraccionPropiaPlazoFijo', () => {
-  it('marca entidades con extractor propio (incluye Cocos)', () => {
+  it('marca entidades con extractor propio (incluye Cocos y Masventas)', () => {
     expect(entidadUsaExtraccionPropiaPlazoFijo('Cocos')).toBe(true)
     expect(entidadUsaExtraccionPropiaPlazoFijo('UALA')).toBe(true)
+    expect(entidadUsaExtraccionPropiaPlazoFijo('BANCO MASVENTAS S.A.')).toBe(
+      true,
+    )
     expect(entidadUsaExtraccionPropiaPlazoFijo('Banco Galicia')).toBe(false)
   })
 })

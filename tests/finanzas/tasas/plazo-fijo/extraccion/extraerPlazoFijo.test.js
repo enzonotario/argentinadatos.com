@@ -57,12 +57,30 @@ describe('extraerPlazoFijo', () => {
         item.entidad?.toUpperCase().includes('GALICIA'),
       )
       const brubank = items.find(item => item.entidad === 'Brubank')
+      const masventas = items.find(item =>
+        item.entidad?.toUpperCase().includes('MASVENTAS'),
+      )
 
       expect(voii).toBeDefined()
       expect(uala).toBeDefined()
       expect(macro).toBeDefined()
       expect(galicia).toBeDefined()
       expect(brubank).toBeDefined()
+      expect(masventas).toBeDefined()
+      expect(masventas.tasas).toBeInstanceOf(Array)
+      expect(masventas.tasas.length).toBeGreaterThanOrEqual(4)
+      expect(
+        masventas.tasas.some(
+          tramo => tramo.plazoMinDias === 30 && tramo.tna === 0.19,
+        ),
+      ).toBe(true)
+      expect(
+        masventas.tasas.some(
+          tramo => tramo.plazoMinDias === 365 && tramo.tna === 0.19,
+        ),
+      ).toBe(true)
+      expect(masventas.tnaNoClientes).toBe(0.19)
+      expect(masventas.enlace).toMatch(/bancomasventas\.com\.ar/)
       expect(uala.tasas).toBeInstanceOf(Array)
       expect(uala.tasas.length).toBeGreaterThanOrEqual(6)
       expect(
