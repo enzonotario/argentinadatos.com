@@ -2,7 +2,7 @@
   "fondoId": "1535",
   "claseId": "4619",
   "nombre": "BAVSA Renta Dólares - Clase B",
-  "fechaActualizacion": "2026-12-03T16:33:45.000Z",
+  "fechaActualizacion": "2026-12-03T23:45:01.000Z",
   "historico": [
     {
       "slug": "bavsa-renta-dolares-clase-b",
@@ -8850,6 +8850,22 @@
       "retornoDiario": 0.02813,
       "retornoAcumulado": 20.1909,
       "flujoEstimado": -1635.680363,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "bavsa-renta-dolares-clase-b",
+      "fondoId": "1535",
+      "claseId": "4619",
+      "nombre": "BAVSA Renta Dólares - Clase B",
+      "fecha": "2026-12-03",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 1201.695,
+      "patrimonio": 24850674.56,
+      "retornoDiario": -0.017805,
+      "retornoAcumulado": 20.1695,
+      "flujoEstimado": -32200.145186,
       "origen": "cnv-excel"
     }
   ]

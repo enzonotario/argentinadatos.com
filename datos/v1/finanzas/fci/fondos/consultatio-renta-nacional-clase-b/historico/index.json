@@ -2,7 +2,7 @@
   "fondoId": "532",
   "claseId": "1077",
   "nombre": "Consultatio Renta Nacional - Clase B",
-  "fechaActualizacion": "2026-12-03T16:33:45.000Z",
+  "fechaActualizacion": "2026-12-03T23:45:01.000Z",
   "historico": [
     {
       "slug": "consultatio-renta-nacional-clase-b",
@@ -26674,6 +26674,22 @@
       "retornoDiario": 0.00594,
       "retornoAcumulado": 3776.901524,
       "flujoEstimado": 2640962902.647781,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "consultatio-renta-nacional-clase-b",
+      "fondoId": "532",
+      "claseId": "1077",
+      "nombre": "Consultatio Renta Nacional - Clase B",
+      "fecha": "2026-12-03",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 271458.211,
+      "patrimonio": 121965904818.14,
+      "retornoDiario": -0.050258,
+      "retornoAcumulado": 3774.953087,
+      "flujoEstimado": 2916903168.488632,
       "origen": "cnv-excel"
     }
   ]

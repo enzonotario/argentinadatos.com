@@ -2,7 +2,7 @@
   "fondoId": "1410",
   "claseId": "4109",
   "nombre": "ACA Valores Retorno Total - Clase A",
-  "fechaActualizacion": "2026-12-03T16:33:45.000Z",
+  "fechaActualizacion": "2026-12-03T23:45:01.000Z",
   "historico": [
     {
       "slug": "aca-valores-retorno-total-clase-a",
@@ -3250,6 +3250,22 @@
       "retornoDiario": 0.012264,
       "retornoAcumulado": 8.4604,
       "flujoEstimado": 2197.543592,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "aca-valores-retorno-total-clase-a",
+      "fondoId": "1410",
+      "claseId": "4109",
+      "nombre": "ACA Valores Retorno Total - Clase A",
+      "fecha": "2026-12-03",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 1084.216,
+      "patrimonio": 251154739.39,
+      "retornoDiario": -0.035773,
+      "retornoAcumulado": 8.4216,
+      "flujoEstimado": -303210.126941,
       "origen": "cnv-excel"
     }
   ]

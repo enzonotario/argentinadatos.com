@@ -2,7 +2,7 @@
   "fondoId": "538",
   "claseId": "1088",
   "nombre": "Consultatio Renta Local - Clase C",
-  "fechaActualizacion": "2026-12-03T16:33:45.000Z",
+  "fechaActualizacion": "2026-12-03T23:45:01.000Z",
   "historico": [
     {
       "slug": "consultatio-renta-local-clase-c",
@@ -26674,6 +26674,22 @@
       "retornoDiario": 0.035544,
       "retornoAcumulado": 6287.920602,
       "flujoEstimado": -6.540723,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "consultatio-renta-local-clase-c",
+      "fondoId": "538",
+      "claseId": "1088",
+      "nombre": "Consultatio Renta Local - Clase C",
+      "fecha": "2026-12-03",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 134891.972,
+      "patrimonio": 3403089743.55,
+      "retornoDiario": -0.081733,
+      "retornoAcumulado": 6282.699536,
+      "flujoEstimado": -29.73562,
       "origen": "cnv-excel"
     }
   ]

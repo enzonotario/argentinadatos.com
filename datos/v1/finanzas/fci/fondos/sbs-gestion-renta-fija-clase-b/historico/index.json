@@ -2,7 +2,7 @@
   "fondoId": "470",
   "claseId": "925",
   "nombre": "SBS Gestion Renta Fija - Clase B",
-  "fechaActualizacion": "2026-12-03T16:33:45.000Z",
+  "fechaActualizacion": "2026-12-03T23:45:01.000Z",
   "historico": [
     {
       "slug": "sbs-gestion-renta-fija-clase-b",
@@ -26674,6 +26674,22 @@
       "retornoDiario": 0.040839,
       "retornoAcumulado": 2376.733995,
       "flujoEstimado": 134999972.528725,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "sbs-gestion-renta-fija-clase-b",
+      "fondoId": "470",
+      "claseId": "925",
+      "nombre": "SBS Gestion Renta Fija - Clase B",
+      "fecha": "2026-12-03",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 45851.262,
+      "patrimonio": 52988980480.73,
+      "retornoDiario": 0.034541,
+      "retornoAcumulado": 2377.589483,
+      "flujoEstimado": -668033987.363144,
       "origen": "cnv-excel"
     }
   ]
