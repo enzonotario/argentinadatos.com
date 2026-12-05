@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os'
  * Los tests de CAFCI/FCI fondos usan la ruta sin el prefijo `file:` con better-sqlite3.
  */
 export function crearBaseDeDatosTemporal(scope = 'test') {
-  const directorio = mkdtempSync(join(tmpdir(), 'esjs-argentina-datos-api-'))
+  const directorio = mkdtempSync(join(tmpdir(), 'argentinadatos-'))
   const ruta = join(directorio, `${scope}.sqlite`)
 
   return {
