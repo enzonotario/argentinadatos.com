@@ -2,7 +2,7 @@
   "fondoId": "538",
   "claseId": "1087",
   "nombre": "Consultatio Renta Local - Clase B",
-  "fechaActualizacion": "2026-12-04T15:57:19.000Z",
+  "fechaActualizacion": "2026-12-04T23:35:52.000Z",
   "historico": [
     {
       "slug": "consultatio-renta-local-clase-b",
@@ -26690,6 +26690,22 @@
       "retornoDiario": -0.083102,
       "retornoAcumulado": 6169.906996,
       "flujoEstimado": 164999989.969025,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "consultatio-renta-local-clase-b",
+      "fondoId": "538",
+      "claseId": "1087",
+      "nombre": "Consultatio Renta Local - Clase B",
+      "fecha": "2026-12-04",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 131569.705,
+      "patrimonio": 17769520953,
+      "retornoDiario": 0.119399,
+      "retornoAcumulado": 6177.393223,
+      "flujoEstimado": -22099089.593674,
       "origen": "cnv-excel"
     }
   ]

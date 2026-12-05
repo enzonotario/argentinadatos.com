@@ -2,7 +2,7 @@
   "fondoId": "1784",
   "claseId": "6093",
   "nombre": "Tandem Renta Pesos - Clase D",
-  "fechaActualizacion": "2026-12-04T15:57:19.000Z",
+  "fechaActualizacion": "2026-12-04T23:35:52.000Z",
   "historico": [
     {
       "slug": "tandem-renta-pesos-clase-d",
@@ -3330,6 +3330,22 @@
       "retornoDiario": -0.027688,
       "retornoAcumulado": 11.9304,
       "flujoEstimado": 0.05871,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "tandem-renta-pesos-clase-d",
+      "fondoId": "1784",
+      "claseId": "6093",
+      "nombre": "Tandem Renta Pesos - Clase D",
+      "fecha": "2026-12-04",
+      "categoria": "Mercado de Dinero",
+      "categoriaKey": "mercadoDinero",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 1119.725,
+      "patrimonio": 1119725.19,
+      "retornoDiario": 0.037613,
+      "retornoAcumulado": 11.9725,
+      "flujoEstimado": 0.176183,
       "origen": "cnv-excel"
     }
   ]
