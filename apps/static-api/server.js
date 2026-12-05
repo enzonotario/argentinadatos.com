@@ -7,6 +7,14 @@ import {
   getDefaultDynamicEndpoints,
   normalizeApiPath,
 } from './dynamic/registry.js'
+import { buildJsonError } from './lib/agentic/errors.js'
+
+const RATE_LIMIT_HEADERS = {
+  'RateLimit-Limit': '100000',
+  'RateLimit-Remaining': '99999',
+  'RateLimit-Reset': '60',
+  'RateLimit-Policy': '100000;w=86400',
+}
 
 const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
@@ -22,7 +30,19 @@ function sendJson(res, status, body, extraHeaders = {}) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': '*',
+    ...RATE_LIMIT_HEADERS,
     ...extraHeaders,
+  })
+  res.end(JSON.stringify(body))
+}
+
+function sendProblem(res, status, pathname, options = {}) {
+  const body = buildJsonError(pathname, { status, ...options })
+  res.writeHead(status, {
+    'Content-Type': 'application/problem+json; charset=utf-8',
+    'Access-Control-Allow-Origin': '*',
+    ...RATE_LIMIT_HEADERS,
+    ...(status === 429 ? { 'Retry-After': '60' } : {}),
   })
   res.end(JSON.stringify(body))
 }
@@ -74,8 +94,9 @@ async function handleDynamicEndpoint(endpoint, res) {
       })
       return
     }
-    sendJson(res, 502, {
-      error: 'Dynamic endpoint unavailable',
+    sendProblem(res, 502, endpoint.paths?.[0] || '/', {
+      code: 'internal_error',
+      title: 'Bad Gateway',
       detail: String(err?.message || err).slice(0, 300),
     })
   }
@@ -92,12 +113,17 @@ async function handleRequest(staticDir, dynamicEndpoints, req, res, isReady) {
     return
   }
 
-  if (req.method !== 'GET') {
-    sendJson(res, 405, { error: 'Method not allowed' })
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    sendProblem(res, 405, req.url ?? '/', {
+      code: 'method_not_allowed',
+      title: 'Method Not Allowed',
+      detail: 'La API solo admite GET y HEAD.',
+    })
     return
   }
 
   const url = req.url ?? '/'
+  const pathname = url.split('?')[0] || '/'
 
   if (url === '/health' || url === '/health/') {
     if (!isReady()) {
@@ -109,7 +135,11 @@ async function handleRequest(staticDir, dynamicEndpoints, req, res, isReady) {
   }
 
   if (!isReady()) {
-    sendJson(res, 503, { error: 'Service unavailable' })
+    sendProblem(res, 503, pathname, {
+      code: 'internal_error',
+      title: 'Service Unavailable',
+      detail: 'El servicio no acepta tráfico en este momento.',
+    })
     return
   }
 
@@ -121,7 +151,7 @@ async function handleRequest(staticDir, dynamicEndpoints, req, res, isReady) {
 
   const filePath = resolveFilePath(staticDir, url)
   if (!filePath) {
-    sendJson(res, 404, { error: 'Not found' })
+    sendProblem(res, 404, pathname, { code: 'not_found', title: 'Not Found' })
     return
   }
 
@@ -133,8 +163,9 @@ async function handleRequest(staticDir, dynamicEndpoints, req, res, isReady) {
     'Content-Type': contentType,
     'Access-Control-Allow-Origin': '*',
     'Cache-Control': 'public, max-age=60',
+    ...RATE_LIMIT_HEADERS,
   })
-  res.end(body)
+  res.end(req.method === 'HEAD' ? undefined : body)
 }
 
 /**
@@ -157,7 +188,11 @@ export function startStaticServer(staticDir, port, options = {}) {
   const server = createServer((req, res) => {
     handleRequest(staticDir, dynamicEndpoints, req, res, isReady).catch(err => {
       console.error('[Server] Request error:', err)
-      sendJson(res, 500, { error: 'Internal server error' })
+      sendProblem(res, 500, req.url ?? '/', {
+        code: 'internal_error',
+        title: 'Internal Server Error',
+        detail: 'Error interno inesperado.',
+      })
     })
   })
 

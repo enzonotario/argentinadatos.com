@@ -93,7 +93,8 @@ function congresoGroup(
 
 export default defineConfig({
   title: 'ArgentinaDatos API',
-  description: 'API para diferentes datos de Argentina',
+  description: 'API pública de datos de Argentina: cotizaciones, finanzas, congreso y más',
+  lang: 'es-AR',
 
   themeConfig: {
     logo: '/assets/logo.webp',
@@ -114,10 +115,31 @@ export default defineConfig({
       },
       {
         text: `<span class="OASidebarItem">
+        <svg class="i-mdi-information-outline w-5 h-5" />
+        <span class="OASidebarItem-text">About</span>
+      </span>`,
+        link: '/docs/about',
+      },
+      {
+        text: `<span class="OASidebarItem">
+        <svg class="i-mdi-email-outline w-5 h-5" />
+        <span class="OASidebarItem-text">Contact</span>
+      </span>`,
+        link: '/docs/contact',
+      },
+      {
+        text: `<span class="OASidebarItem">
         <svg class="i-mdi-shield-lock w-5 h-5" />
         <span class="OASidebarItem-text">Privacidad</span>
       </span>`,
         link: '/docs/privacidad',
+      },
+      {
+        text: `<span class="OASidebarItem">
+        <svg class="i-mdi-timeline-clock-outline w-5 h-5" />
+        <span class="OASidebarItem-text">Deprecation</span>
+      </span>`,
+        link: '/docs/deprecation',
       },
       {
         text: `<span class="OASidebarItem">
@@ -330,6 +352,7 @@ export default defineConfig({
             {
               ids: [
                 'get-diputados-diputados',
+                'get-diputados-id-aliases',
                 'get-diputados-recinto',
                 'get-diputados-recinto-historial',
               ],
@@ -402,7 +425,7 @@ export default defineConfig({
     footer: {
       message:
         'Liberado bajo la <a href="https://github.com/enzonotario/esjs-argentina-datos-api/blob/main/LICENSE">Licencia MIT</a>.',
-      copyright: '<a href="/docs/legal">Aviso Legal</a> · <a href="/docs/uso">Uso de los datos</a> · <a href="/docs/privacidad">Privacidad</a>',
+      copyright: '<a href="/docs/about">About</a> · <a href="/docs/contact">Contact</a> · <a href="/docs/legal">Aviso Legal</a> · <a href="/docs/uso">Uso de los datos</a> · <a href="/docs/privacidad">Privacidad</a> · <a href="/docs/deprecation">Deprecation</a>',
     },
     search: {
       provider: 'algolia',
@@ -465,13 +488,18 @@ export default defineConfig({
 
     const { outDir } = siteConfig
     const sitemap = new SitemapStream({
-      hostname: 'https://argentinadatos.com/docs/',
+      hostname: 'https://argentinadatos.com/',
     })
     const writeStream = createWriteStream(resolve(outDir, 'sitemap.xml'))
     sitemap.pipe(writeStream)
     links.forEach(link => sitemap.write(link))
     sitemap.end()
     await new Promise(resolve => writeStream.on('finish', resolve))
+
+    const { execFileSync } = await import('node:child_process')
+    execFileSync(process.execPath, [resolve(outDir, '../../scripts/agentic-postbuild.js')], {
+      stdio: 'inherit',
+    })
   },
 
   rewrites: {

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/assets/*",
+    "/openapi.json",
+    "/llms.txt",
+    "/llms-full.txt",
+    "/sitemap.xml",
+    "/favicon.ico",
+    "/robots.txt"
+  ]
+}

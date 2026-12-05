@@ -1,0 +1,33 @@
+{
+  "name": "argentinadatos",
+  "version": "1.0.0",
+  "description": "CLI oficial para consultar la API de ArgentinaDatos.com",
+  "type": "module",
+  "bin": {
+    "argentinadatos": "bin/argentinadatos.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "keywords": [
+    "argentina",
+    "api",
+    "datos",
+    "cli",
+    "cotizaciones",
+    "finanzas"
+  ],
+  "author": "Enzo Notario <hi@enzonotario.me>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/enzonotario/esjs-argentina-datos-api.git",
+    "directory": "packages/argentinadatos-cli"
+  },
+  "homepage": "https://argentinadatos.com",
+  "engines": {
+    "node": ">=18"
+  }
+}

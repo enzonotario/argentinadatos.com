@@ -110,8 +110,21 @@ describe('static api server', () => {
   })
 
   it('returns 404 for missing paths', async () => {
-    const { status } = await fetchText(port, '/missing')
+    const { status, body, headers } = await fetchText(port, '/missing')
     expect(status).toBe(404)
+    expect(headers['content-type']).toMatch(/problem\+json/)
+    expect(headers['ratelimit-limit']).toBe('100000')
+    const problem = JSON.parse(body)
+    expect(problem.code).toBe('not_found')
+    expect(problem.title).toBe('Not Found')
+    expect(problem.hint).toBeTruthy()
+  })
+
+  it('incluye RateLimit headers en respuestas OK', async () => {
+    const { status, headers } = await fetchText(port, '/v1/cotizaciones/dolares')
+    expect(status).toBe(200)
+    expect(headers['ratelimit-limit']).toBe('100000')
+    expect(headers['ratelimit-policy']).toContain('100000')
   })
 
   it('serves dynamic cauciones/ars as array and caches', async () => {

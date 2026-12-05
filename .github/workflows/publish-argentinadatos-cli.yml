@@ -1,0 +1,32 @@
+name: Publish argentinadatos CLI
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'argentinadatos-cli-v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/argentinadatos-cli
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          registry-url: 'https://registry.npmjs.org'
+
+      - run: npm install -g npm@latest
+
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ''
+        run: npm publish --access public
