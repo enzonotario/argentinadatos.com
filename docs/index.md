@@ -44,12 +44,12 @@ head:
   - [
       'script',
       { type: 'application/ld+json' },
-      '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ArgentinaDatos","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"API pública de datos de Argentina: cotizaciones, finanzas, congreso y series abiertas en JSON sin autenticación.","url":"https://argentinadatos.com","keywords":"ArgentinaDatos api, cotizaciones argentina, finanzas argentina api, open data argentina","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Enzo Notario","url":"https://enzonotario.me"},"sameAs":["https://github.com/enzonotario/esjs-argentina-datos-api","https://twitter.com/enzonotario_"]}',
+      '{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ArgentinaDatos","applicationCategory":"FinanceApplication","operatingSystem":"Any","description":"API pública de datos de Argentina: cotizaciones, finanzas, congreso y series abiertas en JSON sin autenticación.","url":"https://argentinadatos.com","keywords":"ArgentinaDatos api, cotizaciones argentina, finanzas argentina api, open data argentina","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Enzo Notario","url":"https://enzonotario.me"},"sameAs":["https://github.com/enzonotario/argentinadatos.com","https://twitter.com/enzonotario_"]}',
     ]
   - [
       'script',
       { type: 'application/ld+json' },
-      '{"@context":"https://schema.org","@type":"Organization","name":"ArgentinaDatos","url":"https://argentinadatos.com","logo":"https://argentinadatos.com/assets/logo.webp","email":"hi@enzonotario.me","sameAs":["https://github.com/enzonotario/esjs-argentina-datos-api"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hi@enzonotario.me","availableLanguage":["Spanish","es-AR"]},"address":{"@type":"PostalAddress","addressCountry":"AR","addressLocality":"Argentina"}}',
+      '{"@context":"https://schema.org","@type":"Organization","name":"ArgentinaDatos","url":"https://argentinadatos.com","logo":"https://argentinadatos.com/assets/logo.webp","email":"hi@enzonotario.me","sameAs":["https://github.com/enzonotario/argentinadatos.com"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hi@enzonotario.me","availableLanguage":["Spanish","es-AR"]},"address":{"@type":"PostalAddress","addressCountry":"AR","addressLocality":"Argentina"}}',
     ]
 ---
 

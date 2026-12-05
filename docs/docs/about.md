@@ -32,7 +32,7 @@ La mayoría de las rutas bajo `https://api.argentinadatos.com/v1/*` son JSON est
 
 ## Quién lo mantiene
 
-El proyecto es mantenido por [Enzo Notario](https://enzonotario.me). El código está en [GitHub](https://github.com/enzonotario/esjs-argentina-datos-api) bajo licencia MIT. Las series pueden provenir de fuentes de terceros; citá también la fuente original cuando corresponda.
+El proyecto es mantenido por [Enzo Notario](https://enzonotario.me). El código está en [GitHub](https://github.com/enzonotario/argentinadatos.com) bajo licencia MIT. Las series pueden provenir de fuentes de terceros; citá también la fuente original cuando corresponda.
 
 ## Contacto y políticas
 

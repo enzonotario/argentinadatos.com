@@ -20,7 +20,7 @@ Respondemos en español. Incluí la URL del endpoint, la región o serie afectad
 
 ## GitHub
 
-El código, issues y pull requests viven en [github.com/enzonotario/esjs-argentina-datos-api](https://github.com/enzonotario/esjs-argentina-datos-api).
+El código, issues y pull requests viven en [github.com/enzonotario/argentinadatos.com](https://github.com/enzonotario/argentinadatos.com).
 
 Para pedir un endpoint nuevo o marcar una fuente rota, abrí un issue con el path propuesto y la fuente oficial.
 
