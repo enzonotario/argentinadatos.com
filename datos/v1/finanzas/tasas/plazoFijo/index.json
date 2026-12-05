@@ -469,7 +469,35 @@
     "logo": "http://www.bcra.gob.ar/archivos/Imagenes/logosbancos/00310.png",
     "tnaClientes": 0.23,
     "tnaNoClientes": 0.23,
-    "enlace": "https://www.bancodelsol.com/"
+    "enlace": "https://www.bancodelsol.com/",
+    "condiciones": "Tasas Banca Individuos (App / otros canales) del tarifario oficial de Banco del Sol. Orientativas; consultar vigencia al operar.",
+    "condicionesCorto": "App / otros canales",
+    "tasas": [
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.23,
+        "etiqueta": "App"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.2325,
+        "etiqueta": "App"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.235,
+        "etiqueta": "App"
+      }
+    ]
   },
   {
     "entidad": "BANCO DINO S.A.",

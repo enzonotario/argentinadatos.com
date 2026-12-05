@@ -178,7 +178,8 @@ export function entidadUsaExtraccionPropiaPlazoFijo(entidad) {
     normalizada.includes('UALA') ||
     normalizada.includes('MACRO') ||
     normalizada.includes('COCOS') ||
-    normalizada.includes('MASVENTAS')
+    normalizada.includes('MASVENTAS') ||
+    normalizada.includes('DELSOL')
   )
 }
 

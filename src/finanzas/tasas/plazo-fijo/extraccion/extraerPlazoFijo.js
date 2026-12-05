@@ -11,6 +11,10 @@ import {
   enriquecerPlazoFijoConMasventas,
   extraerMasventasPlazoFijo,
 } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerMasventas.js'
+import {
+  enriquecerPlazoFijoConBancoDelSol,
+  extraerBancoDelSolPlazoFijo,
+} from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoDelSol.js'
 import { extraerUalaPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerUala.js'
 import { extraerVoiiPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerVoii.js'
 import { extraerCocosPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerCocos.js'
@@ -57,6 +61,7 @@ export async function extraerPlazoFijo() {
     detalleVoii,
     detalleMacro,
     detalleMasventas,
+    detalleBancoDelSol,
     registrosTuPlazoFijo,
   ] = await Promise.all([
     obtenerRespuesta(),
@@ -65,6 +70,7 @@ export async function extraerPlazoFijo() {
     extraerVoiiPlazoFijo(),
     extraerMacroPlazoFijo(),
     extraerMasventasPlazoFijo(),
+    extraerBancoDelSolPlazoFijo(),
     extraerTuPlazoFijoHomebanking(),
   ])
 
@@ -74,8 +80,12 @@ export async function extraerPlazoFijo() {
     conMacro,
     detalleMasventas,
   )
-  const enriquecidos = enriquecerPlazoFijoConTuPlazoFijo(
+  const conBancoDelSol = enriquecerPlazoFijoConBancoDelSol(
     conMasventas,
+    detalleBancoDelSol,
+  )
+  const enriquecidos = enriquecerPlazoFijoConTuPlazoFijo(
+    conBancoDelSol,
     registrosTuPlazoFijo,
   )
 

@@ -5,6 +5,7 @@ import {
   URL_MASVENTAS_PLAZO_FIJO_WEB,
   extraerMasventasUvaPrecancelableDetalle,
 } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerMasventas.js'
+import { extraerBancoDelSolUvaPrecancelable } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoDelSol.js'
 
 const log = logGrupo({
   fuente: 'extraerPlazoFijoPrecancelable',
@@ -18,6 +19,7 @@ export async function extraerPlazoFijoPrecancelable() {
       ...(await extraerBbva()),
       ...(await extraerProvincia()),
       ...(await extraerMasventas()),
+      ...(await extraerBancoDelSolUvaPrecancelable()),
     ]
 
     return proveedores

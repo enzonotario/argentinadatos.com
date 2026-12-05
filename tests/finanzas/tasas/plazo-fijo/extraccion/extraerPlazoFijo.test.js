@@ -60,6 +60,9 @@ describe('extraerPlazoFijo', () => {
       const masventas = items.find(item =>
         item.entidad?.toUpperCase().includes('MASVENTAS'),
       )
+      const bancoDelSol = items.find(item =>
+        item.entidad?.toUpperCase().includes('DEL SOL'),
+      )
 
       expect(voii).toBeDefined()
       expect(uala).toBeDefined()
@@ -67,6 +70,14 @@ describe('extraerPlazoFijo', () => {
       expect(galicia).toBeDefined()
       expect(brubank).toBeDefined()
       expect(masventas).toBeDefined()
+      expect(bancoDelSol).toBeDefined()
+      expect(bancoDelSol.tasas).toBeInstanceOf(Array)
+      expect(
+        bancoDelSol.tasas.some(
+          tramo => tramo.plazoMinDias === 30 && tramo.tna === 0.23,
+        ),
+      ).toBe(true)
+      expect(bancoDelSol.condicionesCorto).toMatch(/App/)
       expect(masventas.tasas).toBeInstanceOf(Array)
       expect(masventas.tasas.length).toBeGreaterThanOrEqual(8)
       expect(

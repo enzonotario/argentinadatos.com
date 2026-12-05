@@ -65,5 +65,10 @@ describe('extraerPlazoFijoPrecancelable', () => {
     expect(masventas.plazoPrecancelacionDias).toBeLessThanOrEqual(
       masventas.plazoMinDias,
     )
-  }, 30000)
+
+    const sol = proveedores.filter(p => p.entidad === 'Banco del Sol')
+    expect(sol.length).toBeGreaterThanOrEqual(2)
+    expect(sol.every(p => p.tnaPrecancelacion === 0.1)).toBe(true)
+    expect(sol.some(p => p.plazoMinDias === 90 && p.tna === 0.001)).toBe(true)
+  }, 60000)
 })
