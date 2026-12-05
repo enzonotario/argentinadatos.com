@@ -342,8 +342,8 @@
   {
     "entidad": "BANCO CREDICOOP COOPERATIVO LIMITADO",
     "logo": "http://www.bcra.gob.ar/archivos/Imagenes/logosbancos/00191.png",
-    "tnaClientes": 0.185,
-    "tnaNoClientes": 0.185,
+    "tnaClientes": 0.2,
+    "tnaNoClientes": 0.2,
     "enlace": "https://www.bancocredicoop.coop/personas/solicitud-de-plazo-fijo",
     "tasas": [
       {
@@ -683,8 +683,15 @@
     "enlace": "https://www.voii.com.ar/plazo-fijo-web/",
     "tasas": [
       {
-        "montoMinimo": 25000,
+        "montoMinimo": 1000000,
         "montoMaximo": null,
+        "plazoMinDias": null,
+        "plazoMaxDias": null,
+        "tna": 0.23
+      },
+      {
+        "montoMinimo": 25000,
+        "montoMaximo": 999999,
         "plazoMinDias": 30,
         "plazoMaxDias": null,
         "tna": 0.23
@@ -725,14 +732,14 @@
         "tna": 0.2425
       }
     ],
-    "condiciones": "Monto mínimo: $25,000. Plazo: 30 días. TNA del 23%. Los depósitos en pesos y en moneda extranjera cuentan con la garantía de hasta $ 50.000.000.",
-    "condicionesCorto": "Monto mínimo $25,000 y plazo de 30 días."
+    "condiciones": "Hasta $999.999, TNA 23.0 % y su equivalente TEA 25.59 %. Igual o mayor a $1.000.000, TNA 23.0 % y su equivalente TEA 25.59 %. Si el vencimiento del plazo del depósito solicitado acaeciera un día inhábil bancario, su vencimiento se prorrogará automáticamente hasta el día hábil bancario siguiente. En dicho caso, la tasa aplicable será aquella que corresponda al plazo prorrogado (es decir, el número de días por el que efectivamente se mantiene el depósito a plazo fijo), conforme a las tasas vigentes y publicadas al momento de su constitución. Los depósitos en pesos y en moneda extranjera cuentan con la garantía de hasta $ 50.000.000. En las operaciones a nombre de dos o más personas, la garantía se prorrateará entre sus titulares.",
+    "condicionesCorto": "TNA 23% hasta 999.999; 1.000.000 o más igual."
   },
   {
     "entidad": "BIBANK S.A.",
     "logo": "http://www.bcra.gob.ar/archivos/Imagenes/logosbancos/00147.png",
-    "tnaClientes": 0.215,
-    "tnaNoClientes": 0.215,
+    "tnaClientes": 0.2275,
+    "tnaNoClientes": 0.2275,
     "enlace": "https://bibank.com.ar/plazo-fijo-personas/"
   },
   {
