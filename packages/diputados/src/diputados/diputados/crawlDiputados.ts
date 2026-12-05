@@ -21,6 +21,7 @@ import { crawlPeriodos } from '../periodos/crawlPeriodos.ts'
 import { fillMissingFotosFromNomina, localDiputadoFotoUrl } from './scrapeNominaFotos.ts'
 import { fillBancasFromRecinto } from './scrapeRecinto.ts'
 import { fetchDiputadosFromR2Fallback } from './fetchFallbackR2.ts'
+import { unifyDiputadoPersonas } from './unifyPersonas.ts'
 
 export interface Diputado {
   id: string
@@ -42,6 +43,11 @@ export interface Diputado {
   foto: string | null
   /** Número de banca en el recinto HCDN (0–256). */
   banca?: number | null
+  /**
+   * IDs HCDN de mandatos anteriores de la misma persona (reelección).
+   * La HCDN asigna un ID nuevo por inscripción; acá los unificamos al canónico.
+   */
+  idsAnteriores?: string[]
   meta?: {
     comisiones?: Array<{ id: string, nombre: string, cargo: string }>
   } | null
@@ -59,16 +65,26 @@ export async function crawlDiputados(): Promise<Diputado[]> {
 
   // Un mandato por (id, inicio). Preferimos el renglón con bloque más reciente
   // (cambios de bloque dentro del mismo mandato).
-  const values = uniqueByMandato([
+  const beforeUnify = uniqueByMandato([
     ...currentValues,
     ...newValues,
-  ]).sort((a, b) => {
+  ])
+
+  // Reelecciones: la HCDN da un ID nuevo; unificar al canónico (mandato más reciente).
+  const { diputados: unified, aliases } = unifyDiputadoPersonas(beforeUnify)
+  const values = uniqueByMandato(unified).sort((a, b) => {
     const idCmp = String(a.id).localeCompare(String(b.id))
     if (idCmp !== 0) return idCmp
     return String(a.periodoMandato?.inicio || '').localeCompare(
       String(b.periodoMandato?.inicio || ''),
     )
   })
+
+  if (Object.keys(aliases).length) {
+    console.log(
+      `Personas unificadas: ${Object.keys(aliases).length} ids históricos → canónicos`,
+    )
+  }
 
   const diputados = []
 
@@ -99,12 +115,14 @@ export async function crawlDiputados(): Promise<Diputado[]> {
 
   if (shouldWriteJsonFiles()) {
     writeEndpoint('diputados/diputados', diputados)
+    writeEndpoint('diputados/id-aliases', aliases)
   }
 
   try {
     // Matching usa datos/v1/diputados/diputados (existente o recién escrito).
     if (shouldWriteJsonFiles()) {
       writeEndpoint('/diputados/diputados', diputados)
+      writeEndpoint('/diputados/id-aliases', aliases)
     }
     const viajes = await crawlViajes()
     console.log(
@@ -233,7 +251,10 @@ function uniqueByMandato(rows: Diputado[]): Diputado[] {
 }
 
 async function generateEndpointEstatico(db: DiputadosDatabaseService) {
-  const todosLosDatos = uniqueByMandato(await db.getAllDiputados()).sort((a, b) => {
+  const { diputados: unified, aliases } = unifyDiputadoPersonas(
+    uniqueByMandato(await db.getAllDiputados()),
+  )
+  const todosLosDatos = uniqueByMandato(unified).sort((a, b) => {
     const idCmp = String(a.id).localeCompare(String(b.id))
     if (idCmp !== 0) return idCmp
     return String(a.periodoMandato?.inicio || '').localeCompare(
@@ -242,6 +263,7 @@ async function generateEndpointEstatico(db: DiputadosDatabaseService) {
   })
 
   writeEndpoint('diputados/diputados', todosLosDatos)
+  writeEndpoint('diputados/id-aliases', aliases)
 }
 
 /**

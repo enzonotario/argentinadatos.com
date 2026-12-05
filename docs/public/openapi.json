@@ -2307,6 +2307,36 @@
         ]
       }
     },
+    "/v1/diputados/id-aliases": {
+      "get": {
+        "summary": "Aliases de IDs de diputados (reelecciones)",
+        "tags": [
+          "Congreso",
+          "Diputados"
+        ],
+        "description": "Mapa `idHistórico → idCanónico` para diputados reelectos a los que la HCDN asignó un ID nuevo. El listado `/v1/diputados/diputados` ya usa el id canónico; este mapa sirve para redirects SEO y clientes con links viejos.",
+        "responses": {
+          "200": {
+            "description": "Mapa de aliases",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "example": {
+                    "HCDN1348": "HCDN3242",
+                    "HCDN0244": "HCDN2925"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-diputados-id-aliases"
+      }
+    },
     "/v1/diputados/recinto": {
       "get": {
         "summary": "Recinto de Diputados",
@@ -5042,6 +5072,13 @@
             "type": "string",
             "format": "uri",
             "nullable": true
+          },
+          "idsAnteriores": {
+            "type": "array",
+            "description": "IDs HCDN de mandatos anteriores de la misma persona (reelección). La HCDN asigna un ID nuevo por inscripción; el `id` canónico es el del mandato más reciente.",
+            "items": {
+              "type": "string"
+            }
           }
         }
       },
