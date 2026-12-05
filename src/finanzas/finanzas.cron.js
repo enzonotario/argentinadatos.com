@@ -8,6 +8,8 @@ import { extraerPlazoFijoUvaPagoPeriodico } from '@/finanzas/tasas/plazo-fijo-uv
 import { guardarPlazoFijoUvaPagoPeriodico } from '@/finanzas/tasas/plazo-fijo-uva-pago-periodico/guardado/guardarPlazoFijoUvaPagoPeriodico.js'
 import { extraerPlazoFijoPrecancelable } from '@/finanzas/tasas/plazo-fijo-precancelable/extraccion/extraerPlazoFijoPrecancelable.js'
 import { guardarPlazoFijoPrecancelable } from '@/finanzas/tasas/plazo-fijo-precancelable/guardado/guardarPlazoFijoPrecancelable.js'
+import { extraerPlazoFijoUsd } from '@/finanzas/tasas/plazo-fijo-usd/extraccion/extraerPlazoFijoUsd.js'
+import { guardarPlazoFijoUsd } from '@/finanzas/tasas/plazo-fijo-usd/guardado/guardarPlazoFijoUsd.js'
 import { extraerTasasDepositos30Dias } from '@/finanzas/tasas/depositos-30-dias/extraccion/extraerTasasDepositos30Dias.js'
 import { guardarTasasDepositos30Dias } from '@/finanzas/tasas/depositos-30-dias/guardado/guardarTasasDepositos30Dias.js'
 import { extraerIndiceUVA } from '@/finanzas/indices/uva/extraccion/extraerIndiceUVA.js'
@@ -33,6 +35,7 @@ export async function cronFinanzas() {
   await plazoFijo()
   await plazoFijoUvaPagoPeriodico()
   await plazoFijoPrecancelable()
+  await plazoFijoUsd()
   await tasasDepositos30Dias()
   await indiceUVA()
   await fci()
@@ -107,6 +110,16 @@ async function plazoFijoPrecancelable() {
     await guardarPlazoFijoPrecancelable(proveedores)
   } catch (error) {
     console.error('Error al extraer plazo fijo precancelable', error)
+  }
+}
+
+async function plazoFijoUsd() {
+  try {
+    const items = await extraerPlazoFijoUsd()
+
+    await guardarPlazoFijoUsd(items)
+  } catch (error) {
+    console.error('Error al extraer plazos fijos en dólares', error)
   }
 }
 

@@ -95,6 +95,72 @@ export function parsearBancoDelSolPlazoFijoTradicionalPesos(textoPdf) {
 }
 
 /**
+ * Tasas USD tradicionales Banca Individuos (App) — sin empresas.
+ * @param {string} textoPdf
+ */
+export function parsearBancoDelSolPlazoFijoTradicionalDolares(textoPdf) {
+  const individuos = bloqueIndividuos(textoPdf)
+  const hastaCorte =
+    individuos.split(
+      /creados desde otros canales|Plazo\s+Fijo\s+UVA\s+Precancelable/i,
+    )[0] ?? individuos
+  const idxDolares = hastaCorte.search(/en\s+D[oó]lares/i)
+  const bloque =
+    idxDolares >= 0 ? hastaCorte.slice(idxDolares) : hastaCorte
+
+  // USD del tarifario individuos (~1–3%); excluye pesos (>5%) y ruido.
+  const filas = parsearFilasPlazoTnaTeaBancoDelSol(bloque).filter(
+    fila => fila.tna > 0 && fila.tna <= 0.05,
+  )
+
+  /** @type {Map<number, typeof filas[0]>} */
+  const porPlazo = new Map()
+  for (const fila of filas) {
+    if (!porPlazo.has(fila.plazoMinDias)) {
+      porPlazo.set(fila.plazoMinDias, fila)
+    }
+  }
+
+  return [...porPlazo.values()].sort((a, b) => a.plazoMinDias - b.plazoMinDias)
+}
+
+/**
+ * Fila para /plazoFijoUsd (Banca Individuos).
+ * @param {string} textoPdf
+ */
+export function mapearBancoDelSolPlazoFijoUsd(textoPdf) {
+  const tramos = parsearBancoDelSolPlazoFijoTradicionalDolares(textoPdf)
+  if (!tramos.length) return null
+
+  const tasas = tramos.map(fila => ({
+    montoMinimo: null,
+    montoMaximo: null,
+    plazoMinDias: fila.plazoMinDias,
+    plazoMaxDias: fila.plazoMaxDias,
+    tna: fila.tna,
+    tea: fila.tea,
+    etiqueta: 'App',
+  }))
+  const tna30 = tasas.find(tramo => tramo.plazoMinDias === 30)?.tna ?? null
+  const tea30 = tasas.find(tramo => tramo.plazoMinDias === 30)?.tea ?? null
+
+  return {
+    entidad: 'BANCO DEL SOL S.A.',
+    nombreComercial: 'Banco del Sol',
+    logo: 'https://api.argentinadatos.com/static/logos/banco-del-sol.svg',
+    moneda: 'USD',
+    canal: 'App',
+    enlace: URL_BANCO_DEL_SOL,
+    condiciones:
+      'Plazo fijo tradicional en dólares — Banca Individuos (App). Tarifario oficial Banco del Sol. Orientativo; consultar vigencia al operar.',
+    condicionesCorto: 'App',
+    tna: tna30,
+    tea: tea30,
+    tasas,
+  }
+}
+
+/**
  * @param {string} textoPdf
  */
 export function parsearBancoDelSolUvaPrecancelable(textoPdf) {
@@ -251,4 +317,35 @@ export async function extraerBancoDelSolUvaPrecancelable() {
   const detalle = await extraerBancoDelSolPlazoFijo()
   if (!detalle?.uvaPrecancelable) return []
   return mapearBancoDelSolUvaPrecancelable(detalle.uvaPrecancelable)
+}
+
+export async function extraerBancoDelSolPlazoFijoUsd() {
+  try {
+    const respuesta = await axios.get(URL_BANCO_DEL_SOL_PLAZO_FIJO_PDF, {
+      responseType: 'arraybuffer',
+      timeout: 30000,
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (compatible; ArgentinaDatos/1.0; +https://argentinadatos.com)',
+        Accept: 'application/pdf,*/*',
+      },
+    })
+
+    const parsed = await pdf(Buffer.from(respuesta.data))
+    const item = mapearBancoDelSolPlazoFijoUsd(parsed.text || '')
+    if (!item) {
+      logMensaje(log, 'No se parsearon tasas USD de Banco del Sol')
+      return null
+    }
+
+    logMensaje(log, 'Tasas Banco del Sol USD extraídas', {
+      tramos: item.tasas.length,
+      tna30: item.tna,
+    })
+
+    return item
+  } catch (error) {
+    logError(log, error)
+    return null
+  }
 }

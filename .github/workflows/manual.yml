@@ -32,6 +32,7 @@ on:
           - pnpm run cron /v1/finanzas/criptopesos
           - pnpm run cron /v1/finanzas/plazo-fijo
           - pnpm run cron /v1/finanzas/tasas/plazo-fijo-precancelable
+          - pnpm run cron /v1/finanzas/tasas/plazo-fijo-usd
           - pnpm run cron /v1/finanzas/tasas/plazo-fijo-uva-pago-periodico
           - pnpm run cron /v1/finanzas/cuentas-remuneradas-usd
           - pnpm run cron /v1/finanzas/creditos/prestamosPersonales

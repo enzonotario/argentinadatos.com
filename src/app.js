@@ -11,6 +11,7 @@ import criptopesos from '@/finanzas/criptopesos/criptopesos.comando.js'
 import plazoFijoComando from '@/finanzas/tasas/plazo-fijo/plazoFijo.comando.js'
 import plazoFijoPrecancelableComando from '@/finanzas/tasas/plazo-fijo-precancelable/plazoFijoPrecancelable.comando.js'
 import plazoFijoUvaPagoPeriodicoComando from '@/finanzas/tasas/plazo-fijo-uva-pago-periodico/plazoFijoUvaPagoPeriodico.comando.js'
+import plazoFijoUsdComando from '@/finanzas/tasas/plazo-fijo-usd/plazoFijoUsd.comando.js'
 import letrasComando from '@/finanzas/letras/letras.comando.js'
 import ejecutarBonosCer from '@/finanzas/bonos-cer/bonosCer.comando.js'
 import ejecutarRemesas from '@/finanzas/remesas/remesas.comando.js'
@@ -140,6 +141,10 @@ export async function iniciar(comando) {
 
     case '/v1/finanzas/tasas/plazo-fijo-uva-pago-periodico':
       await plazoFijoUvaPagoPeriodicoComando()
+      break
+
+    case '/v1/finanzas/tasas/plazo-fijo-usd':
+      await plazoFijoUsdComando()
       break
 
     case '/v1/finanzas/letras':

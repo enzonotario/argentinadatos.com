@@ -6,8 +6,10 @@ import {
   URL_BANCO_DEL_SOL,
   enriquecerPlazoFijoConBancoDelSol,
   extraerBancoDelSolPlazoFijo,
+  mapearBancoDelSolPlazoFijoUsd,
   mapearBancoDelSolUvaPrecancelable,
   parsearBancoDelSolPlazoFijoPdf,
+  parsearBancoDelSolPlazoFijoTradicionalDolares,
   parsearBancoDelSolPlazoFijoTradicionalPesos,
   parsearBancoDelSolUvaPrecancelable,
 } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoDelSol.js'
@@ -26,6 +28,31 @@ describe('parsearBancoDelSolPlazoFijoTradicionalPesos', () => {
     expect(tasas.find(t => t.plazoMinDias === 30)?.tna).toBe(0.23)
     expect(tasas.find(t => t.plazoMinDias === 60)?.tna).toBe(0.2325)
     expect(tasas.find(t => t.plazoMinDias === 90)?.tna).toBe(0.235)
+  })
+})
+
+describe('parsearBancoDelSolPlazoFijoTradicionalDolares', () => {
+  it('parsea tramos USD Banca Individuos (App)', () => {
+    const tasas = parsearBancoDelSolPlazoFijoTradicionalDolares(textoPdf)
+
+    expect(tasas.map(t => t.plazoMinDias)).toEqual([30, 60, 90, 180, 365])
+    expect(tasas.find(t => t.plazoMinDias === 30)?.tna).toBe(0.0125)
+    expect(tasas.find(t => t.plazoMinDias === 90)?.tna).toBe(0.0175)
+    expect(tasas.find(t => t.plazoMinDias === 365)?.tna).toBe(0.03)
+  })
+})
+
+describe('mapearBancoDelSolPlazoFijoUsd', () => {
+  it('arma proveedor USD con tasas[]', () => {
+    const item = mapearBancoDelSolPlazoFijoUsd(textoPdf)
+
+    expect(item).toMatchObject({
+      entidad: 'BANCO DEL SOL S.A.',
+      moneda: 'USD',
+      canal: 'App',
+      tna: 0.0125,
+    })
+    expect(item.tasas).toHaveLength(5)
   })
 })
 

@@ -1,0 +1,61 @@
+[
+  {
+    "entidad": "BANCO DEL SOL S.A.",
+    "nombreComercial": "Banco del Sol",
+    "logo": "https://api.argentinadatos.com/static/logos/banco-del-sol.svg",
+    "moneda": "USD",
+    "canal": "App",
+    "enlace": "https://www.bancodelsol.com/",
+    "condiciones": "Plazo fijo tradicional en dólares — Banca Individuos (App). Tarifario oficial Banco del Sol. Orientativo; consultar vigencia al operar.",
+    "condicionesCorto": "App",
+    "tna": 0.0125,
+    "tea": 0.0126,
+    "tasas": [
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.0125,
+        "tea": 0.0126,
+        "etiqueta": "App"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.015,
+        "tea": 0.0151,
+        "etiqueta": "App"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.0175,
+        "tea": 0.0176,
+        "etiqueta": "App"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.025,
+        "tea": 0.0252,
+        "etiqueta": "App"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 365,
+        "plazoMaxDias": 365,
+        "tna": 0.03,
+        "tea": 0.03,
+        "etiqueta": "App"
+      }
+    ]
+  }
+]

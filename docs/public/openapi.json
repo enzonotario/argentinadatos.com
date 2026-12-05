@@ -627,6 +627,35 @@
         ]
       }
     },
+    "/v1/finanzas/tasas/plazoFijoUsd": {
+      "get": {
+        "summary": "Plazo fijo en dólares",
+        "tags": [
+          "Finanzas",
+          "Tasas"
+        ],
+        "description": "Tasas de plazos fijos tradicionales en dólares (USD) para banca individuos / personas. Incluye tramos por plazo cuando la entidad los publica.",
+        "responses": {
+          "200": {
+            "description": "Lista de entidades con tasas de plazo fijo en dólares",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlazoFijoUsd"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-tasas-plazo-fijo-usd",
+        "x-data-source": [
+          "[Banco del Sol — Tarifario PF](https://cdn.prod.website-files.com/69133e8918ffcd96da9873de/6a885aa90389b38f3bebc06c_2026.08.21_Tarifario-Web_PF.v1-1.pdf)"
+        ]
+      }
+    },
     "/v1/finanzas/tasas/depositos30Dias": {
       "get": {
         "summary": "Depósitos a 30 días",
@@ -3665,6 +3694,99 @@
             "tea": 0.01,
             "tnaPrecancelacion": 0.83,
             "teaPrecancelacion": 1.232
+          }
+        }
+      },
+      "PlazoFijoUsd": {
+        "title": "PlazoFijoUsd",
+        "type": "object",
+        "description": "Plazo fijo tradicional en dólares (USD) para banca individuos / personas",
+        "properties": {
+          "entidad": {
+            "type": "string",
+            "description": "Nombre legal de la entidad"
+          },
+          "nombreComercial": {
+            "type": "string",
+            "nullable": true,
+            "description": "Nombre comercial de la entidad"
+          },
+          "logo": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true,
+            "description": "URL del logo de la entidad"
+          },
+          "moneda": {
+            "type": "string",
+            "description": "Moneda de constitución",
+            "example": "USD"
+          },
+          "canal": {
+            "type": "string",
+            "nullable": true,
+            "description": "Canal de constitución (p. ej. App)"
+          },
+          "enlace": {
+            "type": "string",
+            "format": "uri",
+            "nullable": true,
+            "description": "URL de la fuente o página del producto"
+          },
+          "condiciones": {
+            "type": "string",
+            "nullable": true,
+            "description": "Condiciones o aclaraciones del producto"
+          },
+          "condicionesCorto": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 100,
+            "description": "Resumen breve de condiciones"
+          },
+          "tna": {
+            "type": "number",
+            "format": "float",
+            "nullable": true,
+            "description": "TNA de referencia (típicamente 30 días)"
+          },
+          "tea": {
+            "type": "number",
+            "format": "float",
+            "nullable": true,
+            "description": "TEA de referencia (típicamente 30 días)"
+          },
+          "tasas": {
+            "type": "array",
+            "nullable": true,
+            "description": "Tramos de TNA por plazo",
+            "items": {
+              "$ref": "#/components/schemas/TramoPlazoFijo"
+            }
+          }
+        },
+        "required": [
+          "entidad",
+          "moneda"
+        ],
+        "x-examples": {
+          "Example 1": {
+            "entidad": "BANCO DEL SOL S.A.",
+            "nombreComercial": "Banco del Sol",
+            "moneda": "USD",
+            "canal": "App",
+            "tna": 0.0125,
+            "tea": 0.0126,
+            "tasas": [
+              {
+                "montoMinimo": null,
+                "montoMaximo": null,
+                "plazoMinDias": 30,
+                "plazoMaxDias": 30,
+                "tna": 0.0125,
+                "etiqueta": "App"
+              }
+            ]
           }
         }
       },
