@@ -223,16 +223,133 @@ export async function scrapeRecinto(diputados: Diputado[]): Promise<RecintoPaylo
   }
 }
 
+function stripDiacritics(value: string): string {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+}
+
+function normalizeBloqueKey(value: string | null | undefined): string {
+  return stripDiacritics(value || '').replace(/[^a-z0-9]+/g, '')
+}
+
+function isDiputadoActivoNow(d: Diputado, nowMs: number): boolean {
+  const ini = new Date(d.periodoMandato?.inicio || 0).getTime()
+  const cese = new Date(d.ceseFecha || d.periodoMandato?.fin || 0).getTime()
+  return Number.isFinite(ini) && Number.isFinite(cese) && ini <= nowMs && cese > nowMs
+}
+
+/**
+ * Alinea un snapshot de recinto al catálogo vigente:
+ * - saca asientos cuyo `diputadoId` ya no está activo (renuncias / ceses)
+ * - actualiza `bloque` cuando el catálogo diverge (cambios de bancada)
+ *
+ * Sirve cuando HCDN recintoweb falla o queda desactualizado respecto del
+ * roster (R2 / datos abiertos) que ya cerró `ceseFecha`.
+ */
+export function reconcileRecintoWithCatalog(
+  payload: RecintoPayload,
+  diputados: Diputado[],
+  now = new Date(),
+): {
+  payload: RecintoPayload
+  removed: number
+  bloqueUpdates: number
+} {
+  const nowMs = now.getTime()
+  const activeById = new Map<string, Diputado>()
+  for (const d of diputados) {
+    if (!isDiputadoActivoNow(d, nowMs)) continue
+    const id = String(d.id)
+    const prev = activeById.get(id)
+    if (
+      !prev
+      || String(d.periodoMandato?.inicio || '') > String(prev.periodoMandato?.inicio || '')
+    ) {
+      activeById.set(id, d)
+    }
+  }
+
+  let removed = 0
+  let bloqueUpdates = 0
+  const asientos: RecintoAsiento[] = []
+
+  for (const asiento of payload.asientos) {
+    const id = asiento.diputadoId ? String(asiento.diputadoId) : ''
+    if (!id) {
+      asientos.push(asiento)
+      continue
+    }
+
+    const cat = activeById.get(id)
+    if (!cat) {
+      removed += 1
+      continue
+    }
+
+    const catBloque = String(cat.bloque || '').trim()
+    if (
+      catBloque
+      && normalizeBloqueKey(asiento.bloque) !== normalizeBloqueKey(catBloque)
+    ) {
+      bloqueUpdates += 1
+      asientos.push({
+        ...asiento,
+        bloque: catBloque.toUpperCase(),
+        estado: asiento.estado || 'ACTIVO',
+      })
+      continue
+    }
+
+    asientos.push(asiento)
+  }
+
+  return {
+    payload: {
+      ...payload,
+      asientos,
+      vacantes: vacantesFromAsientos(asientos),
+    },
+    removed,
+    bloqueUpdates,
+  }
+}
+
 /**
  * Scrapea el recinto, escribe `/v1/diputados/recinto` y agrega `banca` a los
  * diputados del catálogo (todas las filas del mismo id).
+ *
+ * Si el scrape falla pero hay snapshot previo, lo reconcilia contra el catálogo
+ * (ceses / cambios de bloque) en lugar de dejar el recinto congelado.
  */
 export async function fillBancasFromRecinto(diputados: Diputado[]): Promise<{
   payload: RecintoPayload
   matched: number
   unmatched: number
+  removed: number
+  bloqueUpdates: number
 }> {
-  const payload = await scrapeRecinto(diputados)
+  let scraped: RecintoPayload
+  try {
+    scraped = await scrapeRecinto(diputados)
+  }
+  catch (error) {
+    const existing = readRecintoEndpoint()
+    if (!existing) throw error
+    console.warn(
+      'Recinto HCDN: scrape falló; se reconcilia el snapshot previo contra el catálogo',
+      (error as Error)?.message || error,
+    )
+    scraped = existing
+  }
+
+  const {
+    payload,
+    removed,
+    bloqueUpdates,
+  } = reconcileRecintoWithCatalog(scraped, diputados)
+
   const bancaMap = bancaByDiputadoId(payload.asientos)
   const matched = Object.keys(bancaMap).length
   const unmatched = payload.asientos.filter(a => !a.diputadoId).length
@@ -249,7 +366,7 @@ export async function fillBancasFromRecinto(diputados: Diputado[]): Promise<{
   writeEndpoint(RECINTO_ENDPOINT, payload)
   writeRecintoHistorial(historial)
 
-  return { payload, matched, unmatched }
+  return { payload, matched, unmatched, removed, bloqueUpdates }
 }
 
 /** Relee el endpoint ya escrito (tests / warm). */

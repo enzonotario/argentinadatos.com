@@ -102,15 +102,24 @@ export async function crawlDiputados(): Promise<Diputado[]> {
   }
 
   try {
-    const { matched, unmatched, payload } = await fillBancasFromRecinto(diputados)
+    const {
+      matched,
+      unmatched,
+      payload,
+      removed,
+      bloqueUpdates,
+    } = await fillBancasFromRecinto(diputados)
     console.log(
       `Recinto: ${payload.asientos.length} asientos, `
       + `${matched} matcheados, ${unmatched} sin id, `
-      + `${payload.vacantes.length} vacantes`,
+      + `${payload.vacantes.length} vacantes`
+      + (removed || bloqueUpdates
+        ? ` (reconcile: -${removed} inactivos, ${bloqueUpdates} bloques)`
+        : ''),
     )
   }
   catch (e: any) {
-    console.error('Recinto HCDN: no se pudo scrapear', e?.message || e)
+    console.error('Recinto HCDN: no se pudo scrapear ni reconciliar', e?.message || e)
   }
 
   if (shouldWriteJsonFiles()) {

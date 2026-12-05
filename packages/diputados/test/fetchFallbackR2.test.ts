@@ -186,4 +186,43 @@ describe('fetchFallbackR2', () => {
     expect(mapped).toHaveLength(1)
     expect(mapped[0]!.id).toBe('HCDN3095')
   })
+
+  it('cierra ceseFecha de activos ausentes cuando el roster R2 es completo (≥240)', () => {
+    const now = new Date('2026-12-05T15:00:00Z')
+    const existing: Diputado[] = [
+      {
+        id: 'HCDN3234',
+        nombre: 'Adrian',
+        apellido: 'Ravier',
+        genero: 'M',
+        provincia: 'La Pampa',
+        periodoMandato: {
+          inicio: '2025-12-10T00:00:00-03:00',
+          fin: '2029-12-09T00:00:00-03:00',
+        },
+        juramentoFecha: '',
+        ceseFecha: '2029-12-09T00:00:00-03:00',
+        bloque: 'La Libertad Avanza',
+        periodoBloque: {
+          inicio: '2025-12-10T00:00:00-03:00',
+          fin: '2029-12-09T00:00:00-03:00',
+        },
+        foto: null,
+      },
+    ]
+
+    const rows = Array.from({ length: 240 }, (_, i) => ({
+      apellido: `Diputado${i}`,
+      nombre: `Nombre${i}`,
+      provincia: 'Buenos Aires',
+      bloque: 'PRO',
+      iniciaMandato: '10/12/2023',
+      finalizaMandato: '09/12/2027',
+    }))
+
+    const mapped = mapR2LegisladoresToDiputados(rows, existing, now)
+    const closed = mapped.find(d => d.id === 'HCDN3234')
+    expect(closed).toBeTruthy()
+    expect(new Date(closed!.ceseFecha).getTime()).toBeLessThan(now.getTime())
+  })
 })
