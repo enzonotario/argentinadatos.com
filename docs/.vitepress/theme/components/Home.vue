@@ -301,6 +301,10 @@ const dataSources = {
     </section>
 
     <section class="footer-section">
+      <div class="banner-wrapper">
+        <Ads />
+      </div>
+
       <div class="sponsors-wrapper">
         <h2 class="section-title !border-t-0">
           <span class="i-mdi-heart text-rose-500" />
@@ -309,29 +313,21 @@ const dataSources = {
         <SponsorsAvatars :size="52" />
       </div>
 
-      <div class="banner-wrapper">
-        <Ads />
-      </div>
-    </section>
-
-    <div class="pt-12">
-      <hr />
-    </div>
-
-    <section class="mt-24 -mb-24 flex justify-center">
-      <a
-        href="https://malvinas.argentinadatos.com/"
-        target="_blank"
-        rel="noreferrer"
-        class="block"
-      >
-        <img
-          src="https://malvinas.argentinadatos.com/strip.png"
-          width="800"
-          height="130"
-          alt="Islas Malvinas Argentinas — Franja"
-        />
-      </a>
+      <section class="flex justify-center">
+        <a
+          href="https://malvinas.argentinadatos.com/"
+          target="_blank"
+          rel="noreferrer"
+          class="block"
+        >
+          <img
+            src="https://malvinas.argentinadatos.com/strip.png"
+            width="800"
+            height="130"
+            alt="Islas Malvinas Argentinas — Franja"
+          />
+        </a>
+      </section>
     </section>
   </div>
 </template>
