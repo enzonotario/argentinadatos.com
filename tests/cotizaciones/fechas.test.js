@@ -5,6 +5,7 @@ import {
   fechaDeActualizacion,
   formatearFechaArgentina,
 } from '@/utils/fechas.js'
+import { format, isSameDay, parse } from 'date-fns'
 
 describe('fechas de cotizaciones', () => {
   it('formatea un instante en la zona horaria de Argentina', () => {
@@ -66,9 +67,32 @@ describe('fechas de cotizaciones', () => {
     expect(fechaComunDeCotizaciones(cotizaciones)).toBe('2026-12-04')
   })
 
-  it('convierte una fecha de Argentina al inicio de ese día', () => {
-    expect(fechaArgentinaAFecha('2026-09-12').toISOString()).toBe(
-      '2026-09-12T03:00:00.000Z',
-    )
+  it('devuelve null para una lista vacía', () => {
+    expect(fechaComunDeCotizaciones([])).toBeNull()
+  })
+
+  it.each([
+    'UTC',
+    'America/Argentina/Buenos_Aires',
+    'America/Los_Angeles',
+    'Asia/Tokyo',
+  ])('conserva el día calendario de Argentina con TZ=%s', zona => {
+    const zonaOriginal = process.env.TZ
+    process.env.TZ = zona
+
+    try {
+      const fecha = fechaArgentinaAFecha('2026-12-05')
+
+      expect(format(fecha, 'yyyy/MM/dd')).toBe('2026/12/05')
+      expect(
+        isSameDay(fecha, parse('2026-12-05', 'yyyy-MM-dd', new Date())),
+      ).toBe(true)
+    } finally {
+      if (zonaOriginal === undefined) {
+        delete process.env.TZ
+      } else {
+        process.env.TZ = zonaOriginal
+      }
+    }
   })
 })

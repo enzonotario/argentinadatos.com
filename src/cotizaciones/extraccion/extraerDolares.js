@@ -12,6 +12,10 @@ export async function extraerDolares() {
 
     const dolares = await respuesta.json()
 
+    if (dolares.length === 0) {
+      return []
+    }
+
     const fecha = fechaComunDeCotizaciones(dolares)
 
     return dolares.map(dolar => ({

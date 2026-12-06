@@ -18,6 +18,10 @@ export async function extraerCotizaciones() {
       ),
     )
 
+    if (cotizaciones.length === 0) {
+      return []
+    }
+
     const fecha = fechaComunDeCotizaciones(cotizaciones)
 
     return cotizaciones.map(cotizacion => ({

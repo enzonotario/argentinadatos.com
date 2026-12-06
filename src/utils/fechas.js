@@ -43,12 +43,16 @@ export function fechaDeActualizacion(cotizacion, porDefecto = new Date()) {
  *
  * @param {object[]} cotizaciones
  * @param {Date} [porDefecto]
- * @returns {string}
+ * @returns {string | null} `null` si no hay cotizaciones.
  */
 export function fechaComunDeCotizaciones(
   cotizaciones,
   porDefecto = new Date(),
 ) {
+  if (cotizaciones.length === 0) {
+    return null
+  }
+
   const frecuencias = new Map()
 
   cotizaciones.forEach(cotizacion => {
@@ -63,11 +67,19 @@ export function fechaComunDeCotizaciones(
 }
 
 /**
- * Convierte una fecha (yyyy-MM-dd) de Argentina al inicio de ese día.
+ * Convierte una fecha (yyyy-MM-dd) de Argentina en un `Date` con el mismo día
+ * calendario en la zona horaria del proceso.
+ *
+ * Los guardadores arman las carpetas con `format` e `isSameDay` de date-fns,
+ * que usan la zona horaria del proceso. Si se pasara la medianoche de
+ * Argentina como instante, un proceso al oeste de UTC-03 la vería como el día
+ * anterior.
  *
  * @param {string} fecha
  * @returns {Date}
  */
 export function fechaArgentinaAFecha(fecha) {
-  return new Date(`${fecha}T00:00:00-03:00`)
+  const [anio, mes, dia] = fecha.split('-').map(Number)
+
+  return new Date(anio, mes - 1, dia)
 }
