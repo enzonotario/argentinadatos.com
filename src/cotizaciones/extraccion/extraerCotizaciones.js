@@ -1,4 +1,4 @@
-import { format } from 'date-fns'
+import { fechaComunDeCotizaciones } from '@/utils/fechas.js'
 import { logGrupo, logError } from '@/log.js'
 
 const log = logGrupo({
@@ -18,14 +18,14 @@ export async function extraerCotizaciones() {
       ),
     )
 
-    const hoy = new Date()
+    const fecha = fechaComunDeCotizaciones(cotizaciones)
 
     return cotizaciones.map(cotizacion => ({
       moneda: cotizacion.moneda,
       casa: cotizacion.casa,
       compra: cotizacion.compra,
       venta: cotizacion.venta,
-      fecha: format(hoy, 'yyyy-MM-dd'),
+      fecha,
     }))
   } catch (error) {
     logError(log, error)
