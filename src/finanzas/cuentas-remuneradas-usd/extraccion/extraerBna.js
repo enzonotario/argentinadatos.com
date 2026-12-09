@@ -11,11 +11,12 @@ export async function extraerBna() {
     const configuracion = {
       url: 'https://www.bna.com.ar/home/cuentaremunerada',
       prompt:
-        'Extrae la tasa de rendimiento anual y el tope máximo de remuneración de la cuenta remunerada en dólares. Para la tasa usa números decimales (por ejemplo 0.035 para 3.5%). Si hay múltiples tasas (para distintos rangos de saldo), usa la tasa mínima.',
+        'Extrae la TNA (tasa nominal anual) y el tope máximo de la cuenta remunerada en dólares (caja de ahorro en dólares). Buscá el texto legal con "TASA NOMINAL ANUAL" / "(TNA)". Para la tasa usá decimal (ej. 1,50% → 0.015; 3.5% → 0.035). No uses la TEA. Si hay varios tramos de saldo, usá la TNA del tramo publicado para el saldo remunerado (no inventes tasas).',
       schema: {
         tasa: {
           type: 'number',
-          description: 'Tasa de rendimiento anual en formato decimal',
+          description:
+            'TNA en decimal (ej. 0.015 para 1,50%). No uses TEA ni porcentajes enteros.',
         },
         tope: {
           type: 'number',
