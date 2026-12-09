@@ -116,5 +116,64 @@
         "etiqueta": "Personas"
       }
     ]
+  },
+  {
+    "entidad": "BRUBANK S.A.U.",
+    "nombreComercial": "Brubank",
+    "logo": "https://api.argentinadatos.com/static/logos/brubank.png",
+    "moneda": "USD",
+    "canal": "App",
+    "enlace": "https://help.brubank.com/es/articles/13128565-cuales-son-las-tasas-de-interes",
+    "condiciones": "Plazo fijo clásico en dólares — canales electrónicos. Tarifario oficial Brubank Help Center. Orientativo; consultar vigencia al operar.",
+    "condicionesCorto": "App",
+    "tna": 0.001,
+    "tea": 0.001,
+    "tasas": [
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.001,
+        "tea": 0.001,
+        "etiqueta": "App"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.001,
+        "tea": 0.001,
+        "etiqueta": "App"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.001,
+        "tea": 0.001,
+        "etiqueta": "App"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.001,
+        "tea": 0.001,
+        "etiqueta": "App"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 365,
+        "plazoMaxDias": 365,
+        "tna": 0.001,
+        "tea": 0.001,
+        "etiqueta": "App"
+      }
+    ]
   }
 ]

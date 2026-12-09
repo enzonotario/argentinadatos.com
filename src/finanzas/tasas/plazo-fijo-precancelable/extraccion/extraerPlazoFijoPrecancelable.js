@@ -7,6 +7,7 @@ import {
 } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerMasventas.js'
 import { extraerBancoDelSolUvaPrecancelable } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoDelSol.js'
 import { extraerBancoProvinciaUvaPrecancelable } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoProvincia.js'
+import { extraerBrubankUvaPrecancelable } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBrubank.js'
 
 const log = logGrupo({
   fuente: 'extraerPlazoFijoPrecancelable',
@@ -21,6 +22,7 @@ export async function extraerPlazoFijoPrecancelable() {
       ...(await extraerBancoProvinciaUvaPrecancelable()),
       ...(await extraerMasventas()),
       ...(await extraerBancoDelSolUvaPrecancelable()),
+      ...(await extraerBrubankUvaPrecancelable()),
     ]
 
     return proveedores

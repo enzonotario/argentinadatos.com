@@ -131,5 +131,43 @@
     "tea": 0.0175,
     "tnaPrecancelacion": 0.1,
     "teaPrecancelacion": null
+  },
+  {
+    "id": "brubank-90",
+    "entidad": "Brubank",
+    "logo": "https://api.argentinadatos.com/static/logos/brubank.png",
+    "enlace": "https://help.brubank.com/es/articles/13128565-cuales-son-las-tasas-de-interes",
+    "canal": "App Brubank",
+    "moneda": "ARS",
+    "plazoMinDias": 90,
+    "plazoMaxDias": 90,
+    "plazoPrecancelacionDias": 30,
+    "avisoPrecancelacionDias": null,
+    "montoMinimo": null,
+    "montoMaximo": null,
+    "modalidad": null,
+    "tna": 0.01,
+    "tea": 0.01,
+    "tnaPrecancelacion": 0.05,
+    "teaPrecancelacion": 0.0509
+  },
+  {
+    "id": "brubank-180",
+    "entidad": "Brubank",
+    "logo": "https://api.argentinadatos.com/static/logos/brubank.png",
+    "enlace": "https://help.brubank.com/es/articles/13128565-cuales-son-las-tasas-de-interes",
+    "canal": "App Brubank",
+    "moneda": "ARS",
+    "plazoMinDias": 180,
+    "plazoMaxDias": 180,
+    "plazoPrecancelacionDias": 30,
+    "avisoPrecancelacionDias": null,
+    "montoMinimo": null,
+    "montoMaximo": null,
+    "modalidad": null,
+    "tna": 0.01,
+    "tea": 0.01,
+    "tnaPrecancelacion": 0.05,
+    "teaPrecancelacion": 0.0509
   }
 ]

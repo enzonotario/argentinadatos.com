@@ -19,6 +19,7 @@ import {
   enriquecerPlazoFijoConBancoProvincia,
   extraerBancoProvinciaPlazoFijo,
 } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoProvincia.js'
+import { extraerBrubankPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBrubank.js'
 import { extraerUalaPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerUala.js'
 import { extraerVoiiPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerVoii.js'
 import { extraerCocosPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerCocos.js'
@@ -62,6 +63,7 @@ export async function extraerPlazoFijo() {
     items,
     uala,
     cocos,
+    brubank,
     detalleVoii,
     detalleMacro,
     detalleMasventas,
@@ -72,6 +74,7 @@ export async function extraerPlazoFijo() {
     obtenerRespuesta(),
     extraerUalaPlazoFijo(),
     extraerCocosPlazoFijo(),
+    extraerBrubankPlazoFijo(),
     extraerVoiiPlazoFijo(),
     extraerMacroPlazoFijo(),
     extraerMasventasPlazoFijo(),
@@ -99,7 +102,10 @@ export async function extraerPlazoFijo() {
     registrosTuPlazoFijo,
   )
 
-  return agregarSiValido(agregarSiValido(enriquecidos, uala), cocos)
+  return agregarSiValido(
+    agregarSiValido(agregarSiValido(enriquecidos, uala), cocos),
+    brubank,
+  )
 }
 
 export async function obtenerRespuesta() {

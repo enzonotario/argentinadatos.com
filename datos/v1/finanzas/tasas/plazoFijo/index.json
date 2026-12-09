@@ -882,43 +882,6 @@
     ]
   },
   {
-    "entidad": "Brubank",
-    "logo": "https://www.tuplazofijo.com.ar/img/bancos/brubank-round-65x65.png",
-    "tnaClientes": 0.17,
-    "tnaNoClientes": 0.17,
-    "enlace": "https://www.tuplazofijo.com.ar/plazos-fijos/bancos/brubank/",
-    "tasas": [
-      {
-        "montoMinimo": null,
-        "montoMaximo": null,
-        "plazoMinDias": 30,
-        "plazoMaxDias": 30,
-        "tna": 0.17
-      },
-      {
-        "montoMinimo": null,
-        "montoMaximo": null,
-        "plazoMinDias": 60,
-        "plazoMaxDias": 60,
-        "tna": 0.165
-      },
-      {
-        "montoMinimo": null,
-        "montoMaximo": null,
-        "plazoMinDias": 90,
-        "plazoMaxDias": 90,
-        "tna": 0.155
-      },
-      {
-        "montoMinimo": null,
-        "montoMaximo": null,
-        "plazoMinDias": 365,
-        "plazoMaxDias": 365,
-        "tna": 0.135
-      }
-    ]
-  },
-  {
     "entidad": "UALA",
     "logo": "https://icons.com.ar/icons/bancos-apps/uala.svg",
     "tnaClientes": 0.22,
@@ -996,6 +959,137 @@
         "plazoMinDias": 90,
         "plazoMaxDias": 90,
         "tna": 0.2475
+      }
+    ]
+  },
+  {
+    "entidad": "Brubank",
+    "logo": "https://api.argentinadatos.com/static/logos/brubank.png",
+    "tnaClientes": 0.21,
+    "tnaNoClientes": 0.19,
+    "enlace": "https://help.brubank.com/es/articles/13128565-cuales-son-las-tasas-de-interes",
+    "condiciones": "Plazo fijo clásico en pesos por plan (One / Plus / Ultra), canales electrónicos. Tarifario oficial Brubank Help Center. Orientativo; consultar vigencia al operar.",
+    "condicionesCorto": "Planes One / Plus / Ultra",
+    "tasas": [
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.19,
+        "etiqueta": "Plan One"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.195,
+        "etiqueta": "Plan One"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.195,
+        "etiqueta": "Plan One"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.198,
+        "etiqueta": "Plan One"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 365,
+        "plazoMaxDias": 365,
+        "tna": 0.2,
+        "etiqueta": "Plan One"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.2,
+        "etiqueta": "Plan Plus"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.205,
+        "etiqueta": "Plan Plus"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.205,
+        "etiqueta": "Plan Plus"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.208,
+        "etiqueta": "Plan Plus"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 365,
+        "plazoMaxDias": 365,
+        "tna": 0.21,
+        "etiqueta": "Plan Plus"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.21,
+        "etiqueta": "Plan Ultra"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.215,
+        "etiqueta": "Plan Ultra"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.215,
+        "etiqueta": "Plan Ultra"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.218,
+        "etiqueta": "Plan Ultra"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 365,
+        "plazoMaxDias": 365,
+        "tna": 0.22,
+        "etiqueta": "Plan Ultra"
       }
     ]
   }
