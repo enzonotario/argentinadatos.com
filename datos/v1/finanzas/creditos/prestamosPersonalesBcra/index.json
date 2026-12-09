@@ -15834,6 +15834,35 @@
     }
   },
   {
+    "codigoEntidad": "70147",
+    "entidad": "CENCOSUD S.A.",
+    "nombreComercial": "CENCOSUD S.A.",
+    "producto": "CONSUMO",
+    "productoCorto": "CONSUMO",
+    "moneda": "ARS",
+    "teaMax": 1.2195,
+    "cftTeaMax": 1.6115,
+    "tipoTasa": "fija",
+    "requiereCliente": false,
+    "condiciones": "Todos los beneficiarios",
+    "vigenciaDesde": "2026-12-07",
+    "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
+    "metadata": {
+      "montoMin": 375000,
+      "montoMax": 2000000,
+      "plazoMaxMeses": 6,
+      "ingresoMinMensual": 400000,
+      "antiguedadLaboralMinMeses": 0,
+      "edadMax": 78,
+      "afectacionIngresos": "30%",
+      "cargoCancelacionAnticipada": 0,
+      "cuotaInicialPor10000": 2235,
+      "territorio": "Todo el territorio nacional",
+      "notas": "CARGO POR GESTION DE COBRANZAS $8.606,61 IVA INCLUIDO",
+      "fuente": "bcra-csv"
+    }
+  },
+  {
     "codigoEntidad": "65203",
     "entidad": "CRÉDITO REGIONAL COMPAÑÍA FINANCIERA S.A.U.",
     "nombreComercial": "CRÉDITO REGIONAL COMPAÑÍA FINANCIERA S.A.U.",
@@ -15859,35 +15888,6 @@
       "cuotaInicialPor10000": 770,
       "territorio": "Todo el territorio nacional",
       "notas": null,
-      "fuente": "bcra-csv"
-    }
-  },
-  {
-    "codigoEntidad": "70147",
-    "entidad": "CENCOSUD S.A.",
-    "nombreComercial": "CENCOSUD S.A.",
-    "producto": "CONSUMO",
-    "productoCorto": "CONSUMO",
-    "moneda": "ARS",
-    "teaMax": 1.2195,
-    "cftTeaMax": 1.623,
-    "tipoTasa": "fija",
-    "requiereCliente": false,
-    "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-11-10",
-    "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
-    "metadata": {
-      "montoMin": 375000,
-      "montoMax": 2000000,
-      "plazoMaxMeses": 6,
-      "ingresoMinMensual": 400000,
-      "antiguedadLaboralMinMeses": 0,
-      "edadMax": 78,
-      "afectacionIngresos": "30%",
-      "cargoCancelacionAnticipada": 0,
-      "cuotaInicialPor10000": 2237,
-      "territorio": "Todo el territorio nacional",
-      "notas": "CARGO POR GESTION DE COBRANZAS $8.606,61 IVA INCLUIDO",
       "fuente": "bcra-csv"
     }
   },
