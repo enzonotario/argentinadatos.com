@@ -9,7 +9,6 @@ import { extraerSatoshiTango } from '@/finanzas/rendimientos/extraerSatoshiTango
 import { extraerLucaMoney } from '@/finanzas/rendimientos/extraerLucaMoney.js'
 import { extraerDecrypto } from '@/finanzas/rendimientos/extraerDecrypto.js'
 import { extraerVesseo } from '@/finanzas/rendimientos/extraerVesseo.js'
-import { extraerAstroPay } from '@/finanzas/rendimientos/extraerAstroPay.js'
 import { extraerLunefi } from '@/finanzas/rendimientos/extraerLunefi.js'
 import { extraerBerry } from '@/finanzas/rendimientos/extraerBerry.js'
 import { extraerPrex } from '@/finanzas/rendimientos/extraerPrex.js'
@@ -81,12 +80,6 @@ describe('extraerRendimientos', () => {
 
   it('guarda vesseo', async () => {
     const items = await extraerVesseo()
-
-    testItems(items)
-  })
-
-  it('guarda astropay', async () => {
-    const items = await extraerAstroPay()
 
     testItems(items)
   })

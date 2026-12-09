@@ -11,7 +11,6 @@ import { extraerSatoshiTango } from '@/finanzas/rendimientos/extraerSatoshiTango
 import { extraerLucaMoney } from '@/finanzas/rendimientos/extraerLucaMoney.js'
 import { extraerDecrypto } from '@/finanzas/rendimientos/extraerDecrypto.js'
 import { extraerVesseo } from '@/finanzas/rendimientos/extraerVesseo.js'
-import { extraerAstroPay } from '@/finanzas/rendimientos/extraerAstroPay.js'
 import { extraerLunefi } from '@/finanzas/rendimientos/extraerLunefi.js'
 import { extraerBerry } from '@/finanzas/rendimientos/extraerBerry.js'
 import { extraerPrex } from '@/finanzas/rendimientos/extraerPrex.js'
@@ -28,7 +27,6 @@ export default async function () {
     lucamoney: await extraerLucaMoney(),
     decrypto: await extraerDecrypto(),
     vesseo: await extraerVesseo(),
-    astropay: await extraerAstroPay(),
     lunefi: await extraerLunefi(),
     berry: await extraerBerry(),
     prex: await extraerPrex(),
