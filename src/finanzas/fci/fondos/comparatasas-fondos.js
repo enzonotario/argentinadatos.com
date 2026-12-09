@@ -24,7 +24,7 @@ export const comparatasasFondos = [
   'fima-premium-dolares-clase-a',
   'fima-renta-fija-dolares-clase-a',
   'gainvest-renta-fija-dolares-clase-a',
-  'iam-retorno-dolares-clase-a',
+  'iam-retorno-dolares-clase-i',
   'ciclo-nova-ahorro-clase-a',
   'ciclo-nova-corto-plazo-dolar-clase-a',
   'ciclo-nova-estrategico-clase-a',
