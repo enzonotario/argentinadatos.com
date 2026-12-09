@@ -123,31 +123,68 @@
     "entidad": "BANCO DE LA PROVINCIA DE BUENOS AIRES",
     "logo": "http://www.bcra.gob.ar/archivos/Imagenes/logosbancos/00014.png",
     "tnaClientes": 0.21,
-    "tnaNoClientes": 0.22,
-    "enlace": "https://www.bancoprovincia.com.ar/PlazoFijoWeb/login ",
+    "tnaNoClientes": 0.21,
+    "enlace": "https://www.bancoprovincia.com.ar/inverti",
     "tasas": [
       {
         "montoMinimo": null,
         "montoMaximo": null,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 44,
+        "tna": 0.21,
+        "etiqueta": "BIP / TAS"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 45,
+        "plazoMaxDias": 59,
+        "tna": 0.21,
+        "etiqueta": "BIP / TAS"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
         "plazoMinDias": 60,
-        "plazoMaxDias": 60,
-        "tna": 0.2175
+        "plazoMaxDias": 89,
+        "tna": 0.2175,
+        "etiqueta": "BIP / TAS"
       },
       {
         "montoMinimo": null,
         "montoMaximo": null,
         "plazoMinDias": 90,
-        "plazoMaxDias": 90,
-        "tna": 0.22
+        "plazoMaxDias": 119,
+        "tna": 0.22,
+        "etiqueta": "BIP / TAS"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 120,
+        "plazoMaxDias": 179,
+        "tna": 0.225,
+        "etiqueta": "BIP / TAS"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 364,
+        "tna": 0.23,
+        "etiqueta": "BIP / TAS"
       },
       {
         "montoMinimo": null,
         "montoMaximo": null,
         "plazoMinDias": 365,
         "plazoMaxDias": 365,
-        "tna": 0.2325
+        "tna": 0.2325,
+        "etiqueta": "BIP / TAS"
       }
-    ]
+    ],
+    "condiciones": "Plazo Fijo Digital BIP / TAS — Persona Humana. Tarifario oficial Banco Provincia (Tasas vigentes). Orientativo; consultar vigencia al operar.",
+    "condicionesCorto": "BIP / TAS"
   },
   {
     "entidad": "BANCO MACRO S.A.",

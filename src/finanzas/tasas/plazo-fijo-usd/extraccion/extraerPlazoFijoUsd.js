@@ -1,4 +1,5 @@
 import { extraerBancoDelSolPlazoFijoUsd } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoDelSol.js'
+import { extraerBancoProvinciaPlazoFijoUsd } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoProvincia.js'
 import { logGrupo, logError } from '@/log.js'
 
 const log = logGrupo({
@@ -14,8 +15,12 @@ export async function extraerPlazoFijoUsd() {
   try {
     const items = []
 
-    const bancoDelSol = await extraerBancoDelSolPlazoFijoUsd()
+    const [bancoDelSol, bancoProvincia] = await Promise.all([
+      extraerBancoDelSolPlazoFijoUsd(),
+      extraerBancoProvinciaPlazoFijoUsd(),
+    ])
     if (bancoDelSol) items.push(bancoDelSol)
+    if (bancoProvincia) items.push(bancoProvincia)
 
     return items
   } catch (error) {

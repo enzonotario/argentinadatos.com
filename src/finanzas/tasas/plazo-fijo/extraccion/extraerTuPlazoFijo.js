@@ -179,7 +179,8 @@ export function entidadUsaExtraccionPropiaPlazoFijo(entidad) {
     normalizada.includes('MACRO') ||
     normalizada.includes('COCOS') ||
     normalizada.includes('MASVENTAS') ||
-    normalizada.includes('DELSOL')
+    normalizada.includes('DELSOL') ||
+    normalizada.includes('PROVINCIADEBUENOSAIRES')
   )
 }
 

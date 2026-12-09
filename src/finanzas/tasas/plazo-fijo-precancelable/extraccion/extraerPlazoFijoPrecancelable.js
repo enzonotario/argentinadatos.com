@@ -6,6 +6,7 @@ import {
   extraerMasventasUvaPrecancelableDetalle,
 } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerMasventas.js'
 import { extraerBancoDelSolUvaPrecancelable } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoDelSol.js'
+import { extraerBancoProvinciaUvaPrecancelable } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoProvincia.js'
 
 const log = logGrupo({
   fuente: 'extraerPlazoFijoPrecancelable',
@@ -17,7 +18,7 @@ export async function extraerPlazoFijoPrecancelable() {
     const proveedores = [
       ...(await extraerBna()),
       ...(await extraerBbva()),
-      ...(await extraerProvincia()),
+      ...(await extraerBancoProvinciaUvaPrecancelable()),
       ...(await extraerMasventas()),
       ...(await extraerBancoDelSolUvaPrecancelable()),
     ]
@@ -145,50 +146,6 @@ async function extraerBbva() {
         tna: extraerPorcentaje(texto, /UVA \+ TNA del\s+([\d,.]+)%/i),
         tea: null,
         tnaPrecancelacion: null,
-        teaPrecancelacion: null,
-      },
-    ]
-  } catch (error) {
-    logError(log, error)
-    return []
-  }
-}
-
-async function extraerProvincia() {
-  try {
-    const enlace =
-      'https://www.bancoprovincia.com.ar/mvc/productos/inversiones/Plazo_Fijo_uva_cancel_ant/Plazo_Fijo_uva_ca_info_gral'
-
-    const respuesta = await axios.get(enlace)
-    const $ = load(respuesta.data)
-
-    const texto = $('body').text().replace(/\s+/g, ' ')
-
-    return [
-      {
-        id: 'banco-provincia',
-        entidad: 'Banco de la Provincia de Buenos Aires',
-        logo: 'https://www.bancoprovincia.com.ar/CDN/Get/logo_2021.svg',
-        enlace,
-        canal: extraerValor(texto, /Canal:\s*([^]+?)\s+Plazo:/i),
-        moneda: 'ARS',
-        plazoMinDias:
-          extraerEntero(texto, /Plazo:\s*mínimo\s+(\d+)\s+días/i) ||
-          extraerEntero(texto, /mínimo de\s+(\d+)\s+días/i) ||
-          90,
-        plazoMaxDias: null,
-        plazoPrecancelacionDias:
-          extraerEntero(texto, /a partir del día\s+(\d+)/i) || 30,
-        avisoPrecancelacionDias: null,
-        montoMinimo: extraerMonto(texto, /Monto inicial:\s*\$?\s*([\d.]+)/i),
-        montoMaximo: null,
-        modalidad: extraerValor(texto, /CARÁCTER\s+([^]+?)\s+SIN RENOVACIÓN/i),
-        tna: extraerPorcentaje(texto, /TNAV:\s*([\d,.]+)%/i),
-        tea: extraerPorcentaje(texto, /TEAV\)\s*([\d,.]+)%/i),
-        tnaPrecancelacion: extraerPorcentaje(
-          texto,
-          /tasa fija de precancelación del\s+([\d,.]+)%/i,
-        ),
         teaPrecancelacion: null,
       },
     ]

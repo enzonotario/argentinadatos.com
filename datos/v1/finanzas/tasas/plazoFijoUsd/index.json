@@ -57,5 +57,64 @@
         "etiqueta": "App"
       }
     ]
+  },
+  {
+    "entidad": "BANCO DE LA PROVINCIA DE BUENOS AIRES",
+    "nombreComercial": "Banco Provincia",
+    "logo": "https://www.bancoprovincia.com.ar/CDN/Get/logo_2021.svg",
+    "moneda": "USD",
+    "canal": "Personas",
+    "enlace": "https://www.bancoprovincia.com.ar/CDN/Get/plazo_fijo_tasas_vigentes",
+    "condiciones": "Plazo fijo tradicional en dólares — transferibles e intransferibles. Tarifario oficial Banco Provincia. Orientativo; consultar vigencia al operar.",
+    "condicionesCorto": "Personas",
+    "tna": 0.0125,
+    "tea": 0.0126,
+    "tasas": [
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.0125,
+        "tea": 0.0126,
+        "etiqueta": "Personas"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.0175,
+        "tea": 0.0176,
+        "etiqueta": "Personas"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.02,
+        "tea": 0.0202,
+        "etiqueta": "Personas"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.0325,
+        "tea": 0.0328,
+        "etiqueta": "Personas"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": null,
+        "plazoMinDias": 365,
+        "plazoMaxDias": 365,
+        "tna": 0.0425,
+        "tea": 0.0425,
+        "etiqueta": "Personas"
+      }
+    ]
   }
 ]
