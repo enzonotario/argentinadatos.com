@@ -1,4 +1,8 @@
 import { escribirRuta, existeRuta, leerRuta } from '@/utils/rutas.js'
+import {
+  fechaArgentinaAFecha,
+  formatearFechaArgentina,
+} from '@/utils/fechas.js'
 import { format, isSameDay, parse } from 'date-fns'
 import { collect } from 'collect.js'
 
@@ -7,7 +11,7 @@ export async function guardarCotizaciones(cotizaciones, fecha) {
 
   const existe = await existeRuta(`/cotizaciones/${fechaConBarra}`)
 
-  const hoy = new Date()
+  const hoy = fechaArgentinaAFecha(formatearFechaArgentina())
 
   const esHoy = isSameDay(fecha, hoy)
 

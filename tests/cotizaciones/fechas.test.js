@@ -95,4 +95,19 @@ describe('fechas de cotizaciones', () => {
       }
     }
   })
+
+  it('el día civil de Argentina no cambia cerca de medianoche UTC', () => {
+    // 2026-12-05T02:00Z = 2026-12-04 23:00 ART
+    expect(formatearFechaArgentina(new Date('2026-12-05T02:00:00.000Z'))).toBe(
+      '2026-12-04',
+    )
+    expect(
+      format(
+        fechaArgentinaAFecha(
+          formatearFechaArgentina(new Date('2026-12-05T02:00:00.000Z')),
+        ),
+        'yyyy-MM-dd',
+      ),
+    ).toBe('2026-12-04')
+  })
 })

@@ -7,6 +7,8 @@ vi.mock('@/log.js', () => ({
 
 const { extraerDolares } =
   await import('@/cotizaciones/extraccion/extraerDolares.js')
+const { extraerCotizaciones } =
+  await import('@/cotizaciones/extraccion/extraerCotizaciones.js')
 
 describe('extraerDolares', () => {
   afterEach(() => {
@@ -20,5 +22,20 @@ describe('extraerDolares', () => {
     )
 
     await expect(extraerDolares()).resolves.toEqual([])
+  })
+})
+
+describe('extraerCotizaciones', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('devuelve una lista vacía si ninguna moneda trae cotización', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ json: () => Promise.resolve([]) }),
+    )
+
+    await expect(extraerCotizaciones()).resolves.toEqual([])
   })
 })
