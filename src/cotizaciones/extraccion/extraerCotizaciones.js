@@ -1,4 +1,4 @@
-import { format } from 'date-fns'
+import { fechaComunDeCotizaciones } from '@/utils/fechas.js'
 import { logGrupo, logError } from '@/log.js'
 
 const log = logGrupo({
@@ -6,11 +6,20 @@ const log = logGrupo({
   tipo: 'extraccion',
 })
 
+function esCotizacion(valor) {
+  return (
+    valor &&
+    typeof valor === 'object' &&
+    !Array.isArray(valor) &&
+    typeof valor.moneda === 'string'
+  )
+}
+
 export async function extraerCotizaciones() {
   try {
     const monedas = ['brl', 'clp', 'eur', 'usd', 'uyu']
 
-    const cotizaciones = await Promise.all(
+    const respuestas = await Promise.all(
       monedas.map(moneda =>
         fetch(`https://dolarapi.com/v1/cotizaciones/${moneda}`).then(
           respuesta => respuesta.json(),
@@ -18,14 +27,20 @@ export async function extraerCotizaciones() {
       ),
     )
 
-    const hoy = new Date()
+    const cotizaciones = respuestas.filter(esCotizacion)
+
+    if (cotizaciones.length === 0) {
+      return []
+    }
+
+    const fecha = fechaComunDeCotizaciones(cotizaciones)
 
     return cotizaciones.map(cotizacion => ({
       moneda: cotizacion.moneda,
       casa: cotizacion.casa,
       compra: cotizacion.compra,
       venta: cotizacion.venta,
-      fecha: format(hoy, 'yyyy-MM-dd'),
+      fecha,
     }))
   } catch (error) {
     logError(log, error)
