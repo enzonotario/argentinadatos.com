@@ -2,7 +2,7 @@
   "fondoId": "1869",
   "claseId": "6461",
   "nombre": "DXA Multicobertura - Clase B",
-  "fechaActualizacion": "2026-12-09T16:42:24.000Z",
+  "fechaActualizacion": "2026-12-09T23:48:36.000Z",
   "historico": [
     {
       "slug": "dxa-multicobertura-clase-b",
@@ -2226,6 +2226,22 @@
       "retornoDiario": 0.256184,
       "retornoAcumulado": 13.49,
       "flujoEstimado": 5887.608452,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "dxa-multicobertura-clase-b",
+      "fondoId": "1869",
+      "claseId": "6461",
+      "nombre": "DXA Multicobertura - Clase B",
+      "fecha": "2026-12-09",
+      "categoria": "Retorno Total",
+      "categoriaKey": "retornoTotal",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 1128.7,
+      "patrimonio": 1110793143.55,
+      "retornoDiario": -0.546304,
+      "retornoAcumulado": 12.87,
+      "flujoEstimado": -1135.787912,
       "origen": "cnv-excel"
     }
   ]

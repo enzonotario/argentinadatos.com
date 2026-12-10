@@ -2,7 +2,7 @@
   "fondoId": "675",
   "claseId": "1414",
   "nombre": "Consultatio Retorno Total - Clase D",
-  "fechaActualizacion": "2026-12-09T16:42:24.000Z",
+  "fechaActualizacion": "2026-12-09T23:48:36.000Z",
   "historico": [
     {
       "slug": "consultatio-retorno-total-clase-d",
@@ -26754,6 +26754,22 @@
       "retornoDiario": 0.500678,
       "retornoAcumulado": 3163.053466,
       "flujoEstimado": 0.001992,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "consultatio-retorno-total-clase-d",
+      "fondoId": "675",
+      "claseId": "1414",
+      "nombre": "Consultatio Retorno Total - Clase D",
+      "fecha": "2026-12-09",
+      "categoria": "Renta Mixta",
+      "categoriaKey": "rentaMixta",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 64290.454,
+      "patrimonio": 537438.72,
+      "retornoDiario": -0.033823,
+      "retornoAcumulado": 3161.949819,
+      "flujoEstimado": -0.000598,
       "origen": "cnv-excel"
     }
   ]
