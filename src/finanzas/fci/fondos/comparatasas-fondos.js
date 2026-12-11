@@ -35,6 +35,7 @@ export const comparatasasFondos = [
   'megaqm-pesos-clase-e',
   'mercado-fondo-clase-a',
   'mp-ahorro-clase-a',
+  'pellegrini-liquidez-pesos-clase-c',
   'pionero-acciones',
   'pionero-acciones-clase-a',
   'pionero-money-market-dolar-clase-a',
