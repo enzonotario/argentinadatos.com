@@ -14,6 +14,7 @@ import { extraerVesseo } from '@/finanzas/rendimientos/extraerVesseo.js'
 import { extraerLunefi } from '@/finanzas/rendimientos/extraerLunefi.js'
 import { extraerBerry } from '@/finanzas/rendimientos/extraerBerry.js'
 import { extraerPrex } from '@/finanzas/rendimientos/extraerPrex.js'
+import { extraerYouHodler } from '@/finanzas/rendimientos/extraerYouHodler.js'
 
 export default async function () {
   const entidades = {
@@ -30,6 +31,7 @@ export default async function () {
     lunefi: await extraerLunefi(),
     berry: await extraerBerry(),
     prex: await extraerPrex(),
+    youhodler: await extraerYouHodler(),
   }
 
   for (const [entidad, rendimientos] of Object.entries(entidades)) {

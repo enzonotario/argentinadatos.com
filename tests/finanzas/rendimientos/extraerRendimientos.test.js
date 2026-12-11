@@ -12,6 +12,7 @@ import { extraerVesseo } from '@/finanzas/rendimientos/extraerVesseo.js'
 import { extraerLunefi } from '@/finanzas/rendimientos/extraerLunefi.js'
 import { extraerBerry } from '@/finanzas/rendimientos/extraerBerry.js'
 import { extraerPrex } from '@/finanzas/rendimientos/extraerPrex.js'
+import { extraerYouHodler } from '@/finanzas/rendimientos/extraerYouHodler.js'
 
 function testItems(items) {
   expect(items.length).toBeGreaterThan(0)
@@ -103,5 +104,12 @@ describe('extraerRendimientos', () => {
     testItems(items)
     expect(items[0].moneda).toBe('USD')
     expect(items[0].apy).toBeGreaterThan(0)
+  })
+
+  it('guarda youhodler', async () => {
+    const items = await extraerYouHodler()
+
+    testItems(items)
+    expect(items.find(item => item.moneda === 'USDT')?.apy).toBeGreaterThan(0)
   })
 })
