@@ -1235,6 +1235,94 @@
         ]
       }
     },
+    "/v1/finanzas/indices/riesgo-pais/actual": {
+      "get": {
+        "summary": "Riesgo país (actual)",
+        "tags": [
+          "Finanzas",
+          "Índices"
+        ],
+        "description": "Devuelve el valor de riesgo país del día en curso, consultado a la fuente en tiempo (casi) real. `/v1/finanzas/indices/riesgo-pais/ultimo` sigue devolviendo el cierre diario.\n\n`fecha` es la fecha real del dato: durante fines de semana y feriados corresponde al último cierre, por lo que conviene mostrarla siempre. `fechaActualizacion` es el momento en que ArgentinaDatos consultó la fuente (Ámbito no publica la hora de actualización). La respuesta se cachea 60 segundos; si la fuente falla, se devuelve el último valor obtenido (`X-Cache: STALE`).",
+        "responses": {
+          "200": {
+            "description": "Devuelve el valor actual de riesgo país",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "valor": {
+                      "type": "number"
+                    },
+                    "fecha": {
+                      "type": "string",
+                      "description": "Fecha real del dato (yyyy-MM-dd)."
+                    },
+                    "variacionPorcentual": {
+                      "type": "number",
+                      "description": "Variación porcentual respecto del cierre anterior."
+                    },
+                    "fechaActualizacion": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "Momento de la consulta a la fuente."
+                    }
+                  },
+                  "x-examples": {
+                    "Example 1": {
+                      "valor": 906,
+                      "fecha": "2026-12-09",
+                      "variacionPorcentual": 0.89,
+                      "fechaActualizacion": "2026-12-09T16:22:00.000Z"
+                    }
+                  },
+                  "title": "RiesgoPaisActual"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-riesgo-pais-actual",
+        "x-data-source": [
+          "[Ámbito](https://mercados.ambito.com/riesgopais/)"
+        ]
+      }
+    },
     "/v1/politica/indices/confianza-gobierno": {
       "get": {
         "summary": "Índice de Confianza en el Gobierno",

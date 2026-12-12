@@ -1,10 +1,17 @@
 import { loadCaucionesArs, loadCaucionesUsd } from './loaders/cauciones.js'
+import { loadRiesgoPaisActual } from './loaders/riesgoPais.js'
 
 const DEFAULT_TTL_MS = 15 * 60 * 1000
+const DEFAULT_RIESGO_PAIS_TTL_MS = 60 * 1000
 
 function resolveTtlMs() {
   const raw = Number(process.env.DYNAMIC_CACHE_TTL_MS)
   return Number.isFinite(raw) && raw > 0 ? raw : DEFAULT_TTL_MS
+}
+
+function resolveRiesgoPaisTtlMs() {
+  const raw = Number(process.env.RIESGO_PAIS_INTRADIARIO_TTL_MS)
+  return Number.isFinite(raw) && raw > 0 ? raw : DEFAULT_RIESGO_PAIS_TTL_MS
 }
 
 /**
@@ -47,6 +54,12 @@ export function getDefaultDynamicEndpoints() {
       cacheKey: 'v1/finanzas/cauciones/usd',
       ttlMs,
       load: loadCaucionesUsd,
+    },
+    {
+      paths: ['/v1/finanzas/indices/riesgo-pais/actual'],
+      cacheKey: 'v1/finanzas/indices/riesgo-pais/actual',
+      ttlMs: resolveRiesgoPaisTtlMs(),
+      load: loadRiesgoPaisActual,
     },
   ]
 }
