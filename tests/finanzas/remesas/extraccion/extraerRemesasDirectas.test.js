@@ -10,6 +10,7 @@ import { mapearArqRemesas } from '@/finanzas/remesas/extraccion/extraerArqRemesa
 import { mapearGrabrfiRemesas } from '@/finanzas/remesas/extraccion/extraerGrabrfiRemesas.js'
 import { mapearLbFinanzasRemesas } from '@/finanzas/remesas/extraccion/extraerLbFinanzasRemesas.js'
 import { mapearPayoneerRemesas } from '@/finanzas/remesas/extraccion/extraerPayoneerRemesas.js'
+import { mapearPeanutRemesas } from '@/finanzas/remesas/extraccion/extraerPeanutRemesas.js'
 import { mapearTakenosRemesas } from '@/finanzas/remesas/extraccion/extraerTakenosRemesas.js'
 import { mapearWallbitRemesas } from '@/finanzas/remesas/extraccion/extraerWallbitRemesas.js'
 import { mapearWiseRemesas } from '@/finanzas/remesas/extraccion/extraerWiseRemesas.js'
@@ -71,6 +72,16 @@ Costo de depósito o retiro Wire 0.5% + 35 USD.
 Cambio a ARS Dolar crypto. Cambio a USDC 0.75%.
 Recibí rendimientos por tu saldo en dólares.
 La cuenta tiene un costo de apertura de 15 USDT anuales. No hay costos de mantenimiento.
+`
+
+const PEANUT = `
+USD bank deposit or ACH withdrawal No Peanut fee ($0).
+A wire deposit has no Peanut fee in USD.
+Your own account details (USD, EUR, GBP, MXN) Free to open and keep.
+USDC or USDT deposit Peanut covers deposit processing ($0).
+Issuance and top-ups are free, with no monthly or annual fee.
+Same-currency purchases have no added fee.
+Cross-currency purchases use the Visa exchange rate plus the 1% Visa International Service Assessment.
 `
 
 const ARQ = `
@@ -167,6 +178,25 @@ describe('mapear remesas desde fuente oficial', () => {
     })
     expect(remesa.detalles.costoRecibirPagos).toContain('35 USD')
     expect(remesa.detalles.cuentaPropia).toContain('Zenus Bank')
+  })
+
+  it('lee Peanut desde la página de pricing', () => {
+    const remesa = mapearPeanutRemesas(PEANUT)
+
+    expect(remesa).toMatchObject({
+      compania: 'peanut',
+      cuentaPropia: true,
+      moneda: 'CRIPTO',
+      inversiones: false,
+      tarjetaUsa: true,
+      costoRecibirPagos: '0',
+      costoMantenimientoTarjeta: '0 USD',
+      costoTarjeta: '0% / Visa + 1%',
+      retiroArs: 'FX',
+      metodosRecepcion: ['ACH', 'Wire'],
+    })
+    expect(remesa.detalles.moneda).toContain('USDC')
+    expect(remesa.detalles.costoTarjeta).toContain('Visa')
   })
 
   it('lee AstroPay desde tarjetas, anexo argentino y cuenta USD', () => {
@@ -345,5 +375,9 @@ describe('fuentes oficiales vivas', () => {
     ])
     expect(porNombre.wise.metodosRecepcion).toEqual(['ACH', 'Wire', 'SWIFT'])
     expect(porNombre.takenos.metodosRecepcion).toEqual(['ACH', 'Wire'])
+    expect(porNombre.peanut.costoRecibirPagos).toBe('0')
+    expect(porNombre.peanut.moneda).toBe('CRIPTO')
+    expect(porNombre.peanut.metodosRecepcion).toEqual(['ACH', 'Wire'])
+    expect(porNombre.peanut.costoTarjeta).toBe('0% / Visa + 1%')
   }, 60000)
 })

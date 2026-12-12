@@ -1,6 +1,32 @@
 {
-  "fechaActualizacion": "2026-11-23T14:10:00.000Z",
+  "fechaActualizacion": "2026-12-12T12:22:01.000Z",
   "remesas": [
+    {
+      "compania": "peanut",
+      "cuentaPropia": true,
+      "moneda": "CRIPTO",
+      "inversiones": false,
+      "tarjetaUsa": true,
+      "costoRecibirPagos": "0",
+      "costoMantenimientoTarjeta": "0 USD",
+      "costoTarjeta": "0% / Visa + 1%",
+      "retiroArs": "FX",
+      "metodosRecepcion": [
+        "ACH",
+        "Wire"
+      ],
+      "detalles": {
+        "cuentaPropia": "Cuenta USD a tu nombre. Peanut no es un banco; el saldo se mantiene en USDC.",
+        "moneda": "El saldo de la cuenta se mantiene en USDC.",
+        "tarjetaUsa": "Peanut Card: tarjeta virtual Visa en dólares.",
+        "costoRecibirPagos": "Depósitos ACH y wire en USD sin comisión Peanut. El banco emisor puede cobrar por su lado.",
+        "costoMantenimientoTarjeta": "Tarjeta virtual Visa: sin costo de emisión ni fee mensual o anual.",
+        "costoTarjeta": "Compras en USD: 0%. Otras monedas: tipo de cambio Visa + 1% (Visa International Service Assessment).",
+        "retiroArs": "Sin comisión Peanut al retirar a ARS; el costo está incluido en la cotización FX."
+      },
+      "calificacionAndroid": 4.63,
+      "calificacionIos": 5
+    },
     {
       "compania": "lbfinanzas",
       "cuentaPropia": true,

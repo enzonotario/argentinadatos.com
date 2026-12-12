@@ -2,6 +2,7 @@ import { logMensaje } from '@/log.js'
 import { fuenteGrabrfiRemesas } from '@/finanzas/remesas/extraccion/extraerGrabrfiRemesas.js'
 import { fuenteLbFinanzasRemesas } from '@/finanzas/remesas/extraccion/extraerLbFinanzasRemesas.js'
 import { fuentePayoneerRemesas } from '@/finanzas/remesas/extraccion/extraerPayoneerRemesas.js'
+import { fuentePeanutRemesas } from '@/finanzas/remesas/extraccion/extraerPeanutRemesas.js'
 import { fuenteTakenosRemesas } from '@/finanzas/remesas/extraccion/extraerTakenosRemesas.js'
 import { fuenteWallbitRemesas } from '@/finanzas/remesas/extraccion/extraerWallbitRemesas.js'
 import { fuenteWiseRemesas } from '@/finanzas/remesas/extraccion/extraerWiseRemesas.js'
@@ -17,6 +18,7 @@ export const FUENTES_REMESAS_DIRECTAS = [
   fuenteWiseRemesas,
   fuentePayoneerRemesas,
   fuenteLbFinanzasRemesas,
+  fuentePeanutRemesas,
 ]
 
 export function htmlATexto(html) {

@@ -86,4 +86,12 @@ export const CALIFICACIONES_APPS_REMESAS = {
     appStoreUrl:
       'https://apps.apple.com/app/global66-tu-cuenta-global/id1494957339',
   },
+  peanut: {
+    nombre: 'Peanut',
+    playStorePackageId: 'me.peanut.wallet',
+    playStoreUrl:
+      'https://play.google.com/store/apps/details?id=me.peanut.wallet&hl=es_AR&gl=AR',
+    appStoreId: '6786373552',
+    appStoreUrl: 'https://apps.apple.com/app/id6786373552',
+  },
 }
