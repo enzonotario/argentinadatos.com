@@ -2,14 +2,14 @@
   "fondoId": "1941",
   "claseId": "6646",
   "nombre": "Ciclo Nova Retorno Total IV - Clase A",
-  "fecha": "2026-12-10",
+  "fecha": "2026-12-11",
   "administradora": "Ciclo Nova Asset Management S.A.",
   "depositaria": "Banco Comafi S.A.",
-  "tipoRenta": "Retorno Total",
+  "tipoRenta": "Renta Fija",
   "tipoDD": "No Aplica",
   "region": "Argentina",
   "benchmark": null,
-  "horizonte": null,
+  "horizonte": "Mediano Plazo",
   "duracion": null,
   "moneda": "Peso Argentino",
   "codigoCNV": "1941",
@@ -24,9 +24,9 @@
     "ultimos7Dias": 0,
     "diasUltimos7Dias": 7,
     "unMes": 0,
-    "diasUnMes": 29,
+    "diasUnMes": 30,
     "noventaDias": 0,
-    "diasNoventaDias": 90,
+    "diasNoventaDias": 91,
     "cientoOchentaDias": null,
     "diasCientoOchentaDias": null,
     "enElAnio": null,
@@ -37,7 +37,16 @@
     "tnaEstimadaDias": 7,
     "tnaEstimadaPeriodo": "ultimos7Dias"
   },
-  "composicionCartera": [],
+  "composicionCartera": [
+    {
+      "nombre": "Bono Prov de Buenos Aires TZV28",
+      "porcentaje": 49.99
+    },
+    {
+      "nombre": "Letra Tesoro Nac D31M7",
+      "porcentaje": 49.97
+    }
+  ],
   "calificaciones": [],
   "honorarios": {
     "honorarioGerente": 1,

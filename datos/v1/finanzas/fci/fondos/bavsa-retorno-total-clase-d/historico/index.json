@@ -2,7 +2,7 @@
   "fondoId": "1617",
   "claseId": "5327",
   "nombre": "BAVSA Retorno Total - Clase D",
-  "fechaActualizacion": "2026-12-10T23:39:05.000Z",
+  "fechaActualizacion": "2026-12-11T23:56:05.000Z",
   "historico": [
     {
       "slug": "bavsa-retorno-total-clase-d",
@@ -6642,6 +6642,22 @@
       "retornoDiario": -0.891654,
       "retornoAcumulado": 8.9392,
       "flujoEstimado": 136.794374,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "bavsa-retorno-total-clase-d",
+      "fondoId": "1617",
+      "claseId": "5327",
+      "nombre": "BAVSA Retorno Total - Clase D",
+      "fecha": "2026-12-11",
+      "categoria": "Renta Mixta",
+      "categoriaKey": "rentaMixta",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 1091.67,
+      "patrimonio": 406537970.02,
+      "retornoDiario": 0.209107,
+      "retornoAcumulado": 9.167,
+      "flujoEstimado": -120.346209,
       "origen": "cnv-excel"
     }
   ]
