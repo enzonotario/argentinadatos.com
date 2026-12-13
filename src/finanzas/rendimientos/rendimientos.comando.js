@@ -15,6 +15,7 @@ import { extraerLunefi } from '@/finanzas/rendimientos/extraerLunefi.js'
 import { extraerBerry } from '@/finanzas/rendimientos/extraerBerry.js'
 import { extraerPrex } from '@/finanzas/rendimientos/extraerPrex.js'
 import { extraerYouHodler } from '@/finanzas/rendimientos/extraerYouHodler.js'
+import { getRetiroUsdBancario } from '@/finanzas/rendimientos/retiroUsdBancario.js'
 
 export default async function () {
   const entidades = {
@@ -42,6 +43,7 @@ export default async function () {
     '/finanzas/rendimientos',
     Object.entries(entidades).map(([entidad, rendimientos]) => ({
       entidad,
+      retiroUsdBancario: getRetiroUsdBancario(entidad),
       rendimientos,
     })),
   )

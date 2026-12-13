@@ -14377,6 +14377,10 @@
           "entidad": {
             "type": "string"
           },
+          "retiroUsdBancario": {
+            "type": "boolean",
+            "description": "Si el saldo en USD (o dólares de la app) se puede retirar a una cuenta bancaria en USD de la misma titularidad. false en billeteras/exchanges donde el rendimiento queda dentro de la plataforma."
+          },
           "rendimientos": {
             "type": "array",
             "items": {
