@@ -161,6 +161,7 @@ describe('registro de endpoints dinámicos', () => {
   })
 
   it('usa 60 s por defecto y permite override por env', () => {
+    vi.stubEnv('RIESGO_PAIS_INTRADIARIO_TTL_MS', '')
     const porDefecto = findDynamicEndpoint(RUTA, getDefaultDynamicEndpoints())
     expect(porDefecto?.ttlMs).toBe(60_000)
 

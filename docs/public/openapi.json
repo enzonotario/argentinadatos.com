@@ -1242,7 +1242,7 @@
           "Finanzas",
           "Índices"
         ],
-        "description": "Devuelve el valor de riesgo país del día en curso, consultado a la fuente en tiempo (casi) real. `/v1/finanzas/indices/riesgo-pais/ultimo` sigue devolviendo el cierre diario.\n\n`fecha` es la fecha real del dato: durante fines de semana y feriados corresponde al último cierre, por lo que conviene mostrarla siempre. `fechaActualizacion` es el momento en que ArgentinaDatos consultó la fuente (Ámbito no publica la hora de actualización). La respuesta se cachea 60 segundos; si la fuente falla, se devuelve el último valor obtenido (`X-Cache: STALE`).",
+        "description": "Devuelve el valor de riesgo país del día en curso, consultado a la fuente en tiempo (casi) real. `/v1/finanzas/indices/riesgo-pais/ultimo` sigue devolviendo el cierre diario.\n\n`fecha` es la fecha real del dato: durante fines de semana y feriados corresponde al último cierre, por lo que conviene mostrarla siempre. `fechaActualizacion` es el momento en que ArgentinaDatos consultó la fuente (Ámbito no publica la hora de actualización).",
         "responses": {
           "200": {
             "description": "Devuelve el valor actual de riesgo país",
@@ -1260,7 +1260,8 @@
                     },
                     "variacionPorcentual": {
                       "type": "number",
-                      "description": "Variación porcentual respecto del cierre anterior."
+                      "description": "Variación porcentual respecto del cierre anterior.",
+                      "nullable": true
                     },
                     "fechaActualizacion": {
                       "type": "string",
@@ -1277,41 +1278,6 @@
                     }
                   },
                   "title": "RiesgoPaisActual"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found (unknown path or path o recurso).",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "405": {
-            "description": "Method not allowed. The static API only supports GET (and HEAD).",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Unexpected server or CDN failure.",
-            "content": {
-              "application/problem+json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
