@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest'
+import {
+  getProveedorMcp,
+  PROVEEDORES_MCP,
+} from '@/finanzas/mcp/proveedoresMcp.js'
+
+describe('PROVEEDORES_MCP', () => {
+  it('lista proveedores con slug único, estado válido y fuente', () => {
+    const slugs = PROVEEDORES_MCP.map(p => p.entidad)
+    expect(new Set(slugs).size).toBe(slugs.length)
+    for (const proveedor of PROVEEDORES_MCP) {
+      expect(proveedor.entidad).toMatch(/^[a-z0-9-]+$/)
+      expect(proveedor.mcp).toBe(true)
+      expect(['produccion', 'beta']).toContain(proveedor.estado)
+      expect(proveedor.fuente).toMatch(/^https:\/\//)
+      expect(proveedor.fechaFuente).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
+  })
+
+  it('separa producción de beta', () => {
+    const porEstado = estado =>
+      PROVEEDORES_MCP.filter(p => p.estado === estado).map(p => p.entidad)
+    expect(porEstado('produccion')).toEqual(['ripio', 'wallbit', 'iol', 'nuez'])
+    expect(porEstado('beta')).toEqual(['belo', 'uala'])
+  })
+})
+
+describe('getProveedorMcp', () => {
+  it('es case-insensitive y devuelve null si no está listado', () => {
+    expect(getProveedorMcp('IOL')?.estado).toBe('produccion')
+    expect(getProveedorMcp('uala')?.estado).toBe('beta')
+    expect(getProveedorMcp('galicia')).toBeNull()
+    expect(getProveedorMcp('')).toBeNull()
+  })
+})

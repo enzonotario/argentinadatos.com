@@ -3136,6 +3136,116 @@
         ]
       }
     },
+    "/v1/finanzas/mcp": {
+      "get": {
+        "summary": "Proveedores financieros con MCP para agentes de IA",
+        "tags": [
+          "Finanzas",
+          "MCP"
+        ],
+        "description": "Bancos, billeteras y ALyCs que ofrecen un servidor MCP (Model Context Protocol) o API para agentes de IA. Lista curada a mano: `estado` indica si está en producción o en beta cerrada. Las entidades no listadas no tienen MCP conocido.",
+        "responses": {
+          "200": {
+            "description": "Devuelve la lista de proveedores con MCP",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "entidad",
+                      "nombre",
+                      "mcp",
+                      "estado",
+                      "fuente",
+                      "fechaFuente"
+                    ],
+                    "properties": {
+                      "entidad": {
+                        "type": "string",
+                        "description": "Slug estable de la entidad (el mismo que usan rendimientos, remesas y otros recursos de finanzas cuando existe)",
+                        "example": "ripio"
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "description": "Nombre para mostrar",
+                        "example": "Ripio"
+                      },
+                      "mcp": {
+                        "type": "boolean",
+                        "description": "La entidad ofrece un servidor MCP / API para agentes de IA",
+                        "example": true
+                      },
+                      "estado": {
+                        "type": "string",
+                        "enum": [
+                          "produccion",
+                          "beta"
+                        ],
+                        "description": "`produccion`: disponible al público. `beta`: en testing cerrado.",
+                        "example": "produccion"
+                      },
+                      "fuente": {
+                        "type": "string",
+                        "format": "uri",
+                        "description": "Fuente pública del dato",
+                        "example": "https://x.com/ferminrp/status/2132163162380100041"
+                      },
+                      "fechaFuente": {
+                        "type": "string",
+                        "format": "date",
+                        "description": "Fecha de la fuente (YYYY-MM-DD)",
+                        "example": "2026-12-13"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-mcp",
+        "x-data-source": [
+          "[@ferminrp en X (2026-12-13)](https://x.com/ferminrp/status/2132163162380100041)"
+        ]
+      }
+    },
     "/v1/finanzas/brokers/comisiones": {
       "get": {
         "summary": "Comisiones de brokers",
