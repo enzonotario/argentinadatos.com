@@ -1242,7 +1242,7 @@
           "Finanzas",
           "Índices"
         ],
-        "description": "Devuelve el valor de riesgo país del día en curso, consultado a la fuente en tiempo (casi) real. `/v1/finanzas/indices/riesgo-pais/ultimo` sigue devolviendo el cierre diario.\n\n`fecha` es la fecha real del dato: durante fines de semana y feriados corresponde al último cierre, por lo que conviene mostrarla siempre. `fechaActualizacion` es el momento en que ArgentinaDatos consultó la fuente (Ámbito no publica la hora de actualización).",
+        "description": "Devuelve el valor de riesgo país del día en curso, consultado a la fuente en tiempo real. `/v1/finanzas/indices/riesgo-pais/ultimo` sigue devolviendo el cierre diario.\n\n`fecha` es la fecha real del dato: durante fines de semana y feriados corresponde al último cierre, por lo que conviene mostrarla siempre. `fechaActualizacion` es el momento en que ArgentinaDatos consultó la fuente (Ámbito no publica la hora de actualización).",
         "responses": {
           "200": {
             "description": "Devuelve el valor actual de riesgo país",
