@@ -4,8 +4,8 @@
     "nombre": "Ripio",
     "estado": "produccion",
     "mcp": true,
-    "fuente": "https://x.com/ferminrp/status/2132163162380100041",
-    "fechaFuente": "2026-12-13"
+    "fuente": "https://apidocs.ripio.com/static/mcp/overview",
+    "fechaFuente": "2026-12-14"
   },
   {
     "entidad": "wallbit",
@@ -20,23 +20,23 @@
     "nombre": "InvertirOnline",
     "estado": "produccion",
     "mcp": true,
-    "fuente": "https://x.com/ferminrp/status/2132163162380100041",
-    "fechaFuente": "2026-12-13"
+    "fuente": "https://mcp.invertironline.com/documentacion-tecnica",
+    "fechaFuente": "2026-12-14"
   },
   {
     "entidad": "nuez",
     "nombre": "Nuez",
-    "estado": "produccion",
+    "estado": "beta",
     "mcp": true,
-    "fuente": "https://x.com/ferminrp/status/2132163162380100041",
-    "fechaFuente": "2026-12-13"
+    "fuente": "https://docs.nuez.app/mcp/setup/",
+    "fechaFuente": "2026-12-14"
   },
   {
     "entidad": "cresium",
     "nombre": "Cresium",
     "estado": "produccion",
     "mcp": true,
-    "fuente": "https://glama.ai/mcp/servers/j28jde7qff",
+    "fuente": "https://docs.cresium.com/servidor-mcp",
     "fechaFuente": "2026-12-14"
   },
   {
@@ -44,15 +44,56 @@
     "nombre": "Belo",
     "estado": "beta",
     "mcp": true,
-    "fuente": "https://x.com/ferminrp/status/2132163162380100041",
-    "fechaFuente": "2026-12-13"
+    "fuente": "https://www.belo.app/agentic",
+    "fechaFuente": "2026-12-14"
   },
   {
     "entidad": "uala",
     "nombre": "Ualá",
-    "estado": "beta",
+    "estado": "produccion",
     "mcp": true,
-    "fuente": "https://x.com/ferminrp/status/2132163162380100041",
-    "fechaFuente": "2026-12-13"
+    "fuente": "https://mcp.uala.bank/terms",
+    "fechaFuente": "2026-12-14"
+  },
+  {
+    "entidad": "mercado-pago",
+    "nombre": "Mercado Pago",
+    "estado": "produccion",
+    "mcp": true,
+    "fuente": "https://www.mercadopago.com.ar/developers/es/docs/mcp-server/overview",
+    "fechaFuente": "2026-12-14",
+    "nota": "MCP para desarrolladores/integradores; no opera la billetera del usuario"
+  },
+  {
+    "entidad": "talo",
+    "nombre": "Talo Pay",
+    "estado": "produccion",
+    "mcp": true,
+    "fuente": "https://talo.com.ar/mcps/talo",
+    "fechaFuente": "2026-12-14"
+  },
+  {
+    "entidad": "global66",
+    "nombre": "Global66",
+    "estado": "produccion",
+    "mcp": true,
+    "fuente": "https://documents-b2b.global66.com/mcp/overview/",
+    "fechaFuente": "2026-12-14"
+  },
+  {
+    "entidad": "wise",
+    "nombre": "Wise",
+    "estado": "produccion",
+    "mcp": true,
+    "fuente": "https://docs.wise.com/mcp/wise-mcp",
+    "fechaFuente": "2026-12-14"
+  },
+  {
+    "entidad": "payoneer",
+    "nombre": "Payoneer",
+    "estado": "produccion",
+    "mcp": true,
+    "fuente": "https://www.payoneer.com/developers-docs/mcp/",
+    "fechaFuente": "2026-12-14"
   }
 ]

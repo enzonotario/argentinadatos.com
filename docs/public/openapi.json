@@ -3197,6 +3197,11 @@
                         "format": "date",
                         "description": "Fecha de la fuente (YYYY-MM-DD)",
                         "example": "2026-12-13"
+                      },
+                      "nota": {
+                        "type": "string",
+                        "description": "Aclaración opcional sobre el alcance o limitaciones del MCP (por ejemplo, si es solo para desarrolladores)",
+                        "example": "MCP para desarrolladores/integradores; no opera la billetera del usuario"
                       }
                     }
                   }

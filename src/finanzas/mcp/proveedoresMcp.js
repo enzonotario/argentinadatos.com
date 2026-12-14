@@ -19,33 +19,127 @@ const FECHA_FUENTE_TWEET_FERMINRP = '2026-12-13'
  *   estado: EstadoMcp,
  *   fuente: string,
  *   fechaFuente: string,
+ *   nota?: string,
  * }} ProveedorMcp
  */
+
+/**
+ * @param {{
+ *   entidad: string,
+ *   nombre: string,
+ *   estado: EstadoMcp,
+ *   fuente?: string,
+ *   fechaFuente?: string,
+ *   nota?: string,
+ * }} proveedor
+ * @returns {Readonly<ProveedorMcp>}
+ */
+function congelarProveedorMcp(proveedor) {
+  /** @type {ProveedorMcp} */
+  const item = {
+    entidad: proveedor.entidad,
+    nombre: proveedor.nombre,
+    estado: proveedor.estado,
+    mcp: true,
+    fuente: proveedor.fuente ?? FUENTE_TWEET_FERMINRP,
+    fechaFuente: proveedor.fechaFuente ?? FECHA_FUENTE_TWEET_FERMINRP,
+  }
+  if (proveedor.nota) {
+    item.nota = proveedor.nota
+  }
+  return Object.freeze(item)
+}
 
 /** @type {ReadonlyArray<Readonly<ProveedorMcp>>} */
 export const PROVEEDORES_MCP = Object.freeze(
   [
-    { entidad: 'ripio', nombre: 'Ripio', estado: 'produccion' },
-    { entidad: 'wallbit', nombre: 'Wallbit', estado: 'produccion' },
-    { entidad: 'iol', nombre: 'InvertirOnline', estado: 'produccion' },
-    { entidad: 'nuez', nombre: 'Nuez', estado: 'produccion' },
+    {
+      entidad: 'ripio',
+      nombre: 'Ripio',
+      estado: 'produccion',
+      fuente: 'https://apidocs.ripio.com/static/mcp/overview',
+      fechaFuente: '2026-12-14',
+    },
+    {
+      entidad: 'wallbit',
+      nombre: 'Wallbit',
+      estado: 'produccion',
+      fuente: FUENTE_TWEET_FERMINRP,
+      fechaFuente: FECHA_FUENTE_TWEET_FERMINRP,
+    },
+    {
+      entidad: 'iol',
+      nombre: 'InvertirOnline',
+      estado: 'produccion',
+      fuente: 'https://mcp.invertironline.com/documentacion-tecnica',
+      fechaFuente: '2026-12-14',
+    },
+    {
+      entidad: 'nuez',
+      nombre: 'Nuez',
+      estado: 'beta',
+      fuente: 'https://docs.nuez.app/mcp/setup/',
+      fechaFuente: '2026-12-14',
+    },
     {
       entidad: 'cresium',
       nombre: 'Cresium',
       estado: 'produccion',
-      fuente: 'https://glama.ai/mcp/servers/j28jde7qff',
+      fuente: 'https://docs.cresium.com/servidor-mcp',
       fechaFuente: '2026-12-14',
     },
-    { entidad: 'belo', nombre: 'Belo', estado: 'beta' },
-    { entidad: 'uala', nombre: 'Ualá', estado: 'beta' },
-  ].map(proveedor =>
-    Object.freeze({
-      fuente: FUENTE_TWEET_FERMINRP,
-      fechaFuente: FECHA_FUENTE_TWEET_FERMINRP,
-      ...proveedor,
-      mcp: true,
-    }),
-  ),
+    {
+      entidad: 'belo',
+      nombre: 'Belo',
+      estado: 'beta',
+      fuente: 'https://www.belo.app/agentic',
+      fechaFuente: '2026-12-14',
+    },
+    {
+      entidad: 'uala',
+      nombre: 'Ualá',
+      estado: 'produccion',
+      fuente: 'https://mcp.uala.bank/terms',
+      fechaFuente: '2026-12-14',
+    },
+    {
+      entidad: 'mercado-pago',
+      nombre: 'Mercado Pago',
+      estado: 'produccion',
+      fuente:
+        'https://www.mercadopago.com.ar/developers/es/docs/mcp-server/overview',
+      fechaFuente: '2026-12-14',
+      nota: 'MCP para desarrolladores/integradores; no opera la billetera del usuario',
+    },
+    {
+      entidad: 'talo',
+      nombre: 'Talo Pay',
+      estado: 'produccion',
+      fuente: 'https://talo.com.ar/mcps/talo',
+      fechaFuente: '2026-12-14',
+    },
+    {
+      entidad: 'global66',
+      nombre: 'Global66',
+      estado: 'produccion',
+      fuente: 'https://documents-b2b.global66.com/mcp/overview/',
+      fechaFuente: '2026-12-14',
+    },
+    {
+      entidad: 'wise',
+      nombre: 'Wise',
+      estado: 'produccion',
+      fuente: 'https://docs.wise.com/mcp/wise-mcp',
+      fechaFuente: '2026-12-14',
+    },
+    {
+      entidad: 'payoneer',
+      nombre: 'Payoneer',
+      estado: 'produccion',
+      fuente: 'https://www.payoneer.com/developers-docs/mcp/',
+      fechaFuente: '2026-12-14',
+    },
+  ].map(congelarProveedorMcp),
 )
 
 /**

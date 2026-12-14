@@ -14,6 +14,10 @@ describe('PROVEEDORES_MCP', () => {
       expect(['produccion', 'beta']).toContain(proveedor.estado)
       expect(proveedor.fuente).toMatch(/^https:\/\//)
       expect(proveedor.fechaFuente).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      if ('nota' in proveedor) {
+        expect(typeof proveedor.nota).toBe('string')
+        expect(proveedor.nota.length).toBeGreaterThan(0)
+      }
     }
   })
 
@@ -24,17 +28,30 @@ describe('PROVEEDORES_MCP', () => {
       'ripio',
       'wallbit',
       'iol',
-      'nuez',
       'cresium',
+      'uala',
+      'mercado-pago',
+      'talo',
+      'global66',
+      'wise',
+      'payoneer',
     ])
-    expect(porEstado('beta')).toEqual(['belo', 'uala'])
+    expect(porEstado('beta')).toEqual(['nuez', 'belo'])
+  })
+
+  it('incluye nota opcional solo en Mercado Pago', () => {
+    expect(getProveedorMcp('mercado-pago')?.nota).toBe(
+      'MCP para desarrolladores/integradores; no opera la billetera del usuario',
+    )
+    expect(getProveedorMcp('talo')?.nota).toBeUndefined()
   })
 })
 
 describe('getProveedorMcp', () => {
   it('es case-insensitive y devuelve null si no está listado', () => {
     expect(getProveedorMcp('IOL')?.estado).toBe('produccion')
-    expect(getProveedorMcp('uala')?.estado).toBe('beta')
+    expect(getProveedorMcp('uala')?.estado).toBe('produccion')
+    expect(getProveedorMcp('nuez')?.estado).toBe('beta')
     expect(getProveedorMcp('galicia')).toBeNull()
     expect(getProveedorMcp('')).toBeNull()
   })
