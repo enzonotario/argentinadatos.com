@@ -20,7 +20,13 @@ describe('PROVEEDORES_MCP', () => {
   it('separa producción de beta', () => {
     const porEstado = estado =>
       PROVEEDORES_MCP.filter(p => p.estado === estado).map(p => p.entidad)
-    expect(porEstado('produccion')).toEqual(['ripio', 'wallbit', 'iol', 'nuez'])
+    expect(porEstado('produccion')).toEqual([
+      'ripio',
+      'wallbit',
+      'iol',
+      'nuez',
+      'cresium',
+    ])
     expect(porEstado('beta')).toEqual(['belo', 'uala'])
   })
 })

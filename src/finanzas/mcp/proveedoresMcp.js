@@ -29,14 +29,21 @@ export const PROVEEDORES_MCP = Object.freeze(
     { entidad: 'wallbit', nombre: 'Wallbit', estado: 'produccion' },
     { entidad: 'iol', nombre: 'InvertirOnline', estado: 'produccion' },
     { entidad: 'nuez', nombre: 'Nuez', estado: 'produccion' },
+    {
+      entidad: 'cresium',
+      nombre: 'Cresium',
+      estado: 'produccion',
+      fuente: 'https://glama.ai/mcp/servers/j28jde7qff',
+      fechaFuente: '2026-12-14',
+    },
     { entidad: 'belo', nombre: 'Belo', estado: 'beta' },
     { entidad: 'uala', nombre: 'Ualá', estado: 'beta' },
   ].map(proveedor =>
     Object.freeze({
-      ...proveedor,
-      mcp: true,
       fuente: FUENTE_TWEET_FERMINRP,
       fechaFuente: FECHA_FUENTE_TWEET_FERMINRP,
+      ...proveedor,
+      mcp: true,
     }),
   ),
 )
