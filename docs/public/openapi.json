@@ -3186,6 +3186,15 @@
                         "description": "`produccion`: disponible al público. `beta`: en testing cerrado.",
                         "example": "produccion"
                       },
+                      "acceso": {
+                        "type": "string",
+                        "enum": [
+                          "abierto",
+                          "cerrado"
+                        ],
+                        "description": "Solo cuando `estado` es `beta`: `abierto` (beta abierta) o `cerrado` (lista de espera / beta cerrada)",
+                        "example": "abierto"
+                      },
                       "fuente": {
                         "type": "string",
                         "format": "uri",

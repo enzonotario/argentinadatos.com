@@ -12,11 +12,13 @@ const FECHA_FUENTE_TWEET_FERMINRP = '2026-12-13'
 
 /**
  * @typedef {'produccion' | 'beta'} EstadoMcp
+ * @typedef {'abierto' | 'cerrado'} AccesoMcp
  * @typedef {{
  *   entidad: string,
  *   nombre: string,
  *   mcp: true,
  *   estado: EstadoMcp,
+ *   acceso?: AccesoMcp,
  *   fuente: string,
  *   fechaFuente: string,
  *   nota?: string,
@@ -28,6 +30,7 @@ const FECHA_FUENTE_TWEET_FERMINRP = '2026-12-13'
  *   entidad: string,
  *   nombre: string,
  *   estado: EstadoMcp,
+ *   acceso?: AccesoMcp,
  *   fuente?: string,
  *   fechaFuente?: string,
  *   nota?: string,
@@ -40,10 +43,13 @@ function congelarProveedorMcp(proveedor) {
     entidad: proveedor.entidad,
     nombre: proveedor.nombre,
     estado: proveedor.estado,
-    mcp: true,
-    fuente: proveedor.fuente ?? FUENTE_TWEET_FERMINRP,
-    fechaFuente: proveedor.fechaFuente ?? FECHA_FUENTE_TWEET_FERMINRP,
   }
+  if (proveedor.acceso) {
+    item.acceso = proveedor.acceso
+  }
+  item.mcp = true
+  item.fuente = proveedor.fuente ?? FUENTE_TWEET_FERMINRP
+  item.fechaFuente = proveedor.fechaFuente ?? FECHA_FUENTE_TWEET_FERMINRP
   if (proveedor.nota) {
     item.nota = proveedor.nota
   }
@@ -78,6 +84,7 @@ export const PROVEEDORES_MCP = Object.freeze(
       entidad: 'nuez',
       nombre: 'Nuez App',
       estado: 'beta',
+      acceso: 'abierto',
       fuente: 'https://docs.nuez.app/mcp/setup/',
       fechaFuente: '2026-12-14',
     },
@@ -92,6 +99,7 @@ export const PROVEEDORES_MCP = Object.freeze(
       entidad: 'belo',
       nombre: 'Belo',
       estado: 'beta',
+      acceso: 'cerrado',
       fuente: 'https://www.belo.app/agentic',
       fechaFuente: '2026-12-14',
     },

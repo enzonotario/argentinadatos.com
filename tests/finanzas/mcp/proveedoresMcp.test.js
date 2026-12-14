@@ -14,6 +14,10 @@ describe('PROVEEDORES_MCP', () => {
       expect(['produccion', 'beta']).toContain(proveedor.estado)
       expect(proveedor.fuente).toMatch(/^https:\/\//)
       expect(proveedor.fechaFuente).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      if ('acceso' in proveedor) {
+        expect(proveedor.estado).toBe('beta')
+        expect(['abierto', 'cerrado']).toContain(proveedor.acceso)
+      }
       if ('nota' in proveedor) {
         expect(typeof proveedor.nota).toBe('string')
         expect(proveedor.nota.length).toBeGreaterThan(0)
@@ -44,6 +48,13 @@ describe('PROVEEDORES_MCP', () => {
       'MCP para desarrolladores/integradores; no opera la billetera del usuario',
     )
     expect(getProveedorMcp('talo')?.nota).toBeUndefined()
+  })
+
+  it('marca acceso solo en betas: Nuez abierta y Belo cerrada', () => {
+    expect(getProveedorMcp('nuez')?.acceso).toBe('abierto')
+    expect(getProveedorMcp('belo')?.acceso).toBe('cerrado')
+    expect(getProveedorMcp('uala')?.acceso).toBeUndefined()
+    expect(getProveedorMcp('ripio')?.acceso).toBeUndefined()
   })
 })
 
