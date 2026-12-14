@@ -52,6 +52,7 @@ describe('getProveedorMcp', () => {
     expect(getProveedorMcp('IOL')?.estado).toBe('produccion')
     expect(getProveedorMcp('uala')?.estado).toBe('produccion')
     expect(getProveedorMcp('nuez')?.estado).toBe('beta')
+    expect(getProveedorMcp('nuez')?.nombre).toBe('Nuez App')
     expect(getProveedorMcp('galicia')).toBeNull()
     expect(getProveedorMcp('')).toBeNull()
   })

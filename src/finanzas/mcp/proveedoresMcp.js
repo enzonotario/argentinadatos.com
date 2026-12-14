@@ -76,7 +76,7 @@ export const PROVEEDORES_MCP = Object.freeze(
     },
     {
       entidad: 'nuez',
-      nombre: 'Nuez',
+      nombre: 'Nuez App',
       estado: 'beta',
       fuente: 'https://docs.nuez.app/mcp/setup/',
       fechaFuente: '2026-12-14',
