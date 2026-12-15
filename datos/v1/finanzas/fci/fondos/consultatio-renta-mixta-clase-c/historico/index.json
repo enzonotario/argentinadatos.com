@@ -2,7 +2,7 @@
   "fondoId": "517",
   "claseId": "1197",
   "nombre": "Consultatio Renta Mixta - Clase C",
-  "fechaActualizacion": "2026-12-11T23:56:05.000Z",
+  "fechaActualizacion": "2026-12-14T23:43:47.000Z",
   "historico": [
     {
       "slug": "consultatio-renta-mixta-clase-c",
@@ -26754,6 +26754,22 @@
       "retornoDiario": 0.143609,
       "retornoAcumulado": 4993.459032,
       "flujoEstimado": -660.094147,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "consultatio-renta-mixta-clase-c",
+      "fondoId": "517",
+      "claseId": "1197",
+      "nombre": "Consultatio Renta Mixta - Clase C",
+      "fecha": "2026-12-14",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 339739.058,
+      "patrimonio": 232373675570.13,
+      "retornoDiario": -0.330461,
+      "retornoAcumulado": 4976.627158,
+      "flujoEstimado": 858.947845,
       "origen": "cnv-excel"
     }
   ]
