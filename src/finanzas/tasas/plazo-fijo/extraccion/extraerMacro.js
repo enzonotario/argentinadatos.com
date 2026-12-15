@@ -2,7 +2,7 @@ import axios from 'axios'
 import pdf from 'pdf-parse/lib/pdf-parse.js'
 import { load } from 'cheerio'
 import { porcentajeADecimal } from '@/finanzas/compartido/utils/tasas.js'
-import { logGrupo, logMensaje } from '@/log.js'
+import { logGrupo, logMensaje, logError } from '@/log.js'
 
 export const URL_MACRO_PLAZO_FIJO =
   'https://www.macro.com.ar/personas/inversiones/plazo-fijo'
@@ -311,21 +311,29 @@ export function enriquecerPlazoFijoConMacro(items, detalleMacro) {
 }
 
 export async function extraerMacroPlazoFijo() {
-  const pdfUrl = await resolverUrlPdf()
+  try {
+    const pdfUrl = await resolverUrlPdf()
 
-  logMensaje(log, 'Descargando PDF de tasas Macro plazo fijo', { pdfUrl })
+    logMensaje(log, 'Descargando PDF de tasas Macro plazo fijo', { pdfUrl })
 
-  const buffer = await descargarPdf(pdfUrl)
-  const parsed = await pdf(buffer)
-  const detalle = parsearMacroPlazoFijoPdf(parsed.text || '')
+    const buffer = await descargarPdf(pdfUrl)
+    const parsed = await pdf(buffer)
+    const detalle = parsearMacroPlazoFijoPdf(parsed.text || '')
 
-  if (!detalle) {
-    throw new Error('PDF Macro plazo fijo sin tasas parseables')
+    if (!detalle) {
+      throw new Error('PDF Macro plazo fijo sin tasas parseables')
+    }
+
+    logMensaje(log, 'Extracción de plazo fijo Macro exitosa', {
+      tramos: detalle.tasas.length,
+    })
+
+    return detalle
+  } catch (error) {
+    logError(log, error)
+    logMensaje(log, 'Error al extraer tasas de Macro plazo fijo', {
+      errorMessage: error.message,
+    })
+    return null
   }
-
-  logMensaje(log, 'Extracción de plazo fijo Macro exitosa', {
-    tramos: detalle.tasas.length,
-  })
-
-  return detalle
 }
