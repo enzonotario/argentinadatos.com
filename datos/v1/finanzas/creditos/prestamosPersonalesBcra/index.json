@@ -8392,7 +8392,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-16",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 10000,
@@ -12104,7 +12104,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 20000,
@@ -15453,6 +15453,35 @@
       "cuotaInicialPor10000": 81205,
       "territorio": "Provincia de Río Negro",
       "notas": "NO SE PERCIBIRA CARGO POR CANCELACION TOTAL ANTICIPADA TRANSCURRIDOS 180 DIAS CORRIDOS O UN CUARTO DEL PLAZO DEL PRESTAMO, DE AMBOS EL MAYOR",
+      "fuente": "bcra-csv"
+    }
+  },
+  {
+    "codigoEntidad": "55137",
+    "entidad": "Cooperativa de Crédito, Consumo, Vivienda y Servicios Sociales Videgar Ltda",
+    "nombreComercial": "Cooperativa de Crédito, Consumo, Vivienda y Servicios Sociales Videgar Ltda",
+    "producto": "DECRETO 14 - PERSONAL",
+    "productoCorto": "DEC14",
+    "moneda": "ARS",
+    "teaMax": 1.2003,
+    "cftTeaMax": 1.5681,
+    "tipoTasa": "fija",
+    "requiereCliente": false,
+    "condiciones": "Personas humanas en relación de dependencia",
+    "vigenciaDesde": "2026-12-14",
+    "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
+    "metadata": {
+      "montoMin": 10000,
+      "montoMax": 1250000,
+      "plazoMaxMeses": 30,
+      "ingresoMinMensual": 0,
+      "antiguedadLaboralMinMeses": 0,
+      "edadMax": 65,
+      "afectacionIngresos": "30%",
+      "cargoCancelacionAnticipada": 0.04,
+      "cuotaInicialPor10000": 58500,
+      "territorio": "Todo el territorio nacional",
+      "notas": null,
       "fuente": "bcra-csv"
     }
   },
@@ -19760,13 +19789,13 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-09-29",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 150000,
       "montoMax": 300000000,
       "plazoMaxMeses": 36,
-      "ingresoMinMensual": 383800,
+      "ingresoMinMensual": 406400,
       "antiguedadLaboralMinMeses": 6,
       "edadMax": 80,
       "afectacionIngresos": "50%",
@@ -22950,7 +22979,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas Monotributistas",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -22979,7 +23008,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -23124,7 +23153,7 @@
     "tipoTasa": "fija",
     "requiereCliente": true,
     "condiciones": "Clientes con cuenta en la entidad",
-    "vigenciaDesde": "2026-11-13",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -23153,7 +23182,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas Monotributistas",
-    "vigenciaDesde": "2026-11-13",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -23182,7 +23211,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-13",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -23211,7 +23240,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-13",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -23240,7 +23269,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas Responsables Inscriptos",
-    "vigenciaDesde": "2026-11-13",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -28779,7 +28808,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 50000,
@@ -28808,7 +28837,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 50000,
@@ -28837,7 +28866,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 50000,
@@ -31940,7 +31969,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-10",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -37305,13 +37334,13 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-09-29",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 150000,
       "montoMax": 300000000,
       "plazoMaxMeses": 36,
-      "ingresoMinMensual": 383800,
+      "ingresoMinMensual": 406400,
       "antiguedadLaboralMinMeses": 6,
       "edadMax": 80,
       "afectacionIngresos": "50%",
@@ -38059,7 +38088,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38088,7 +38117,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38117,7 +38146,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38146,7 +38175,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38175,7 +38204,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38204,7 +38233,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38233,7 +38262,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38262,7 +38291,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38291,7 +38320,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38320,7 +38349,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38349,7 +38378,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38378,7 +38407,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38407,7 +38436,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38436,7 +38465,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -38465,7 +38494,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -39266,35 +39295,6 @@
     }
   },
   {
-    "codigoEntidad": "55137",
-    "entidad": "Cooperativa de Crédito, Consumo, Vivienda y Servicios Sociales Videgar Ltda",
-    "nombreComercial": "Cooperativa de Crédito, Consumo, Vivienda y Servicios Sociales Videgar Ltda",
-    "producto": "DECRETO 14 - PERSONAL",
-    "productoCorto": "DEC14",
-    "moneda": "ARS",
-    "teaMax": 1.95,
-    "cftTeaMax": 2.6612,
-    "tipoTasa": "fija",
-    "requiereCliente": false,
-    "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2024-11-15",
-    "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
-    "metadata": {
-      "montoMin": 1000,
-      "montoMax": 250000,
-      "plazoMaxMeses": 30,
-      "ingresoMinMensual": 0,
-      "antiguedadLaboralMinMeses": 0,
-      "edadMax": 65,
-      "afectacionIngresos": "30%",
-      "cargoCancelacionAnticipada": 0.04,
-      "cuotaInicialPor10000": 676.89,
-      "territorio": "Todo el territorio nacional",
-      "notas": null,
-      "fuente": "bcra-csv"
-    }
-  },
-  {
     "codigoEntidad": "44093",
     "entidad": "GPAT COMPAÑIA FINANCIERA S.A.U.",
     "nombreComercial": "GPAT COMPAÑIA FINANCIERA S.A.U.",
@@ -39799,7 +39799,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -40553,7 +40553,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -40582,7 +40582,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas Monotributistas",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -45251,7 +45251,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45280,7 +45280,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45309,7 +45309,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45338,7 +45338,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45367,7 +45367,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45396,7 +45396,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45425,7 +45425,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45454,7 +45454,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45483,7 +45483,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45512,7 +45512,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45541,7 +45541,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45570,7 +45570,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45599,7 +45599,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45628,7 +45628,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -45657,7 +45657,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47281,7 +47281,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47310,7 +47310,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47339,7 +47339,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47368,7 +47368,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47397,7 +47397,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47426,7 +47426,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47455,7 +47455,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47484,7 +47484,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47513,7 +47513,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47542,7 +47542,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47571,7 +47571,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47600,7 +47600,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47629,7 +47629,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47658,7 +47658,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47687,7 +47687,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -47716,7 +47716,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas Monotributistas",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -47745,7 +47745,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -47774,7 +47774,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas Monotributistas",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -47803,7 +47803,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -47832,7 +47832,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas Monotributistas",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -47861,7 +47861,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -48030,12 +48030,12 @@
     "producto": "PRESTAMO PERSONAL DE CONSUMO DIRIGIDO",
     "productoCorto": "MOTO - CONSTR - TURISMO",
     "moneda": "ARS",
-    "teaMax": 2.4349,
+    "teaMax": 2.4359,
     "cftTeaMax": 3.3847,
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-11-16",
+    "vigenciaDesde": "2026-12-13",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 10000,
@@ -48046,9 +48046,9 @@
       "edadMax": 79,
       "afectacionIngresos": "35%",
       "cargoCancelacionAnticipada": 0.1089,
-      "cuotaInicialPor10000": 138276,
+      "cuotaInicialPor10000": 134422,
       "territorio": "Todo el territorio nacional",
-      "notas": "INT MORATORIOS: UNA VEZ VENCIDA E IMPAGA LA CUOTA, SE DEVENGARA, DESDE LA FECHA DE SU VENCIMIENTO Y HASTA SU EFECTIVO PAGO, UN INTERES MORATORIO IGUAL A LA TASA DE INTERES DEL PRESTAMO, PARA RESARCIR EL ATRASO EN LOS PAGOS. INT PUNITORIOS: EN EL CASO DE MORA, ADEMAS, SE DEVENGARAN INTERESES PUNITORIOS DESDE LA FECHA DE VENCIMIENTO DE LA CUOTA Y HASTA SU EFECTIVO PAGO, EQUIVALENTES AL 50 POR CIENTO DE LA TASA DE LOS INTERESES MORATORIOS. ESTOS FUNCIONAN COMO PENALIDAD POR EL ATRASO. DIRECTO PODRA COBRAR ENTRE INTERESES MORATORIOS Y PUNITORIOS HASTA UNA VEZ Y MEDIA LA TASA DE INTERESES COMPENSATORIOS CUYA TNA ES INDICADA EN LA SOLICITUD DE PRESTAMO. ADEMAS DEL IMPUESTO AL VALOR AGREGADO, IVA, A CARGO DEL CLIENTE. SI EL PRESTAMO HUBIERA SIDO OTORGADO CON TNA CERO Y SE REGISTRARA MORA, EL IMPORTE VENCIDO E IMPAGO DEVENGARA INTERES MORATORIO EQUIVALENTE A UNA TNA DEL 80 POR CIENTO, MAS UN INTERES PUNITORIO EQUIVALENTE AL CINCUENTA POR CIENTO DE DICHA TASA.",
+      "notas": "INT MORATORIOS: UNA VEZ VENCIDA E IMPAGA LA CUOTA, SE DEVENGARA, DESDE LA FECHA DE SU VENCIMIENTO Y HASTA SU EFECTIVO PAGO, UN INTERES MORATORIO IGUAL A LA TASA DE INTERES DEL PRESTAMO, PARA RESARCIR EL ATRASO EN LOS PAGOS. INT PUNITORIOS: EN EL CASO DE MORA, ADEMAS, SE DEVENGARAN INTERESES PUNITORIOS DESDE LA FECHA DE VENCIMIENTO DE LA CUOTA Y HASTA SU EFECTIVO PAGO, EQUIVALENTES AL 50 POR CIENTO DE LA TASA DE LOS INTERESES MORATORIOS. ESTOS FUNCIONAN COMO PENALIDAD POR EL ATRASO. DIRECTO PODRA COBRAR ENTRE INTERESES MORATORIOS Y PUNITORIOS HASTA UNA VEZ Y MEDIA LA TASA DE INTERESES COMPENSATORIOS CUYA TNA ES INDICADA EN LA SOLICITUD DE PRESTAMO. ADEMAS DEL IMPUESTO AL VALOR AGREGADO, IVA, A CARGO DEL CLIENTE. SI EL PRESTAMO HUBIERA SIDO OTORGADO CON TNA CERO Y SE REGISTRARA MORA, EL IMPORTE VENCIDO E IMPAGO DEVENGARA INTERES MORATORIO EQUIVALENTE A UNA TNA DEL 80 POR CIENTO, MAS UN INTERES PUNITORIO EQUIVALENTE AL CINCUENTA POR CIENTO DE DICHA TASA",
       "fuente": "bcra-csv"
     }
   },
@@ -48441,13 +48441,13 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-09-29",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 150000,
       "montoMax": 300000000,
       "plazoMaxMeses": 36,
-      "ingresoMinMensual": 383800,
+      "ingresoMinMensual": 406400,
       "antiguedadLaboralMinMeses": 6,
       "edadMax": 80,
       "afectacionIngresos": "50%",
@@ -49590,35 +49590,6 @@
     }
   },
   {
-    "codigoEntidad": "55054",
-    "entidad": "Crédito Directo S.A.",
-    "nombreComercial": "Crédito Directo S.A.",
-    "producto": "PRESTAMO PERSONAL DE CONSUMO DIRIGIDO",
-    "productoCorto": "ELECTRO - CELULARES",
-    "moneda": "ARS",
-    "teaMax": 4.8345,
-    "cftTeaMax": 3.6932,
-    "tipoTasa": "fija",
-    "requiereCliente": false,
-    "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-11-16",
-    "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
-    "metadata": {
-      "montoMin": 10000,
-      "montoMax": 8000000,
-      "plazoMaxMeses": 24,
-      "ingresoMinMensual": 0,
-      "antiguedadLaboralMinMeses": 0,
-      "edadMax": 79,
-      "afectacionIngresos": "35%",
-      "cargoCancelacionAnticipada": 0.1089,
-      "cuotaInicialPor10000": 194498,
-      "territorio": "Todo el territorio nacional",
-      "notas": "INT MORATORIOS: UNA VEZ VENCIDA E IMPAGA LA CUOTA, SE DEVENGARA, DESDE LA FECHA DE SU VENCIMIENTO Y HASTA SU EFECTIVO PAGO, UN INTERES MORATORIO IGUAL A LA TASA DE INTERES DEL PRESTAMO, PARA RESARCIR EL ATRASO EN LOS PAGOS. INT PUNITORIOS: EN EL CASO DE MORA, ADEMAS, SE DEVENGARAN INTERESES PUNITORIOS DESDE LA FECHA DE VENCIMIENTO DE LA CUOTA Y HASTA SU EFECTIVO PAGO, EQUIVALENTES AL 50 POR CIENTO DE LA TASA DE LOS INTERESES MORATORIOS. ESTOS FUNCIONAN COMO PENALIDAD POR EL ATRASO. DIRECTO PODRA COBRAR ENTRE INTERESES MORATORIOS Y PUNITORIOS HASTA UNA VEZ Y MEDIA LA TASA DE INTERESES COMPENSATORIOS CUYA TNA ES INDICADA EN LA SOLICITUD DE PRESTAMO. ADEMAS DEL IMPUESTO AL VALOR AGREGADO, IVA, A CARGO DEL CLIENTE. SI EL PRESTAMO HUBIERA SIDO OTORGADO CON TNA CERO Y SE REGISTRARA MORA, EL IMPORTE VENCIDO E IMPAGO DEVENGARA INTERES MORATORIO EQUIVALENTE A UNA TNA DEL 80 POR CIENTO, MAS UN INTERES PUNITORIO EQUIVALENTE AL CINCUENTA POR CIENTO DE DICHA TASA.",
-      "fuente": "bcra-csv"
-    }
-  },
-  {
     "codigoEntidad": "55453",
     "entidad": "Cooperativa de Credito Consumo y Vivienda Baymor Ltda",
     "nombreComercial": "Cooperativa de Credito Consumo y Vivienda Baymor Ltda",
@@ -50065,7 +50036,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -50094,7 +50065,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -50123,7 +50094,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -50500,7 +50471,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-11-20",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1000,
@@ -51747,7 +51718,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -51776,7 +51747,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -51805,7 +51776,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -51834,7 +51805,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -51863,7 +51834,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -51892,7 +51863,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -51921,7 +51892,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -51950,7 +51921,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -51979,7 +51950,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -52008,7 +51979,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -52037,7 +52008,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -52066,7 +52037,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -52095,7 +52066,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -52124,7 +52095,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -52153,7 +52124,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -52182,7 +52153,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -52211,7 +52182,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -52240,7 +52211,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 3000,
@@ -52501,7 +52472,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-11-20",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1000,
@@ -52936,13 +52907,13 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-09-29",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 150000,
       "montoMax": 300000000,
       "plazoMaxMeses": 36,
-      "ingresoMinMensual": 383800,
+      "ingresoMinMensual": 406400,
       "antiguedadLaboralMinMeses": 6,
       "edadMax": 80,
       "afectacionIngresos": "50%",
@@ -54386,7 +54357,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-11-20",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1000,
@@ -55183,35 +55154,6 @@
       "cuotaInicialPor10000": 36596,
       "territorio": "Todo el territorio nacional",
       "notas": null,
-      "fuente": "bcra-csv"
-    }
-  },
-  {
-    "codigoEntidad": "55054",
-    "entidad": "Crédito Directo S.A.",
-    "nombreComercial": "Crédito Directo S.A.",
-    "producto": "PRESTAMO PERSONAL DE EFECTIVO",
-    "productoCorto": "EECTIVO",
-    "moneda": "ARS",
-    "teaMax": 4.1222,
-    "cftTeaMax": 6.0294,
-    "tipoTasa": "fija",
-    "requiereCliente": false,
-    "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-11-16",
-    "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
-    "metadata": {
-      "montoMin": 10000,
-      "montoMax": 4000000,
-      "plazoMaxMeses": 12,
-      "ingresoMinMensual": 0,
-      "antiguedadLaboralMinMeses": 0,
-      "edadMax": 83,
-      "afectacionIngresos": "35%",
-      "cargoCancelacionAnticipada": 0.1089,
-      "cuotaInicialPor10000": 180103,
-      "territorio": "Todo el territorio nacional",
-      "notas": "INT MORATORIOS: UNA VEZ VENCIDA E IMPAGA LA CUOTA, SE DEVENGARA, DESDE LA FECHA DE SU VENCIMIENTO Y HASTA SU EFECTIVO PAGO, UN INTERES MORATORIO IGUAL A LA TASA DE INTERES DEL PRESTAMO, PARA RESARCIR EL ATRASO EN LOS PAGOS. INT PUNITORIOS: EN EL CASO DE MORA, ADEMAS, SE DEVENGARAN INTERESES PUNITORIOS DESDE LA FECHA DE VENCIMIENTO DE LA CUOTA Y HASTA SU EFECTIVO PAGO, EQUIVALENTES AL 50 POR CIENTO DE LA TASA DE LOS INTERESES MORATORIOS. ESTOS FUNCIONAN COMO PENALIDAD POR EL ATRASO. DIRECTO PODRA COBRAR ENTRE INTERESES MORATORIOS Y PUNITORIOS HASTA UNA VEZ Y MEDIA LA TASA DE INTERESES COMPENSATORIOS CUYA TNA ES INDICADA EN LA SOLICITUD DE PRESTAMO. ADEMAS DEL IMPUESTO AL VALOR AGREGADO, IVA, A CARGO DEL CLIENTE. SI EL PRESTAMO HUBIERA SIDO OTORGADO CON TNA CERO Y SE REGISTRARA MORA, EL IMPORTE VENCIDO E IMPAGO DEVENGARA INTERES MORATORIO EQUIVALENTE A UNA TNA DEL 80 POR CIENTO, MAS UN INTERES PUNITORIO EQUIVALENTE AL CINCUENTA POR CIENTO DE DICHA TASA.",
       "fuente": "bcra-csv"
     }
   },
@@ -57025,7 +56967,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Empleados públicos",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 50000,
@@ -57054,7 +56996,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 50000,
@@ -57083,7 +57025,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-17",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 50000,
@@ -57996,6 +57938,64 @@
       "cuotaInicialPor10000": 150000,
       "territorio": "Provincia de Buenos Aires",
       "notas": null,
+      "fuente": "bcra-csv"
+    }
+  },
+  {
+    "codigoEntidad": "55054",
+    "entidad": "Crédito Directo S.A.",
+    "nombreComercial": "Crédito Directo S.A.",
+    "producto": "PRESTAMO PERSONAL DE EFECTIVO",
+    "productoCorto": "EFECTIVO",
+    "moneda": "ARS",
+    "teaMax": 4.8345,
+    "cftTeaMax": 7.1939,
+    "tipoTasa": "fija",
+    "requiereCliente": false,
+    "condiciones": "Todos los beneficiarios",
+    "vigenciaDesde": "2026-12-13",
+    "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
+    "metadata": {
+      "montoMin": 10000,
+      "montoMax": 5000000,
+      "plazoMaxMeses": 12,
+      "ingresoMinMensual": 0,
+      "antiguedadLaboralMinMeses": 0,
+      "edadMax": 83,
+      "afectacionIngresos": "35%",
+      "cargoCancelacionAnticipada": 0.1089,
+      "cuotaInicialPor10000": 218215,
+      "territorio": "Todo el territorio nacional",
+      "notas": "INT MORATORIOS: UNA VEZ VENCIDA E IMPAGA LA CUOTA, SE DEVENGARA, DESDE LA FECHA DE SU VENCIMIENTO Y HASTA SU EFECTIVO PAGO, UN INTERES MORATORIO IGUAL A LA TASA DE INTERES DEL PRESTAMO, PARA RESARCIR EL ATRASO EN LOS PAGOS. INT PUNITORIOS: EN EL CASO DE MORA, ADEMAS, SE DEVENGARAN INTERESES PUNITORIOS DESDE LA FECHA DE VENCIMIENTO DE LA CUOTA Y HASTA SU EFECTIVO PAGO, EQUIVALENTES AL 50 POR CIENTO DE LA TASA DE LOS INTERESES MORATORIOS. ESTOS FUNCIONAN COMO PENALIDAD POR EL ATRASO. DIRECTO PODRA COBRAR ENTRE INTERESES MORATORIOS Y PUNITORIOS HASTA UNA VEZ Y MEDIA LA TASA DE INTERESES COMPENSATORIOS CUYA TNA ES INDICADA EN LA SOLICITUD DE PRESTAMO. ADEMAS DEL IMPUESTO AL VALOR AGREGADO, IVA, A CARGO DEL CLIENTE. SI EL PRESTAMO HUBIERA SIDO OTORGADO CON TNA CERO Y SE REGISTRARA MORA, EL IMPORTE VENCIDO E IMPAGO DEVENGARA INTERES MORATORIO EQUIVALENTE A UNA TNA DEL 80 POR CIENTO, MAS UN INTERES PUNITORIO EQUIVALENTE AL CINCUENTA POR CIENTO DE DICHA TASA",
+      "fuente": "bcra-csv"
+    }
+  },
+  {
+    "codigoEntidad": "55054",
+    "entidad": "Crédito Directo S.A.",
+    "nombreComercial": "Crédito Directo S.A.",
+    "producto": "PRESTAMO PERSONAL DE CONSUMO DIRIGIDO",
+    "productoCorto": "ELECTRO - CELULARES",
+    "moneda": "ARS",
+    "teaMax": 4.8345,
+    "cftTeaMax": 7.1939,
+    "tipoTasa": "fija",
+    "requiereCliente": false,
+    "condiciones": "Todos los beneficiarios",
+    "vigenciaDesde": "2026-12-13",
+    "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
+    "metadata": {
+      "montoMin": 10000,
+      "montoMax": 8000000,
+      "plazoMaxMeses": 24,
+      "ingresoMinMensual": 0,
+      "antiguedadLaboralMinMeses": 0,
+      "edadMax": 79,
+      "afectacionIngresos": "35%",
+      "cargoCancelacionAnticipada": 0.1089,
+      "cuotaInicialPor10000": 194480,
+      "territorio": "Todo el territorio nacional",
+      "notas": "INT MORATORIOS: UNA VEZ VENCIDA E IMPAGA LA CUOTA, SE DEVENGARA, DESDE LA FECHA DE SU VENCIMIENTO Y HASTA SU EFECTIVO PAGO, UN INTERES MORATORIO IGUAL A LA TASA DE INTERES DEL PRESTAMO, PARA RESARCIR EL ATRASO EN LOS PAGOS. INT PUNITORIOS: EN EL CASO DE MORA, ADEMAS, SE DEVENGARAN INTERESES PUNITORIOS DESDE LA FECHA DE VENCIMIENTO DE LA CUOTA Y HASTA SU EFECTIVO PAGO, EQUIVALENTES AL 50 POR CIENTO DE LA TASA DE LOS INTERESES MORATORIOS. ESTOS FUNCIONAN COMO PENALIDAD POR EL ATRASO. DIRECTO PODRA COBRAR ENTRE INTERESES MORATORIOS Y PUNITORIOS HASTA UNA VEZ Y MEDIA LA TASA DE INTERESES COMPENSATORIOS CUYA TNA ES INDICADA EN LA SOLICITUD DE PRESTAMO. ADEMAS DEL IMPUESTO AL VALOR AGREGADO, IVA, A CARGO DEL CLIENTE. SI EL PRESTAMO HUBIERA SIDO OTORGADO CON TNA CERO Y SE REGISTRARA MORA, EL IMPORTE VENCIDO E IMPAGO DEVENGARA INTERES MORATORIO EQUIVALENTE A UNA TNA DEL 80 POR CIENTO, MAS UN INTERES PUNITORIO EQUIVALENTE AL CINCUENTA POR CIENTO DE DICHA TASA",
       "fuente": "bcra-csv"
     }
   },
@@ -64362,7 +64362,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -64391,7 +64391,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas Monotributistas",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -64420,7 +64420,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -64449,7 +64449,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas Monotributistas",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -64478,7 +64478,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -64507,7 +64507,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas Monotributistas",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1,
@@ -66595,7 +66595,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1000,
@@ -68161,7 +68161,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1000,
@@ -68190,7 +68190,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1000,
@@ -68364,7 +68364,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Personas humanas en relación de dependencia",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1000,
@@ -68393,7 +68393,7 @@
     "tipoTasa": "fija",
     "requiereCliente": false,
     "condiciones": "Beneficiarios de cuentas de la seguridad social",
-    "vigenciaDesde": "2026-11-12",
+    "vigenciaDesde": "2026-12-14",
     "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
     "metadata": {
       "montoMin": 1000,
