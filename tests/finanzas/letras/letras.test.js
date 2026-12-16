@@ -4,11 +4,14 @@ import {
   extraerLetras,
 } from '@/finanzas/letras/extraccion/extraerLetras.js'
 
-const tieneFirecrawl =
-  Boolean(import.meta.env.VITE_FIRECRAWL_API_KEY) &&
-  Boolean(import.meta.env.VITE_FIRECRAWL_BASE_URL)
+// Real network test: opt-in only (LETRAS_REAL_TEST=1) because the Docta API
+// basic plan allows just 15 requests per day.
+const ejecutarReal =
+  process.env.LETRAS_REAL_TEST === '1' &&
+  (Boolean(import.meta.env.VITE_DOCTA_CLIENT_ID) ||
+    Boolean(import.meta.env.VITE_FIRECRAWL_API_KEY))
 
-describe.skipIf(!tieneFirecrawl)('extraerLetras (Firecrawl real)', () => {
+describe.skipIf(!ejecutarReal)('extraerLetras (real)', () => {
   it('extrae filas de soberanos tasa fija desde Docta', async () => {
     expect(DOCTA_LETRAS_URL).toContain('docta.com.ar')
     expect(DOCTA_LETRAS_URL).toContain('fixed-rate')
