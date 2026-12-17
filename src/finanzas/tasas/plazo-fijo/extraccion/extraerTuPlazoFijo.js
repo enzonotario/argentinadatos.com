@@ -170,6 +170,24 @@ function mismoPlazo(a, b) {
   )
 }
 
+function entidadListada(entidad, lista) {
+  const normalizada = normalizarNombreEntidad(entidad)
+  if (!normalizada || !lista?.length) return false
+
+  return lista.some(nombre => {
+    const objetivo = normalizarNombreEntidad(nombre)
+    if (!objetivo) return false
+    if (normalizada === objetivo) return true
+
+    const [corto, largo] =
+      normalizada.length < objetivo.length
+        ? [normalizada, objetivo]
+        : [objetivo, normalizada]
+
+    return corto.length >= 4 && largo.includes(corto)
+  })
+}
+
 export function entidadUsaExtraccionPropiaPlazoFijo(entidad) {
   const normalizada = normalizarNombreEntidad(entidad)
 
@@ -239,7 +257,11 @@ export function parsearTasasHomebankingTuPlazoFijo(html) {
     .filter(Boolean)
 }
 
-export function enriquecerPlazoFijoConTuPlazoFijo(items, registrosTuPlazoFijo) {
+export function enriquecerPlazoFijoConTuPlazoFijo(
+  items,
+  registrosTuPlazoFijo,
+  opciones = {},
+) {
   if (!Array.isArray(items) || items.length === 0) {
     return items ?? []
   }
@@ -248,6 +270,7 @@ export function enriquecerPlazoFijoConTuPlazoFijo(items, registrosTuPlazoFijo) {
     return items
   }
 
+  const omitir = opciones.omitirEntidades ?? []
   const registrosPorNombre = new Map(
     registrosTuPlazoFijo.map(registro => [registro.entidad, registro]),
   )
@@ -262,7 +285,10 @@ export function enriquecerPlazoFijoConTuPlazoFijo(items, registrosTuPlazoFijo) {
 
     nombresTuPlazoFijoUsados.add(registro.entidad)
 
-    if (entidadUsaExtraccionPropiaPlazoFijo(item.entidad)) {
+    if (
+      entidadUsaExtraccionPropiaPlazoFijo(item.entidad) ||
+      entidadListada(item.entidad, omitir)
+    ) {
       return item
     }
 
@@ -281,6 +307,7 @@ export function enriquecerPlazoFijoConTuPlazoFijo(items, registrosTuPlazoFijo) {
   const nuevos = registrosTuPlazoFijo
     .filter(registro => !nombresTuPlazoFijoUsados.has(registro.entidad))
     .filter(registro => !esEntidadTuPlazoFijoExcluida(registro.entidad))
+    .filter(registro => !entidadListada(registro.entidad, omitir))
     .map(registro => {
       const tna30Dias =
         registro.tasas.find(tramo => tramo.plazoMinDias === 30)?.tna ?? null

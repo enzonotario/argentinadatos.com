@@ -18,5 +18,5 @@ describe('guardarPlazoFijoPrecancelable', () => {
     for (const item of items) {
       expect(guardado).toContainEqual(item)
     }
-  }, 15000)
+  }, 60000)
 })

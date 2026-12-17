@@ -1631,7 +1631,8 @@
           "[Macro](https://www.macro.com.ar/personas/inversiones/plazo-fijo)",
           "[Voii](https://www.voii.com.ar/plazo-fijo-web/)",
           "[Ualá](https://www.uala.com.ar/inversiones/plazo-fijo)",
-          "[TuPlazoFijo](https://www.tuplazofijo.com.ar/plazos-fijos/tasas/homebanking/)"
+          "[TuPlazoFijo](https://www.tuplazofijo.com.ar/plazos-fijos/tasas/homebanking/)",
+          "[BBVA — Pizarra plazos fijos](https://www.bbva.com.ar/tablas/pizarrapf.pdf)"
         ]
       }
     },
@@ -1943,7 +1944,7 @@
         "operationId": "get-finanzas-tasas-plazo-fijo-precancelable",
         "x-data-source": [
           "[BNA](https://www.bna.com.ar/personas/plazofijoprecancelableuva)",
-          "[BBVA](https://www.bbva.com.ar/economia-para-tu-dia-a-dia/ef/plazos-fijos/que-es-plazo-fijo-uva.html)",
+          "[BBVA — Pizarra plazos fijos](https://www.bbva.com.ar/tablas/pizarrapf.pdf)",
           "[Banco Provincia — Tasas vigentes](https://www.bancoprovincia.com.ar/CDN/Get/plazo_fijo_tasas_vigentes)",
           "[Brubank — Tasas de interés](https://help.brubank.com/es/articles/13128565-cuales-son-las-tasas-de-interes)"
         ]
@@ -2033,12 +2034,12 @@
                             "montoMinimo": {
                               "type": "integer",
                               "nullable": true,
-                              "description": "Monto mínimo en pesos ARS del tramo"
+                              "description": "Monto mínimo en dólares USD del tramo"
                             },
                             "montoMaximo": {
                               "type": "integer",
                               "nullable": true,
-                              "description": "Monto máximo en pesos ARS del tramo"
+                              "description": "Monto máximo en dólares USD del tramo"
                             },
                             "plazoMinDias": {
                               "type": "integer",
@@ -2148,7 +2149,8 @@
         "x-data-source": [
           "[Banco del Sol — Tarifario PF](https://cdn.prod.website-files.com/69133e8918ffcd96da9873de/6a885aa90389b38f3bebc06c_2026.08.21_Tarifario-Web_PF.v1-1.pdf)",
           "[Banco Provincia — Tasas vigentes](https://www.bancoprovincia.com.ar/CDN/Get/plazo_fijo_tasas_vigentes)",
-          "[Brubank — Tasas de interés](https://help.brubank.com/es/articles/13128565-cuales-son-las-tasas-de-interes)"
+          "[Brubank — Tasas de interés](https://help.brubank.com/es/articles/13128565-cuales-son-las-tasas-de-interes)",
+          "[BBVA — Pizarra plazos fijos](https://www.bbva.com.ar/tablas/pizarrapf.pdf)"
         ]
       }
     },

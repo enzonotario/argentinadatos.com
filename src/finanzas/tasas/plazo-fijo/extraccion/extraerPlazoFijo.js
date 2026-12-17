@@ -19,6 +19,10 @@ import {
   enriquecerPlazoFijoConBancoProvincia,
   extraerBancoProvinciaPlazoFijo,
 } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoProvincia.js'
+import {
+  enriquecerPlazoFijoConBbva,
+  extraerBbvaPlazoFijo,
+} from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBbva.js'
 import { extraerBrubankPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBrubank.js'
 import { extraerUalaPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerUala.js'
 import { extraerVoiiPlazoFijo } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerVoii.js'
@@ -51,6 +55,20 @@ export function enriquecerPlazoFijoConVoii(items, detalleVoii) {
   })
 }
 
+export function incorporarBbvaYTuPlazoFijo(
+  items,
+  detalleBbva,
+  registrosTuPlazoFijo,
+) {
+  const conBbva = enriquecerPlazoFijoConBbva(items, detalleBbva)
+
+  return enriquecerPlazoFijoConTuPlazoFijo(
+    conBbva,
+    registrosTuPlazoFijo,
+    detalleBbva?.tasas?.length ? { omitirEntidades: ['BBVA'] } : {},
+  )
+}
+
 function agregarSiValido(lista, item) {
   if (!item || Array.isArray(item) || typeof item.entidad !== 'string') {
     return lista
@@ -69,6 +87,7 @@ export async function extraerPlazoFijo() {
     detalleMasventas,
     detalleBancoDelSol,
     detalleBancoProvincia,
+    detalleBbva,
     registrosTuPlazoFijo,
   ] = await Promise.all([
     obtenerRespuesta(),
@@ -80,6 +99,7 @@ export async function extraerPlazoFijo() {
     extraerMasventasPlazoFijo(),
     extraerBancoDelSolPlazoFijo(),
     extraerBancoProvinciaPlazoFijo(),
+    extraerBbvaPlazoFijo(),
     extraerTuPlazoFijoHomebanking(),
   ])
 
@@ -97,8 +117,9 @@ export async function extraerPlazoFijo() {
     conBancoDelSol,
     detalleBancoProvincia,
   )
-  const enriquecidos = enriquecerPlazoFijoConTuPlazoFijo(
+  const enriquecidos = incorporarBbvaYTuPlazoFijo(
     conBancoProvincia,
+    detalleBbva,
     registrosTuPlazoFijo,
   )
 

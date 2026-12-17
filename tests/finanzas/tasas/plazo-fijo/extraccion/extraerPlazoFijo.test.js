@@ -5,6 +5,8 @@ const tieneFirecrawl =
   Boolean(import.meta.env.VITE_FIRECRAWL_API_KEY) &&
   Boolean(import.meta.env.VITE_FIRECRAWL_BASE_URL)
 
+const tieneScrapiar = Boolean(import.meta.env.VITE_SCRAPIAR_API_KEY)
+
 describe('extraerPlazoFijo', () => {
   it(
     'extrae los plazos fijos',
@@ -48,7 +50,9 @@ describe('extraerPlazoFijo', () => {
         }
       }
 
-      const voii = items.find(item => item.entidad?.toUpperCase().includes('VOII'))
+      const voii = items.find(item =>
+        item.entidad?.toUpperCase().includes('VOII'),
+      )
       const uala = items.find(item => item.entidad?.toUpperCase() === 'UALA')
       const macro = items.find(item =>
         item.entidad?.toUpperCase().includes('MACRO'),
@@ -63,6 +67,7 @@ describe('extraerPlazoFijo', () => {
       const bancoDelSol = items.find(item =>
         item.entidad?.toUpperCase().includes('DEL SOL'),
       )
+      const bbva = items.filter(item => /BBVA/i.test(item.entidad ?? ''))
 
       expect(voii).toBeDefined()
       expect(uala).toBeDefined()
@@ -103,10 +108,14 @@ describe('extraerPlazoFijo', () => {
       expect(uala.tasas).toBeInstanceOf(Array)
       expect(uala.tasas.length).toBeGreaterThanOrEqual(6)
       expect(
-        uala.tasas.some(tramo => tramo.plazoMinDias === 30 && tramo.plazoMaxDias === 30),
+        uala.tasas.some(
+          tramo => tramo.plazoMinDias === 30 && tramo.plazoMaxDias === 30,
+        ),
       ).toBe(true)
       expect(
-        uala.tasas.some(tramo => tramo.plazoMinDias === 365 && tramo.plazoMaxDias === 365),
+        uala.tasas.some(
+          tramo => tramo.plazoMinDias === 365 && tramo.plazoMaxDias === 365,
+        ),
       ).toBe(true)
       expect(macro.tasas).toBeInstanceOf(Array)
       expect(macro.tasas.length).toBeGreaterThanOrEqual(8)
@@ -119,14 +128,27 @@ describe('extraerPlazoFijo', () => {
       expect(macro.enlace).toMatch(/macro\.com\.ar/)
       expect(galicia.tasas).toBeInstanceOf(Array)
       expect(
-        galicia.tasas.some(tramo => tramo.plazoMinDias === 60 && tramo.plazoMaxDias === 60),
+        galicia.tasas.some(
+          tramo => tramo.plazoMinDias === 60 && tramo.plazoMaxDias === 60,
+        ),
       ).toBe(true)
       expect(
-        galicia.tasas.some(tramo => tramo.plazoMinDias === 365 && tramo.plazoMaxDias === 365),
+        galicia.tasas.some(
+          tramo => tramo.plazoMinDias === 365 && tramo.plazoMaxDias === 365,
+        ),
       ).toBe(true)
       expect(galicia.tasas.some(tramo => tramo.plazoMinDias === 30)).toBe(false)
       expect(brubank.tasas).toBeInstanceOf(Array)
       expect(brubank.tasas.length).toBeGreaterThanOrEqual(4)
+      expect(bbva.length).toBeLessThanOrEqual(1)
+      if (bbva[0]?.tasas?.some(tramo => tramo.plazoMinDias === 360)) {
+        expect(bbva[0].tasas.some(tramo => tramo.plazoMinDias === 365)).toBe(
+          false,
+        )
+        expect(bbva[0].condicionesCorto).toBe(
+          'Sucursales / Canales electrónicos',
+        )
+      }
 
       if (tieneFirecrawl) {
         expect(voii.tasas).toBeInstanceOf(Array)
@@ -149,6 +171,6 @@ describe('extraerPlazoFijo', () => {
         ).toBe(true)
       }
     },
-    tieneFirecrawl ? 120000 : 10000,
+    tieneFirecrawl || tieneScrapiar ? 180000 : 10000,
   )
 })

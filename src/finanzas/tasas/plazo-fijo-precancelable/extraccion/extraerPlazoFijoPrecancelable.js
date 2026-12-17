@@ -8,6 +8,7 @@ import {
 import { extraerBancoDelSolUvaPrecancelable } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoDelSol.js'
 import { extraerBancoProvinciaUvaPrecancelable } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBancoProvincia.js'
 import { extraerBrubankUvaPrecancelable } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBrubank.js'
+import { extraerBbvaUvaPrecancelable } from '@/finanzas/tasas/plazo-fijo/extraccion/extraerBbva.js'
 
 const log = logGrupo({
   fuente: 'extraerPlazoFijoPrecancelable',
@@ -18,7 +19,7 @@ export async function extraerPlazoFijoPrecancelable() {
   try {
     const proveedores = [
       ...(await extraerBna()),
-      ...(await extraerBbva()),
+      ...(await extraerBbvaUvaPrecancelable()),
       ...(await extraerBancoProvinciaUvaPrecancelable()),
       ...(await extraerMasventas()),
       ...(await extraerBancoDelSolUvaPrecancelable()),
@@ -111,44 +112,6 @@ async function extraerBna() {
         teaPrecancelacion: tasaPrecancelacion
           ? parsearPorcentaje(tasaPrecancelacion[2])
           : null,
-      },
-    ]
-  } catch (error) {
-    logError(log, error)
-    return []
-  }
-}
-
-async function extraerBbva() {
-  try {
-    const enlace =
-      'https://www.bbva.com.ar/economia-para-tu-dia-a-dia/ef/plazos-fijos/que-es-plazo-fijo-uva.html'
-
-    const respuesta = await axios.get(enlace)
-    const $ = load(respuesta.data)
-
-    const texto = $('body').text().replace(/\s+/g, ' ')
-
-    return [
-      {
-        id: 'bbva',
-        entidad: 'BBVA Banco Argentina',
-        logo: 'https://www.bbva.com.ar/content/dam/public-web/global/images/logos/logo_bbva.svg',
-        enlace,
-        canal: null,
-        moneda: 'ARS',
-        plazoMinDias: 180,
-        plazoMaxDias: null,
-        plazoPrecancelacionDias:
-          extraerEntero(texto, /a partir de los\s+(\d+)\s+días/i) || 31,
-        avisoPrecancelacionDias: null,
-        montoMinimo: null,
-        montoMaximo: null,
-        modalidad: null,
-        tna: extraerPorcentaje(texto, /UVA \+ TNA del\s+([\d,.]+)%/i),
-        tea: null,
-        tnaPrecancelacion: null,
-        teaPrecancelacion: null,
       },
     ]
   } catch (error) {
