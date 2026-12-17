@@ -2,7 +2,7 @@
   "fondoId": "1916",
   "claseId": "6624",
   "nombre": "Fundcorp Renta Pesos - Clase B",
-  "fechaActualizacion": "2026-12-16T17:19:08.000Z",
+  "fechaActualizacion": "2026-12-16T23:26:38.000Z",
   "historico": [
     {
       "slug": "fundcorp-renta-pesos-clase-b",
@@ -1442,6 +1442,22 @@
       "retornoDiario": 0.111556,
       "retornoAcumulado": 7.689,
       "flujoEstimado": 0.000003,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "fundcorp-renta-pesos-clase-b",
+      "fondoId": "1916",
+      "claseId": "6624",
+      "nombre": "Fundcorp Renta Pesos - Clase B",
+      "fecha": "2026-12-16",
+      "categoria": "Renta Mixta",
+      "categoriaKey": "rentaMixta",
+      "horizonte": null,
+      "valorCuotaparte": 1074.19,
+      "patrimonio": 1074.19,
+      "retornoDiario": -0.250722,
+      "retornoAcumulado": 7.419,
+      "flujoEstimado": 0,
       "origen": "cnv-excel"
     }
   ]

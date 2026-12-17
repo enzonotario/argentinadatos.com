@@ -2,7 +2,7 @@
   "fondoId": "1946",
   "claseId": "6653",
   "nombre": "Puente Retorno Pesos - Clase B",
-  "fechaActualizacion": "2026-12-16T17:19:08.000Z",
+  "fechaActualizacion": "2026-12-16T23:26:38.000Z",
   "historico": [
     {
       "slug": "puente-retorno-pesos-clase-b",
@@ -1186,6 +1186,22 @@
       "retornoDiario": 0.007086,
       "retornoAcumulado": 7.2648,
       "flujoEstimado": 2335.757307,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "puente-retorno-pesos-clase-b",
+      "fondoId": "1946",
+      "claseId": "6653",
+      "nombre": "Puente Retorno Pesos - Clase B",
+      "fecha": "2026-12-16",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 1074.168,
+      "patrimonio": 11053606194.34,
+      "retornoDiario": 0.141705,
+      "retornoAcumulado": 7.4168,
+      "flujoEstimado": -1956.383755,
       "origen": "cnv-excel"
     }
   ]
