@@ -31,6 +31,18 @@ export function classifyCaucionMoneda(tasaActual) {
   return tasa < 10 ? 'usd' : 'ars'
 }
 
+/**
+ * Moneda que manda la API (`ars` / `usd`). Si falta, se infiere por la TNA
+ * (umbral 10), que era el único dato de la API vieja.
+ */
+export function resolveCaucionMoneda(titulo) {
+  const raw = String(titulo?.moneda ?? '')
+    .trim()
+    .toLowerCase()
+  if (raw === 'ars' || raw === 'usd') return raw
+  return classifyCaucionMoneda(titulo?.tasaPromedio ?? titulo?.tasaActual)
+}
+
 export function fechaOperacionHoy(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Argentina/Buenos_Aires',
@@ -92,11 +104,12 @@ export function isCaucionPlazoCoherent(
 
 /**
  * Elige la fecha de rueda modal entre las implícitas recientes.
+ * Acepta la próxima rueda (vencimiento ya cargado al día hábil siguiente).
  * Fallback: hoy (AR) si no hay consenso usable.
  */
 export function deriveFechaOperacion(
   titulos,
-  { now = new Date(), maxAgeDays = 14 } = {},
+  { now = new Date(), maxAgeDays = 14, maxFutureDays = 7 } = {},
 ) {
   const today = fechaOperacionHoy(now)
   const counts = new Map()
@@ -105,7 +118,9 @@ export function deriveFechaOperacion(
     const implied = impliedFechaOperacion(titulo.fechaVencimiento, titulo.plazo)
     if (!implied) continue
     const age = daysBetweenDateOnly(implied, today)
-    if (!Number.isFinite(age) || age < 0 || age > maxAgeDays) continue
+    if (!Number.isFinite(age) || age < -maxFutureDays || age > maxAgeDays) {
+      continue
+    }
     counts.set(implied, (counts.get(implied) ?? 0) + 1)
   }
 

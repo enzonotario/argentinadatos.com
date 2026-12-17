@@ -3,9 +3,9 @@ import { toPocketBaseDate } from '../dates.js'
 import { listAllRecords } from '../records.js'
 import {
   caucionSerieKey,
-  classifyCaucionMoneda,
   mergeTasaMinMaxDia,
   prepareCaucionesSnapshot,
+  resolveCaucionMoneda,
 } from '../schema/cauciones.js'
 
 function rowFechaOperacion(row) {
@@ -60,10 +60,11 @@ export function buildExistingMinMaxBySerie(existingRows) {
 export async function replaceCauciones(
   payload,
   pb = createPocketBaseClient(),
+  options = {},
 ) {
   const titulos = Array.isArray(payload?.titulos) ? payload.titulos : []
-  const fechaActualizacion = toPocketBaseDate(new Date())
-  const prepared = prepareCaucionesSnapshot(titulos)
+  const fechaActualizacion = toPocketBaseDate(options.now ?? new Date())
+  const prepared = prepareCaucionesSnapshot(titulos, options)
   const fechaOperacion = prepared.fechaOperacion
   const byMoneda = { ars: 0, usd: 0 }
 
@@ -83,7 +84,7 @@ export async function replaceCauciones(
 
   const enriched = prepared.titulos.map(titulo => {
     const tasaActual = Number(titulo.tasaPromedio)
-    const moneda = classifyCaucionMoneda(tasaActual)
+    const moneda = resolveCaucionMoneda({ ...titulo, tasaActual })
     return {
       ...titulo,
       moneda,

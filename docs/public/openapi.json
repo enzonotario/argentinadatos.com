@@ -4209,7 +4209,7 @@
           "Finanzas",
           "Cauciones"
         ],
-        "description": "Curva de cauciones colocadoras en pesos: plazo, montos y tasas del día (actual, mínima y máxima), con fechas de operación, actualización y vencimiento. Endpoint dinámico (no es JSON estático).",
+        "description": "Curva de cauciones colocadoras en pesos: plazo, monto disponible en la punta, tasa actual y mínimo/máximo del día, con fechas de operación, actualización y vencimiento. La moneda es ARS según la API (no se infiere por la TNA). Endpoint dinámico (no es JSON estático).",
         "responses": {
           "200": {
             "description": "Cauciones en pesos (ARS)",
@@ -4233,11 +4233,11 @@
                       },
                       "montoContado": {
                         "type": "number",
-                        "description": "Monto operado al contado"
+                        "description": "Monto disponible en la punta de la tasa actual"
                       },
                       "tasaActual": {
                         "type": "number",
-                        "description": "Tasa colocadora actual (última observada)"
+                        "description": "TNA de la mejor punta colocadora. Si no hay ofertas colocadoras, la mejor punta tomadora"
                       },
                       "tasaMinDia": {
                         "type": "number",
@@ -4320,7 +4320,7 @@
         },
         "operationId": "get-finanzas-cauciones-ars",
         "x-data-source": [
-          "[IOL — Cauciones](https://www.invertironline.com/)"
+          "[IOL Inversiones — cauciones](https://api.iolinversiones.com)"
         ],
         "x-sidebar-title": "Cauciones ARS"
       }
@@ -4332,7 +4332,7 @@
           "Finanzas",
           "Cauciones"
         ],
-        "description": "Curva de cauciones colocadoras en dólares: plazo, montos y tasas del día (actual, mínima y máxima), con fechas de operación, actualización y vencimiento. Endpoint dinámico (no es JSON estático).",
+        "description": "Curva de cauciones colocadoras en dólares: plazo, monto disponible en la punta, tasa actual y mínimo/máximo del día, con fechas de operación, actualización y vencimiento. La moneda es USD según la API (no se infiere por la TNA). Endpoint dinámico (no es JSON estático).",
         "responses": {
           "200": {
             "description": "Cauciones en dólares (USD)",
@@ -4356,11 +4356,11 @@
                       },
                       "montoContado": {
                         "type": "number",
-                        "description": "Monto operado al contado"
+                        "description": "Monto disponible en la punta de la tasa actual"
                       },
                       "tasaActual": {
                         "type": "number",
-                        "description": "Tasa colocadora actual (última observada)"
+                        "description": "TNA de la mejor punta colocadora. Si no hay ofertas colocadoras, la mejor punta tomadora"
                       },
                       "tasaMinDia": {
                         "type": "number",
@@ -4443,7 +4443,7 @@
         },
         "operationId": "get-finanzas-cauciones-usd",
         "x-data-source": [
-          "[IOL — Cauciones](https://www.invertironline.com/)"
+          "[IOL Inversiones — cauciones](https://api.iolinversiones.com)"
         ],
         "x-sidebar-title": "Cauciones USD"
       }
@@ -17349,11 +17349,11 @@
           },
           "montoContado": {
             "type": "number",
-            "description": "Monto operado al contado"
+            "description": "Monto disponible en la punta de la tasa actual"
           },
           "tasaActual": {
             "type": "number",
-            "description": "Tasa colocadora actual (última observada)"
+            "description": "TNA de la mejor punta colocadora. Si no hay ofertas colocadoras, la mejor punta tomadora"
           },
           "tasaMinDia": {
             "type": "number",

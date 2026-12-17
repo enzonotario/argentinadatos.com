@@ -2,12 +2,16 @@ import { describe, expect, it } from 'vitest'
 import {
   CAUCIONES_COLLECTION,
   classifyCaucionMoneda,
+  createMemoryPocketBaseClient,
   deriveFechaOperacion,
   fechaOperacionHoy,
   impliedFechaOperacion,
   isCaucionPlazoCoherent,
   mergeTasaMinMaxDia,
   prepareCaucionesSnapshot,
+  replaceCauciones,
+  resetMemoryPocketBaseStores,
+  resolveCaucionMoneda,
   buildExistingMinMaxBySerie,
   migrations,
 } from '@argentinadatos/pocketbase'
@@ -48,6 +52,22 @@ describe('classifyCaucionMoneda', () => {
     expect(classifyCaucionMoneda(2.95)).toBe('usd')
     expect(classifyCaucionMoneda(9.99)).toBe('usd')
     expect(classifyCaucionMoneda(10)).toBe('ars')
+  })
+})
+
+describe('resolveCaucionMoneda', () => {
+  it('usa la moneda de la API aunque la TNA caiga del otro lado del umbral', () => {
+    expect(resolveCaucionMoneda({ moneda: 'ARS', tasaPromedio: 0.4 })).toBe(
+      'ars',
+    )
+    expect(resolveCaucionMoneda({ moneda: 'usd', tasaPromedio: 25 })).toBe(
+      'usd',
+    )
+  })
+
+  it('si no hay moneda, sigue infiriendo por la TNA', () => {
+    expect(resolveCaucionMoneda({ tasaPromedio: 0.4 })).toBe('usd')
+    expect(resolveCaucionMoneda({ tasaActual: 19 })).toBe('ars')
   })
 })
 
@@ -117,9 +137,9 @@ describe('buildExistingMinMaxBySerie', () => {
 
 describe('fechaOperacionHoy', () => {
   it('devuelve YYYY-MM-DD', () => {
-    expect(
-      fechaOperacionHoy(new Date('2026-08-22T15:00:00.000Z')),
-    ).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect(fechaOperacionHoy(new Date('2026-08-22T15:00:00.000Z'))).toMatch(
+      /^\d{4}-\d{2}-\d{2}$/,
+    )
   })
 })
 
@@ -193,6 +213,18 @@ describe('deriveFechaOperacion / coherencia IOL', () => {
     ).toBe(false)
   })
 
+  it('toma la rueda del próximo día hábil cuando el vencimiento ya está cargado', () => {
+    expect(
+      deriveFechaOperacion(
+        [
+          { plazo: 1, fechaVencimiento: '2026-12-18T00:00:00' },
+          { plazo: 4, fechaVencimiento: '2026-12-21T00:00:00' },
+        ],
+        { now: new Date('2026-12-16T23:00:00.000Z') },
+      ),
+    ).toBe('2026-12-17')
+  })
+
   it('cae a hoy si no hay consenso reciente', () => {
     expect(
       deriveFechaOperacion(
@@ -243,9 +275,9 @@ describe('deriveFechaOperacion / coherencia IOL', () => {
     expect(snapshot.titulos.map(t => t.plazo).sort((a, b) => a - b)).toEqual([
       3, 4, 32,
     ])
-    expect(
-      snapshot.titulos.find(t => t.plazo === 3)?.fechaVencimiento,
-    ).toBe('2026-10-28T00:00:00')
+    expect(snapshot.titulos.find(t => t.plazo === 3)?.fechaVencimiento).toBe(
+      '2026-10-28T00:00:00',
+    )
   })
 
   it('no reescribe vencimientos cuando la rueda reciente cierra', () => {
@@ -260,15 +292,43 @@ describe('deriveFechaOperacion / coherencia IOL', () => {
   })
 })
 
-describe('URLSearchParams password encoding', () => {
-  it('encodes IOL special characters needed for form bodies', () => {
-    const body = new URLSearchParams({
-      username: 'user@example.com',
-      password: 'a*b@c=d+e',
-      grant_type: 'password',
+describe('replaceCauciones moneda', () => {
+  it('guarda la moneda de la API aunque la TNA contradiga el umbral', async () => {
+    resetMemoryPocketBaseStores()
+    const pb = createMemoryPocketBaseClient({
+      scope: 'memory://cauciones-moneda',
     })
-    const encoded = body.toString()
-    expect(encoded).toContain('password=a*b%40c%3Dd%2Be')
-    expect(encoded).toContain('username=user%40example.com')
+    await pb.createCollection({ name: 'cauciones', type: 'base', fields: [] })
+
+    const result = await replaceCauciones(
+      {
+        titulos: [
+          {
+            plazo: 1,
+            montoContado: 4_780_514_224,
+            tasaPromedio: 0.4,
+            fechaVencimiento: '2026-12-18T00:00:00',
+            moneda: 'ars',
+          },
+          {
+            plazo: 1,
+            montoContado: 57_119,
+            tasaPromedio: 25,
+            fechaVencimiento: '2026-12-18T00:00:00',
+            moneda: 'usd',
+          },
+        ],
+      },
+      pb,
+      { now: new Date('2026-12-16T23:00:00.000Z') },
+    )
+
+    expect(result.byMoneda).toEqual({ ars: 1, usd: 1 })
+    expect(result.fechaOperacion).toBe('2026-12-17')
+    const rows = await pb.listRecords('cauciones', { sort: 'moneda' })
+    expect(rows.items.map(row => [row.moneda, row.tasaActual])).toEqual([
+      ['ars', 0.4],
+      ['usd', 25],
+    ])
   })
 })

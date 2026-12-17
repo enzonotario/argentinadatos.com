@@ -24,6 +24,7 @@ export { migrations } from './migrations/index.js'
 export {
   CAUCIONES_COLLECTION,
   classifyCaucionMoneda,
+  resolveCaucionMoneda,
   fechaOperacionHoy,
   daysBetweenDateOnly,
   impliedFechaOperacion,
