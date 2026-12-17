@@ -175,5 +175,307 @@
         "etiqueta": "App"
       }
     ]
+  },
+  {
+    "entidad": "BANCO BBVA ARGENTINA S.A.",
+    "nombreComercial": "BBVA",
+    "logo": "https://api.argentinadatos.com/static/logos/bbva.png",
+    "moneda": "USD",
+    "canal": "Canales electrónicos",
+    "enlace": "https://www.bbva.com.ar/tablas/pizarrapf.pdf",
+    "condiciones": "Plazo fijo clásico en dólares. Canales electrónicos.",
+    "condicionesCorto": "Canales electrónicos",
+    "tna": 0.01,
+    "tea": 0.0101,
+    "tasas": [
+      {
+        "montoMinimo": null,
+        "montoMaximo": 19999,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.01,
+        "tea": 0.0101,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 20000,
+        "montoMaximo": 49999,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.01,
+        "tea": 0.0101,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 50000,
+        "montoMaximo": 99999,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.01,
+        "tea": 0.0101,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 100000,
+        "montoMaximo": null,
+        "plazoMinDias": 30,
+        "plazoMaxDias": 30,
+        "tna": 0.012,
+        "tea": 0.0121,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 19999,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.0125,
+        "tea": 0.0126,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 20000,
+        "montoMaximo": 49999,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.0125,
+        "tea": 0.0126,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 50000,
+        "montoMaximo": 99999,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.0125,
+        "tea": 0.0126,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 100000,
+        "montoMaximo": null,
+        "plazoMinDias": 60,
+        "plazoMaxDias": 60,
+        "tna": 0.0145,
+        "tea": 0.0146,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 19999,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.013,
+        "tea": 0.0131,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 20000,
+        "montoMaximo": 49999,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.013,
+        "tea": 0.0131,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 50000,
+        "montoMaximo": 99999,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.014,
+        "tea": 0.0141,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 100000,
+        "montoMaximo": null,
+        "plazoMinDias": 90,
+        "plazoMaxDias": 90,
+        "tna": 0.014,
+        "tea": 0.0141,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 19999,
+        "plazoMinDias": 120,
+        "plazoMaxDias": 120,
+        "tna": 0.0145,
+        "tea": 0.0146,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 20000,
+        "montoMaximo": 49999,
+        "plazoMinDias": 120,
+        "plazoMaxDias": 120,
+        "tna": 0.0145,
+        "tea": 0.0146,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 50000,
+        "montoMaximo": 99999,
+        "plazoMinDias": 120,
+        "plazoMaxDias": 120,
+        "tna": 0.0155,
+        "tea": 0.0156,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 100000,
+        "montoMaximo": null,
+        "plazoMinDias": 120,
+        "plazoMaxDias": 120,
+        "tna": 0.0155,
+        "tea": 0.0156,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 19999,
+        "plazoMinDias": 150,
+        "plazoMaxDias": 150,
+        "tna": 0.0145,
+        "tea": 0.0146,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 20000,
+        "montoMaximo": 49999,
+        "plazoMinDias": 150,
+        "plazoMaxDias": 150,
+        "tna": 0.0145,
+        "tea": 0.0146,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 50000,
+        "montoMaximo": 99999,
+        "plazoMinDias": 150,
+        "plazoMaxDias": 150,
+        "tna": 0.0155,
+        "tea": 0.0156,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 100000,
+        "montoMaximo": null,
+        "plazoMinDias": 150,
+        "plazoMaxDias": 150,
+        "tna": 0.0155,
+        "tea": 0.0156,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 19999,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.016,
+        "tea": 0.0161,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 20000,
+        "montoMaximo": 49999,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.016,
+        "tea": 0.0161,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 50000,
+        "montoMaximo": 99999,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.017,
+        "tea": 0.0171,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 100000,
+        "montoMaximo": null,
+        "plazoMinDias": 180,
+        "plazoMaxDias": 180,
+        "tna": 0.017,
+        "tea": 0.0171,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 19999,
+        "plazoMinDias": 270,
+        "plazoMaxDias": 270,
+        "tna": 0.0185,
+        "tea": 0.0187,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 20000,
+        "montoMaximo": 49999,
+        "plazoMinDias": 270,
+        "plazoMaxDias": 270,
+        "tna": 0.0185,
+        "tea": 0.0187,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 50000,
+        "montoMaximo": 99999,
+        "plazoMinDias": 270,
+        "plazoMaxDias": 270,
+        "tna": 0.0195,
+        "tea": 0.0197,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 100000,
+        "montoMaximo": null,
+        "plazoMinDias": 270,
+        "plazoMaxDias": 270,
+        "tna": 0.0195,
+        "tea": 0.0197,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": null,
+        "montoMaximo": 19999,
+        "plazoMinDias": 360,
+        "plazoMaxDias": 360,
+        "tna": 0.025,
+        "tea": 0.0253,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 20000,
+        "montoMaximo": 49999,
+        "plazoMinDias": 360,
+        "plazoMaxDias": 360,
+        "tna": 0.025,
+        "tea": 0.0253,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 50000,
+        "montoMaximo": 99999,
+        "plazoMinDias": 360,
+        "plazoMaxDias": 360,
+        "tna": 0.025,
+        "tea": 0.0253,
+        "etiqueta": "Canales electrónicos"
+      },
+      {
+        "montoMinimo": 100000,
+        "montoMaximo": null,
+        "plazoMinDias": 360,
+        "plazoMaxDias": 360,
+        "tna": 0.025,
+        "tea": 0.0253,
+        "etiqueta": "Canales electrónicos"
+      }
+    ]
   }
 ]
