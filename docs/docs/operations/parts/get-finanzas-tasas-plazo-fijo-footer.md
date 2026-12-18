@@ -1,7 +1,5 @@
 ## Ejemplos de uso
 
-Comparación de TNA a 30 días (referencia BCRA para $100.000):
-
-<ChartPlazoFijo />
+<DashboardWidget path="/economia/ahorro" panel="plazo-fijo-por-banco" :height="979" title="Tasas de plazo fijo por banco" />
 
 <ChartPlazoFijoTasasPorPlazo />

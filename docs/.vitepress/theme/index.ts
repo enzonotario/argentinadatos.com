@@ -10,6 +10,7 @@ import CustomLayout from './CustomLayout.vue'
 import SponsorsAvatars from './components/sponsors/SponsorsAvatars.vue'
 import MarkdownLink from './components/MarkdownLink.vue'
 import DataSources from './components/DataSources.vue'
+import DashboardWidget from './components/DashboardWidget.vue'
 
 import 'vitepress-openapi/dist/style.css'
 import './style.css'
@@ -62,5 +63,6 @@ export default {
     app.component('SponsorsAvatars', SponsorsAvatars)
     app.component('MarkdownLink', MarkdownLink)
     app.component('DataSources', DataSources)
+    app.component('DashboardWidget', DashboardWidget)
   },
 }

@@ -5,56 +5,14 @@ export default {
   ChartProximoFeriado: defineAsyncComponent(
     () => import('./ChartProximoFeriado.vue'),
   ),
-  ChartDolares: defineAsyncComponent(() => import('./ChartDolares.vue')),
-  ChartDolaresCasa: defineAsyncComponent(
-    () => import('./ChartDolaresCasa.vue'),
-  ),
-  ChartDolaresCasaFecha: defineAsyncComponent(
-    () => import('./ChartDolaresCasaFecha.vue'),
-  ),
   ChartEventosPresidenciales: defineAsyncComponent(
     () => import('./ChartEventosPresidenciales.vue'),
-  ),
-  ChartIndicesInflacion: defineAsyncComponent(
-    () => import('./ChartIndicesInflacion.vue'),
-  ),
-  ChartIndicesInflacionInteranual: defineAsyncComponent(
-    () => import('./ChartIndicesInflacionInteranual.vue'),
-  ),
-  ChartTasasDepositos30Dias: defineAsyncComponent(
-    () => import('./ChartTasasDepositos30Dias.vue'),
-  ),
-  ChartIndicesUva: defineAsyncComponent(() => import('./ChartIndicesUva.vue')),
-  ChartIndicesRiesgoPais: defineAsyncComponent(
-    () => import('./ChartIndicesRiesgoPais.vue'),
   ),
   ChartIndicesConfianzaGobierno: defineAsyncComponent(
     () => import('./ChartIndicesConfianzaGobierno.vue'),
   ),
-  ChartDiputadosBloque: defineAsyncComponent(
-    () => import('./ChartDiputadosBloque.vue'),
-  ),
-  ChartDiputadosProvincia: defineAsyncComponent(
-    () => import('./ChartDiputadosProvincia.vue'),
-  ),
-  ChartDiputadosProvinciaBloque: defineAsyncComponent(
-    () => import('./ChartDiputadosProvinciaBloque.vue'),
-  ),
-  ChartSenadoresPartido: defineAsyncComponent(
-    () => import('./ChartSenadoresPartido.vue'),
-  ),
-  ChartSenadoresProvincia: defineAsyncComponent(
-    () => import('./ChartSenadoresProvincia.vue'),
-  ),
-  ChartSenadoresProvinciaPartido: defineAsyncComponent(
-    () => import('./ChartSenadoresProvinciaPartido.vue'),
-  ),
-  ChartPlazoFijo: defineAsyncComponent(() => import('./ChartPlazoFijo.vue')),
   ChartPlazoFijoTasasPorPlazo: defineAsyncComponent(
     () => import('./ChartPlazoFijoTasasPorPlazo.vue'),
-  ),
-  ChartCuentasRemuneradasUsd: defineAsyncComponent(
-    () => import('./ChartCuentasRemuneradasUsd.vue'),
   ),
   ChartPlazoFijoUvaPagoPeriodico: defineAsyncComponent(
     () => import('./ChartPlazoFijoUvaPagoPeriodico.vue'),

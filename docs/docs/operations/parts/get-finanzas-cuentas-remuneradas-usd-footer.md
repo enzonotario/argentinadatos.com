@@ -1,3 +1,3 @@
 ## Ejemplos de uso
 
-<ChartCuentasRemuneradasUsd />
+<DashboardWidget path="/economia/ahorro" panel="cuentas-remuneradas-usd" :height="254" title="Cuentas remuneradas en dólares" />
