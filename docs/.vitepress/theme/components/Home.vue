@@ -206,16 +206,19 @@ const dataSources = {
           :class="{ 'is-visible': isVisible }"
         >
           <div class="card-icon">
-            <span class="i-mdi-chart-areaspline" />
+            <span class="i-mdi-view-dashboard-outline" />
           </div>
           <div class="card-content">
-            <h2 class="!border-t-0 !pt-0">Visualizaciones</h2>
-            <p>Gráficos interactivos con datos económicos actualizados</p>
+            <h2 class="card-title !border-t-0 !pt-0">
+              Dashboard
+              <span class="new-badge">Nuevo</span>
+            </h2>
+            <p>Economía, mercados, gobierno y más en un solo tablero</p>
           </div>
           <div class="card-actions">
             <a
               class="btn btn-primary"
-              href="https://app.argentinadatos.com/"
+              href="https://dashboard.argentinadatos.com/"
               target="_blank"
               rel="noreferrer"
             >
@@ -224,7 +227,7 @@ const dataSources = {
             </a>
             <a
               class="btn btn-ghost"
-              href="https://github.com/enzonotario/argentina-datos-app"
+              href="https://github.com/enzonotario/dashboard.argentinadatos.com"
               target="_blank"
               rel="noreferrer"
             >
@@ -800,6 +803,31 @@ const dataSources = {
     rgba(255, 255, 255, 0.05)
   );
   color: #fafafa;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.new-badge {
+  padding: 0.125rem 0.5rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #047857;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 9999px;
+}
+
+.dark .new-badge {
+  color: #6ee7b7;
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.4);
 }
 
 .viz-card .card-icon {
