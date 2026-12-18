@@ -2,7 +2,7 @@
   "fondoId": "212",
   "claseId": "6676",
   "nombre": "Fima Balanceado - Clase A",
-  "fechaActualizacion": "2026-12-16T23:26:38.000Z",
+  "fechaActualizacion": "2026-12-17T23:49:37.000Z",
   "historico": [
     {
       "slug": "fima-balanceado-clase-a",
@@ -1154,6 +1154,22 @@
       "retornoDiario": -0.25835,
       "retornoAcumulado": 7.066978,
       "flujoEstimado": 0.000275,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "fima-balanceado-clase-a",
+      "fondoId": "212",
+      "claseId": "6676",
+      "nombre": "Fima Balanceado - Clase A",
+      "fecha": "2026-12-17",
+      "categoria": "Retorno Total",
+      "categoriaKey": "retornoTotal",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 96410.78,
+      "patrimonio": 40781.76,
+      "retornoDiario": 0.277485,
+      "retornoAcumulado": 7.364072,
+      "flujoEstimado": -0.000125,
       "origen": "cnv-excel"
     }
   ]
