@@ -53,8 +53,42 @@ export function esCodigoNoGeografico(codigo) {
   return false
 }
 
+// INDEC / Georef province ids: CABA plus the 23 provinces.
+export const IDS_PROVINCIAS = new Set([
+  '02',
+  '06',
+  '10',
+  '14',
+  '18',
+  '22',
+  '26',
+  '30',
+  '34',
+  '38',
+  '42',
+  '46',
+  '50',
+  '54',
+  '58',
+  '62',
+  '66',
+  '70',
+  '74',
+  '78',
+  '82',
+  '86',
+  '90',
+  '94',
+])
+
 export function provinciaIdDesdeDepartamento(codigo) {
   const normalizado = normalizarCodigoDepartamento(codigo)
   if (!normalizado || normalizado.length < 2) return null
   return normalizado.slice(0, 2)
+}
+
+export function provinciaIdValidaDesdeDepartamento(codigo) {
+  const provinciaId = provinciaIdDesdeDepartamento(codigo)
+  if (!provinciaId || !IDS_PROVINCIAS.has(provinciaId)) return null
+  return provinciaId
 }

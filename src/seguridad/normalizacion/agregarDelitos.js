@@ -1,8 +1,8 @@
 import {
   aliasDepartamentoSnic,
   esCodigoNoGeografico,
-  esDepartamentoSinDeterminar,
   provinciaIdDesdeDepartamento,
+  provinciaIdValidaDesdeDepartamento,
 } from '@/seguridad/normalizacion/aliasDepartamentos.js'
 import { codigosHoja } from '@/seguridad/normalizacion/codigosHoja.js'
 import { parsearEntero } from '@/seguridad/parseo/parsearCsv.js'
@@ -77,19 +77,19 @@ export function incorporarFilaSnic(acumulador, fila, idsGeograficos) {
 
   if (!geografico) {
     sumar(asegurarTipo(anioBucket.residual, tipoId), hechos, victimas)
-    // XX999 is unknown at department level but still belongs to a province.
-    if (esDepartamentoSinDeterminar(alias)) {
-      const provinciaId = provinciaIdDesdeDepartamento(alias)
-      if (provinciaId) {
-        if (!anioBucket.sinDeterminar.has(provinciaId)) {
-          anioBucket.sinDeterminar.set(provinciaId, new Map())
-        }
-        sumar(
-          asegurarTipo(anioBucket.sinDeterminar.get(provinciaId), tipoId),
-          hechos,
-          victimas,
-        )
+    // Unmapped codes that still carry a valid province prefix stay off the
+    // department map, but they are imputed to that province: XX999, La Pampa
+    // zone codes, Chubut 2699926, and any later SNIC code with the same shape.
+    const provinciaId = provinciaIdValidaDesdeDepartamento(alias)
+    if (provinciaId) {
+      if (!anioBucket.sinDeterminar.has(provinciaId)) {
+        anioBucket.sinDeterminar.set(provinciaId, new Map())
       }
+      sumar(
+        asegurarTipo(anioBucket.sinDeterminar.get(provinciaId), tipoId),
+        hechos,
+        victimas,
+      )
     }
     return
   }
@@ -299,7 +299,7 @@ export function materializarProvincias(anioMaterializado, poblacionPorId) {
         0,
         anioMaterializado.residual.victimas - atribuido.victimas,
       ),
-      nota: 'Incluye códigos no geográficos y unidades no comparables. Los departamentos sin determinar se imputan a su provincia.',
+      nota: 'Incluye códigos no geográficos y unidades no comparables. Los códigos sin departamento Georef pero con prefijo provincial válido se imputan a su provincia.',
     },
     totales: anioMaterializado.totales,
     provincias,

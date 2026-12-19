@@ -13956,7 +13956,7 @@
         "tags": [
           "Seguridad"
         ],
-        "description": "Agregado provincial de hechos, víctimas y tasas a partir de los departamentos del mismo año. Incluye hechos del código SNIC `XX999` (departamento sin determinar) de esa provincia. Cada tipo incluye `hechos`, `victimas` y `tasa`. La población provincial es la suma de la población departamental disponible.",
+        "description": "Agregado provincial de hechos, víctimas y tasas a partir de los departamentos del mismo año. Incluye hechos de códigos SNIC sin departamento Georef pero con prefijo provincial válido, como `XX999` (departamento sin determinar) o las zonas de La Pampa. Cada tipo incluye `hechos`, `victimas` y `tasa`. La población provincial es la suma de la población departamental disponible.",
         "responses": {
           "200": {
             "description": "Delitos por provincia",

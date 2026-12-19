@@ -3,6 +3,7 @@ import {
   aliasDepartamentoSnic,
   esCodigoNoGeografico,
   esDepartamentoSinDeterminar,
+  provinciaIdValidaDesdeDepartamento,
 } from '@/seguridad/normalizacion/aliasDepartamentos.js'
 import { codigosHoja } from '@/seguridad/normalizacion/codigosHoja.js'
 import {
@@ -48,7 +49,7 @@ describe('codigosHoja', () => {
 describe('agregar delitos', () => {
   const ids = new Set(['02007', '06658', '06218', '94008', '94015', '42007'])
 
-  it('sends undetermined and La Pampa 2021 zones to residual', () => {
+  it('keeps undetermined and La Pampa 2021 zones in department residual', () => {
     const acumulador = crearAcumuladorDelitos()
     incorporarFilaSnic(
       acumulador,
@@ -96,6 +97,130 @@ describe('agregar delitos', () => {
     expect(anio.departamentos[0].id).toBe('02007')
     expect(anio.departamentos[0].total.hechos).toBe(10)
     expect(anio.departamentos[0].total.tasa).toBe(4)
+
+    const provincias = materializarProvincias(
+      anio,
+      new Map([['02007|2021', 250000]]),
+    )
+    const caba = provincias.provincias.find(item => item.id === '02')
+    const laPampa = provincias.provincias.find(item => item.id === '42')
+    expect(caba.tipos['1'].hechos).toBe(13)
+    expect(laPampa.tipos['1'].hechos).toBe(4)
+    expect(provincias.residual.hechos).toBe(0)
+    expect(provincias.totales.hechos).toBe(17)
+  })
+
+  it('imputes a La Pampa zone code to the province without inventing a department', () => {
+    const acumulador = crearAcumuladorDelitos()
+    incorporarFilaSnic(
+      acumulador,
+      {
+        anio: '2010',
+        departamento_id: '42001',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '4',
+        cantidad_victimas: '4',
+      },
+      ids,
+    )
+    incorporarFilaSnic(
+      acumulador,
+      {
+        anio: '2010',
+        departamento_id: '42007',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '1',
+        cantidad_victimas: '1',
+      },
+      ids,
+    )
+
+    const departamentos = materializarAnio(acumulador, 2010, {
+      poblacionPorId: new Map([['42007|2010', 100000]]),
+    })
+    expect(departamentos.departamentos).toHaveLength(1)
+    expect(departamentos.departamentos[0].id).toBe('42007')
+    expect(departamentos.departamentos[0].tipos['1'].hechos).toBe(1)
+    expect(departamentos.residual.hechos).toBe(4)
+    expect(departamentos.totales.hechos).toBe(5)
+
+    const provincias = materializarProvincias(
+      departamentos,
+      new Map([['42007|2010', 100000]]),
+    )
+    const laPampa = provincias.provincias.find(item => item.id === '42')
+    expect(laPampa.tipos['1']).toEqual({
+      hechos: 5,
+      victimas: 5,
+      tasa: 5,
+    })
+    expect(laPampa.total).toEqual({ hechos: 5, victimas: 5, tasa: 5 })
+    expect(provincias.residual.hechos).toBe(0)
+    expect(provincias.totales.hechos).toBe(5)
+  })
+
+  it('imputes Chubut 2699926 to province 26 because the prefix is valid', () => {
+    const acumulador = crearAcumuladorDelitos()
+    const idsChubut = new Set(['26007'])
+    incorporarFilaSnic(
+      acumulador,
+      {
+        anio: '2023',
+        departamento_id: '26007',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '29',
+        cantidad_victimas: '29',
+      },
+      idsChubut,
+    )
+    incorporarFilaSnic(
+      acumulador,
+      {
+        anio: '2023',
+        departamento_id: '2699926',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '1',
+        cantidad_victimas: '1',
+      },
+      idsChubut,
+    )
+
+    const departamentos = materializarAnio(acumulador, 2023)
+    expect(departamentos.departamentos.map(item => item.id)).toEqual(['26007'])
+    expect(departamentos.residual.hechos).toBe(1)
+
+    const provincias = materializarProvincias(departamentos, new Map())
+    const chubut = provincias.provincias.find(item => item.id === '26')
+    expect(chubut.tipos['1'].hechos).toBe(30)
+    expect(provincias.residual.hechos).toBe(0)
+    expect(provincias.totales.hechos).toBe(30)
+  })
+
+  it('keeps codes without a valid province prefix in the national residual', () => {
+    const acumulador = crearAcumuladorDelitos()
+    incorporarFilaSnic(
+      acumulador,
+      {
+        anio: '2021',
+        departamento_id: '99999',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '6',
+        cantidad_victimas: '6',
+      },
+      ids,
+    )
+
+    const departamentos = materializarAnio(acumulador, 2021)
+    const provincias = materializarProvincias(departamentos, new Map())
+    expect(departamentos.residual.hechos).toBe(6)
+    expect(provincias.provincias).toHaveLength(0)
+    expect(provincias.residual.hechos).toBe(6)
+    expect(provincias.totales.hechos).toBe(6)
   })
 
   it('does not double-count parent 29 in yearly totals', () => {
@@ -430,5 +555,15 @@ describe('esDepartamentoSinDeterminar', () => {
     expect(esDepartamentoSinDeterminar('02999')).toBe(true)
     expect(esDepartamentoSinDeterminar('66028')).toBe(false)
     expect(esDepartamentoSinDeterminar('2699926')).toBe(false)
+  })
+})
+
+describe('provinciaIdValidaDesdeDepartamento', () => {
+  it('accepts valid province prefixes and rejects unknown ones', () => {
+    expect(provinciaIdValidaDesdeDepartamento('42001')).toBe('42')
+    expect(provinciaIdValidaDesdeDepartamento('2699926')).toBe('26')
+    expect(provinciaIdValidaDesdeDepartamento('02999')).toBe('02')
+    expect(provinciaIdValidaDesdeDepartamento('99999')).toBe(null)
+    expect(provinciaIdValidaDesdeDepartamento('NA')).toBe(null)
   })
 })
