@@ -18,6 +18,7 @@ import { extraerIndiceCer } from '@/finanzas/indices/cer/extraccion/extraerIndic
 import { guardarIndiceCer } from '@/finanzas/indices/cer/guardado/guardarIndiceCer.js'
 import ejecucionProvincialComando from '@/finanzas/provincias/ejecucion/ejecucion.comando.js'
 import presupuestoNacionalComando from '@/finanzas/presupuesto/presupuestoNacional.comando.js'
+import proyectoPresupuestoComando from '@/finanzas/presupuesto/proyectoPresupuesto.comando.js'
 import fci from '@/finanzas/fci/fci.comando.js'
 import rendimientos from '@/finanzas/rendimientos/rendimientos.comando.js'
 import riesgoPais from '@/finanzas/indices/riesgo-pais/riesgoPais.comando.js'
@@ -45,6 +46,7 @@ export async function cronFinanzas() {
   await indiceCer()
   await ejecucionProvincial()
   await presupuestoNacional()
+  await presupuestoProyecto()
   await fci()
   await rendimientos()
   await riesgoPais()
@@ -187,6 +189,14 @@ async function presupuestoNacional() {
     await presupuestoNacionalComando()
   } catch (error) {
     console.error('Error al extraer ejecucion del presupuesto nacional', error)
+  }
+}
+
+async function presupuestoProyecto() {
+  try {
+    await proyectoPresupuestoComando()
+  } catch (error) {
+    console.error('Error al extraer proyecto de ley de presupuesto', error)
   }
 }
 

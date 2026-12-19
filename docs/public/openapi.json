@@ -15412,6 +15412,775 @@
           "[BCRA](https://www.bcra.gob.ar/)"
         ]
       }
+    },
+    "/v1/finanzas/presupuesto/proyecto": {
+      "get": {
+        "summary": "Totales del proyecto de ley de presupuesto nacional",
+        "tags": [
+          "Finanzas",
+          "Presupuesto nacional"
+        ],
+        "description": "Índice de los proyectos de ley de presupuesto nacional 2018-2027, en millones de pesos nominales. Cada año informa gasto total, recursos totales (sin contribuciones figurativas cuando el archivo las publica), resultado, promedio anual del CER, si hubo ley aprobada y, cuando existe ejecución, el crédito inicial y el devengado. 2024 y 2025 no tuvieron ley: el presupuesto se prorrogó por decreto. 2027 tiene leyAprobada null y CER null.",
+        "responses": {
+          "200": {
+            "description": "Totales anuales del proyecto de presupuesto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "tipo": {
+                      "type": "string"
+                    },
+                    "nota": {
+                      "type": "string"
+                    },
+                    "anios": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "totales": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "tipo": {
+                            "type": "string"
+                          },
+                          "gastoTotal": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "recursosTotal": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "resultado": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "cerPromedioAnio": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "leyAprobada": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ]
+                          },
+                          "creditoInicialEjecucion": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "devengado": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-presupuesto-proyecto",
+        "x-sidebar-title": "Proyecto: totales",
+        "x-data-source": [
+          "[Ministerio de Economía - Oficina Nacional de Presupuesto](https://www.argentina.gob.ar/economia/onp/presupuesto-ciudadano-2026/datos-abiertos)",
+          "[BCRA](https://www.bcra.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/finanzas/presupuesto/proyecto/finalidad": {
+      "get": {
+        "summary": "Proyecto de presupuesto por finalidad y función",
+        "tags": [
+          "Finanzas",
+          "Presupuesto nacional"
+        ],
+        "description": "Serie 2018-2027 del crédito del proyecto de ley de presupuesto clasificado por finalidad y función, en millones de pesos nominales. Los nombres de función se conservan como se publicaron cada año. Incluye categorías adicionales cuando aparecen, por ejemplo 9.9 Otros.",
+        "responses": {
+          "200": {
+            "description": "Serie del proyecto por finalidad y función",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "tipo": {
+                      "type": "string"
+                    },
+                    "serie": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "cerPromedioAnio": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "finalidades": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "nombre": {
+                                  "type": "string"
+                                },
+                                "credito": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "funciones": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "integer"
+                                      },
+                                      "nombre": {
+                                        "type": "string"
+                                      },
+                                      "credito": {
+                                        "type": [
+                                          "number",
+                                          "null"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-presupuesto-proyecto-finalidad",
+        "x-sidebar-title": "Proyecto por finalidad y función",
+        "x-data-source": [
+          "[Ministerio de Economía - Oficina Nacional de Presupuesto](https://www.argentina.gob.ar/economia/onp/presupuesto-ciudadano-2026/datos-abiertos)",
+          "[BCRA](https://www.bcra.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/finanzas/presupuesto/proyecto/jurisdicciones": {
+      "get": {
+        "summary": "Proyecto de presupuesto por jurisdicción",
+        "tags": [
+          "Finanzas",
+          "Presupuesto nacional"
+        ],
+        "description": "Serie 2018-2027 del crédito del proyecto de ley de presupuesto por jurisdicción, en millones de pesos nominales. Los nombres se conservan como se publicaron cada año porque las jurisdicciones se reorganizan.",
+        "responses": {
+          "200": {
+            "description": "Serie del proyecto por jurisdicción",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "tipo": {
+                      "type": "string"
+                    },
+                    "serie": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "cerPromedioAnio": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "jurisdicciones": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "nombre": {
+                                  "type": "string"
+                                },
+                                "credito": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-presupuesto-proyecto-jurisdicciones",
+        "x-sidebar-title": "Proyecto por jurisdicción",
+        "x-data-source": [
+          "[Ministerio de Economía - Oficina Nacional de Presupuesto](https://www.argentina.gob.ar/economia/onp/presupuesto-ciudadano-2026/datos-abiertos)",
+          "[BCRA](https://www.bcra.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/finanzas/presupuesto/proyecto/incisos": {
+      "get": {
+        "summary": "Proyecto de presupuesto por inciso",
+        "tags": [
+          "Finanzas",
+          "Presupuesto nacional"
+        ],
+        "description": "Serie 2018-2027 del crédito del proyecto de ley de presupuesto por inciso del objeto del gasto, en millones de pesos nominales. Los montos se agregan desde los archivos de partida presupuestaria.",
+        "responses": {
+          "200": {
+            "description": "Serie del proyecto por inciso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "tipo": {
+                      "type": "string"
+                    },
+                    "serie": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "cerPromedioAnio": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "incisos": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "nombre": {
+                                  "type": "string"
+                                },
+                                "credito": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-presupuesto-proyecto-incisos",
+        "x-sidebar-title": "Proyecto por inciso",
+        "x-data-source": [
+          "[Ministerio de Economía - Oficina Nacional de Presupuesto](https://www.argentina.gob.ar/economia/onp/presupuesto-ciudadano-2026/datos-abiertos)",
+          "[BCRA](https://www.bcra.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/finanzas/presupuesto/proyecto/recursos": {
+      "get": {
+        "summary": "Recursos del proyecto de presupuesto nacional",
+        "tags": [
+          "Finanzas",
+          "Presupuesto nacional"
+        ],
+        "description": "Serie 2018-2027 de los recursos del proyecto de ley de presupuesto por tipo, en millones de pesos nominales. Las contribuciones figurativas se excluyen del total y, cuando el archivo las incluye, se informan en figurativas.",
+        "responses": {
+          "200": {
+            "description": "Serie de recursos del proyecto de presupuesto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "tipo": {
+                      "type": "string"
+                    },
+                    "nota": {
+                      "type": "string"
+                    },
+                    "serie": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "cerPromedioAnio": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "figurativas": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "tipos": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "nombre": {
+                                  "type": "string"
+                                },
+                                "monto": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-presupuesto-proyecto-recursos",
+        "x-sidebar-title": "Proyecto: recursos",
+        "x-data-source": [
+          "[Ministerio de Economía - Oficina Nacional de Presupuesto](https://www.argentina.gob.ar/economia/onp/presupuesto-ciudadano-2026/datos-abiertos)",
+          "[BCRA](https://www.bcra.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/finanzas/presupuesto/proyecto/ninez": {
+      "get": {
+        "summary": "Presupuesto 2027 orientado a niñez y adolescencia",
+        "tags": [
+          "Finanzas",
+          "Presupuesto nacional"
+        ],
+        "description": "Crédito 2027 del proyecto de ley orientado a niñas, niños y adolescentes, en millones de pesos nominales. creditoPonderado = crédito × ponderador. Los programas se agregan por servicio administrativo y programa. pctGasto compara el total ponderado con el gasto total del proyecto 2027.",
+        "responses": {
+          "200": {
+            "description": "Presupuesto 2027 de niñez y adolescencia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "tipo": {
+                      "type": "string"
+                    },
+                    "nota": {
+                      "type": "string"
+                    },
+                    "anio": {
+                      "type": "integer"
+                    },
+                    "cerPromedioAnio": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "total": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "totalPonderado": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "pctGasto": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "programas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "saf": {
+                            "type": "integer"
+                          },
+                          "programa": {
+                            "type": "integer"
+                          },
+                          "actividad": {
+                            "type": "integer"
+                          },
+                          "ponderador": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "credito": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "creditoPonderado": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-presupuesto-proyecto-ninez",
+        "x-sidebar-title": "Proyecto: Niñez 2027",
+        "x-data-source": [
+          "[Ministerio de Economía - Oficina Nacional de Presupuesto](https://www.argentina.gob.ar/economia/onp/presupuesto-ciudadano-2026/datos-abiertos)",
+          "[BCRA](https://www.bcra.gob.ar/)"
+        ]
+      }
     }
   },
   "components": {

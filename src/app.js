@@ -20,6 +20,7 @@ import ejecucionProvincialComando, {
   cerComando,
 } from '@/finanzas/provincias/ejecucion/ejecucion.comando.js'
 import presupuestoNacionalComando from '@/finanzas/presupuesto/presupuestoNacional.comando.js'
+import proyectoPresupuestoComando from '@/finanzas/presupuesto/proyectoPresupuesto.comando.js'
 import ejecutarRemesas from '@/finanzas/remesas/remesas.comando.js'
 import ejecutarComisionesCobro from '@/finanzas/cobros/comisiones/comisiones-cobro.comando.js'
 import ejecutarComisionesBrokers from '@/finanzas/brokers/comisiones/comisiones-brokers.comando.js'
@@ -193,10 +194,23 @@ export async function iniciar(comando) {
       break
 
     case '/v1/finanzas/presupuesto':
+      await presupuestoNacionalComando()
+      await proyectoPresupuestoComando()
+      break
+
     case '/v1/finanzas/presupuesto/ejecucion':
     case '/v1/finanzas/presupuesto/finalidad':
     case '/v1/finanzas/presupuesto/provincias':
       await presupuestoNacionalComando()
+      break
+
+    case '/v1/finanzas/presupuesto/proyecto':
+    case '/v1/finanzas/presupuesto/proyecto/finalidad':
+    case '/v1/finanzas/presupuesto/proyecto/jurisdicciones':
+    case '/v1/finanzas/presupuesto/proyecto/incisos':
+    case '/v1/finanzas/presupuesto/proyecto/recursos':
+    case '/v1/finanzas/presupuesto/proyecto/ninez':
+      await proyectoPresupuestoComando()
       break
 
     case '/v1/finanzas/cuentas-remuneradas-usd':
