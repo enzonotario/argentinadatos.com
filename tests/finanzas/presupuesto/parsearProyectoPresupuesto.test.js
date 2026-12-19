@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import {
   parsearFinalidadArchivo,
   parsearIncisosArchivo,
+  parsearNinezArchivo,
   parsearRecursosArchivo,
 } from '@/finanzas/presupuesto/proyecto/parseo/parsearProyecto.js'
 import {
@@ -89,5 +90,36 @@ describe('parsearIncisosArchivo', () => {
       { id: '1', nombre: 'Gastos en personal', credito: 236810.0147 },
       { id: '5', nombre: 'Transferencias', credito: 1500 },
     ])
+  })
+})
+
+describe('parsearNinezArchivo', () => {
+  it('joins apertura names, drops zero credits and sorts by weighted credit', async () => {
+    const parsed = await parsearNinezArchivo(
+      path.join(fixtures, 'proyecto-ninez.xlsx'),
+      202101.4325,
+      path.join(fixtures, 'proyecto-apertura-2027.xlsx'),
+    )
+
+    expect(parsed.programas.map(item => item.saf)).toEqual([850, 310])
+    expect(parsed.programas[0]).toMatchObject({
+      saf: 850,
+      safNombre: 'Administracion Nacional de la Seguridad Social',
+      servicio: 'Administracion Nacional de la Seguridad Social',
+      jurisdiccion: { id: '88', nombre: 'Ministerio de Capital Humano' },
+      programa: 19,
+      programaNombre: 'Asignaciones Familiares',
+    })
+    expect(parsed.programas[0].subprogramas[0]).toMatchObject({
+      id: 3,
+      nombre: 'Asignacion Universal para Proteccion Social',
+      creditoPonderado: 9184551.571,
+    })
+    expect(parsed.programas[1].safNombre).toBe('Ministerio de Salud')
+    expect(parsed.programas.some(item => item.credito === 0)).toBe(false)
+    expect(parsed.porJurisdiccion[0].jurisdiccion).toBe(
+      'Ministerio de Capital Humano',
+    )
+    expect(parsed.totalPonderado).toBe(9189203.5791)
   })
 })

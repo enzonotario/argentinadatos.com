@@ -16047,7 +16047,7 @@
           "Finanzas",
           "Presupuesto nacional"
         ],
-        "description": "Crédito 2027 del proyecto de ley orientado a niñas, niños y adolescentes, en millones de pesos nominales. creditoPonderado = crédito × ponderador. Los programas se agregan por servicio administrativo y programa. pctGasto compara el total ponderado con el gasto total del proyecto 2027.",
+        "description": "Crédito 2027 del proyecto de ley orientado a niñas, niños y adolescentes, en millones de pesos nominales. creditoPonderado = crédito × ponderador. Los programas se agregan por servicio administrativo y programa, omiten créditos en cero y se ordenan por crédito ponderado. Incluye nombres de servicio, jurisdicción y programa a partir de la apertura 2027, subprogramas o proyectos cuando la planilla de Niñez los referencia, y un resumen por jurisdicción. pctGasto compara el total ponderado con el gasto total del proyecto 2027.",
         "responses": {
           "200": {
             "description": "Presupuesto 2027 de niñez y adolescencia",
@@ -16106,8 +16106,46 @@
                           "saf": {
                             "type": "integer"
                           },
+                          "safNombre": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "servicio": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "jurisdiccion": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "nombre": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              }
+                            }
+                          },
                           "programa": {
                             "type": "integer"
+                          },
+                          "programaNombre": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
                           },
                           "actividad": {
                             "type": "integer"
@@ -16118,11 +16156,98 @@
                               "null"
                             ]
                           },
+                          "ponderadorMin": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "ponderadorMax": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
                           "credito": {
                             "type": [
                               "number",
                               "null"
                             ]
+                          },
+                          "creditoPonderado": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "subprogramas": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "nombre": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "credito": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "creditoPonderado": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "proyectos": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "nombre": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
+                                "credito": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "creditoPonderado": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "porJurisdiccion": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "jurisdiccion": {
+                            "type": "string"
                           },
                           "creditoPonderado": {
                             "type": [

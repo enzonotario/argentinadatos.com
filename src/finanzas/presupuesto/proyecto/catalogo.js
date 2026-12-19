@@ -22,7 +22,7 @@ export const NOTA_RECURSOS =
   'Los tipos de recursos suman el crédito de recursos del proyecto. Las contribuciones figurativas (tipo 41 y nombres equivalentes) se excluyen del total y se publican en figurativas cuando el archivo las incluye, como en 2018-2020.'
 
 export const NOTA_NINEZ =
-  'Presupuesto 2027 orientado a niñez y adolescencia. creditoPonderado = crédito × ponderador. pctGasto usa el gasto total del proyecto 2027. Los programas se agregan por servicio administrativo y programa.'
+  'Presupuesto 2027 orientado a niñez y adolescencia. creditoPonderado = crédito × ponderador. pctGasto usa el gasto total del proyecto 2027. Los programas se agregan por servicio administrativo y programa, se omiten los créditos en cero y se ordenan por crédito ponderado. Los nombres salen de la apertura programática 2027: el código SAF de Niñez no siempre coincide con el código de entidad de ese archivo, así que el cruce también usa programa y actividad.'
 
 export function leyAprobada(anio) {
   if (anio === 2024 || anio === 2025) return false
@@ -62,6 +62,7 @@ export function urlsAnio(anio) {
       funcion: `${URL_ARCHIVOS_BASE}/data_set_presupuesto_ciudadano_finalidad_funcion_2027.xlsx`,
       partida: `${URL_ARCHIVOS_BASE}/data_set_presupuesto_ciudadano_partida_presupuestaria_2027.xlsx`,
       recursos: `${URL_ARCHIVOS_BASE}/data_set_presupuesto_ciudadano_recursos_2027.xlsx`,
+      apertura: `${URL_ARCHIVOS_BASE}/data_set_presupuesto_ciudadano_apertura_2027.xlsx`,
       ninez: `${URL_ARCHIVOS_BASE}/nna_fop2027.xlsx`,
     }
   }

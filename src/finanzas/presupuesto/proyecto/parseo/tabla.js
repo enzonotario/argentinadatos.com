@@ -202,6 +202,22 @@ export function campoTipoRecursoNombre(fila) {
   )
 }
 
+export function campoCodigoPorNombre(fila, token, { excluirSub = false } = {}) {
+  return buscarCampo(fila, clave => {
+    if (!clave.includes(token)) return false
+    if (excluirSub && clave.includes('sub')) return false
+    return clave.includes('codigo') || clave.startsWith('cod')
+  })
+}
+
+export function campoNombrePorToken(fila, token, { excluirSub = false } = {}) {
+  return buscarCampo(fila, clave => {
+    if (!clave.includes(token)) return false
+    if (excluirSub && clave.includes('sub')) return false
+    return clave.includes('descripcion') || clave.startsWith('desc')
+  })
+}
+
 export function campoMonto(fila) {
   const entradas = Object.entries(fila || {})
   for (let i = entradas.length - 1; i >= 0; i--) {

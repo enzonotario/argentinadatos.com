@@ -6,13 +6,16 @@ import {
   campoFinalidadFuncionNombre,
   campoIncisoId,
   campoIncisoNombre,
+  campoCodigoPorNombre,
   campoJurisdiccionId,
   campoJurisdiccionNombre,
   campoMonto,
+  campoNombrePorToken,
   campoTipoRecursoId,
   campoTipoRecursoNombre,
   leerHojaCruda,
   leerTablaProyecto,
+  normalizarClave,
   parsearMontoPesos,
   pesosProyectoAMillones,
 } from '@/finanzas/presupuesto/proyecto/parseo/tabla.js'
@@ -244,7 +247,122 @@ function celda(fila, idx) {
   return fila?.[idx]
 }
 
-export function parsearNinezFilas(filas, gastoTotalMillones) {
+function texto(valor) {
+  const limpio = String(valor ?? '').trim()
+  return limpio || null
+}
+
+function servicioDesdeApertura(fila) {
+  const entidadId = idEntero(campoCodigoPorNombre(fila, 'entidad'))
+  const entidadNombre = texto(campoNombrePorToken(fila, 'entidad'))
+  if (entidadId) return entidadNombre
+  return (
+    texto(campoNombrePorToken(fila, 'subjurisdiccion')) ||
+    texto(campoJurisdiccionNombre(fila)) ||
+    entidadNombre
+  )
+}
+
+export function indexarApertura(filas) {
+  return (filas || []).map(fila => ({
+    jurisdiccionId: idTexto(campoJurisdiccionId(fila)),
+    jurisdiccionNombre: texto(campoJurisdiccionNombre(fila)),
+    entidadId: idEntero(campoCodigoPorNombre(fila, 'entidad')),
+    servicio: servicioDesdeApertura(fila),
+    programa: idEntero(
+      campoCodigoPorNombre(fila, 'programa', { excluirSub: true }),
+    ),
+    programaNombre: texto(
+      campoNombrePorToken(fila, 'programa', { excluirSub: true }),
+    ),
+    subprograma: idEntero(campoCodigoPorNombre(fila, 'subprograma')),
+    subprogramaNombre: texto(campoNombrePorToken(fila, 'subprograma')),
+    proyecto: idEntero(campoCodigoPorNombre(fila, 'proyecto')),
+    proyectoNombre: texto(campoNombrePorToken(fila, 'proyecto')),
+    actividad: idEntero(campoCodigoPorNombre(fila, 'actividad')),
+    actividadNombre: texto(campoNombrePorToken(fila, 'actividad')),
+  }))
+}
+
+function candidatosApertura(indice, fila) {
+  let candidatos = indice.filter(item => item.programa === fila.programa)
+  if (fila.subprograma) {
+    const porSub = candidatos.filter(
+      item => item.subprograma === fila.subprograma,
+    )
+    if (porSub.length) candidatos = porSub
+  }
+  if (fila.proyecto) {
+    const porPy = candidatos.filter(item => item.proyecto === fila.proyecto)
+    if (porPy.length) candidatos = porPy
+  }
+  if (fila.actividad) {
+    const porAct = candidatos.filter(item => item.actividad === fila.actividad)
+    if (porAct.length) candidatos = porAct
+  }
+  return candidatos
+}
+
+function serviciosUnicos(candidatos) {
+  const mapa = new Map()
+  for (const item of candidatos) {
+    const clave = `${item.jurisdiccionId}|${item.entidadId}|${item.servicio}`
+    if (!mapa.has(clave)) mapa.set(clave, item)
+  }
+  return [...mapa.values()]
+}
+
+function resolverFilaNinez(fila, indice) {
+  if (!indice.length) return null
+  const candidatos = candidatosApertura(indice, fila)
+  const porSaf = candidatos.filter(item => item.entidadId === fila.saf)
+  if (porSaf.length) return porSaf[0]
+
+  if (fila.actividadNombre) {
+    const nombre = normalizarClave(fila.actividadNombre)
+    const porNombre = candidatos.filter(
+      item =>
+        normalizarClave(item.actividadNombre) === nombre ||
+        normalizarClave(item.programaNombre) === nombre ||
+        normalizarClave(item.subprogramaNombre) === nombre,
+    )
+    const servicios = serviciosUnicos(porNombre)
+    if (servicios.length === 1) return servicios[0]
+  }
+
+  const servicios = serviciosUnicos(candidatos)
+  if (servicios.length === 1) return servicios[0]
+  return null
+}
+
+function resolverProgramaNinez(saf, programa, filas, indice) {
+  const ordenadas = [...filas].sort(
+    (a, b) => (b.credito || 0) - (a.credito || 0),
+  )
+  for (const fila of ordenadas) {
+    const match = resolverFilaNinez({ ...fila, saf, programa }, indice)
+    if (match) return match
+  }
+  return null
+}
+
+function nombreDesdeIndice(indice, match, campoId, campoNombre, id) {
+  if (!match || id === null || id === undefined) return null
+  const hit = indice.find(
+    item =>
+      item.programa === match.programa &&
+      item.jurisdiccionId === match.jurisdiccionId &&
+      item.entidadId === match.entidadId &&
+      item[campoId] === id,
+  )
+  return hit?.[campoNombre] || null
+}
+
+export function parsearNinezFilas(
+  filas,
+  gastoTotalMillones,
+  aperturaFilas = [],
+) {
   const idxEncabezado = filas.findIndex(fila =>
     (fila || []).some(celdaValor => String(celdaValor ?? '').trim() === 'SAF'),
   )
@@ -257,7 +375,11 @@ export function parsearNinezFilas(filas, gastoTotalMillones) {
   )
   const idxSaf = encabezados.findIndex(valor => valor === 'SAF')
   const idxPg = encabezados.findIndex(valor => valor === 'PG')
+  const idxSp = encabezados.findIndex(valor => valor === 'SP')
+  const idxPy = encabezados.findIndex(valor => valor === 'PY')
   const idxAct = encabezados.findIndex(valor => valor === 'ACT')
+  const idxActividad = encabezados.findIndex(valor => valor === 'Actividad')
+  const idxObra = encabezados.findIndex(valor => valor === 'Obra')
   const idxPond = encabezados.findIndex(valor => valor === 'POND')
   const idxCredito = encabezados.findIndex(
     valor => valor === '2027' || valor === 2027,
@@ -265,6 +387,7 @@ export function parsearNinezFilas(filas, gastoTotalMillones) {
   const idxPondMonto = encabezados.findIndex(
     valor => String(valor).includes('$') && String(valor).includes('POND'),
   )
+  const indiceApertura = indexarApertura(aperturaFilas)
   const idxTotal = filas.findIndex(fila =>
     (fila || []).some(
       valor =>
@@ -306,11 +429,52 @@ export function parsearNinezFilas(filas, gastoTotalMillones) {
       saf,
       programa,
       actividades: new Set(),
+      ponderadores: [],
+      filas: [],
+      subprogramas: new Map(),
+      proyectos: new Map(),
       credito: 0,
       creditoPonderado: 0,
     }
     const actividad = idEntero(celda(fila, idxAct))
+    const subprograma = idEntero(celda(fila, idxSp))
+    const proyecto = idEntero(celda(fila, idxPy))
     if (actividad !== null) actual.actividades.add(actividad)
+    actual.ponderadores.push(ponderador)
+    actual.filas.push({
+      saf,
+      programa,
+      subprograma,
+      proyecto,
+      actividad,
+      actividadNombre: texto(celda(fila, idxActividad)),
+      obraNombre: texto(celda(fila, idxObra)),
+      ponderador,
+      credito,
+      creditoPonderado,
+    })
+    if (subprograma) {
+      const sub = actual.subprogramas.get(subprograma) || {
+        id: subprograma,
+        credito: 0,
+        creditoPonderado: 0,
+      }
+      sub.credito += credito
+      sub.creditoPonderado += creditoPonderado
+      actual.subprogramas.set(subprograma, sub)
+    }
+    if (proyecto) {
+      const proy = actual.proyectos.get(proyecto) || {
+        id: proyecto,
+        nombre: texto(celda(fila, idxObra)),
+        credito: 0,
+        creditoPonderado: 0,
+      }
+      proy.credito += credito
+      proy.creditoPonderado += creditoPonderado
+      if (!proy.nombre) proy.nombre = texto(celda(fila, idxObra))
+      actual.proyectos.set(proyecto, proy)
+    }
     actual.credito += credito
     actual.creditoPonderado += creditoPonderado
     porPrograma.set(clave, actual)
@@ -332,25 +496,109 @@ export function parsearNinezFilas(filas, gastoTotalMillones) {
       : null
 
   const programas = [...porPrograma.values()]
-    .sort((a, b) => a.saf - b.saf || a.programa - b.programa)
+    .filter(item => item.credito > 0)
     .map(item => {
       const credito = pesosProyectoAMillones(item.credito)
       const creditoPonderado = pesosProyectoAMillones(item.creditoPonderado)
+      const match = resolverProgramaNinez(
+        item.saf,
+        item.programa,
+        item.filas,
+        indiceApertura,
+      )
+      const ponderadores = item.ponderadores.filter(valor =>
+        Number.isFinite(valor),
+      )
       const programa = {
         saf: item.saf,
+        safNombre: match?.servicio || null,
+        servicio: match?.servicio || null,
+        jurisdiccion: match
+          ? {
+              id: match.jurisdiccionId,
+              nombre: match.jurisdiccionNombre,
+            }
+          : null,
         programa: item.programa,
+        programaNombre: match?.programaNombre || null,
         ponderador:
           item.credito > 0
             ? redondear(item.creditoPonderado / item.credito)
             : null,
+        ponderadorMin: ponderadores.length
+          ? redondear(Math.min(...ponderadores))
+          : null,
+        ponderadorMax: ponderadores.length
+          ? redondear(Math.max(...ponderadores))
+          : null,
         credito,
         creditoPonderado,
       }
       if (item.actividades.size === 1) {
         programa.actividad = [...item.actividades][0]
       }
+      if (item.subprogramas.size) {
+        programa.subprogramas = [...item.subprogramas.values()]
+          .filter(sub => sub.credito > 0)
+          .sort((a, b) => b.creditoPonderado - a.creditoPonderado)
+          .map(sub => ({
+            id: sub.id,
+            nombre:
+              nombreDesdeIndice(
+                indiceApertura,
+                match,
+                'subprograma',
+                'subprogramaNombre',
+                sub.id,
+              ) || null,
+            credito: pesosProyectoAMillones(sub.credito),
+            creditoPonderado: pesosProyectoAMillones(sub.creditoPonderado),
+          }))
+      }
+      if (item.proyectos.size) {
+        programa.proyectos = [...item.proyectos.values()]
+          .filter(proy => proy.credito > 0)
+          .sort((a, b) => b.creditoPonderado - a.creditoPonderado)
+          .map(proy => ({
+            id: proy.id,
+            nombre:
+              nombreDesdeIndice(
+                indiceApertura,
+                match,
+                'proyecto',
+                'proyectoNombre',
+                proy.id,
+              ) ||
+              proy.nombre ||
+              null,
+            credito: pesosProyectoAMillones(proy.credito),
+            creditoPonderado: pesosProyectoAMillones(proy.creditoPonderado),
+          }))
+      }
       return programa
     })
+    .sort(
+      (a, b) =>
+        (b.creditoPonderado || 0) - (a.creditoPonderado || 0) ||
+        a.saf - b.saf ||
+        a.programa - b.programa,
+    )
+
+  const porJurisdiccionMapa = new Map()
+  for (const programa of programas) {
+    const nombre = programa.jurisdiccion?.nombre
+    if (!nombre) continue
+    porJurisdiccionMapa.set(
+      nombre,
+      (porJurisdiccionMapa.get(nombre) || 0) + (programa.creditoPonderado || 0),
+    )
+  }
+  const porJurisdiccion = [...porJurisdiccionMapa.entries()]
+    .map(([jurisdiccion, creditoPonderado]) => ({
+      jurisdiccion,
+      creditoPonderado: redondear(creditoPonderado),
+    }))
+    .sort((a, b) => b.creditoPonderado - a.creditoPonderado)
 
   return {
     anio: 2027,
@@ -358,6 +606,7 @@ export function parsearNinezFilas(filas, gastoTotalMillones) {
     totalPonderado,
     pctGasto,
     programas,
+    porJurisdiccion,
   }
 }
 
@@ -373,7 +622,18 @@ export async function parsearRecursosArchivo(rutaArchivo) {
   return parsearRecursosFilas(await leerTablaProyecto(rutaArchivo))
 }
 
-export async function parsearNinezArchivo(rutaArchivo, gastoTotalMillones) {
+export async function parsearNinezArchivo(
+  rutaArchivo,
+  gastoTotalMillones,
+  rutaApertura,
+) {
   const buffer = await readFile(rutaArchivo)
-  return parsearNinezFilas(leerHojaCruda(buffer, '$$$'), gastoTotalMillones)
+  const aperturaFilas = rutaApertura
+    ? await leerTablaProyecto(rutaApertura)
+    : []
+  return parsearNinezFilas(
+    leerHojaCruda(buffer, '$$$'),
+    gastoTotalMillones,
+    aperturaFilas,
+  )
 }

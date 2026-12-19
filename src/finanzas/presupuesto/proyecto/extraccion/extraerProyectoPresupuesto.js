@@ -59,12 +59,14 @@ export async function extraerProyectoPresupuesto() {
         finalidad,
         partida,
         recursos,
+        aperturaPath: destinos.apertura || null,
       }
     }
 
     const ninez = await parsearNinezArchivo(
       join(cache, '2027_ninez.xlsx'),
       porAnio[2027].finalidad.gastoTotal,
+      porAnio[2027].aperturaPath,
     )
 
     const actualizado =
