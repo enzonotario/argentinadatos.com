@@ -13096,6 +13096,911 @@
           "[CNV — Cuotapartes](https://www.argentina.gob.ar/cnv)"
         ]
       }
+    },
+    "/v1/geo/provincias": {
+      "get": {
+        "summary": "Provincias",
+        "tags": [
+          "Geo"
+        ],
+        "description": "Devuelve un GeoJSON FeatureCollection con las 24 jurisdicciones. Las propiedades se limitan a `id`, `nombre`, `provinciaId` y `provinciaNombre`. Coordenadas cuantizadas. Incluye la geometría oficial simplificada para mapas.",
+        "responses": {
+          "200": {
+            "description": "Provincias",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "FeatureCollection"
+                    },
+                    "features": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "properties": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              },
+                              "provinciaId": {
+                                "type": "string"
+                              },
+                              "provinciaNombre": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "geometry": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-geo-provincias",
+        "x-data-source": [
+          "[Georef / IGN](https://www.datos.gob.ar/dataset/jgm-servicio-normalizacion-datos-geograficos)"
+        ]
+      }
+    },
+    "/v1/geo/departamentos": {
+      "get": {
+        "summary": "Departamentos",
+        "tags": [
+          "Geo"
+        ],
+        "description": "Devuelve un GeoJSON FeatureCollection con departamentos, partidos y las 15 comunas de CABA. Las propiedades se limitan a `id` Georef, `nombre`, `provinciaId` y `provinciaNombre`. Pensado como geometría compartida para mapas coropléticos.",
+        "responses": {
+          "200": {
+            "description": "Departamentos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "example": "FeatureCollection"
+                    },
+                    "features": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "properties": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              },
+                              "provinciaId": {
+                                "type": "string"
+                              },
+                              "provinciaNombre": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "geometry": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-geo-departamentos",
+        "x-data-source": [
+          "[Georef / IGN](https://www.datos.gob.ar/dataset/jgm-servicio-normalizacion-datos-geograficos)"
+        ]
+      }
+    },
+    "/v1/geo/departamentos/indice": {
+      "get": {
+        "summary": "Índice de departamentos",
+        "tags": [
+          "Geo"
+        ],
+        "description": "Lista tabular de departamentos con código Georef, nombre y provincia, sin geometría.",
+        "responses": {
+          "200": {
+            "description": "Índice de departamentos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "licencia": {
+                      "type": "string"
+                    },
+                    "departamentos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "provinciaId": {
+                            "type": "string"
+                          },
+                          "provinciaNombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-geo-departamentos-indice",
+        "x-data-source": [
+          "[Georef / IGN](https://www.datos.gob.ar/dataset/jgm-servicio-normalizacion-datos-geograficos)"
+        ]
+      }
+    },
+    "/v1/geo/poblacion/departamentos": {
+      "get": {
+        "summary": "Población por departamento",
+        "tags": [
+          "Geo"
+        ],
+        "description": "Serie compacta de población departamental: `{ id, anio, poblacion }`. Combina estimaciones INDEC 2010-2025 (Censo 2010) para 2010-2021 y proyecciones 2022-2035 (Censo 2022). El quiebre 2021/2022 cambia la base censal.",
+        "responses": {
+          "200": {
+            "description": "Población por departamento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "licencia": {
+                      "type": "string"
+                    },
+                    "series": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "anios": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "poblacion": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código Georef de 5 dígitos"
+                          },
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "poblacion": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-geo-poblacion-departamentos",
+        "x-data-source": [
+          "[INDEC — Estimaciones de población por departamento](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-24-119)"
+        ]
+      }
+    },
+    "/v1/geo/poblacion/departamentos/{anio}": {
+      "get": {
+        "summary": "Población por departamento por año",
+        "tags": [
+          "Geo"
+        ],
+        "description": "Población departamental INDEC para el año indicado. Cada ítem es `{ id, anio, poblacion }`.",
+        "responses": {
+          "200": {
+            "description": "Población por departamento por año",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "Código Georef de 5 dígitos"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "poblacion": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-geo-poblacion-departamentos-anio",
+        "x-data-source": [
+          "[INDEC — Estimaciones de población por departamento](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-24-119)"
+        ],
+        "parameters": [
+          {
+            "name": "anio",
+            "in": "path",
+            "required": true,
+            "description": "Año de la estimación o proyección",
+            "schema": {
+              "type": "integer",
+              "minimum": 2010,
+              "maximum": 2035
+            },
+            "example": 2025
+          }
+        ]
+      }
+    },
+    "/v1/seguridad/delitos/tipos": {
+      "get": {
+        "summary": "Tipos de delito",
+        "tags": [
+          "Seguridad"
+        ],
+        "description": "Catálogo de códigos SNIC `{ id, nombre }`. Los totales anuales usan solo códigos hoja para evitar doble conteo cuando conviven un código padre y sus desgloses.",
+        "responses": {
+          "200": {
+            "description": "Tipos de delito",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "nombre": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-seguridad-delitos-tipos",
+        "x-data-source": [
+          "[Ministerio de Seguridad — SNIC](https://www.argentina.gob.ar/seguridad/estadisticascriminales/bases-de-datos)",
+          "[INDEC — población departamental](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-24-119)"
+        ]
+      }
+    },
+    "/v1/seguridad/delitos/departamentos": {
+      "get": {
+        "summary": "Índice de delitos por departamento",
+        "tags": [
+          "Seguridad"
+        ],
+        "description": "Años disponibles y fecha de actualización del archivo SNIC departamental anual.",
+        "responses": {
+          "200": {
+            "description": "Índice de delitos por departamento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "licencia": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "anios": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "ultimoAnio": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-seguridad-delitos-departamentos",
+        "x-data-source": [
+          "[Ministerio de Seguridad — SNIC](https://www.argentina.gob.ar/seguridad/estadisticascriminales/bases-de-datos)",
+          "[INDEC — población departamental](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-24-119)"
+        ]
+      }
+    },
+    "/v1/seguridad/delitos/departamentos/{anio}": {
+      "get": {
+        "summary": "Delitos por departamento",
+        "tags": [
+          "Seguridad"
+        ],
+        "description": "Hechos registrados por departamento y tipo de delito para un año. `total` usa códigos hoja. `tasa` es cada 100.000 habitantes con población INDEC del mismo año; es `null` si no hay población. Los códigos SNIC se alinean a Georef (comunas CABA, Quilmes, Chascomús, Río Grande y Ushuaia). Los registros no geográficos van a `residual`.",
+        "responses": {
+          "200": {
+            "description": "Delitos por departamento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "anio": {
+                      "type": "integer"
+                    },
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "residual": {
+                      "type": "object"
+                    },
+                    "totales": {
+                      "type": "object"
+                    },
+                    "departamentos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-seguridad-delitos-departamentos-anio",
+        "x-data-source": [
+          "[Ministerio de Seguridad — SNIC](https://www.argentina.gob.ar/seguridad/estadisticascriminales/bases-de-datos)",
+          "[INDEC — población departamental](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-24-119)"
+        ],
+        "parameters": [
+          {
+            "name": "anio",
+            "in": "path",
+            "required": true,
+            "description": "Año de los hechos registrados",
+            "schema": {
+              "type": "integer",
+              "minimum": 2000,
+              "maximum": 2025
+            },
+            "example": 2025
+          }
+        ]
+      }
+    },
+    "/v1/seguridad/delitos/provincias": {
+      "get": {
+        "summary": "Índice de delitos por provincia",
+        "tags": [
+          "Seguridad"
+        ],
+        "description": "Años disponibles de delitos agregados por provincia a partir de los departamentos.",
+        "responses": {
+          "200": {
+            "description": "Índice de delitos por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "licencia": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "anios": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "ultimoAnio": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-seguridad-delitos-provincias",
+        "x-data-source": [
+          "[Ministerio de Seguridad — SNIC](https://www.argentina.gob.ar/seguridad/estadisticascriminales/bases-de-datos)",
+          "[INDEC — población departamental](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-24-119)"
+        ]
+      }
+    },
+    "/v1/seguridad/delitos/provincias/{anio}": {
+      "get": {
+        "summary": "Delitos por provincia",
+        "tags": [
+          "Seguridad"
+        ],
+        "description": "Agregado provincial de hechos, víctimas y tasas a partir de los departamentos del mismo año. La población provincial es la suma de la población departamental disponible.",
+        "responses": {
+          "200": {
+            "description": "Delitos por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "anio": {
+                      "type": "integer"
+                    },
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "residual": {
+                      "type": "object"
+                    },
+                    "totales": {
+                      "type": "object"
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-seguridad-delitos-provincias-anio",
+        "x-data-source": [
+          "[Ministerio de Seguridad — SNIC](https://www.argentina.gob.ar/seguridad/estadisticascriminales/bases-de-datos)",
+          "[INDEC — población departamental](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-24-119)"
+        ],
+        "parameters": [
+          {
+            "name": "anio",
+            "in": "path",
+            "required": true,
+            "description": "Año de los hechos registrados",
+            "schema": {
+              "type": "integer",
+              "minimum": 2000,
+              "maximum": 2025
+            },
+            "example": 2025
+          }
+        ]
+      }
     }
   },
   "components": {

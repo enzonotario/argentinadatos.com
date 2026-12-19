@@ -36,6 +36,10 @@ jobs:
       - name: Setup Node.js and pnpm
         uses: ./.github/actions/setup-node-pnpm
 
+      - name: Install pdftotext
+        if: contains(inputs.run_command, 'mensual') || contains(inputs.run_command, '/v1/geo')
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+
       - name: Create .env file
         env:
           VITE_AXIOM_ORG_ID: ${{ secrets.VITE_AXIOM_ORG_ID }}

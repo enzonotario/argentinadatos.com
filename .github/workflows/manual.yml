@@ -11,6 +11,7 @@ on:
           # --- Predefinidos (alias que agrupan varios paths) ---
           - pnpm run cron diario
           - pnpm run cron mensual
+          - pnpm run cron semanal
           - pnpm run cron fci
           - pnpm run cron fci-fondos
           - pnpm run cron fciIA
@@ -45,6 +46,8 @@ on:
           - pnpm run cron /v1/finanzas/brokers/comisiones
           - pnpm run cron /v1/politica/indices/confianza-gobierno
           - pnpm run cron /v1/presidentes
+          - pnpm run cron /v1/geo
+          - pnpm run cron /v1/seguridad/delitos
           # --- Utilidades ---
           - pnpm run cron actualizar-openapi-year
       needs_build:

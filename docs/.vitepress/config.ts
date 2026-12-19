@@ -392,6 +392,28 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Geo',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Geo',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
+        text: 'Seguridad',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Seguridad',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Historia',
         items: [
           addDocsPrefix(

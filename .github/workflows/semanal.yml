@@ -1,0 +1,22 @@
+name: Actualización semanal de datos
+
+on:
+  schedule:
+    - cron: '10 22 * * 1' # Lunes 22:10 UTC (19:10 ART)
+  workflow_dispatch:
+
+concurrency:
+  group: data-update-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    uses: ./.github/workflows/reusable-data-update.yml
+    with:
+      run_command: pnpm run cron semanal
+      needs_build: true
+      env_preset: full
+    secrets: inherit

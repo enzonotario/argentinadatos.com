@@ -1,3 +1,5 @@
+import geoComando from '@/geo/geo.comando.js'
+import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
 import { cronFeriadosBancarios } from '@/feriados-bancarios/feriadosBancarios.cron.js'
 import { cronCotizaciones } from '@/cotizaciones/cotizaciones.cron.js'
@@ -24,7 +26,10 @@ import prestamosPersonalesComando from '@/finanzas/creditos/prestamos-personales
 import prestamosPersonalesBcraComando from '@/finanzas/creditos/prestamos-personales-bcra/prestamos-personales-bcra.comando.js'
 import remComando from '@/finanzas/rem/rem.comando.js'
 import fondosFciComando from '@/finanzas/fci/fondos/fondos.comando.js'
-import { runCafciFresh, parseFreshArgs } from '../apps/cafci-worker/src/runCafciFresh.js'
+import {
+  runCafciFresh,
+  parseFreshArgs,
+} from '../apps/cafci-worker/src/runCafciFresh.js'
 import presidentesComando from '@/presidentes/presidentes.comando.js'
 import deployComparatasas from '@/deploy/comparatasas.comando.js'
 import { actualizarOpenApiAño } from '@/utils/actualizarOpenApiAño.js'
@@ -38,6 +43,7 @@ const predefinidos = {
   mensual: [
     '/v1/feriados',
     '/v1/feriados-bancarios',
+    '/v1/geo',
     '/v1/finanzas/cuentas-remuneradas-usd',
     '/v1/finanzas/remesas',
     '/v1/finanzas/cobros/comisiones',
@@ -55,6 +61,7 @@ const predefinidos = {
   criptopesos: ['/v1/finanzas/criptopesos'],
   rem: ['/v1/finanzas/rem'],
   actualizarOpenApiAño: ['actualizar-openapi-year'],
+  semanal: ['/v1/seguridad/delitos'],
 }
 
 export async function iniciar(comando) {
@@ -71,6 +78,7 @@ export async function iniciar(comando) {
   switch (comando) {
     case 'diario':
     case 'mensual':
+    case 'semanal':
     case 'fci':
     case 'fci-fondos':
     case 'fciIA':
@@ -83,6 +91,21 @@ export async function iniciar(comando) {
         console.log('- ' + path)
         await iniciar(path)
       }
+      break
+
+    case '/v1/geo':
+    case '/v1/geo/departamentos':
+    case '/v1/geo/provincias':
+    case '/v1/geo/poblacion/departamentos':
+      await geoComando()
+      break
+
+    case '/v1/seguridad':
+    case '/v1/seguridad/delitos':
+    case '/v1/seguridad/delitos/departamentos':
+      await seguridadComando({
+        forzar: process.argv.includes('--forzar'),
+      })
       break
 
     case '/v1/feriados':
