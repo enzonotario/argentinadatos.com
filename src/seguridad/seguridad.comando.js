@@ -8,9 +8,12 @@ import {
   aniosDisponibles,
   catalogoPublico,
   crearAcumuladorDelitos,
+  crearSeriesDelitos,
+  incorporarAnioEnSeries,
   incorporarFilaSnic,
   materializarAnio,
   materializarProvincias,
+  serializarSerieUnidad,
 } from '@/seguridad/normalizacion/agregarDelitos.js'
 import { mapaPoblacion } from '@/geo/normalizacion/parsearPoblacion.js'
 
@@ -29,6 +32,7 @@ function poblacionDesdeArchivo() {
 function sinCambios(actualizadoRemoto) {
   if (!actualizadoRemoto) return false
   if (!existeRuta('/seguridad/delitos/departamentos')) return false
+  if (!existeRuta('/seguridad/delitos/series/provincias/02')) return false
   const indice = leerRuta('/seguridad/delitos/departamentos')
   return Boolean(
     indice?.actualizado && indice.actualizado === actualizadoRemoto,
@@ -87,6 +91,13 @@ export default async function seguridadComando({ forzar = false } = {}) {
   )
 
   const totales = {}
+  const series = crearSeriesDelitos()
+  const metaSerie = {
+    fuente: 'SNIC - Ministerio de Seguridad',
+    licencia: 'CC-BY-4.0',
+    actualizado,
+  }
+
   for (const anio of anios) {
     const departamentos = materializarAnio(acumulador, anio, {
       actualizado,
@@ -99,7 +110,23 @@ export default async function seguridadComando({ forzar = false } = {}) {
       true,
     )
     escribirRuta(`/seguridad/delitos/provincias/${anio}`, provincias, true)
+    incorporarAnioEnSeries(series, departamentos, provincias)
     totales[anio] = departamentos.totales.hechos
+  }
+
+  for (const [id, serie] of series.departamentos) {
+    escribirRuta(
+      `/seguridad/delitos/series/departamentos/${id}`,
+      serializarSerieUnidad(id, serie, metaSerie),
+      true,
+    )
+  }
+  for (const [id, serie] of series.provincias) {
+    escribirRuta(
+      `/seguridad/delitos/series/provincias/${id}`,
+      serializarSerieUnidad(id, serie, metaSerie),
+      true,
+    )
   }
 
   return {
@@ -108,5 +135,9 @@ export default async function seguridadComando({ forzar = false } = {}) {
     anios,
     actualizado,
     totales,
+    series: {
+      departamentos: series.departamentos.size,
+      provincias: series.provincias.size,
+    },
   }
 }

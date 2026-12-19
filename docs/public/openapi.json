@@ -13731,7 +13731,7 @@
         "tags": [
           "Seguridad"
         ],
-        "description": "Hechos registrados por departamento y tipo de delito para un año. `total` usa códigos hoja. `tasa` es cada 100.000 habitantes con población INDEC del mismo año; es `null` si no hay población. Los códigos SNIC se alinean a Georef (comunas CABA, Quilmes, Chascomús, Río Grande y Ushuaia). Los registros no geográficos van a `residual`.",
+        "description": "Hechos registrados por departamento y tipo de delito para un año. Cada tipo incluye `hechos`, `victimas` y `tasa`. `total` usa códigos hoja. `tasa` es cada 100.000 habitantes con población INDEC del mismo año; es `null` si no hay población. Los códigos SNIC se alinean a Georef (comunas CABA, Quilmes, Chascomús, Río Grande y Ushuaia). Los registros no geográficos van a `residual`.",
         "responses": {
           "200": {
             "description": "Delitos por departamento",
@@ -13746,19 +13746,65 @@
                     "fuente": {
                       "type": "string"
                     },
+                    "licencia": {
+                      "type": "string"
+                    },
                     "actualizado": {
                       "type": "string"
                     },
+                    "poblacionAnio": {
+                      "type": "integer"
+                    },
+                    "tasaBase": {
+                      "type": "integer"
+                    },
                     "residual": {
-                      "type": "object"
+                      "type": "object",
+                      "properties": {
+                        "hechos": {
+                          "type": "integer"
+                        },
+                        "victimas": {
+                          "type": "integer"
+                        },
+                        "nota": {
+                          "type": "string"
+                        }
+                      }
                     },
                     "totales": {
-                      "type": "object"
+                      "type": "object",
+                      "properties": {
+                        "hechos": {
+                          "type": "integer"
+                        },
+                        "victimas": {
+                          "type": "integer"
+                        },
+                        "criterio": {
+                          "type": "string"
+                        }
+                      }
                     },
                     "departamentos": {
                       "type": "array",
                       "items": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "total": {
+                            "$ref": "#/components/schemas/DelitoTotal"
+                          },
+                          "tipos": {
+                            "type": "object",
+                            "description": "Valores por código SNIC.",
+                            "additionalProperties": {
+                              "$ref": "#/components/schemas/DelitoTipo"
+                            }
+                          }
+                        }
                       }
                     }
                   }
@@ -13910,7 +13956,7 @@
         "tags": [
           "Seguridad"
         ],
-        "description": "Agregado provincial de hechos, víctimas y tasas a partir de los departamentos del mismo año. La población provincial es la suma de la población departamental disponible.",
+        "description": "Agregado provincial de hechos, víctimas y tasas a partir de los departamentos del mismo año. Cada tipo incluye `hechos`, `victimas` y `tasa`. La población provincial es la suma de la población departamental disponible.",
         "responses": {
           "200": {
             "description": "Delitos por provincia",
@@ -13925,19 +13971,62 @@
                     "fuente": {
                       "type": "string"
                     },
+                    "licencia": {
+                      "type": "string"
+                    },
                     "actualizado": {
                       "type": "string"
                     },
+                    "tasaBase": {
+                      "type": "integer"
+                    },
                     "residual": {
-                      "type": "object"
+                      "type": "object",
+                      "properties": {
+                        "hechos": {
+                          "type": "integer"
+                        },
+                        "victimas": {
+                          "type": "integer"
+                        },
+                        "nota": {
+                          "type": "string"
+                        }
+                      }
                     },
                     "totales": {
-                      "type": "object"
+                      "type": "object",
+                      "properties": {
+                        "hechos": {
+                          "type": "integer"
+                        },
+                        "victimas": {
+                          "type": "integer"
+                        },
+                        "criterio": {
+                          "type": "string"
+                        }
+                      }
                     },
                     "provincias": {
                       "type": "array",
                       "items": {
-                        "type": "object"
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "total": {
+                            "$ref": "#/components/schemas/DelitoTotal"
+                          },
+                          "tipos": {
+                            "type": "object",
+                            "description": "Valores por código SNIC.",
+                            "additionalProperties": {
+                              "$ref": "#/components/schemas/DelitoTipo"
+                            }
+                          }
+                        }
                       }
                     }
                   }
@@ -13998,6 +14087,152 @@
               "maximum": 2025
             },
             "example": 2025
+          }
+        ]
+      }
+    },
+    "/v1/seguridad/delitos/series/provincias/{id}": {
+      "get": {
+        "summary": "Serie de delitos por provincia",
+        "tags": [
+          "Seguridad"
+        ],
+        "description": "Serie anual de una provincia: totales y desglose por tipo de delito, con hechos, víctimas y tasa. Solo incluye años con datos para esa unidad. Los valores coinciden con el archivo provincial del mismo año.",
+        "responses": {
+          "200": {
+            "description": "Serie de delitos por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DelitoSerieUnidad"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-seguridad-delitos-series-provincias-id",
+        "x-data-source": [
+          "[Ministerio de Seguridad — SNIC](https://www.argentina.gob.ar/seguridad/estadisticascriminales/bases-de-datos)",
+          "[INDEC — población departamental](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-24-119)"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Código de provincia de 2 dígitos",
+            "schema": {
+              "type": "string"
+            },
+            "example": "66"
+          }
+        ]
+      }
+    },
+    "/v1/seguridad/delitos/series/departamentos/{id}": {
+      "get": {
+        "summary": "Serie de delitos por departamento",
+        "tags": [
+          "Seguridad"
+        ],
+        "description": "Serie anual de un departamento: totales y desglose por tipo de delito, con hechos, víctimas y tasa. Solo incluye años con datos para esa unidad. Los valores coinciden con el archivo departamental del mismo año.",
+        "responses": {
+          "200": {
+            "description": "Serie de delitos por departamento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DelitoSerieUnidad"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-seguridad-delitos-series-departamentos-id",
+        "x-data-source": [
+          "[Ministerio de Seguridad — SNIC](https://www.argentina.gob.ar/seguridad/estadisticascriminales/bases-de-datos)",
+          "[INDEC — población departamental](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-24-119)"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Código Georef de departamento de 5 dígitos",
+            "schema": {
+              "type": "string"
+            },
+            "example": "66028"
           }
         ]
       }
@@ -18598,6 +18833,89 @@
           "hint": {
             "type": "string",
             "description": "Actionable next step for agents or clients."
+          }
+        }
+      },
+      "DelitoTipo": {
+        "title": "DelitoTipo",
+        "type": "object",
+        "description": "Hechos, víctimas y tasa cada 100.000 habitantes para un código SNIC.",
+        "properties": {
+          "hechos": {
+            "type": "integer"
+          },
+          "victimas": {
+            "type": "integer"
+          },
+          "tasa": {
+            "type": "number",
+            "description": "Tasa cada 100.000 habitantes. null si no hay población.",
+            "nullable": true
+          }
+        }
+      },
+      "DelitoTotal": {
+        "title": "DelitoTotal",
+        "type": "object",
+        "description": "Totales con códigos hoja.",
+        "properties": {
+          "hechos": {
+            "type": "integer"
+          },
+          "victimas": {
+            "type": "integer"
+          },
+          "tasa": {
+            "type": "number",
+            "description": "Tasa cada 100.000 habitantes. null si no hay población.",
+            "nullable": true
+          }
+        }
+      },
+      "DelitoSerieUnidad": {
+        "title": "DelitoSerieUnidad",
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "fuente": {
+            "type": "string"
+          },
+          "licencia": {
+            "type": "string"
+          },
+          "actualizado": {
+            "type": "string"
+          },
+          "tasaBase": {
+            "type": "integer",
+            "example": 100000
+          },
+          "serie": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "anio": {
+                  "type": "integer"
+                },
+                "poblacionAnio": {
+                  "type": "integer",
+                  "description": "Año de población usado para la tasa, si aplica."
+                },
+                "total": {
+                  "$ref": "#/components/schemas/DelitoTotal"
+                },
+                "tipos": {
+                  "type": "object",
+                  "description": "Valores por código SNIC.",
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/DelitoTipo"
+                  }
+                }
+              }
+            }
           }
         }
       }

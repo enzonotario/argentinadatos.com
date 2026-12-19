@@ -6,8 +6,12 @@ import {
 import { codigosHoja } from '@/seguridad/normalizacion/codigosHoja.js'
 import {
   crearAcumuladorDelitos,
+  crearSeriesDelitos,
+  incorporarAnioEnSeries,
   incorporarFilaSnic,
   materializarAnio,
+  materializarProvincias,
+  serializarSerieUnidad,
 } from '@/seguridad/normalizacion/agregarDelitos.js'
 import { parsearLineaCsv } from '@/seguridad/parseo/parsearCsv.js'
 
@@ -117,7 +121,182 @@ describe('agregar delitos', () => {
     const anio = materializarAnio(acumulador, 2016)
     expect(anio.departamentos[0].total.hechos).toBe(10)
     expect(anio.totales.hechos).toBe(10)
-    expect(anio.departamentos[0].tipos['1']).toEqual({ hechos: 3, tasa: null })
+    expect(anio.departamentos[0].tipos['1']).toEqual({
+      hechos: 3,
+      victimas: 3,
+      tasa: null,
+    })
+  })
+
+  it('emits victims per crime type for departments and provinces', () => {
+    const acumulador = crearAcumuladorDelitos()
+    incorporarFilaSnic(
+      acumulador,
+      {
+        anio: '2024',
+        departamento_id: '06658',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '4',
+        cantidad_victimas: '5',
+      },
+      ids,
+    )
+    incorporarFilaSnic(
+      acumulador,
+      {
+        anio: '2024',
+        departamento_id: '06218',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '2',
+        cantidad_victimas: '3',
+      },
+      ids,
+    )
+    incorporarFilaSnic(
+      acumulador,
+      {
+        anio: '2024',
+        departamento_id: '02999',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '1',
+        cantidad_victimas: '2',
+      },
+      ids,
+    )
+
+    const departamentos = materializarAnio(acumulador, 2024, {
+      poblacionPorId: new Map([
+        ['06658|2024', 200000],
+        ['06218|2024', 100000],
+      ]),
+    })
+    const quilmes = departamentos.departamentos.find(item => item.id === '06658')
+
+    expect(quilmes.tipos['1']).toEqual({
+      hechos: 4,
+      victimas: 5,
+      tasa: 2,
+    })
+    expect(quilmes.total).toEqual({ hechos: 4, victimas: 5, tasa: 2 })
+    expect(departamentos.residual).toEqual({
+      hechos: 1,
+      victimas: 2,
+      nota: departamentos.residual.nota,
+    })
+
+    const provincias = materializarProvincias(
+      departamentos,
+      new Map([
+        ['06658|2024', 200000],
+        ['06218|2024', 100000],
+      ]),
+    )
+    const buenosAires = provincias.provincias.find(item => item.id === '06')
+
+    expect(buenosAires.tipos['1']).toEqual({
+      hechos: 6,
+      victimas: 8,
+      tasa: 2,
+    })
+    expect(buenosAires.total).toEqual({ hechos: 6, victimas: 8, tasa: 2 })
+  })
+
+  it('builds per-unit series that match yearly outputs', () => {
+    const acumulador = crearAcumuladorDelitos()
+    const idsGeo = ids
+    const filas = [
+      {
+        anio: '2023',
+        departamento_id: '06658',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '3',
+        cantidad_victimas: '4',
+      },
+      {
+        anio: '2024',
+        departamento_id: '06658',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '5',
+        cantidad_victimas: '6',
+      },
+      {
+        anio: '2024',
+        departamento_id: '02001',
+        codigo_delito_snic_id: '5',
+        codigo_delito_snic_nombre: 'Lesiones dolosas',
+        cantidad_hechos: '8',
+        cantidad_victimas: '9',
+      },
+    ]
+
+    for (const fila of filas) {
+      incorporarFilaSnic(acumulador, fila, idsGeo)
+    }
+
+    const poblacionPorId = new Map([
+      ['06658|2023', 200000],
+      ['06658|2024', 250000],
+      ['02007|2024', 200000],
+    ])
+    const series = crearSeriesDelitos()
+    const anuales = {}
+
+    for (const anio of [2023, 2024]) {
+      const departamentos = materializarAnio(acumulador, anio, {
+        actualizado: '2026-01-01T00:00:00.000Z',
+        poblacionPorId,
+      })
+      const provincias = materializarProvincias(departamentos, poblacionPorId)
+      anuales[anio] = { departamentos, provincias }
+      incorporarAnioEnSeries(series, departamentos, provincias)
+    }
+
+    const meta = {
+      fuente: 'SNIC - Ministerio de Seguridad',
+      licencia: 'CC-BY-4.0',
+      actualizado: '2026-01-01T00:00:00.000Z',
+    }
+    const serieDepto = serializarSerieUnidad(
+      '06658',
+      series.departamentos.get('06658'),
+      meta,
+    )
+    const serieProvincia = serializarSerieUnidad(
+      '06',
+      series.provincias.get('06'),
+      meta,
+    )
+    const serieCaba = serializarSerieUnidad(
+      '02007',
+      series.departamentos.get('02007'),
+      meta,
+    )
+
+    expect(serieDepto.serie.map(punto => punto.anio)).toEqual([2023, 2024])
+    expect(serieCaba.serie.map(punto => punto.anio)).toEqual([2024])
+    expect(serieProvincia.serie[0].poblacionAnio).toBeUndefined()
+
+    for (const punto of serieDepto.serie) {
+      const unidad = anuales[punto.anio].departamentos.departamentos.find(
+        item => item.id === '06658',
+      )
+      expect(punto.total).toEqual(unidad.total)
+      expect(punto.tipos).toEqual(unidad.tipos)
+      expect(punto.poblacionAnio).toBe(punto.anio)
+    }
+
+    for (const punto of serieProvincia.serie) {
+      const unidad = anuales[punto.anio].provincias.provincias.find(
+        item => item.id === '06',
+      )
+      expect(punto.total).toEqual(unidad.total)
+      expect(punto.tipos).toEqual(unidad.tipos)
+    }
   })
 
   it('excludes parent 29 from residual totals in 2016', () => {

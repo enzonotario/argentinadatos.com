@@ -94,6 +94,7 @@ function serializarTipos(tipos, hojas, poblacion, soloHojasEnTotal) {
     const valores = tipos.get(tipoId)
     salida[tipoId] = {
       hechos: valores.hechos,
+      victimas: valores.victimas,
       tasa: tasaPorCienMil(valores.hechos, poblacion),
     }
 
@@ -213,6 +214,7 @@ export function materializarProvincias(anioMaterializado, poblacionPorId) {
         const valores = bucket.tipos.get(tipoId)
         tipos[tipoId] = {
           hechos: valores.hechos,
+          victimas: valores.victimas,
           tasa: tasaPorCienMil(valores.hechos, poblacion),
         }
       }
@@ -237,6 +239,61 @@ export function materializarProvincias(anioMaterializado, poblacionPorId) {
     residual: anioMaterializado.residual,
     totales: anioMaterializado.totales,
     provincias,
+  }
+}
+
+export function crearSeriesDelitos() {
+  return {
+    departamentos: new Map(),
+    provincias: new Map(),
+  }
+}
+
+function asegurarSerie(mapa, id) {
+  if (!mapa.has(id)) {
+    mapa.set(id, [])
+  }
+  return mapa.get(id)
+}
+
+function puntoSerie(anioPayload, unidad) {
+  const punto = {
+    anio: anioPayload.anio,
+    total: unidad.total,
+    tipos: unidad.tipos,
+  }
+  if (anioPayload.poblacionAnio != null) {
+    punto.poblacionAnio = anioPayload.poblacionAnio
+  }
+  return punto
+}
+
+export function incorporarAnioEnSeries(
+  series,
+  departamentosAnio,
+  provinciasAnio,
+) {
+  for (const departamento of departamentosAnio.departamentos) {
+    asegurarSerie(series.departamentos, departamento.id).push(
+      puntoSerie(departamentosAnio, departamento),
+    )
+  }
+
+  for (const provincia of provinciasAnio.provincias) {
+    asegurarSerie(series.provincias, provincia.id).push(
+      puntoSerie(provinciasAnio, provincia),
+    )
+  }
+}
+
+export function serializarSerieUnidad(id, serie, meta) {
+  return {
+    id,
+    fuente: meta.fuente,
+    licencia: meta.licencia,
+    actualizado: meta.actualizado,
+    tasaBase: 100000,
+    serie: [...serie].sort((a, b) => a.anio - b.anio),
   }
 }
 
