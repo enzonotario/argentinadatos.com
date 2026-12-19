@@ -82,3 +82,62 @@ export async function extraerBcraApi(serie, desde, hasta) {
     `No se pudo extraer los datos del BCRA para la serie ${serie}`,
   )
 }
+
+const BCRA_API_MAX_LIMIT = 3000
+
+export async function extraerBcraApiPaginado(serie, desde, hasta) {
+  const intentos = 3
+  const detalle = []
+  let offset = 0
+  let total = Infinity
+
+  while (offset < total) {
+    let pagina = null
+
+    for (var intento = 0; intento < intentos; intento++) {
+      const url =
+        `https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/${serie}` +
+        `?desde=${desde}&hasta=${hasta}&offset=${offset}&limit=${BCRA_API_MAX_LIMIT}`
+
+      try {
+        const respuesta = await axios.get(url)
+        const respuestaSerie = respuesta.data.results.find(
+          r => r.idVariable === serie,
+        )
+
+        if (!respuestaSerie) {
+          throw new Error(
+            `No se encontró la serie ${serie} en la respuesta del BCRA API`,
+          )
+        }
+
+        pagina = {
+          detalle: respuestaSerie.detalle || [],
+          total: respuesta.data.metadata?.resultset?.count ?? null,
+        }
+        break
+      } catch (error) {
+        logError(log, error)
+      }
+
+      await new Promise(resuelve => {
+        setTimeout(resuelve, 700)
+      })
+    }
+
+    if (!pagina) {
+      throw new Error(
+        `No se pudo extraer los datos del BCRA para la serie ${serie}`,
+      )
+    }
+
+    detalle.push(...pagina.detalle)
+
+    if (!pagina.detalle.length) break
+
+    offset += pagina.detalle.length
+    total = pagina.total ?? offset
+  }
+
+  return detalle
+}

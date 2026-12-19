@@ -14,6 +14,9 @@ import { extraerTasasDepositos30Dias } from '@/finanzas/tasas/depositos-30-dias/
 import { guardarTasasDepositos30Dias } from '@/finanzas/tasas/depositos-30-dias/guardado/guardarTasasDepositos30Dias.js'
 import { extraerIndiceUVA } from '@/finanzas/indices/uva/extraccion/extraerIndiceUVA.js'
 import { guardarIndiceUVA } from '@/finanzas/indices/uva/guardado/guardarIndiceUVA.js'
+import { extraerIndiceCer } from '@/finanzas/indices/cer/extraccion/extraerIndiceCer.js'
+import { guardarIndiceCer } from '@/finanzas/indices/cer/guardado/guardarIndiceCer.js'
+import ejecucionProvincialComando from '@/finanzas/provincias/ejecucion/ejecucion.comando.js'
 import fci from '@/finanzas/fci/fci.comando.js'
 import rendimientos from '@/finanzas/rendimientos/rendimientos.comando.js'
 import riesgoPais from '@/finanzas/indices/riesgo-pais/riesgoPais.comando.js'
@@ -38,6 +41,8 @@ export async function cronFinanzas() {
   await plazoFijoUsd()
   await tasasDepositos30Dias()
   await indiceUVA()
+  await indiceCer()
+  await ejecucionProvincial()
   await fci()
   await rendimientos()
   await riesgoPais()
@@ -150,6 +155,28 @@ async function indiceUVA() {
     await guardarIndiceUVA(indices)
   } catch (error) {
     console.error('Error al extraer indice UVA', error)
+  }
+}
+
+async function indiceCer() {
+  try {
+    const hoy = new Date()
+    const indices = await extraerIndiceCer(
+      format(subDays(hoy, 7), 'yyyy-MM-dd'),
+      format(addDays(hoy, 1), 'yyyy-MM-dd'),
+    )
+
+    await guardarIndiceCer(indices)
+  } catch (error) {
+    console.error('Error al extraer indice CER', error)
+  }
+}
+
+async function ejecucionProvincial() {
+  try {
+    await ejecucionProvincialComando()
+  } catch (error) {
+    console.error('Error al extraer ejecucion presupuestaria provincial', error)
   }
 }
 

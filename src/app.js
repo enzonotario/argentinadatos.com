@@ -16,6 +16,9 @@ import plazoFijoUvaPagoPeriodicoComando from '@/finanzas/tasas/plazo-fijo-uva-pa
 import plazoFijoUsdComando from '@/finanzas/tasas/plazo-fijo-usd/plazoFijoUsd.comando.js'
 import letrasComando from '@/finanzas/letras/letras.comando.js'
 import ejecutarBonosCer from '@/finanzas/bonos-cer/bonosCer.comando.js'
+import ejecucionProvincialComando, {
+  cerComando,
+} from '@/finanzas/provincias/ejecucion/ejecucion.comando.js'
 import ejecutarRemesas from '@/finanzas/remesas/remesas.comando.js'
 import ejecutarComisionesCobro from '@/finanzas/cobros/comisiones/comisiones-cobro.comando.js'
 import ejecutarComisionesBrokers from '@/finanzas/brokers/comisiones/comisiones-brokers.comando.js'
@@ -178,6 +181,14 @@ export async function iniciar(comando) {
 
     case '/v1/finanzas/bonos-cer':
       await ejecutarBonosCer()
+      break
+
+    case '/v1/finanzas/indices/cer':
+      await cerComando()
+      break
+
+    case '/v1/finanzas/provincias/ejecucion':
+      await ejecucionProvincialComando()
       break
 
     case '/v1/finanzas/cuentas-remuneradas-usd':

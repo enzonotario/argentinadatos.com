@@ -277,6 +277,13 @@ export default defineConfig({
             }),
             collapsed: true,
           }),
+          addDocsPrefix({
+            ...sidebar.generateSidebarGroup({
+              tag: ['Finanzas', 'Provincias'],
+              text: 'Provincias',
+            }),
+            collapsed: true,
+          }),
         ],
       },
       {

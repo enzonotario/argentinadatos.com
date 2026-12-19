@@ -14236,6 +14236,486 @@
           }
         ]
       }
+    },
+    "/v1/finanzas/indices/cer": {
+      "get": {
+        "summary": "Índice CER",
+        "tags": [
+          "Finanzas",
+          "Índices"
+        ],
+        "description": "Devuelve la serie diaria del Coeficiente de Estabilización de Referencia (CER).",
+        "responses": {
+          "200": {
+            "description": "Devuelve una lista de índices CER",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string"
+                      },
+                      "valor": {
+                        "type": "number"
+                      }
+                    },
+                    "title": "IndiceCER"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-cer",
+        "x-sidebar-title": "CER",
+        "x-data-source": [
+          "[BCRA](https://www.bcra.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/finanzas/provincias/ejecucion": {
+      "get": {
+        "summary": "Índice de ejecución presupuestaria provincial",
+        "tags": [
+          "Finanzas",
+          "Provincias"
+        ],
+        "description": "Años disponibles y jurisdicciones de la ejecución presupuestaria de la Administración Pública No Financiera provincial.",
+        "responses": {
+          "200": {
+            "description": "Índice de ejecución provincial",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "anios": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-provincias-ejecucion",
+        "x-sidebar-title": "Índice",
+        "x-data-source": [
+          "[Secretaría de Hacienda](https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/ejecuciones)"
+        ]
+      }
+    },
+    "/v1/finanzas/provincias/ejecucion/{anio}": {
+      "get": {
+        "summary": "Ejecución presupuestaria provincial por año",
+        "tags": [
+          "Finanzas",
+          "Provincias"
+        ],
+        "description": "Ejecución acumulada al último trimestre disponible del año, en millones de pesos nominales. Incluye población provincial y el promedio anual del CER para convertir a pesos constantes o per cápita. Si una jurisdicción no publicó datos, sus campos fiscales son null.",
+        "parameters": [
+          {
+            "name": "anio",
+            "in": "path",
+            "required": true,
+            "description": "Año de la ejecución presupuestaria",
+            "schema": {
+              "type": "integer",
+              "minimum": 2005,
+              "maximum": 2026
+            },
+            "example": 2025
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ejecución provincial del año",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "anio": {
+                      "type": "integer"
+                    },
+                    "trimestre": {
+                      "type": "integer"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "cerPromedioAnio": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Identificador INDEC/Georef de 2 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "poblacion": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "ingresosTotales": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "ingresosCorrientes": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "ingresosTributarios": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "ingresosTributariosPropios": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "coparticipacion": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "transferenciasCorrientes": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "gastosTotales": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "gastosCorrientes": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "gastoPersonal": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "gastoCapital": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "resultadoEconomico": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "resultadoPrimario": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "resultadoFinanciero": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-provincias-ejecucion-anio",
+        "x-sidebar-title": "Por año",
+        "x-data-source": [
+          "[Secretaría de Hacienda](https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/ejecuciones)",
+          "[INDEC](https://www.indec.gob.ar/)",
+          "[BCRA](https://www.bcra.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/finanzas/provincias/ejecucion/series/{id}": {
+      "get": {
+        "summary": "Serie de ejecución presupuestaria de una provincia",
+        "tags": [
+          "Finanzas",
+          "Provincias"
+        ],
+        "description": "Serie anual de la ejecución presupuestaria de una jurisdicción, con población y los mismos campos fiscales del recurso por año.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identificador INDEC/Georef de 2 dígitos",
+            "schema": {
+              "type": "string",
+              "example": "06"
+            },
+            "example": "06"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Serie provincial",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "nombre": {
+                      "type": "string"
+                    },
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "serie": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "trimestre": {
+                            "type": "integer"
+                          },
+                          "poblacion": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "ingresosTotales": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "resultadoFinanciero": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-provincias-ejecucion-series-id",
+        "x-sidebar-title": "Serie por provincia",
+        "x-data-source": [
+          "[Secretaría de Hacienda](https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/ejecuciones)",
+          "[INDEC](https://www.indec.gob.ar/)"
+        ]
+      }
     }
   },
   "components": {
