@@ -17,6 +17,7 @@ import { guardarIndiceUVA } from '@/finanzas/indices/uva/guardado/guardarIndiceU
 import { extraerIndiceCer } from '@/finanzas/indices/cer/extraccion/extraerIndiceCer.js'
 import { guardarIndiceCer } from '@/finanzas/indices/cer/guardado/guardarIndiceCer.js'
 import ejecucionProvincialComando from '@/finanzas/provincias/ejecucion/ejecucion.comando.js'
+import presupuestoNacionalComando from '@/finanzas/presupuesto/presupuestoNacional.comando.js'
 import fci from '@/finanzas/fci/fci.comando.js'
 import rendimientos from '@/finanzas/rendimientos/rendimientos.comando.js'
 import riesgoPais from '@/finanzas/indices/riesgo-pais/riesgoPais.comando.js'
@@ -43,6 +44,7 @@ export async function cronFinanzas() {
   await indiceUVA()
   await indiceCer()
   await ejecucionProvincial()
+  await presupuestoNacional()
   await fci()
   await rendimientos()
   await riesgoPais()
@@ -177,6 +179,14 @@ async function ejecucionProvincial() {
     await ejecucionProvincialComando()
   } catch (error) {
     console.error('Error al extraer ejecucion presupuestaria provincial', error)
+  }
+}
+
+async function presupuestoNacional() {
+  try {
+    await presupuestoNacionalComando()
+  } catch (error) {
+    console.error('Error al extraer ejecucion del presupuesto nacional', error)
   }
 }
 

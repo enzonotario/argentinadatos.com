@@ -14716,6 +14716,702 @@
           "[INDEC](https://www.indec.gob.ar/)"
         ]
       }
+    },
+    "/v1/finanzas/presupuesto/ejecucion": {
+      "get": {
+        "summary": "Ejecución anual del presupuesto nacional",
+        "tags": [
+          "Finanzas",
+          "Presupuesto nacional"
+        ],
+        "description": "Serie anual de la ejecución del presupuesto de la Administración Pública Nacional, en millones de pesos nominales. El crédito devengado de cada año sale de la suma del dataset credito-anual cuando ese archivo existe; los totales de totales-de-presupuesto pueden diferir (por ejemplo en 2018, 2024 y 2025) y en 2024 también difieren levemente la serie finalidad/función y el PIB. Incluye crédito presupuestado, vigente y pagado cuando están disponibles, recursos percibidos, PIB, porcentaje del gasto devengado sobre el PIB y el promedio anual del CER. El año en curso se marca como parcial e incluye la fecha de corte.",
+        "responses": {
+          "200": {
+            "description": "Serie de ejecución presupuestaria nacional",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "nota": {
+                      "type": "string"
+                    },
+                    "serie": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "creditoPresupuestado": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "creditoVigente": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "creditoDevengado": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "creditoPagado": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "recursosPercibidos": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "pib": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "devengadoPctPib": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "cerPromedioAnio": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "parcial": {
+                            "type": "boolean"
+                          },
+                          "corte": {
+                            "type": "string"
+                          },
+                          "fuenteDevengado": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-presupuesto-ejecucion",
+        "x-sidebar-title": "Ejecución anual",
+        "x-data-source": [
+          "[Ministerio de Economía - DGSIAF](https://www.presupuestoabierto.gob.ar/sici/datos-abiertos)",
+          "[datos.gob.ar](https://datos.gob.ar/dataset?q=presupuesto-de-la-administracion-publica-nacional)",
+          "[BCRA](https://www.bcra.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/finanzas/presupuesto/finalidad": {
+      "get": {
+        "summary": "Gasto nacional por finalidad y función",
+        "tags": [
+          "Finanzas",
+          "Presupuesto nacional"
+        ],
+        "description": "Serie anual del gasto devengado de la Administración Pública Nacional clasificado por finalidad y función, en millones de pesos nominales. Los identificadores y nombres son estables entre años: 1 Administración gubernamental, 2 Defensa y seguridad, 3 Servicios sociales, 4 Servicios económicos y 5 Deuda pública. Los montos se agregan desde credito-anual para mantener la misma fuente de verdad que la ejecución anual; serie_finfun_anual se usa solo si falta el archivo anual.",
+        "responses": {
+          "200": {
+            "description": "Serie de gasto por finalidad y función",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "serie": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "parcial": {
+                            "type": "boolean"
+                          },
+                          "corte": {
+                            "type": "string"
+                          },
+                          "finalidades": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "integer"
+                                },
+                                "nombre": {
+                                  "type": "string"
+                                },
+                                "devengado": {
+                                  "type": "number"
+                                },
+                                "funciones": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "integer"
+                                      },
+                                      "nombre": {
+                                        "type": "string"
+                                      },
+                                      "devengado": {
+                                        "type": "number"
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-presupuesto-finalidad",
+        "x-sidebar-title": "Gasto por finalidad y función",
+        "x-data-source": [
+          "[Ministerio de Economía - DGSIAF](https://www.presupuestoabierto.gob.ar/sici/datos-abiertos)",
+          "[datos.gob.ar](https://datos.gob.ar/dataset?q=presupuesto-de-la-administracion-publica-nacional)"
+        ]
+      }
+    },
+    "/v1/finanzas/presupuesto/provincias": {
+      "get": {
+        "summary": "Años disponibles del gasto nacional por provincia",
+        "tags": [
+          "Finanzas",
+          "Presupuesto nacional"
+        ],
+        "description": "Índice de años con ejecución del presupuesto nacional desagregada por ubicación geográfica. Las provincias usan el identificador Georef de 2 dígitos. El gasto imputado a CABA incluye una parte importante de la administración central.",
+        "responses": {
+          "200": {
+            "description": "Índice de gasto nacional por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "anios": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "otros": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "nota": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-presupuesto-provincias",
+        "x-sidebar-title": "Gasto por provincia: años",
+        "x-data-source": [
+          "[Ministerio de Economía - DGSIAF](https://www.presupuestoabierto.gob.ar/sici/datos-abiertos)",
+          "[datos.gob.ar](https://datos.gob.ar/dataset?q=presupuesto-de-la-administracion-publica-nacional)"
+        ]
+      }
+    },
+    "/v1/finanzas/presupuesto/provincias/{anio}": {
+      "get": {
+        "summary": "Gasto nacional por provincia en un año",
+        "tags": [
+          "Finanzas",
+          "Presupuesto nacional"
+        ],
+        "description": "Ejecución anual del presupuesto nacional por ubicación geográfica, en millones de pesos nominales. Incluye población provincial y el promedio anual del CER para calcular valores per cápita o constantes. Las categorías 95 a 99 (Exterior, Interprovincial, Nacional, Binacional y No clasificado) se informan aparte porque no corresponden a una provincia. CABA concentra gasto de la administración central.",
+        "parameters": [
+          {
+            "name": "anio",
+            "in": "path",
+            "required": true,
+            "description": "Año de la ejecución presupuestaria nacional",
+            "schema": {
+              "type": "integer",
+              "minimum": 2004,
+              "maximum": 2026
+            },
+            "example": 2025
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Gasto nacional por provincia del año",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "anio": {
+                      "type": "integer"
+                    },
+                    "parcial": {
+                      "type": "boolean"
+                    },
+                    "corte": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "cerPromedioAnio": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "nota": {
+                      "type": "string"
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Identificador INDEC/Georef de 2 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "poblacion": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "presupuestado": {
+                            "type": "number"
+                          },
+                          "vigente": {
+                            "type": "number"
+                          },
+                          "devengado": {
+                            "type": "number"
+                          },
+                          "pagado": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "otros": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "presupuestado": {
+                            "type": "number"
+                          },
+                          "vigente": {
+                            "type": "number"
+                          },
+                          "devengado": {
+                            "type": "number"
+                          },
+                          "pagado": {
+                            "type": "number"
+                          }
+                        }
+                      }
+                    },
+                    "totales": {
+                      "type": "object",
+                      "properties": {
+                        "presupuestado": {
+                          "type": "number"
+                        },
+                        "vigente": {
+                          "type": "number"
+                        },
+                        "comprometido": {
+                          "type": "number"
+                        },
+                        "devengado": {
+                          "type": "number"
+                        },
+                        "pagado": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-presupuesto-provincias-anio",
+        "x-sidebar-title": "Gasto por provincia por año",
+        "x-data-source": [
+          "[Ministerio de Economía - DGSIAF](https://www.presupuestoabierto.gob.ar/sici/datos-abiertos)",
+          "[datos.gob.ar](https://datos.gob.ar/dataset?q=presupuesto-de-la-administracion-publica-nacional)",
+          "[INDEC](https://www.indec.gob.ar/)",
+          "[BCRA](https://www.bcra.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/finanzas/presupuesto/provincias/series/{id}": {
+      "get": {
+        "summary": "Serie de gasto nacional de una provincia",
+        "tags": [
+          "Finanzas",
+          "Presupuesto nacional"
+        ],
+        "description": "Serie anual del gasto del presupuesto nacional imputado a una provincia, con población y promedio anual del CER. CABA concentra gasto de la administración central, por lo que su serie no debe leerse como gasto exclusivo para residentes de la Ciudad.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identificador INDEC/Georef de 2 dígitos",
+            "schema": {
+              "type": "string",
+              "example": "06"
+            },
+            "example": "06"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Serie provincial del gasto nacional",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "nombre": {
+                      "type": "string"
+                    },
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "nota": {
+                      "type": "string"
+                    },
+                    "serie": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "parcial": {
+                            "type": "boolean"
+                          },
+                          "poblacion": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "presupuestado": {
+                            "type": "number"
+                          },
+                          "vigente": {
+                            "type": "number"
+                          },
+                          "devengado": {
+                            "type": "number"
+                          },
+                          "pagado": {
+                            "type": "number"
+                          },
+                          "cerPromedioAnio": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-presupuesto-provincias-series-id",
+        "x-sidebar-title": "Gasto por provincia: serie",
+        "x-data-source": [
+          "[Ministerio de Economía - DGSIAF](https://www.presupuestoabierto.gob.ar/sici/datos-abiertos)",
+          "[datos.gob.ar](https://datos.gob.ar/dataset?q=presupuesto-de-la-administracion-publica-nacional)",
+          "[INDEC](https://www.indec.gob.ar/)",
+          "[BCRA](https://www.bcra.gob.ar/)"
+        ]
+      }
     }
   },
   "components": {

@@ -279,6 +279,13 @@ export default defineConfig({
           }),
           addDocsPrefix({
             ...sidebar.generateSidebarGroup({
+              tag: ['Finanzas', 'Presupuesto nacional'],
+              text: 'Presupuesto nacional',
+            }),
+            collapsed: true,
+          }),
+          addDocsPrefix({
+            ...sidebar.generateSidebarGroup({
               tag: ['Finanzas', 'Provincias'],
               text: 'Finanzas provinciales',
             }),

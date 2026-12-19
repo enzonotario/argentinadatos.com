@@ -19,6 +19,7 @@ import ejecutarBonosCer from '@/finanzas/bonos-cer/bonosCer.comando.js'
 import ejecucionProvincialComando, {
   cerComando,
 } from '@/finanzas/provincias/ejecucion/ejecucion.comando.js'
+import presupuestoNacionalComando from '@/finanzas/presupuesto/presupuestoNacional.comando.js'
 import ejecutarRemesas from '@/finanzas/remesas/remesas.comando.js'
 import ejecutarComisionesCobro from '@/finanzas/cobros/comisiones/comisiones-cobro.comando.js'
 import ejecutarComisionesBrokers from '@/finanzas/brokers/comisiones/comisiones-brokers.comando.js'
@@ -189,6 +190,13 @@ export async function iniciar(comando) {
 
     case '/v1/finanzas/provincias/ejecucion':
       await ejecucionProvincialComando()
+      break
+
+    case '/v1/finanzas/presupuesto':
+    case '/v1/finanzas/presupuesto/ejecucion':
+    case '/v1/finanzas/presupuesto/finalidad':
+    case '/v1/finanzas/presupuesto/provincias':
+      await presupuestoNacionalComando()
       break
 
     case '/v1/finanzas/cuentas-remuneradas-usd':
