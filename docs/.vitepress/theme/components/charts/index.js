@@ -28,5 +28,6 @@ export default {
   ChartDiputadosActasPresentismo: defineAsyncComponent(
     () => import('./ChartDiputadosActasPresentismo.vue'),
   ),
+  ChartRems: defineAsyncComponent(() => import('./ChartRems.vue')),
   ChartRemIpc: defineAsyncComponent(() => import('./ChartRemIpc.vue')),
 }
