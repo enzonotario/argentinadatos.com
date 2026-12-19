@@ -104,9 +104,11 @@ export default async function seguridadComando({ forzar = false } = {}) {
       poblacionPorId,
     })
     const provincias = materializarProvincias(departamentos, poblacionPorId)
+    const { sinDeterminar: _sinDeterminar, ...departamentosPublicos } =
+      departamentos
     escribirRuta(
       `/seguridad/delitos/departamentos/${anio}`,
-      departamentos,
+      departamentosPublicos,
       true,
     )
     escribirRuta(`/seguridad/delitos/provincias/${anio}`, provincias, true)

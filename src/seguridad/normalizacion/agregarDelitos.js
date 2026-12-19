@@ -1,6 +1,7 @@
 import {
   aliasDepartamentoSnic,
   esCodigoNoGeografico,
+  esDepartamentoSinDeterminar,
   provinciaIdDesdeDepartamento,
 } from '@/seguridad/normalizacion/aliasDepartamentos.js'
 import { codigosHoja } from '@/seguridad/normalizacion/codigosHoja.js'
@@ -46,6 +47,7 @@ function asegurarAnio(acumulador, anio) {
     acumulador.porAnio.set(anio, {
       departamentos: new Map(),
       residual: new Map(),
+      sinDeterminar: new Map(),
       codigos: new Set(),
     })
   }
@@ -75,6 +77,20 @@ export function incorporarFilaSnic(acumulador, fila, idsGeograficos) {
 
   if (!geografico) {
     sumar(asegurarTipo(anioBucket.residual, tipoId), hechos, victimas)
+    // XX999 is unknown at department level but still belongs to a province.
+    if (esDepartamentoSinDeterminar(alias)) {
+      const provinciaId = provinciaIdDesdeDepartamento(alias)
+      if (provinciaId) {
+        if (!anioBucket.sinDeterminar.has(provinciaId)) {
+          anioBucket.sinDeterminar.set(provinciaId, new Map())
+        }
+        sumar(
+          asegurarTipo(anioBucket.sinDeterminar.get(provinciaId), tipoId),
+          hechos,
+          victimas,
+        )
+      }
+    }
     return
   }
 
@@ -129,6 +145,11 @@ export function materializarAnio(acumulador, anio, opciones = {}) {
     }
   }
 
+  const sinDeterminar = {}
+  for (const [provinciaId, tipos] of bucket.sinDeterminar.entries()) {
+    sinDeterminar[provinciaId] = serializarTipos(tipos, hojas, null, true)
+  }
+
   const ids = [...bucket.departamentos.keys()].sort()
   for (const id of ids) {
     const poblacion = poblacionPorId.get(`${id}|${anio}`) ?? null
@@ -165,6 +186,40 @@ export function materializarAnio(acumulador, anio, opciones = {}) {
       criterio: 'solo códigos hoja',
     },
     departamentos,
+    sinDeterminar,
+  }
+}
+
+function asegurarProvincia(porProvincia, provinciaId) {
+  if (!porProvincia.has(provinciaId)) {
+    porProvincia.set(provinciaId, {
+      hechos: 0,
+      victimas: 0,
+      tipos: new Map(),
+      poblacion: 0,
+      tienePoblacion: false,
+    })
+  }
+  return porProvincia.get(provinciaId)
+}
+
+function sumarPoblacionProvincia(bucket, provinciaId, anio, poblacionPorId) {
+  if (bucket.tienePoblacion || !poblacionPorId) return
+  for (const [clave, poblacion] of poblacionPorId.entries()) {
+    const [id, anioClave] = clave.split('|')
+    if (anioClave === String(anio) && id.startsWith(provinciaId) && poblacion) {
+      bucket.poblacion += poblacion
+      bucket.tienePoblacion = true
+    }
+  }
+}
+
+function fusionarTiposProvincia(bucket, tipos) {
+  for (const [tipoId, valores] of Object.entries(tipos || {})) {
+    if (!bucket.tipos.has(tipoId)) {
+      bucket.tipos.set(tipoId, bucketVacio())
+    }
+    sumar(bucket.tipos.get(tipoId), valores.hechos, valores.victimas)
   }
 }
 
@@ -173,17 +228,7 @@ export function materializarProvincias(anioMaterializado, poblacionPorId) {
 
   for (const depto of anioMaterializado.departamentos) {
     const provinciaId = provinciaIdDesdeDepartamento(depto.id)
-    if (!porProvincia.has(provinciaId)) {
-      porProvincia.set(provinciaId, {
-        hechos: 0,
-        victimas: 0,
-        tipos: new Map(),
-        poblacion: 0,
-        tienePoblacion: false,
-      })
-    }
-
-    const bucket = porProvincia.get(provinciaId)
+    const bucket = asegurarProvincia(porProvincia, provinciaId)
     bucket.hechos += depto.total.hechos
     bucket.victimas += depto.total.victimas
 
@@ -195,12 +240,24 @@ export function materializarProvincias(anioMaterializado, poblacionPorId) {
       bucket.tienePoblacion = true
     }
 
-    for (const [tipoId, valores] of Object.entries(depto.tipos)) {
-      if (!bucket.tipos.has(tipoId)) {
-        bucket.tipos.set(tipoId, bucketVacio())
-      }
-      sumar(bucket.tipos.get(tipoId), valores.hechos, valores.victimas)
-    }
+    fusionarTiposProvincia(bucket, depto.tipos)
+  }
+
+  const atribuido = bucketVacio()
+  for (const [provinciaId, serializado] of Object.entries(
+    anioMaterializado.sinDeterminar || {},
+  )) {
+    const bucket = asegurarProvincia(porProvincia, provinciaId)
+    bucket.hechos += serializado.total.hechos
+    bucket.victimas += serializado.total.victimas
+    fusionarTiposProvincia(bucket, serializado.tipos)
+    sumarPoblacionProvincia(
+      bucket,
+      provinciaId,
+      anioMaterializado.anio,
+      poblacionPorId,
+    )
+    sumar(atribuido, serializado.total.hechos, serializado.total.victimas)
   }
 
   const provincias = [...porProvincia.entries()]
@@ -236,7 +293,14 @@ export function materializarProvincias(anioMaterializado, poblacionPorId) {
     licencia: anioMaterializado.licencia,
     actualizado: anioMaterializado.actualizado,
     tasaBase: 100000,
-    residual: anioMaterializado.residual,
+    residual: {
+      hechos: Math.max(0, anioMaterializado.residual.hechos - atribuido.hechos),
+      victimas: Math.max(
+        0,
+        anioMaterializado.residual.victimas - atribuido.victimas,
+      ),
+      nota: 'Incluye códigos no geográficos y unidades no comparables. Los departamentos sin determinar se imputan a su provincia.',
+    },
     totales: anioMaterializado.totales,
     provincias,
   }

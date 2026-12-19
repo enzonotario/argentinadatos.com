@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   aliasDepartamentoSnic,
   esCodigoNoGeografico,
+  esDepartamentoSinDeterminar,
 } from '@/seguridad/normalizacion/aliasDepartamentos.js'
 import { codigosHoja } from '@/seguridad/normalizacion/codigosHoja.js'
 import {
@@ -195,6 +196,7 @@ describe('agregar delitos', () => {
       ]),
     )
     const buenosAires = provincias.provincias.find(item => item.id === '06')
+    const caba = provincias.provincias.find(item => item.id === '02')
 
     expect(buenosAires.tipos['1']).toEqual({
       hechos: 6,
@@ -202,6 +204,78 @@ describe('agregar delitos', () => {
       tasa: 2,
     })
     expect(buenosAires.total).toEqual({ hechos: 6, victimas: 8, tasa: 2 })
+    expect(caba.tipos['1']).toEqual({
+      hechos: 1,
+      victimas: 2,
+      tasa: null,
+    })
+    expect(provincias.residual.hechos).toBe(0)
+    expect(provincias.totales.hechos).toBe(7)
+  })
+
+  it('attributes Salta XX999 homicides to the province without inventing a department', () => {
+    const acumulador = crearAcumuladorDelitos()
+    const idsSalta = new Set(['66028', '66007'])
+    incorporarFilaSnic(
+      acumulador,
+      {
+        anio: '2000',
+        departamento_id: '66028',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '0',
+        cantidad_victimas: '0',
+      },
+      idsSalta,
+    )
+    incorporarFilaSnic(
+      acumulador,
+      {
+        anio: '2000',
+        departamento_id: '66999',
+        codigo_delito_snic_id: '1',
+        codigo_delito_snic_nombre: 'Homicidios dolosos',
+        cantidad_hechos: '40',
+        cantidad_victimas: '40',
+      },
+      idsSalta,
+    )
+    incorporarFilaSnic(
+      acumulador,
+      {
+        anio: '2000',
+        departamento_id: '66999',
+        codigo_delito_snic_id: '5',
+        codigo_delito_snic_nombre: 'Lesiones dolosas',
+        cantidad_hechos: '12',
+        cantidad_victimas: '12',
+      },
+      idsSalta,
+    )
+
+    const departamentos = materializarAnio(acumulador, 2000, {
+      poblacionPorId: new Map([['66028|2000', 500000]]),
+    })
+    expect(departamentos.departamentos).toHaveLength(1)
+    expect(departamentos.departamentos[0].id).toBe('66028')
+    expect(departamentos.departamentos[0].tipos['1'].hechos).toBe(0)
+    expect(departamentos.residual.hechos).toBe(52)
+    expect(departamentos.totales.hechos).toBe(52)
+
+    const provincias = materializarProvincias(
+      departamentos,
+      new Map([['66028|2000', 500000]]),
+    )
+    const salta = provincias.provincias.find(item => item.id === '66')
+    expect(salta.tipos['1']).toEqual({
+      hechos: 40,
+      victimas: 40,
+      tasa: 8,
+    })
+    expect(salta.tipos['5'].hechos).toBe(12)
+    expect(salta.total).toEqual({ hechos: 52, victimas: 52, tasa: 10.4 })
+    expect(provincias.residual.hechos).toBe(0)
+    expect(provincias.totales.hechos).toBe(52)
   })
 
   it('builds per-unit series that match yearly outputs', () => {
@@ -347,5 +421,14 @@ describe('esCodigoNoGeografico', () => {
     expect(esCodigoNoGeografico('02999')).toBe(true)
     expect(esCodigoNoGeografico('2699926')).toBe(true)
     expect(esCodigoNoGeografico('82084')).toBe(false)
+  })
+})
+
+describe('esDepartamentoSinDeterminar', () => {
+  it('detects SNIC XX999 codes', () => {
+    expect(esDepartamentoSinDeterminar('66999')).toBe(true)
+    expect(esDepartamentoSinDeterminar('02999')).toBe(true)
+    expect(esDepartamentoSinDeterminar('66028')).toBe(false)
+    expect(esDepartamentoSinDeterminar('2699926')).toBe(false)
   })
 })

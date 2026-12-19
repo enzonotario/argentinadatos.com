@@ -37,10 +37,17 @@ export function aliasDepartamentoSnic(codigo) {
   return ALIAS_SNIC_A_GEOREF[normalizado] || normalizado
 }
 
+export function esDepartamentoSinDeterminar(codigo) {
+  const normalizado = normalizarCodigoDepartamento(codigo)
+  return Boolean(
+    normalizado && /^\d{5}$/.test(normalizado) && normalizado.endsWith('999'),
+  )
+}
+
 export function esCodigoNoGeografico(codigo) {
   const normalizado = normalizarCodigoDepartamento(codigo)
   if (!normalizado) return true
-  if (normalizado.endsWith('999')) return true
+  if (esDepartamentoSinDeterminar(normalizado)) return true
   if (normalizado === '2699926') return true
   if (!/^\d{5}$/.test(normalizado)) return true
   return false
