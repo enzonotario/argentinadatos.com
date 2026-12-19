@@ -3,7 +3,7 @@
   "actualizado": "2026-09-30",
   "unidad": "millones de pesos",
   "tipo": "proyecto",
-  "nota": "Presupuesto 2027 orientado a niñez y adolescencia. creditoPonderado = crédito × ponderador. pctGasto usa el gasto total del proyecto 2027. Los programas se agregan por servicio administrativo y programa.",
+  "nota": "Presupuesto 2027 orientado a niñez y adolescencia. creditoPonderado = crédito × ponderador. pctGasto usa el gasto total del proyecto 2027. Los programas se agregan por servicio administrativo y programa, se omiten los créditos en cero y se ordenan por crédito ponderado. Los nombres salen de la apertura programática 2027: el código SAF de Niñez no siempre coincide con el código de entidad de ese archivo, así que el cruce también usa programa y actividad.",
   "cerPromedioAnio": null,
   "anio": 2027,
   "total": 22618624.7162,
@@ -11,239 +11,518 @@
   "pctGasto": 10.6576,
   "programas": [
     {
-      "saf": 105,
-      "programa": 25,
-      "ponderador": null,
-      "credito": 0,
-      "creditoPonderado": 0,
-      "actividad": 0
+      "saf": 850,
+      "safNombre": "Administracion Nacional de la Seguridad Social",
+      "servicio": "Administracion Nacional de la Seguridad Social",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 19,
+      "programaNombre": "Asignaciones Familiares",
+      "ponderador": 0.9676,
+      "ponderadorMin": 0.91,
+      "ponderadorMax": 1,
+      "credito": 14353335.3605,
+      "creditoPonderado": 13888144.8194,
+      "subprogramas": [
+        {
+          "id": 3,
+          "nombre": "Asignacion Universal para Proteccion Social",
+          "credito": 9184551.571,
+          "creditoPonderado": 9184551.571
+        },
+        {
+          "id": 1,
+          "nombre": "Asignaciones Familiares Activos",
+          "credito": 3685984.1072,
+          "creditoPonderado": 3354245.5376
+        },
+        {
+          "id": 2,
+          "nombre": "Asignaciones Familiares Pasivos",
+          "credito": 1297297.6823,
+          "creditoPonderado": 1180540.8909
+        },
+        {
+          "id": 4,
+          "nombre": "Asignaciones Familiares Sector Publico Nacional",
+          "credito": 185502,
+          "creditoPonderado": 168806.82
+        }
+      ]
     },
     {
-      "saf": 116,
-      "programa": 25,
+      "saf": 311,
+      "safNombre": "Secretaria Nacional de Niñez, Adolescencia y Familia",
+      "servicio": "Secretaria Nacional de Niñez, Adolescencia y Familia",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 26,
+      "programaNombre": "Politicas Alimentarias",
       "ponderador": 1,
-      "credito": 600,
-      "creditoPonderado": 600,
-      "actividad": 0
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 3045194.04,
+      "creditoPonderado": 3045194.04,
+      "actividad": 1
+    },
+    {
+      "saf": 850,
+      "safNombre": "Administracion Nacional de la Seguridad Social",
+      "servicio": "Administracion Nacional de la Seguridad Social",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 31,
+      "programaNombre": "Pensiones No Contributivas (Decreto N° 746/2017)",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 1522133.7802,
+      "creditoPonderado": 1522133.7802,
+      "actividad": 42
+    },
+    {
+      "saf": 330,
+      "safNombre": "Secretaria de Educacion",
+      "servicio": "Secretaria de Educacion",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 40,
+      "programaNombre": "Plan Nacional de Alfabetizacion",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 773829.2704,
+      "creditoPonderado": 773829.2704
+    },
+    {
+      "saf": 850,
+      "safNombre": "Administracion Nacional de la Seguridad Social",
+      "servicio": "Administracion Nacional de la Seguridad Social",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 32,
+      "programaNombre": "Acciones de Nutricion – Programa 1.000 Dias",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 588923.9638,
+      "creditoPonderado": 588923.9638,
+      "actividad": 1
+    },
+    {
+      "saf": 310,
+      "safNombre": "Ministerio de Salud",
+      "servicio": "Ministerio de Salud",
+      "jurisdiccion": {
+        "id": "80",
+        "nombre": "Ministerio de Salud"
+      },
+      "programa": 99,
+      "programaNombre": "Transferencias Varias y Erogaciones Figurativas",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 396034.7875,
+      "creditoPonderado": 396034.7875,
+      "actividad": 1,
+      "subprogramas": [
+        {
+          "id": 1,
+          "nombre": "Funcionamiento Hospital Garrahan",
+          "credito": 396034.7875,
+          "creditoPonderado": 396034.7875
+        }
+      ]
+    },
+    {
+      "saf": 330,
+      "safNombre": "Secretaria de Educacion",
+      "servicio": "Secretaria de Educacion",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 29,
+      "programaNombre": "Gestion Educativa y Politicas Socioeducativas",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 362179.7542,
+      "creditoPonderado": 362179.7542
+    },
+    {
+      "saf": 310,
+      "safNombre": "Ministerio de Salud",
+      "servicio": "Ministerio de Salud",
+      "jurisdiccion": {
+        "id": "80",
+        "nombre": "Ministerio de Salud"
+      },
+      "programa": 20,
+      "programaNombre": "Prevencion y Control de Enfermedades Transmisible e Inmunoprevenibles",
+      "ponderador": 0.7,
+      "ponderadorMin": 0.7,
+      "ponderadorMax": 0.7,
+      "credito": 500807.0434,
+      "creditoPonderado": 350564.9304,
+      "actividad": 43
+    },
+    {
+      "saf": 330,
+      "safNombre": "Secretaria de Educacion",
+      "servicio": "Secretaria de Educacion",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 49,
+      "programaNombre": "Gestion y Asignacion de Becas a Estudiantes",
+      "ponderador": 0.3562,
+      "ponderadorMin": 0.35,
+      "ponderadorMax": 1,
+      "credito": 486407.4544,
+      "creditoPonderado": 173249.6196
     },
     {
       "saf": 200,
+      "safNombre": "Registro Nacional de las Personas (RENAPER)",
+      "servicio": "Registro Nacional de las Personas (RENAPER)",
+      "jurisdiccion": {
+        "id": "25",
+        "nombre": "Jefatura de Gabinete de Ministros"
+      },
       "programa": 16,
+      "programaNombre": "Identificacion, Registro y Clasificacion del Potencial Humano Nacional",
       "ponderador": 0.44,
+      "ponderadorMin": 0.44,
+      "ponderadorMax": 0.44,
       "credito": 218689.248,
       "creditoPonderado": 96223.2691,
       "actividad": 1
     },
     {
       "saf": 310,
-      "programa": 17,
-      "ponderador": 1,
-      "credito": 34545.6473,
-      "creditoPonderado": 34545.6473
-    },
-    {
-      "saf": 310,
-      "programa": 20,
-      "ponderador": 0.7,
-      "credito": 500807.0434,
-      "creditoPonderado": 350564.9304,
-      "actividad": 43
-    },
-    {
-      "saf": 310,
-      "programa": 25,
-      "ponderador": 1,
-      "credito": 33785.3619,
-      "creditoPonderado": 33785.3619
-    },
-    {
-      "saf": 310,
+      "safNombre": "Ministerio de Salud",
+      "servicio": "Ministerio de Salud",
+      "jurisdiccion": {
+        "id": "80",
+        "nombre": "Ministerio de Salud"
+      },
       "programa": 29,
+      "programaNombre": "Acceso a Medicamentos, Insumos y Tecnologia Medica",
       "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
       "credito": 45861.5295,
       "creditoPonderado": 45861.5295,
       "actividad": 45
     },
     {
-      "saf": 310,
-      "programa": 47,
-      "ponderador": 0.33,
-      "credito": 24441.2775,
-      "creditoPonderado": 8065.6216,
-      "actividad": 46
+      "saf": 330,
+      "safNombre": "Secretaria de Educacion",
+      "servicio": "Secretaria de Educacion",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 32,
+      "programaNombre": "Informacion y Evaluacion de la Calidad Educativa",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 44516.1979,
+      "creditoPonderado": 44516.1979
+    },
+    {
+      "saf": 311,
+      "safNombre": "Secretaria Nacional de Niñez, Adolescencia y Familia",
+      "servicio": "Secretaria Nacional de Niñez, Adolescencia y Familia",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 44,
+      "programaNombre": "Acciones para la Promocion y Proteccion Integral de los Derechos de Niños, Niñas y Adolescentes",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 40565.7943,
+      "creditoPonderado": 40565.7943
     },
     {
       "saf": 310,
-      "programa": 65,
+      "safNombre": "Ministerio de Salud",
+      "servicio": "Ministerio de Salud",
+      "jurisdiccion": {
+        "id": "80",
+        "nombre": "Ministerio de Salud"
+      },
+      "programa": 17,
+      "programaNombre": "Abordaje de Curso de Vida",
       "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 34545.6473,
+      "creditoPonderado": 34545.6473
+    },
+    {
+      "saf": 310,
+      "safNombre": "Ministerio de Salud",
+      "servicio": "Ministerio de Salud",
+      "jurisdiccion": {
+        "id": "80",
+        "nombre": "Ministerio de Salud"
+      },
+      "programa": 25,
+      "programaNombre": "Desarrollo de la Salud Sexual y la Procreacion Responsable",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 33785.3619,
+      "creditoPonderado": 33785.3619
+    },
+    {
+      "saf": 330,
+      "safNombre": "Secretaria de Educacion",
+      "servicio": "Secretaria de Educacion",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 37,
+      "programaNombre": "Infraestructura y Equipamiento",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 27821.825,
+      "creditoPonderado": 27821.825
+    },
+    {
+      "saf": 388,
+      "safNombre": "Ministerio de Capital Humano",
+      "servicio": "Ministerio de Capital Humano",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 33,
+      "programaNombre": "Apoyo al Desarrollo Integral de la Educacion, el Empleo y la Proteccion Social",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 18294.4716,
+      "creditoPonderado": 18294.4716
+    },
+    {
+      "saf": 310,
+      "safNombre": "Ministerio de Salud",
+      "servicio": "Ministerio de Salud",
+      "jurisdiccion": {
+        "id": "80",
+        "nombre": "Ministerio de Salud"
+      },
+      "programa": 65,
+      "programaNombre": "Investigacion, Prevencion, Deteccion Temprana y Tratamiento del Cancer",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
       "credito": 15575.1769,
       "creditoPonderado": 15575.1769,
       "actividad": 4
     },
     {
-      "saf": 310,
-      "programa": 99,
-      "ponderador": 1,
-      "credito": 396034.7875,
-      "creditoPonderado": 396034.7875,
-      "actividad": 1
-    },
-    {
-      "saf": 311,
-      "programa": 26,
-      "ponderador": 1,
-      "credito": 3045194.04,
-      "creditoPonderado": 3045194.04,
-      "actividad": 1
-    },
-    {
-      "saf": 311,
-      "programa": 41,
-      "ponderador": null,
-      "credito": 0,
-      "creditoPonderado": 0,
-      "actividad": 45
-    },
-    {
-      "saf": 311,
-      "programa": 44,
-      "ponderador": 1,
-      "credito": 40565.7943,
-      "creditoPonderado": 40565.7943
-    },
-    {
-      "saf": 311,
-      "programa": 47,
-      "ponderador": 1,
-      "credito": 14034.6752,
-      "creditoPonderado": 14034.6752
-    },
-    {
-      "saf": 311,
-      "programa": 58,
-      "ponderador": null,
-      "credito": 0,
-      "creditoPonderado": 0,
-      "actividad": 3
-    },
-    {
-      "saf": 313,
-      "programa": 41,
-      "ponderador": 1,
-      "credito": 171,
-      "creditoPonderado": 171,
-      "actividad": 1
-    },
-    {
       "saf": 330,
-      "programa": 29,
-      "ponderador": 1,
-      "credito": 362179.7542,
-      "creditoPonderado": 362179.7542
-    },
-    {
-      "saf": 330,
-      "programa": 32,
-      "ponderador": 1,
-      "credito": 44516.1979,
-      "creditoPonderado": 44516.1979
-    },
-    {
-      "saf": 330,
-      "programa": 37,
-      "ponderador": 1,
-      "credito": 27821.825,
-      "creditoPonderado": 27821.825
-    },
-    {
-      "saf": 330,
-      "programa": 39,
-      "ponderador": 0.5087,
-      "credito": 24620,
-      "creditoPonderado": 12524.8
-    },
-    {
-      "saf": 330,
-      "programa": 40,
-      "ponderador": 1,
-      "credito": 773829.2704,
-      "creditoPonderado": 773829.2704
-    },
-    {
-      "saf": 330,
+      "safNombre": "Secretaria de Educacion",
+      "servicio": "Secretaria de Educacion",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
       "programa": 45,
+      "programaNombre": "Acciones de Formacion Docente",
       "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
       "credito": 14701.7,
       "creditoPonderado": 14701.7
     },
     {
       "saf": 330,
-      "programa": 49,
-      "ponderador": 0.3562,
-      "credito": 486407.4544,
-      "creditoPonderado": 173249.6196
-    },
-    {
-      "saf": 330,
+      "safNombre": "Secretaria de Educacion",
+      "servicio": "Secretaria de Educacion",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
       "programa": 98,
+      "programaNombre": "Fondo de Compensacion Salarial Docente",
       "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
       "credito": 14289.5741,
       "creditoPonderado": 14289.5741,
       "actividad": 2
     },
     {
-      "saf": 377,
-      "programa": 72,
-      "ponderador": null,
-      "credito": 0,
-      "creditoPonderado": 0,
-      "actividad": 0
-    },
-    {
       "saf": 385,
+      "safNombre": "Poder Legislativo Nacional",
+      "servicio": "Poder Legislativo Nacional",
+      "jurisdiccion": {
+        "id": "1",
+        "nombre": "Poder Legislativo Nacional"
+      },
       "programa": 44,
+      "programaNombre": "Defensa de los Derechos de las Niñas, Niños y Adolescentes",
       "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
       "credito": 14236.7824,
       "creditoPonderado": 14236.7824,
       "actividad": 1
     },
     {
-      "saf": 388,
-      "programa": 33,
+      "saf": 311,
+      "safNombre": "Secretaria Nacional de Niñez, Adolescencia y Familia",
+      "servicio": "Secretaria Nacional de Niñez, Adolescencia y Familia",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 47,
+      "programaNombre": "Promocion y Asistencia a Espacios de Primera Infancia",
       "ponderador": 1,
-      "credito": 18294.4716,
-      "creditoPonderado": 18294.4716
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 14034.6752,
+      "creditoPonderado": 14034.6752
+    },
+    {
+      "saf": 330,
+      "safNombre": "Secretaria de Educacion",
+      "servicio": "Secretaria de Educacion",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 39,
+      "programaNombre": "Innovacion y Desarrollo de la Formacion Tecnologica",
+      "ponderador": 0.5087,
+      "ponderadorMin": 0.48,
+      "ponderadorMax": 1,
+      "credito": 24620,
+      "creditoPonderado": 12524.8
+    },
+    {
+      "saf": 310,
+      "safNombre": "Ministerio de Salud",
+      "servicio": "Ministerio de Salud",
+      "jurisdiccion": {
+        "id": "80",
+        "nombre": "Ministerio de Salud"
+      },
+      "programa": 47,
+      "programaNombre": "Fortalecimiento de los Sistemas Provinciales de Salud",
+      "ponderador": 0.33,
+      "ponderadorMin": 0.33,
+      "ponderadorMax": 0.33,
+      "credito": 24441.2775,
+      "creditoPonderado": 8065.6216,
+      "actividad": 46
     },
     {
       "saf": 850,
-      "programa": 19,
-      "ponderador": 0.9676,
-      "credito": 14353335.3605,
-      "creditoPonderado": 13888144.8194
-    },
-    {
-      "saf": 850,
-      "programa": 31,
-      "ponderador": 1,
-      "credito": 1522133.7802,
-      "creditoPonderado": 1522133.7802,
-      "actividad": 42
-    },
-    {
-      "saf": 850,
-      "programa": 32,
-      "ponderador": 1,
-      "credito": 588923.9638,
-      "creditoPonderado": 588923.9638,
-      "actividad": 1
-    },
-    {
-      "saf": 850,
+      "safNombre": "Administracion Nacional de la Seguridad Social",
+      "servicio": "Administracion Nacional de la Seguridad Social",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
       "programa": 99,
+      "programaNombre": "Transferencias y Contribuciones a la Seguridad Social y Organismos Descentralizados",
       "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
       "credito": 3029,
       "creditoPonderado": 3029,
+      "actividad": 1,
+      "subprogramas": [
+        {
+          "id": 10,
+          "nombre": "Asistencia Economica",
+          "credito": 3029,
+          "creditoPonderado": 3029
+        }
+      ]
+    },
+    {
+      "saf": 116,
+      "safNombre": "Biblioteca Nacional",
+      "servicio": "Biblioteca Nacional",
+      "jurisdiccion": {
+        "id": "88",
+        "nombre": "Ministerio de Capital Humano"
+      },
+      "programa": 25,
+      "programaNombre": "Servicios de la Biblioteca Nacional",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 600,
+      "creditoPonderado": 600,
+      "actividad": 0,
+      "proyectos": [
+        {
+          "id": 8,
+          "nombre": "Puesta en Valor de Edificio para el Centro Infanto-Juvenil Inclusivo “Leonor Acevedo de Borges”",
+          "credito": 600,
+          "creditoPonderado": 600
+        }
+      ]
+    },
+    {
+      "saf": 313,
+      "safNombre": "Poder Legislativo Nacional",
+      "servicio": "Poder Legislativo Nacional",
+      "jurisdiccion": {
+        "id": "1",
+        "nombre": "Poder Legislativo Nacional"
+      },
+      "programa": 41,
+      "programaNombre": "Control Parlamentario de los Derechos de las Niñas, Niños y Adolescentes",
+      "ponderador": 1,
+      "ponderadorMin": 1,
+      "ponderadorMax": 1,
+      "credito": 171,
+      "creditoPonderado": 171,
       "actividad": 1
+    }
+  ],
+  "porJurisdiccion": [
+    {
+      "jurisdiccion": "Ministerio de Capital Humano",
+      "creditoPonderado": 20544033.2857
+    },
+    {
+      "jurisdiccion": "Ministerio de Salud",
+      "creditoPonderado": 884433.0551
+    },
+    {
+      "jurisdiccion": "Jefatura de Gabinete de Ministros",
+      "creditoPonderado": 96223.2691
+    },
+    {
+      "jurisdiccion": "Poder Legislativo Nacional",
+      "creditoPonderado": 14407.7824
     }
   ]
 }
