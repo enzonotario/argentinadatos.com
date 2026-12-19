@@ -1,4 +1,3 @@
 ## Ejemplos de uso
 
-### Línea de tiempo
-<ChartPresidentes />
+<DashboardWidget path="/gobierno/presidencia" panel="presidentes-mandatos" :height="685" title="Mandatos presidenciales" />

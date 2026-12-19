@@ -1,3 +1,3 @@
 ## Ejemplos de uso
 
-<ChartEventosPresidenciales />
+<DashboardWidget path="/gobierno" panel="eventos-presidenciales" :height="387" title="Eventos presidenciales" />
