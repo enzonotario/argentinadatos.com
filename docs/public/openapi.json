@@ -14395,7 +14395,7 @@
           }
         },
         "operationId": "get-finanzas-provincias-ejecucion",
-        "x-sidebar-title": "Índice",
+        "x-sidebar-title": "Ejecución presupuestaria: años",
         "x-data-source": [
           "[Secretaría de Hacienda](https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/ejecuciones)"
         ]
@@ -14587,7 +14587,7 @@
           }
         },
         "operationId": "get-finanzas-provincias-ejecucion-anio",
-        "x-sidebar-title": "Por año",
+        "x-sidebar-title": "Ejecución presupuestaria por año",
         "x-data-source": [
           "[Secretaría de Hacienda](https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/ejecuciones)",
           "[INDEC](https://www.indec.gob.ar/)",
@@ -14710,7 +14710,7 @@
           }
         },
         "operationId": "get-finanzas-provincias-ejecucion-series-id",
-        "x-sidebar-title": "Serie por provincia",
+        "x-sidebar-title": "Ejecución presupuestaria por provincia",
         "x-data-source": [
           "[Secretaría de Hacienda](https://www.argentina.gob.ar/economia/sechacienda/coordinacion-fiscal-provincial/ejecucion-presupuestaria-provincial/ejecuciones)",
           "[INDEC](https://www.indec.gob.ar/)"

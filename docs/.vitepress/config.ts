@@ -280,7 +280,7 @@ export default defineConfig({
           addDocsPrefix({
             ...sidebar.generateSidebarGroup({
               tag: ['Finanzas', 'Provincias'],
-              text: 'Provincias',
+              text: 'Finanzas provinciales',
             }),
             collapsed: true,
           }),
