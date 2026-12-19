@@ -1,0 +1,129 @@
+{
+  "fuente": "Ministerio de Economía - Oficina Nacional de Presupuesto / Presupuesto Ciudadano",
+  "actualizado": "2026-09-30",
+  "unidad": "millones de pesos",
+  "tipo": "proyecto",
+  "nota": "Montos del proyecto de ley de presupuesto, no de la ejecución. 2024 y 2025 no tuvieron ley aprobada: el presupuesto se prorrogó por los decretos 88/2023 y 1131/2024. 2027 todavía no tiene ley aprobada conocida. El promedio anual del CER no está disponible para 2027. Los recursos excluyen contribuciones figurativas cuando el archivo las publica; esas filas se informan aparte. leyAprobada es false en 2024 y 2025 porque el presupuesto se prorrogó por decreto, true en los años con ley, y null en 2027 porque todavía no hay un resultado legislativo conocido. creditoInicialEjecucion y devengado salen de la serie de ejecución cuando ese año ya está publicado.",
+  "anios": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027
+  ],
+  "totales": [
+    {
+      "anio": 2018,
+      "tipo": "proyecto",
+      "gastoTotal": 3413249.5488,
+      "recursosTotal": 1406786.2081,
+      "resultado": -2006463.3407,
+      "cerPromedioAnio": 9.9018,
+      "leyAprobada": true,
+      "creditoInicialEjecucion": 2878796.3175,
+      "devengado": 3298979.4734
+    },
+    {
+      "anio": 2019,
+      "tipo": "proyecto",
+      "gastoTotal": 4994186.3177,
+      "recursosTotal": 2081163.7168,
+      "resultado": -2913022.6009,
+      "cerPromedioAnio": 15.1506,
+      "leyAprobada": true,
+      "creditoInicialEjecucion": 4172312.2394,
+      "devengado": 4762089.4236
+    },
+    {
+      "anio": 2020,
+      "tipo": "proyecto",
+      "gastoTotal": 7347063.5279,
+      "recursosTotal": 5461581.4743,
+      "resultado": -1885482.0536,
+      "cerPromedioAnio": 21.9235,
+      "leyAprobada": true,
+      "creditoInicialEjecucion": 4860071.5257,
+      "devengado": 7001429.3288
+    },
+    {
+      "anio": 2021,
+      "tipo": "proyecto",
+      "gastoTotal": 8394994.8251,
+      "recursosTotal": 6941308.9454,
+      "resultado": -1453685.8797,
+      "cerPromedioAnio": 32.0246,
+      "leyAprobada": true,
+      "creditoInicialEjecucion": 8394994.825,
+      "devengado": 10763163.9306
+    },
+    {
+      "anio": 2022,
+      "tipo": "proyecto",
+      "gastoTotal": 13336520.4313,
+      "recursosTotal": 10200664.7363,
+      "resultado": -3135855.695,
+      "cerPromedioAnio": 52.8971,
+      "leyAprobada": true,
+      "creditoInicialEjecucion": 10775949.912,
+      "devengado": 17527870.1596
+    },
+    {
+      "anio": 2023,
+      "tipo": "proyecto",
+      "gastoTotal": 28954031.315,
+      "recursosTotal": 22554178.9615,
+      "resultado": -6399852.3535,
+      "cerPromedioAnio": 114.1337,
+      "leyAprobada": true,
+      "creditoInicialEjecucion": 28954031.315,
+      "devengado": 38025489.0701
+    },
+    {
+      "anio": 2024,
+      "tipo": "proyecto",
+      "gastoTotal": 67844268.9553,
+      "recursosTotal": 55687552.5832,
+      "resultado": -12156716.3721,
+      "cerPromedioAnio": 389.1458,
+      "leyAprobada": false,
+      "creditoInicialEjecucion": 40250029.2208,
+      "devengado": 90197486.8201
+    },
+    {
+      "anio": 2025,
+      "tipo": "proyecto",
+      "gastoTotal": 117554748.5355,
+      "recursosTotal": 115227940.6919,
+      "resultado": -2326807.8436,
+      "cerPromedioAnio": 596.9479,
+      "leyAprobada": false,
+      "creditoInicialEjecucion": 94573214.0361,
+      "devengado": 123533955.0137
+    },
+    {
+      "anio": 2026,
+      "tipo": "proyecto",
+      "gastoTotal": 148069293.5265,
+      "recursosTotal": 148295762.6816,
+      "resultado": 226469.1551,
+      "cerPromedioAnio": 789.6263,
+      "leyAprobada": true,
+      "creditoInicialEjecucion": 148069293.5265,
+      "devengado": 156767604.8384
+    },
+    {
+      "anio": 2027,
+      "tipo": "proyecto",
+      "gastoTotal": 202101432.5002,
+      "recursosTotal": 202348173.5078,
+      "resultado": 246741.0076,
+      "cerPromedioAnio": null,
+      "leyAprobada": null
+    }
+  ]
+}
