@@ -21,4 +21,10 @@ const route = useRoute()
 
 </template>
 
+<template #footer="footer">
+
+<!--@include: ./parts/get-finanzas-cauciones-usd-footer.md -->
+
+</template>
+
 </OAOperation>

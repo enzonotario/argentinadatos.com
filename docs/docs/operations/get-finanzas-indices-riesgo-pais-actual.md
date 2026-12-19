@@ -21,4 +21,10 @@ const route = useRoute()
 
 </template>
 
+<template #footer="footer">
+
+<!--@include: ./parts/get-finanzas-indices-riesgo-pais-actual-footer.md -->
+
+</template>
+
 </OAOperation>

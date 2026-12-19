@@ -244,13 +244,6 @@ export default defineConfig({
           }),
           addDocsPrefix({
             ...sidebar.generateSidebarGroup({
-              tag: ['Finanzas', 'Bonos'],
-              text: 'Bonos',
-            }),
-            collapsed: true,
-          }),
-          addDocsPrefix({
-            ...sidebar.generateSidebarGroup({
               tag: ['Finanzas', 'Remesas'],
               text: 'Remesas',
             }),

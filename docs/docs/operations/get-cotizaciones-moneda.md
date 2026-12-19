@@ -21,4 +21,10 @@ const route = useRoute()
 
 </template>
 
+<template #footer="footer">
+
+<!--@include: ./parts/get-cotizaciones-moneda-footer.md -->
+
+</template>
+
 </OAOperation>
