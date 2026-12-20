@@ -51,6 +51,11 @@ head:
       { type: 'application/ld+json' },
       '{"@context":"https://schema.org","@type":"Organization","name":"ArgentinaDatos","url":"https://argentinadatos.com","logo":"https://argentinadatos.com/assets/logo.webp","email":"hi@enzonotario.me","sameAs":["https://github.com/enzonotario/argentinadatos.com"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hi@enzonotario.me","availableLanguage":["Spanish","es-AR"]},"address":{"@type":"PostalAddress","addressCountry":"AR","addressLocality":"Argentina"}}',
     ]
+  - [
+      'script',
+      { type: 'application/ld+json' },
+      '{"@context":"https://schema.org","@type":"Dataset","name":"Datos abiertos de ArgentinaDatos","alternateName":["ArgentinaDatos API","argentinadatos"],"description":"Series públicas de Argentina servidas por ArgentinaDatos: cotizaciones, finanzas, congreso y otros indicadores en JSON, sin autenticación.","url":"https://argentinadatos.com/","identifier":"https://api.argentinadatos.com/","isAccessibleForFree":true,"inLanguage":"es-AR","license":"https://argentinadatos.com/docs/uso.html","creator":{"@type":"Organization","name":"ArgentinaDatos","url":"https://argentinadatos.com","email":"hi@enzonotario.me"},"publisher":{"@type":"Organization","name":"ArgentinaDatos","url":"https://argentinadatos.com","logo":"https://argentinadatos.com/assets/logo.webp"},"keywords":["Argentina","datos abiertos","cotizaciones","finanzas","congreso"],"spatialCoverage":{"@type":"Place","name":"Argentina"},"distribution":[{"@type":"DataDownload","name":"API JSON","encodingFormat":"application/json","contentUrl":"https://api.argentinadatos.com/"}]}',
+    ]
 ---
 
 <script setup>

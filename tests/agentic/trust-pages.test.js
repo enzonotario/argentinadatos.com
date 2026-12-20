@@ -29,5 +29,8 @@ describe('trust anchor pages', () => {
     expect(index).toContain('SoftwareApplication')
     expect(index).toContain('Organization')
     expect(index).toContain('contactPoint')
+    expect(index).toContain('"@type":"Dataset"')
+    expect(index).toContain('"license":"https://argentinadatos.com/docs/uso.html"')
+    expect(index).toContain('"creator":{"@type":"Organization","name":"ArgentinaDatos"')
   })
 })
