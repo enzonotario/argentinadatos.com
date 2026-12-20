@@ -19426,6 +19426,461 @@
           "[INDEC — Metodología n.º 16](https://www.indec.gob.ar/ftp/cuadros/sociedad/cvs_metodologia.pdf)"
         ]
       }
+    },
+    "/v1/finanzas/indices/canastas": {
+      "get": {
+        "summary": "Canastas básicas por adulto equivalente",
+        "tags": [
+          "Finanzas",
+          "Canastas"
+        ],
+        "description": "Serie mensual de la CBA, la CBT y la inversa del coeficiente de Engel por adulto equivalente. Cada fila usa fecha YYYY-MM-01 y el id de región. El catálogo API-INDEC publica estas series para Gran Buenos Aires desde abril de 2016. La metodología, las regiones, los hogares de referencia y la tabla de unidades consumidoras están en /v1/finanzas/indices/canastas/meta.",
+        "responses": {
+          "200": {
+            "description": "Canastas básicas por adulto equivalente",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-11-01"
+                      },
+                      "region": {
+                        "type": "string",
+                        "example": "gba"
+                      },
+                      "cba": {
+                        "type": "number",
+                        "nullable": true,
+                        "example": 245193.09
+                      },
+                      "cbt": {
+                        "type": "number",
+                        "nullable": true,
+                        "example": 549232.52
+                      },
+                      "inversaCoeficienteEngel": {
+                        "type": "number",
+                        "nullable": true,
+                        "example": 2.24
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-canastas",
+        "x-sidebar-title": "Canastas",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC](https://api.indec.gob.ar/)",
+          "[INDEC — Canasta básica alimentaria y canasta básica total](https://www.indec.gob.ar/Nivel4/Tema/4/43/149)",
+          "[INDEC — Metodología n.º 22](https://www.indec.gob.ar/ftp/cuadros/sociedad/EPH_metodologia_22_pobreza.pdf)",
+          "[INDEC — Serie CBA y CBT](https://www.indec.gob.ar/ftp/cuadros/sociedad/serie_cba_cbt.xls)"
+        ]
+      }
+    },
+    "/v1/finanzas/indices/canastas/meta": {
+      "get": {
+        "summary": "Metadatos de canastas básicas",
+        "tags": [
+          "Finanzas",
+          "Canastas"
+        ],
+        "description": "Fuente, metodología, regiones, hogares de referencia y tabla oficial de unidades consumidoras según edad y sexo. Sirve para armar una calculadora de hogar a partir de la serie por adulto equivalente.",
+        "responses": {
+          "200": {
+            "description": "Metadatos de canastas básicas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "description": "Fecha de publicación en esta API, formato YYYY-MM-DD."
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string"
+                    },
+                    "regiones": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "gba"
+                          },
+                          "nombre": {
+                            "type": "string",
+                            "example": "Gran Buenos Aires"
+                          }
+                        }
+                      }
+                    },
+                    "hogares": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "hogar-2"
+                          },
+                          "nombre": {
+                            "type": "string",
+                            "example": "Hogar 2"
+                          },
+                          "integrantes": {
+                            "type": "integer",
+                            "example": 4
+                          },
+                          "adultosEquivalentes": {
+                            "type": "number",
+                            "example": 3.09
+                          },
+                          "descripcion": {
+                            "type": "string"
+                          },
+                          "composicion": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "sexo": {
+                                  "type": "string",
+                                  "example": "varon"
+                                },
+                                "edad": {
+                                  "type": "integer",
+                                  "example": 35
+                                },
+                                "unidades": {
+                                  "type": "number",
+                                  "example": 1
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "unidadesConsumidoras": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "edad": {
+                            "type": "string",
+                            "example": "30-45"
+                          },
+                          "etiqueta": {
+                            "type": "string",
+                            "example": "30 a 45 años"
+                          },
+                          "mujer": {
+                            "type": "number",
+                            "example": 0.77
+                          },
+                          "varon": {
+                            "type": "number",
+                            "example": 1
+                          }
+                        }
+                      }
+                    },
+                    "fuenteUnidadesConsumidoras": {
+                      "type": "string"
+                    },
+                    "ultimo": {
+                      "type": "object",
+                      "properties": {
+                        "fecha": {
+                          "type": "string",
+                          "example": "2026-11-01"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-canastas-meta",
+        "x-sidebar-title": "Metadatos",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC](https://api.indec.gob.ar/)",
+          "[INDEC — Canasta básica alimentaria y canasta básica total](https://www.indec.gob.ar/Nivel4/Tema/4/43/149)",
+          "[INDEC — Metodología n.º 22](https://www.indec.gob.ar/ftp/cuadros/sociedad/EPH_metodologia_22_pobreza.pdf)",
+          "[INDEC — Serie CBA y CBT](https://www.indec.gob.ar/ftp/cuadros/sociedad/serie_cba_cbt.xls)"
+        ]
+      }
+    },
+    "/v1/finanzas/indices/canastas/hogares": {
+      "get": {
+        "summary": "Canastas básicas por hogar de referencia",
+        "tags": [
+          "Finanzas",
+          "Canastas"
+        ],
+        "description": "Serie mensual de CBA y CBT para los tres hogares de referencia de INDEC: hogar 1 (3 integrantes, 2,46 adultos equivalentes), hogar 2 (4 integrantes, 3,09) y hogar 3 (5 integrantes, 3,25). Los valores salen de la publicación oficial y coinciden, con redondeo al centavo, con la canasta del adulto equivalente multiplicada por esas unidades. La tabla de equivalencias está en /v1/finanzas/indices/canastas/meta.",
+        "responses": {
+          "200": {
+            "description": "Canastas básicas por hogar de referencia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-11-01"
+                      },
+                      "region": {
+                        "type": "string",
+                        "example": "gba"
+                      },
+                      "hogar": {
+                        "type": "string",
+                        "example": "hogar-2"
+                      },
+                      "adultosEquivalentes": {
+                        "type": "number",
+                        "example": 3.09
+                      },
+                      "cba": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "cbt": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-canastas-hogares",
+        "x-sidebar-title": "Hogares de referencia",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC](https://api.indec.gob.ar/)",
+          "[INDEC — Canasta básica alimentaria y canasta básica total](https://www.indec.gob.ar/Nivel4/Tema/4/43/149)",
+          "[INDEC — Metodología n.º 22](https://www.indec.gob.ar/ftp/cuadros/sociedad/EPH_metodologia_22_pobreza.pdf)",
+          "[INDEC — Serie CBA y CBT](https://www.indec.gob.ar/ftp/cuadros/sociedad/serie_cba_cbt.xls)"
+        ]
+      }
+    },
+    "/v1/finanzas/indices/canasta-crianza": {
+      "get": {
+        "summary": "Canasta de crianza",
+        "tags": [
+          "Finanzas",
+          "Canastas"
+        ],
+        "description": "Serie mensual de la canasta de crianza de INDEC para Gran Buenos Aires, desde enero de 2020. Cada fila es un tramo de edad (menor-1, 1-3, 4-5 o 6-12) con el costo de bienes y servicios, la valorización del tiempo de cuidado y el total, en pesos.",
+        "responses": {
+          "200": {
+            "description": "Canasta de crianza",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-11-01"
+                      },
+                      "tramo": {
+                        "type": "string",
+                        "example": "menor-1"
+                      },
+                      "bienesServicios": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "cuidado": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "total": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-canasta-crianza",
+        "x-sidebar-title": "Canasta de crianza",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC](https://api.indec.gob.ar/)",
+          "[INDEC — Canasta de crianza](https://www.indec.gob.ar/Nivel4/Tema/4/43/173)",
+          "[INDEC — Metodología de costos de consumos y cuidados](https://www.indec.gob.ar/ftp/cuadros/sociedad/metodologia_costo_de_consumos_y_cuidados.pdf)"
+        ]
+      }
     }
   },
   "components": {
