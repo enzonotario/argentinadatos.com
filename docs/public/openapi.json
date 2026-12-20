@@ -18532,6 +18532,345 @@
           "[INDEC — Mercado de trabajo. Tasas e indicadores socioeconómicos (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/58)"
         ]
       }
+    },
+    "/v1/finanzas/indices/ipc": {
+      "get": {
+        "summary": "IPC detallado",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Catálogo del IPC con cobertura nacional: regiones, aperturas y ponderaciones de la canasta a diciembre de 2016. Cada apertura tiene un id estable derivado del clasificador y el código INDEC. Nacional publica nivel general, divisiones, bienes, servicios, núcleo, regulados y estacionales. Grupos y clases están en las seis regiones; dos grupos solo aparecen en GBA. Las ponderaciones están en porcentaje. INDEC no publica una columna nacional: ponderaciones.nacional es el promedio regional ponderado por la importancia de cada región.",
+        "responses": {
+          "200": {
+            "description": "Catálogo de IPC detallado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "description": "Fecha de publicación en esta API, formato YYYY-MM-DD."
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "regiones": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "nacional"
+                          },
+                          "nombre": {
+                            "type": "string",
+                            "example": "Nacional"
+                          }
+                        }
+                      }
+                    },
+                    "aperturas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "coicop-argentina-2019-01"
+                          },
+                          "clasificador": {
+                            "type": "string"
+                          },
+                          "nivel": {
+                            "type": "string"
+                          },
+                          "codigo": {
+                            "type": "string"
+                          },
+                          "descripcion": {
+                            "type": "string"
+                          },
+                          "padreId": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "ponderaciones": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "number"
+                            },
+                            "description": "Porcentaje de la canasta a diciembre de 2016 por región."
+                          }
+                        }
+                      }
+                    },
+                    "ultimo": {
+                      "type": "object",
+                      "properties": {
+                        "periodo": {
+                          "type": "string",
+                          "example": "2026-11"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-ipc",
+        "x-sidebar-title": "IPC detallado",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, IPC](https://api.indec.gob.ar/)",
+          "[INDEC — Índice de precios al consumidor](https://www.indec.gob.ar/Nivel4/Tema/3/5/31)",
+          "[INDEC — Metodología n.º 32](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipc_nacional_2019.pdf)",
+          "[INDEC — Ponderadores IPC](https://www.indec.gob.ar/ftp/cuadros/economia/ponderadores_ipc.xls)"
+        ]
+      }
+    },
+    "/v1/finanzas/indices/ipc/series": {
+      "get": {
+        "summary": "Series de IPC detallado",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Serie mensual del IPC para todas las regiones y aperturas, desde 2016-12. Cada fila trae indice, vm, via y vacum. El archivo incluye el total nacional y las seis regiones porque el JSON minificado queda por debajo de 8 MB. Un valor null indica que INDEC no publicó esa celda.",
+        "responses": {
+          "200": {
+            "description": "Series de IPC detallado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "example": "2026-11"
+                      },
+                      "regionId": {
+                        "type": "string",
+                        "example": "nacional"
+                      },
+                      "aperturaId": {
+                        "type": "string",
+                        "example": "ipc-0"
+                      },
+                      "indice": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "vm": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Variación porcentual mensual."
+                      },
+                      "via": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Variación porcentual interanual."
+                      },
+                      "vacum": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Variación porcentual acumulada desde diciembre del año anterior."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-ipc-series",
+        "x-sidebar-title": "Series de IPC",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, IPC](https://api.indec.gob.ar/)",
+          "[INDEC — Índice de precios al consumidor](https://www.indec.gob.ar/Nivel4/Tema/3/5/31)",
+          "[INDEC — Metodología n.º 32](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipc_nacional_2019.pdf)",
+          "[INDEC — Ponderadores IPC](https://www.indec.gob.ar/ftp/cuadros/economia/ponderadores_ipc.xls)"
+        ]
+      }
+    },
+    "/v1/finanzas/indices/salarios": {
+      "get": {
+        "summary": "Índice de salarios",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Índice de salarios de INDEC, base octubre 2016 = 100. Cada período trae total, registrado, privadoRegistrado, publico y noRegistrado, con indice, vm, via y vacum. total y noRegistrado tienen índice desde 2016-10. Un valor null indica que INDEC no publicó esa celda.",
+        "responses": {
+          "200": {
+            "description": "Índice de salarios",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "series": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "periodo": {
+                            "type": "string",
+                            "example": "2026-10"
+                          },
+                          "total": {
+                            "$ref": "#/components/schemas/IndiceSalariosSector"
+                          },
+                          "registrado": {
+                            "$ref": "#/components/schemas/IndiceSalariosSector"
+                          },
+                          "privadoRegistrado": {
+                            "$ref": "#/components/schemas/IndiceSalariosSector"
+                          },
+                          "publico": {
+                            "$ref": "#/components/schemas/IndiceSalariosSector"
+                          },
+                          "noRegistrado": {
+                            "$ref": "#/components/schemas/IndiceSalariosSector"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-salarios",
+        "x-sidebar-title": "Salarios",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, índice de salarios](https://api.indec.gob.ar/)",
+          "[INDEC — Metodología n.º 16](https://www.indec.gob.ar/ftp/cuadros/sociedad/cvs_metodologia.pdf)"
+        ]
+      }
     }
   },
   "components": {
@@ -23212,6 +23551,28 @@
                 }
               }
             }
+          }
+        }
+      },
+      "IndiceSalariosSector": {
+        "title": "IndiceSalariosSector",
+        "type": "object",
+        "properties": {
+          "indice": {
+            "type": "number",
+            "nullable": true
+          },
+          "vm": {
+            "type": "number",
+            "nullable": true
+          },
+          "via": {
+            "type": "number",
+            "nullable": true
+          },
+          "vacum": {
+            "type": "number",
+            "nullable": true
           }
         }
       }

@@ -40,12 +40,19 @@ export function leerClaveIndec(env = process.env) {
   return ''
 }
 
-function urlTabla(tabla, offset, limite) {
+export function urlTablaIndec(
+  tabla,
+  offset,
+  limite,
+  { order = 'area_geografica_nom,periodo', filtros = {}, select } = {},
+) {
   const params = new URLSearchParams({
-    order: 'area_geografica_nom,periodo',
+    order,
     limit: String(limite),
     offset: String(offset),
+    ...filtros,
   })
+  if (select) params.set('select', select)
   return `${URL_BASE_INDEC}/${tabla}?${params}`
 }
 
@@ -71,9 +78,16 @@ async function pedirPagina(url, token, fetchImpl) {
   return datos
 }
 
-export async function extraerTablaEph(
+export async function extraerTablaIndec(
   tabla,
-  { token, fetchImpl = fetch, pageSize = TAMANO_PAGINA } = {},
+  {
+    token,
+    fetchImpl = fetch,
+    pageSize = TAMANO_PAGINA,
+    order,
+    filtros,
+    select,
+  } = {},
 ) {
   if (!token) {
     throw new Error('INDEC_API_KEY is required to query the INDEC API')
@@ -84,7 +98,7 @@ export async function extraerTablaEph(
 
   while (true) {
     const pagina = await pedirPagina(
-      urlTabla(tabla, offset, pageSize),
+      urlTablaIndec(tabla, offset, pageSize, { order, filtros, select }),
       token,
       fetchImpl,
     )
@@ -94,6 +108,18 @@ export async function extraerTablaEph(
   }
 
   return filas
+}
+
+export async function extraerTablaEph(
+  tabla,
+  { token, fetchImpl = fetch, pageSize = TAMANO_PAGINA } = {},
+) {
+  return extraerTablaIndec(tabla, {
+    token,
+    fetchImpl,
+    pageSize,
+    order: 'area_geografica_nom,periodo',
+  })
 }
 
 export async function extraerPobrezaEph(opciones = {}) {

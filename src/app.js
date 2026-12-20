@@ -8,6 +8,7 @@ import ephComando, {
   mercadoEphComando,
   pobrezaEphComando,
 } from '@/eph/eph.comando.js'
+import ipcComando from '@/finanzas/indices/ipc/ipc.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
 import { cronFeriadosBancarios } from '@/feriados-bancarios/feriadosBancarios.cron.js'
@@ -59,6 +60,7 @@ const predefinidos = {
     '/v1/feriados-bancarios',
     '/v1/geo',
     '/v1/eph',
+    '/v1/finanzas/indices/ipc',
     '/v1/finanzas/cuentas-remuneradas-usd',
     '/v1/finanzas/remesas',
     '/v1/finanzas/cobros/comisiones',
@@ -154,6 +156,12 @@ export async function iniciar(comando) {
     case '/v1/eph/mercado-trabajo':
     case '/v1/eph/mercado-trabajo/series':
       await mercadoEphComando()
+      break
+
+    case '/v1/finanzas/indices/ipc':
+    case '/v1/finanzas/indices/ipc/series':
+    case '/v1/finanzas/indices/salarios':
+      await ipcComando()
       break
 
     case '/v1/seguridad':
