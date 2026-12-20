@@ -13572,6 +13572,248 @@
         ]
       }
     },
+    "/v1/censo/2022/educacion": {
+      "get": {
+        "summary": "Educación Censo 2022",
+        "tags": [
+          "Censo"
+        ],
+        "description": "Máximo nivel educativo alcanzado según el Censo Nacional de Población, Hogares y Viviendas 2022. La base es la población en viviendas particulares de 5 años y más que asistió a un establecimiento educativo (Cuadro 3 de INDEC). Incluye el total nacional y las 24 jurisdicciones. Los conteos son personas. Las categorías conservan EGB y Polimodal como las publica INDEC. Los totales provinciales se obtienen sumando los cuadros departamentales; el Cuadro 3.24 de Tucumán publica Secundario completo con una persona menos que la suma de sus departamentos.",
+        "responses": {
+          "200": {
+            "description": "Educación Censo 2022",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "poblacionBase": {
+                      "type": "string"
+                    },
+                    "categorias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "pais": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        },
+                        "categorias": {
+                          "type": "object",
+                          "description": "Conteos por categoría de máximo nivel educativo alcanzado, con identificadores en el orden publicado por INDEC.",
+                          "additionalProperties": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC de 2 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "total": {
+                            "type": "integer"
+                          },
+                          "categorias": {
+                            "type": "object",
+                            "description": "Conteos por categoría de máximo nivel educativo alcanzado, con identificadores en el orden publicado por INDEC.",
+                            "additionalProperties": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-censo-2022-educacion",
+        "x-sidebar-title": "Educación",
+        "x-data-source": [
+          "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
+        ]
+      }
+    },
+    "/v1/censo/2022/educacion/departamentos": {
+      "get": {
+        "summary": "Educación Censo 2022 por departamento",
+        "tags": [
+          "Censo"
+        ],
+        "description": "Máximo nivel educativo alcanzado por departamento, partido o comuna según el Censo 2022. Usa los mismos códigos de 5 dígitos que `/v1/geo/poblacion/departamentos`. Las comunas de CABA son `02007` a `02105`. No incluye Islas del Atlántico Sur ni Antártida Argentina, porque INDEC no publicó esos cuadros.",
+        "responses": {
+          "200": {
+            "description": "Educación Censo 2022 por departamento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "poblacionBase": {
+                      "type": "string"
+                    },
+                    "categorias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "departamentos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC/Georef de 5 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "provincia": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "total": {
+                            "type": "integer"
+                          },
+                          "categorias": {
+                            "type": "object",
+                            "description": "Conteos por categoría de máximo nivel educativo alcanzado, con identificadores en el orden publicado por INDEC.",
+                            "additionalProperties": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-censo-2022-educacion-departamentos",
+        "x-sidebar-title": "Educación por departamento",
+        "x-data-source": [
+          "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
+        ]
+      }
+    },
     "/v1/seguridad/delitos/tipos": {
       "get": {
         "summary": "Tipos de delito",

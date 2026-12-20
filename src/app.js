@@ -1,4 +1,5 @@
 import geoComando from '@/geo/geo.comando.js'
+import educacionCensoComando from '@/censo/2022/educacion/educacion.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
 import { cronFeriadosBancarios } from '@/feriados-bancarios/feriadosBancarios.cron.js'
@@ -103,6 +104,11 @@ export async function iniciar(comando) {
     case '/v1/geo/provincias':
     case '/v1/geo/poblacion/departamentos':
       await geoComando()
+      break
+
+    case '/v1/censo/2022/educacion':
+    case '/v1/censo/2022/educacion/departamentos':
+      await educacionCensoComando()
       break
 
     case '/v1/seguridad':

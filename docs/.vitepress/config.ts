@@ -417,6 +417,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Censo',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Censo',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Seguridad',
         items: [
           addDocsPrefix(
