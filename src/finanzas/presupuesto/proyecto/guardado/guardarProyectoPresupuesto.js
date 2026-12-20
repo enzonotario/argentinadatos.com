@@ -10,6 +10,7 @@ import {
   NOTA_RECURSOS,
   TIPO_PROYECTO,
   leyAprobada,
+  tramite,
 } from '@/finanzas/presupuesto/proyecto/catalogo.js'
 
 function ejecucionPorAnio() {
@@ -31,6 +32,7 @@ function itemTotal(anio, bloque, cerItems, ejecucion) {
     resultado: redondear((recursosTotal || 0) - (gastoTotal || 0)),
     cerPromedioAnio: promedioCerAnual(cerItems, anio),
     leyAprobada: leyAprobada(anio),
+    tramite: tramite(anio),
   }
 
   const ejecutado = ejecucion[anio]

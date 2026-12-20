@@ -16406,7 +16406,7 @@
           "Finanzas",
           "Presupuesto nacional"
         ],
-        "description": "Índice de los proyectos de ley de presupuesto nacional 2018-2027, en millones de pesos nominales. Cada año informa gasto total, recursos totales (sin contribuciones figurativas cuando el archivo las publica), resultado, promedio anual del CER, si hubo ley aprobada y, cuando existe ejecución, el crédito inicial y el devengado. 2024 y 2025 no tuvieron ley: el presupuesto se prorrogó por decreto. 2027 tiene leyAprobada null y CER null.",
+        "description": "Índice de los proyectos de ley de presupuesto nacional 2018-2027, en millones de pesos nominales. Cada año informa gasto total, recursos totales (sin contribuciones figurativas cuando el archivo las publica), resultado, promedio anual del CER, si hubo ley aprobada, el trámite legislativo cuando aún no hay ley, y, cuando existe ejecución, el crédito inicial y el devengado. 2024 y 2025 no tuvieron ley: el presupuesto se prorrogó por decreto. 2027 tiene leyAprobada null, tramite con el estado legislativo actual y CER null.",
         "responses": {
           "200": {
             "description": "Totales anuales del proyecto de presupuesto",
@@ -16476,6 +16476,13 @@
                               "boolean",
                               "null"
                             ]
+                          },
+                          "tramite": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Estado legislativo cuando leyAprobada es null. En 2027: el Senado lo aprobó con cambios el 17/12/2026 y vuelve a Diputados. Null en los años con resultado conocido."
                           },
                           "creditoInicialEjecucion": {
                             "type": [

@@ -13,11 +13,40 @@ import {
   parsearCsvProyecto,
   parsearMontoPesos,
 } from '@/finanzas/presupuesto/proyecto/parseo/tabla.js'
+import {
+  ESTADO_LEY_POR_ANIO,
+  TRAMITE_2027,
+  estadoLey,
+  leyAprobada,
+  tramite,
+} from '@/finanzas/presupuesto/proyecto/catalogo.js'
 
 const fixtures = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
   'fixtures',
 )
+
+describe('budget bill legislative status', () => {
+  it('keeps leyAprobada and tramite in a year map', () => {
+    expect(ESTADO_LEY_POR_ANIO[2024]).toEqual({
+      leyAprobada: false,
+      tramite: null,
+    })
+    expect(ESTADO_LEY_POR_ANIO[2025]).toEqual({
+      leyAprobada: false,
+      tramite: null,
+    })
+    expect(ESTADO_LEY_POR_ANIO[2027]).toEqual({
+      leyAprobada: null,
+      tramite: TRAMITE_2027,
+    })
+    expect(leyAprobada(2026)).toBe(true)
+    expect(tramite(2026)).toBeNull()
+    expect(leyAprobada(2027)).toBeNull()
+    expect(tramite(2027)).toBe(TRAMITE_2027)
+    expect(estadoLey(2018)).toEqual({ leyAprobada: true, tramite: null })
+  })
+})
 
 describe('budget bill amount parser', () => {
   it('reads thousands dots and plain peso amounts', () => {
