@@ -47,6 +47,9 @@ on:
           - pnpm run cron /v1/politica/indices/confianza-gobierno
           - pnpm run cron /v1/presidentes
           - pnpm run cron /v1/geo
+          - pnpm run cron /v1/eph
+          - pnpm run cron /v1/eph/pobreza
+          - pnpm run cron /v1/eph/mercado-trabajo
           - pnpm run cron /v1/seguridad/delitos
           # --- Utilidades ---
           - pnpm run cron actualizar-openapi-year

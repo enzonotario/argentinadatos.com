@@ -428,6 +428,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'EPH',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'EPH',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Seguridad',
         items: [
           addDocsPrefix(

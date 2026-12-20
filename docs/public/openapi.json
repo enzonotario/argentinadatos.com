@@ -18041,6 +18041,491 @@
           "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
         ]
       }
+    },
+    "/v1/eph/pobreza": {
+      "get": {
+        "summary": "Pobreza EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Incidencia de la pobreza y la indigencia de la EPH por aglomerado urbano. Incluye el último semestre disponible, el tipo de área y los departamentos que cubre cada aglomerado. Las tasas están en porcentaje.",
+        "responses": {
+          "200": {
+            "description": "Pobreza EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "description": "Fecha de publicación en esta API, formato YYYY-MM-DD."
+                    },
+                    "aglomerados": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC del área. El total de 31 aglomerados se publica como 00 cuando la fuente usa T_31_A."
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "tipo": {
+                            "type": "string",
+                            "enum": [
+                              "total",
+                              "region",
+                              "aglomerado"
+                            ]
+                          },
+                          "provinciaId": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Código de jurisdicción de 2 dígitos. Null en totales, regiones y aglomerados que cruzan provincias."
+                          },
+                          "lat": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Latitud del centroide de la ciudad principal."
+                          },
+                          "lon": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Longitud del centroide de la ciudad principal."
+                          },
+                          "departamentos": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Códigos INDEC de 5 dígitos que cubre el aglomerado, según las definiciones de localidades EPH. Coinciden con /v1/geo/poblacion/departamentos. Las comunas de CABA son 02007 a 02105."
+                          },
+                          "ultimo": {
+                            "type": "object",
+                            "properties": {
+                              "periodo": {
+                                "type": "string",
+                                "description": "Semestre en formato YYYY-S1 o YYYY-S2."
+                              },
+                              "pobrezaPersonas": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de personas bajo la línea de pobreza."
+                              },
+                              "pobrezaHogares": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de hogares bajo la línea de pobreza."
+                              },
+                              "indigenciaPersonas": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de personas bajo la línea de indigencia."
+                              },
+                              "indigenciaHogares": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de hogares bajo la línea de indigencia."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-pobreza",
+        "x-sidebar-title": "Pobreza",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, EPH](https://api.indec.gob.ar/)",
+          "[INDEC — Condiciones de vida](https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58)"
+        ]
+      }
+    },
+    "/v1/eph/pobreza/series": {
+      "get": {
+        "summary": "Series de pobreza EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Serie semestral de pobreza e indigencia de la EPH por aglomerado. El período usa el formato YYYY-S1. Las tasas están en porcentaje.",
+        "responses": {
+          "200": {
+            "description": "Series de pobreza EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "aglomeradoId": {
+                        "type": "string"
+                      },
+                      "periodo": {
+                        "type": "string",
+                        "example": "2025-S1"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "semestre": {
+                        "type": "integer"
+                      },
+                      "pobrezaPersonas": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Porcentaje de personas bajo la línea de pobreza."
+                      },
+                      "pobrezaHogares": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Porcentaje de hogares bajo la línea de pobreza."
+                      },
+                      "indigenciaPersonas": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Porcentaje de personas bajo la línea de indigencia."
+                      },
+                      "indigenciaHogares": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Porcentaje de hogares bajo la línea de indigencia."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-pobreza-series",
+        "x-sidebar-title": "Series de pobreza",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, EPH](https://api.indec.gob.ar/)",
+          "[INDEC — Condiciones de vida](https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58)"
+        ]
+      }
+    },
+    "/v1/eph/mercado-trabajo": {
+      "get": {
+        "summary": "Mercado de trabajo EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Tasas de actividad, empleo, desocupación, empleo informal y subocupación de la EPH por aglomerado urbano. Incluye el último trimestre disponible y los departamentos que cubre cada aglomerado. Las tasas están en porcentaje.",
+        "responses": {
+          "200": {
+            "description": "Mercado de trabajo EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "description": "Fecha de publicación en esta API, formato YYYY-MM-DD."
+                    },
+                    "aglomerados": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC del área. El total de 31 aglomerados se publica como 00 cuando la fuente usa T_31_A."
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "tipo": {
+                            "type": "string",
+                            "enum": [
+                              "total",
+                              "region",
+                              "aglomerado"
+                            ]
+                          },
+                          "provinciaId": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Código de jurisdicción de 2 dígitos. Null en totales, regiones y aglomerados que cruzan provincias."
+                          },
+                          "lat": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Latitud del centroide de la ciudad principal."
+                          },
+                          "lon": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Longitud del centroide de la ciudad principal."
+                          },
+                          "departamentos": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "Códigos INDEC de 5 dígitos que cubre el aglomerado, según las definiciones de localidades EPH. Coinciden con /v1/geo/poblacion/departamentos. Las comunas de CABA son 02007 a 02105."
+                          },
+                          "ultimo": {
+                            "type": "object",
+                            "properties": {
+                              "periodo": {
+                                "type": "string",
+                                "description": "Trimestre en formato YYYY-T1 a YYYY-T4."
+                              },
+                              "actividad": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Tasa de actividad."
+                              },
+                              "empleo": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Tasa de empleo."
+                              },
+                              "desocupacion": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Tasa de desocupación."
+                              },
+                              "empleoInformal": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Tasa de empleo informal."
+                              },
+                              "subocupacion": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Tasa de subocupación."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-mercado-trabajo",
+        "x-sidebar-title": "Mercado de trabajo",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, EPH](https://api.indec.gob.ar/)",
+          "[INDEC — Condiciones de vida](https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58)"
+        ]
+      }
+    },
+    "/v1/eph/mercado-trabajo/series": {
+      "get": {
+        "summary": "Series de mercado de trabajo EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Serie trimestral de mercado de trabajo de la EPH por aglomerado. El período usa el formato YYYY-T2. Las tasas están en porcentaje.",
+        "responses": {
+          "200": {
+            "description": "Series de mercado de trabajo EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "aglomeradoId": {
+                        "type": "string"
+                      },
+                      "periodo": {
+                        "type": "string",
+                        "example": "2025-T2"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "trimestre": {
+                        "type": "integer"
+                      },
+                      "actividad": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Tasa de actividad."
+                      },
+                      "empleo": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Tasa de empleo."
+                      },
+                      "empleoFormal": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Tasa de empleo formal."
+                      },
+                      "empleoInformal": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Tasa de empleo informal."
+                      },
+                      "desocupacion": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Tasa de desocupación."
+                      },
+                      "subocupacion": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Tasa de subocupación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-mercado-trabajo-series",
+        "x-sidebar-title": "Series de mercado de trabajo",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, EPH](https://api.indec.gob.ar/)",
+          "[INDEC — Condiciones de vida](https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58)"
+        ]
+      }
     }
   },
   "components": {

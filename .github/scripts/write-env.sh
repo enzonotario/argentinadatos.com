@@ -25,6 +25,7 @@ write_if_set VITE_DOCTA_CLIENT_SECRET "${VITE_DOCTA_CLIENT_SECRET:-}"
 write_if_set VITE_PROXY_URL "${VITE_PROXY_URL:-}"
 write_if_set VITE_PROXY_TOKEN "${VITE_PROXY_TOKEN:-}"
 write_if_set VITE_COMPARATASAS_DEPLOY_HOOK_URL "${VITE_COMPARATASAS_DEPLOY_HOOK_URL:-}"
+write_if_set INDEC_API_KEY "${INDEC_API_KEY:-}"
 
 if [[ "$preset" != "full" ]]; then
   exit 0

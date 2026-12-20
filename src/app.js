@@ -4,6 +4,10 @@ import educacionCensoComando from '@/censo/2022/educacion/educacion.comando.js'
 import hogaresCensoComando from '@/censo/2022/hogares/hogares.comando.js'
 import poblacionCensoComando from '@/censo/2022/poblacion/poblacion.comando.js'
 import trabajoCensoComando from '@/censo/2022/trabajo/trabajo.comando.js'
+import ephComando, {
+  mercadoEphComando,
+  pobrezaEphComando,
+} from '@/eph/eph.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
 import { cronFeriadosBancarios } from '@/feriados-bancarios/feriadosBancarios.cron.js'
@@ -54,6 +58,7 @@ const predefinidos = {
     '/v1/feriados',
     '/v1/feriados-bancarios',
     '/v1/geo',
+    '/v1/eph',
     '/v1/finanzas/cuentas-remuneradas-usd',
     '/v1/finanzas/remesas',
     '/v1/finanzas/cobros/comisiones',
@@ -135,6 +140,20 @@ export async function iniciar(comando) {
     case '/v1/censo/2022/trabajo':
     case '/v1/censo/2022/trabajo/departamentos':
       await trabajoCensoComando()
+      break
+
+    case '/v1/eph':
+      await ephComando()
+      break
+
+    case '/v1/eph/pobreza':
+    case '/v1/eph/pobreza/series':
+      await pobrezaEphComando()
+      break
+
+    case '/v1/eph/mercado-trabajo':
+    case '/v1/eph/mercado-trabajo/series':
+      await mercadoEphComando()
       break
 
     case '/v1/seguridad':
