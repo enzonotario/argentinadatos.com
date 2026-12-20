@@ -10,6 +10,8 @@ import {
 export const NAVE_URL =
   'https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave'
 
+export const NAVE_MODEL_URL = `${NAVE_URL}.model.json`
+
 const log = logGrupo({
   fuente: 'extraerNaveComisionesCobro',
   tipo: 'extraccion',
@@ -99,6 +101,30 @@ function mapearMedioNave(medioTexto) {
 }
 
 /**
+ * @param {string} html
+ * @returns {string}
+ */
+function textoPlano(html) {
+  return cheerio
+    .load(String(html || ''))
+    .text()
+    .replace(/\u00a0/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+/**
+ * @param {{ medio: string[], inmediata: string[], otros: string[] }} cols
+ * @param {string} heading
+ * @param {string[]} rows
+ */
+function asignarColumna(cols, heading, rows) {
+  if (/medio de pago/i.test(heading)) cols.medio = rows
+  else if (/inmediata/i.test(heading)) cols.inmediata = rows
+  else if (/otros plazos/i.test(heading)) cols.otros = rows
+}
+
+/**
  * @param {import('cheerio').CheerioAPI} $
  */
 function extraerColumnas($) {
@@ -126,11 +152,44 @@ function extraerColumnas($) {
       )
       .get()
 
-    if (/medio de pago/i.test(heading)) cols.medio = rows
-    else if (/inmediata/i.test(heading)) cols.inmediata = rows
-    else if (/otros plazos/i.test(heading)) cols.otros = rows
+    asignarColumna(cols, heading, rows)
   })
 
+  return cols
+}
+
+/**
+ * @param {unknown} modelo
+ */
+function extraerColumnasDesdeModelo(modelo) {
+  const cols = {
+    medio: [],
+    inmediata: [],
+    otros: [],
+  }
+
+  const visitar = nodo => {
+    if (!nodo || typeof nodo !== 'object') return
+
+    if (Array.isArray(nodo)) {
+      for (const item of nodo) visitar(item)
+      return
+    }
+
+    const tabla = nodo.comparativeTable
+    if (tabla && typeof tabla === 'object') {
+      const heading = textoPlano(tabla.description)
+      const features = tabla.features?.itemFeature
+      const rows = Array.isArray(features)
+        ? features.map(item => textoPlano(item?.feature)).filter(Boolean)
+        : []
+      asignarColumna(cols, heading, rows)
+    }
+
+    for (const valor of Object.values(nodo)) visitar(valor)
+  }
+
+  visitar(modelo)
   return cols
 }
 
@@ -248,12 +307,10 @@ function expandirOtrosPlazos(medio, celda) {
 }
 
 /**
- * @param {string} html
+ * @param {{ medio: string[], inmediata: string[], otros: string[] }} cols
  * @returns {Array<object>}
  */
-export function parsearNave(html) {
-  const $ = cheerio.load(String(html))
-  const cols = extraerColumnas($)
+function comisionesDesdeColumnas(cols) {
   const n = Math.min(
     cols.medio.length,
     cols.inmediata.length,
@@ -300,15 +357,55 @@ export function parsearNave(html) {
   return comisiones
 }
 
+/**
+ * @param {string} html
+ * @returns {Array<object>}
+ */
+export function parsearNave(html) {
+  const $ = cheerio.load(String(html))
+  return comisionesDesdeColumnas(extraerColumnas($))
+}
+
+/**
+ * @param {unknown} modelo
+ * @returns {Array<object>}
+ */
+export function parsearNaveModelo(modelo) {
+  let data = modelo
+  if (typeof modelo === 'string') {
+    try {
+      data = JSON.parse(modelo)
+    } catch {
+      return []
+    }
+  }
+  return comisionesDesdeColumnas(extraerColumnasDesdeModelo(data))
+}
+
+const HEADERS_HTTP = {
+  'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+  'Accept-Language': 'es-AR,es;q=0.9',
+}
+
+async function fetchModelo() {
+  const respuesta = await axios.get(NAVE_MODEL_URL, {
+    timeout: 20000,
+    headers: {
+      ...HEADERS_HTTP,
+      Accept: 'application/json,text/plain,*/*',
+    },
+  })
+  return respuesta.data
+}
+
 async function fetchAxios() {
   const respuesta = await axios.get(NAVE_URL, {
     responseType: 'text',
     timeout: 20000,
     headers: {
-      'User-Agent':
-        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      ...HEADERS_HTTP,
       Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-      'Accept-Language': 'es-AR,es;q=0.9',
     },
   })
 
@@ -334,6 +431,22 @@ async function obtenerHtml() {
 
 export async function extraerNave() {
   try {
+    try {
+      const modelo = await fetchModelo()
+      const desdeModelo = parsearNaveModelo(modelo)
+      if (desdeModelo.length) {
+        logMensaje(log, 'Nave parseado desde model.json', {
+          filas: desdeModelo.length,
+        })
+        return desdeModelo
+      }
+      logMensaje(log, 'Nave model.json sin tabla, pruebo HTML')
+    } catch (error) {
+      logMensaje(log, 'Nave model.json falló, pruebo HTML', {
+        errorMessage: error.message,
+      })
+    }
+
     const html = await obtenerHtml()
     const comisiones = parsearNave(html)
 

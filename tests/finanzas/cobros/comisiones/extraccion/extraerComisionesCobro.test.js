@@ -15,7 +15,10 @@ import {
 import { parsearPayway } from '@/finanzas/cobros/comisiones/extraccion/extraerPayway.js'
 import { parsearProvincia } from '@/finanzas/cobros/comisiones/extraccion/extraerProvincia.js'
 import { parsearFiserv } from '@/finanzas/cobros/comisiones/extraccion/extraerFiserv.js'
-import { parsearNave } from '@/finanzas/cobros/comisiones/extraccion/extraerNave.js'
+import {
+  parsearNave,
+  parsearNaveModelo,
+} from '@/finanzas/cobros/comisiones/extraccion/extraerNave.js'
 import { parsearOpenpay } from '@/finanzas/cobros/comisiones/extraccion/extraerOpenpay.js'
 import { parsearViumi } from '@/finanzas/cobros/comisiones/extraccion/extraerViumi.js'
 import { parsearMaspagos } from '@/finanzas/cobros/comisiones/extraccion/extraerMaspagos.js'
@@ -439,6 +442,26 @@ describe('parsearNave', () => {
     ).toMatchObject({
       arancel: 0.045,
       acreditacionTipo: 'inmediata',
+    })
+  })
+
+  it('extrae las mismas tarifas desde el model.json de AEM', () => {
+    const modelo = JSON.parse(
+      readFileSync(join(fixturesDir, 'nave-costos.model.json'), 'utf8'),
+    )
+    const filas = parsearNaveModelo(modelo)
+
+    expect(filas).toHaveLength(11)
+    expect(
+      filas.find(
+        f => f.medioPago === 'qr_cuenta' && f.acreditacionTipo === 'inmediata',
+      ),
+    ).toMatchObject({
+      arancel: 0.008,
+    })
+    expect(filas.find(f => f.producto === 'Crédito 1 pago')).toMatchObject({
+      arancel: 0.018,
+      acreditacionPlazoHabiles: 18,
     })
   })
 })

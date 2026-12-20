@@ -1,5 +1,5 @@
 {
-  "fechaActualizacion": "2026-12-03T16:12:56.910Z",
+  "fechaActualizacion": "2026-12-20T14:21:44.703Z",
   "comisiones": [
     {
       "entidad": "getnet",
@@ -1609,6 +1609,263 @@
       "metadata": {
         "fuenteUrl": "https://chytapay.com.ar/llm-info/",
         "celdaOriginal": "Chyta API / widget checkout 0,8% + IVA"
+      }
+    },
+    {
+      "entidad": "nave",
+      "nombreComercial": "Nave",
+      "producto": "QR dinero en cuenta",
+      "canal": "qr",
+      "medioPago": "qr_cuenta",
+      "arancel": 0.008,
+      "arancelEsTope": false,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "inmediata",
+      "acreditacionPlazoHabiles": 0,
+      "acreditacionLabel": "Acreditación inmediata",
+      "moneda": "ARS",
+      "condiciones": "Publicado para Nave (Point, QR, link de pago y tienda online). 3 meses 100% gratis en cobros QR con dinero en cuenta (hasta 1.000 UVAs/mes); luego 0,8% + IVA.",
+      "enlace": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+        "celdaOriginal": "0,8% + IVA (1)"
+      }
+    },
+    {
+      "entidad": "nave",
+      "nombreComercial": "Nave",
+      "producto": "Débito",
+      "canal": "pos",
+      "medioPago": "debito",
+      "arancel": 0.016,
+      "arancelEsTope": false,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "inmediata",
+      "acreditacionPlazoHabiles": 0,
+      "acreditacionLabel": "Acreditación inmediata",
+      "moneda": "ARS",
+      "condiciones": "Publicado para Nave (Point, QR, link de pago y tienda online).",
+      "enlace": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+        "celdaOriginal": "1,6% + IVA"
+      }
+    },
+    {
+      "entidad": "nave",
+      "nombreComercial": "Nave",
+      "producto": "Débito",
+      "canal": "pos",
+      "medioPago": "debito",
+      "arancel": 0.008,
+      "arancelEsTope": true,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "anticipada",
+      "acreditacionPlazoHabiles": 1,
+      "acreditacionLabel": "1 día hábil",
+      "moneda": "ARS",
+      "condiciones": "Publicado para Nave (Point, QR, link de pago y tienda online).",
+      "enlace": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+        "celdaOriginal": "Hasta 0,8% + IVA (1 día)"
+      }
+    },
+    {
+      "entidad": "nave",
+      "nombreComercial": "Nave",
+      "producto": "Crédito / prepaga",
+      "canal": "pos",
+      "medioPago": "credito",
+      "arancel": 0.058,
+      "arancelEsTope": false,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "inmediata",
+      "acreditacionPlazoHabiles": 0,
+      "acreditacionLabel": "Acreditación inmediata",
+      "moneda": "ARS",
+      "condiciones": "Publicado para Nave (Point, QR, link de pago y tienda online). También aplica a prepagas.",
+      "enlace": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+        "celdaOriginal": "5,8% + IVA"
+      }
+    },
+    {
+      "entidad": "nave",
+      "nombreComercial": "Nave",
+      "producto": "Crédito 1 pago",
+      "canal": "pos",
+      "medioPago": "credito",
+      "arancel": 0.018,
+      "arancelEsTope": true,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "estandar",
+      "acreditacionPlazoHabiles": 18,
+      "acreditacionLabel": "Hasta 18 días hábiles (1 pago)",
+      "moneda": "ARS",
+      "condiciones": "Publicado para Nave (Point, QR, link de pago y tienda online). Plazos según Com. A 7305 BCRA y categoría ARCA. Naranja X y Amex: acreditación inmediata con la comisión de inmediata. Prepaga nacional: 2 días hábiles. También aplica a prepagas.",
+      "enlace": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+        "celdaOriginal": "Hasta 1,8% + IVA - Hasta 18 días hábiles en 1 pago. - Hasta 7 días hábiles en 3 y 6 cuotas. - 2 días hábiles en 7 o más cuotas.(2)"
+      }
+    },
+    {
+      "entidad": "nave",
+      "nombreComercial": "Nave",
+      "producto": "Crédito 3 y 6 cuotas",
+      "canal": "pos",
+      "medioPago": "credito_cuotas",
+      "arancel": 0.018,
+      "arancelEsTope": true,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "estandar",
+      "acreditacionPlazoHabiles": 7,
+      "acreditacionLabel": "Hasta 7 días hábiles (3 y 6 cuotas)",
+      "moneda": "ARS",
+      "condiciones": "Publicado para Nave (Point, QR, link de pago y tienda online). Plazos según Com. A 7305 BCRA y categoría ARCA. Naranja X y Amex: acreditación inmediata con la comisión de inmediata. Prepaga nacional: 2 días hábiles.",
+      "enlace": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+        "celdaOriginal": "Hasta 1,8% + IVA - Hasta 18 días hábiles en 1 pago. - Hasta 7 días hábiles en 3 y 6 cuotas. - 2 días hábiles en 7 o más cuotas.(2)"
+      }
+    },
+    {
+      "entidad": "nave",
+      "nombreComercial": "Nave",
+      "producto": "Crédito 7 o más cuotas",
+      "canal": "pos",
+      "medioPago": "credito_cuotas",
+      "arancel": 0.018,
+      "arancelEsTope": true,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "estandar",
+      "acreditacionPlazoHabiles": 2,
+      "acreditacionLabel": "2 días hábiles (7 o más cuotas)",
+      "moneda": "ARS",
+      "condiciones": "Publicado para Nave (Point, QR, link de pago y tienda online). Plazos según Com. A 7305 BCRA y categoría ARCA. Naranja X y Amex: acreditación inmediata con la comisión de inmediata. Prepaga nacional: 2 días hábiles.",
+      "enlace": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+        "celdaOriginal": "Hasta 1,8% + IVA - Hasta 18 días hábiles en 1 pago. - Hasta 7 días hábiles en 3 y 6 cuotas. - 2 días hábiles en 7 o más cuotas.(2)"
+      }
+    },
+    {
+      "entidad": "nave",
+      "nombreComercial": "Nave",
+      "producto": "Crédito / prepaga internacional",
+      "canal": "pos",
+      "medioPago": "credito",
+      "arancel": 0.075,
+      "arancelEsTope": false,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "inmediata",
+      "acreditacionPlazoHabiles": 0,
+      "acreditacionLabel": "Acreditación inmediata",
+      "moneda": "ARS",
+      "condiciones": "Publicado para Nave (Point, QR, link de pago y tienda online). También aplica a prepagas.",
+      "enlace": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+        "celdaOriginal": "7,5% + IVA",
+        "internacional": true
+      }
+    },
+    {
+      "entidad": "nave",
+      "nombreComercial": "Nave",
+      "producto": "Crédito / prepaga internacional",
+      "canal": "pos",
+      "medioPago": "credito",
+      "arancel": 0.038,
+      "arancelEsTope": false,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "estandar",
+      "acreditacionPlazoHabiles": null,
+      "acreditacionLabel": "En otros plazos",
+      "moneda": "ARS",
+      "condiciones": "Publicado para Nave (Point, QR, link de pago y tienda online).",
+      "enlace": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+        "celdaOriginal": "3,8% + IVA",
+        "internacional": true
+      }
+    },
+    {
+      "entidad": "nave",
+      "nombreComercial": "Nave",
+      "producto": "Débito internacional",
+      "canal": "pos",
+      "medioPago": "debito",
+      "arancel": 0.045,
+      "arancelEsTope": false,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "inmediata",
+      "acreditacionPlazoHabiles": 0,
+      "acreditacionLabel": "Acreditación inmediata",
+      "moneda": "ARS",
+      "condiciones": "Publicado para Nave (Point, QR, link de pago y tienda online).",
+      "enlace": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+        "celdaOriginal": "4,5% + IVA",
+        "internacional": true
+      }
+    },
+    {
+      "entidad": "nave",
+      "nombreComercial": "Nave",
+      "producto": "Débito internacional",
+      "canal": "pos",
+      "medioPago": "debito",
+      "arancel": 0.038,
+      "arancelEsTope": false,
+      "incluyeIva": false,
+      "ivaAdicional": true,
+      "acreditacionTipo": "estandar",
+      "acreditacionPlazoHabiles": null,
+      "acreditacionLabel": "En otros plazos",
+      "moneda": "ARS",
+      "condiciones": "Publicado para Nave (Point, QR, link de pago y tienda online).",
+      "enlace": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+      "vigenciaDesde": null,
+      "vigenciaHasta": null,
+      "metadata": {
+        "fuenteUrl": "https://www.galicia.ar/empresas/tarjetas-y-cuentas/cuenta-comercio/nave",
+        "celdaOriginal": "3,8% + IVA",
+        "internacional": true
       }
     }
   ]
