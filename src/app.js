@@ -3,6 +3,7 @@ import barriosPopularesComando from '@/geo/barrios-populares/barriosPopulares.co
 import educacionCensoComando from '@/censo/2022/educacion/educacion.comando.js'
 import hogaresCensoComando from '@/censo/2022/hogares/hogares.comando.js'
 import poblacionCensoComando from '@/censo/2022/poblacion/poblacion.comando.js'
+import trabajoCensoComando from '@/censo/2022/trabajo/trabajo.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
 import { cronFeriadosBancarios } from '@/feriados-bancarios/feriadosBancarios.cron.js'
@@ -129,6 +130,11 @@ export async function iniciar(comando) {
     case '/v1/censo/2022/poblacion':
     case '/v1/censo/2022/poblacion/departamentos':
       await poblacionCensoComando()
+      break
+
+    case '/v1/censo/2022/trabajo':
+    case '/v1/censo/2022/trabajo/departamentos':
+      await trabajoCensoComando()
       break
 
     case '/v1/seguridad':

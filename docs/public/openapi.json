@@ -17634,6 +17634,413 @@
           "[BCRA](https://www.bcra.gob.ar/)"
         ]
       }
+    },
+    "/v1/censo/2022/trabajo": {
+      "get": {
+        "summary": "Trabajo y previsión Censo 2022",
+        "tags": [
+          "Censo"
+        ],
+        "description": "Condición de actividad, percepción de jubilación o pensión y cobertura de salud del Censo 2022 por jurisdicción. Incluye el total nacional y las 24 jurisdicciones. actividad usa la población de 14 años y más en viviendas particulares. prevision y salud usan la población total en viviendas particulares. INDEC no publica un cuadro de jubilación o pensión por edad y departamento. Los conteos son personas. El campo metodologia describe las bases.",
+        "responses": {
+          "200": {
+            "description": "Trabajo y previsión Censo 2022",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string",
+                      "description": "Criterio usado para construir los indicadores a partir de los cuadros INDEC."
+                    },
+                    "pais": {
+                      "type": "object",
+                      "properties": {
+                        "actividad": {
+                          "type": "object",
+                          "properties": {
+                            "base": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Población de 14 años y más en viviendas particulares. Excluye situación de calle."
+                            },
+                            "ocupados": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "desocupados": {
+                              "type": "integer",
+                              "nullable": true
+                            },
+                            "inactivos": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Población no económicamente activa."
+                            }
+                          }
+                        },
+                        "prevision": {
+                          "type": "object",
+                          "properties": {
+                            "base": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Población total en viviendas particulares. INDEC no publica percepción de jubilación o pensión por edad y departamento."
+                            },
+                            "perciben": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Personas que perciben jubilación o pensión."
+                            },
+                            "noPerciben": {
+                              "type": "integer",
+                              "nullable": true
+                            }
+                          }
+                        },
+                        "salud": {
+                          "type": "object",
+                          "properties": {
+                            "base": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Población total en viviendas particulares. Excluye situación de calle."
+                            },
+                            "obraSocialPrepaga": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Obra social o prepaga, incluye PAMI."
+                            },
+                            "programasEstatales": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Programas o planes estatales de salud."
+                            },
+                            "sinCobertura": {
+                              "type": "integer",
+                              "nullable": true,
+                              "description": "Sin obra social, prepaga ni plan estatal."
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC de 2 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "actividad": {
+                            "type": "object",
+                            "properties": {
+                              "base": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Población de 14 años y más en viviendas particulares. Excluye situación de calle."
+                              },
+                              "ocupados": {
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "desocupados": {
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "inactivos": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Población no económicamente activa."
+                              }
+                            }
+                          },
+                          "prevision": {
+                            "type": "object",
+                            "properties": {
+                              "base": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Población total en viviendas particulares. INDEC no publica percepción de jubilación o pensión por edad y departamento."
+                              },
+                              "perciben": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Personas que perciben jubilación o pensión."
+                              },
+                              "noPerciben": {
+                                "type": "integer",
+                                "nullable": true
+                              }
+                            }
+                          },
+                          "salud": {
+                            "type": "object",
+                            "properties": {
+                              "base": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Población total en viviendas particulares. Excluye situación de calle."
+                              },
+                              "obraSocialPrepaga": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Obra social o prepaga, incluye PAMI."
+                              },
+                              "programasEstatales": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Programas o planes estatales de salud."
+                              },
+                              "sinCobertura": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Sin obra social, prepaga ni plan estatal."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-censo-2022-trabajo",
+        "x-sidebar-title": "Trabajo y previsión",
+        "x-data-source": [
+          "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
+        ]
+      }
+    },
+    "/v1/censo/2022/trabajo/departamentos": {
+      "get": {
+        "summary": "Trabajo y previsión Censo 2022 por departamento",
+        "tags": [
+          "Censo"
+        ],
+        "description": "Condición de actividad, percepción de jubilación o pensión y cobertura de salud del Censo 2022 por departamento, partido o comuna. Usa la misma metodología que `/v1/censo/2022/trabajo`. Usa los mismos códigos de 5 dígitos que `/v1/geo/poblacion/departamentos`. Las comunas de CABA son `02007` a `02105`. Publica la unidad combinada de Antártida Argentina e Islas del Atlántico Sur con id `94028` e indicadores en null, porque INDEC no desagrega esa unidad en estos cuadros. No incluye `94021`.",
+        "responses": {
+          "200": {
+            "description": "Trabajo y previsión Censo 2022 por departamento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string",
+                      "description": "Criterio usado para construir los indicadores a partir de los cuadros INDEC."
+                    },
+                    "departamentos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC de 5 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "provincia": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "actividad": {
+                            "type": "object",
+                            "properties": {
+                              "base": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Población de 14 años y más en viviendas particulares. Excluye situación de calle."
+                              },
+                              "ocupados": {
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "desocupados": {
+                                "type": "integer",
+                                "nullable": true
+                              },
+                              "inactivos": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Población no económicamente activa."
+                              }
+                            }
+                          },
+                          "prevision": {
+                            "type": "object",
+                            "properties": {
+                              "base": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Población total en viviendas particulares. INDEC no publica percepción de jubilación o pensión por edad y departamento."
+                              },
+                              "perciben": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Personas que perciben jubilación o pensión."
+                              },
+                              "noPerciben": {
+                                "type": "integer",
+                                "nullable": true
+                              }
+                            }
+                          },
+                          "salud": {
+                            "type": "object",
+                            "properties": {
+                              "base": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Población total en viviendas particulares. Excluye situación de calle."
+                              },
+                              "obraSocialPrepaga": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Obra social o prepaga, incluye PAMI."
+                              },
+                              "programasEstatales": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Programas o planes estatales de salud."
+                              },
+                              "sinCobertura": {
+                                "type": "integer",
+                                "nullable": true,
+                                "description": "Sin obra social, prepaga ni plan estatal."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-censo-2022-trabajo-departamentos",
+        "x-sidebar-title": "Trabajo y previsión por departamento",
+        "x-data-source": [
+          "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
+        ]
+      }
     }
   },
   "components": {
