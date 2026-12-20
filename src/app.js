@@ -9,6 +9,7 @@ import ephComando, {
   pobrezaEphComando,
 } from '@/eph/eph.comando.js'
 import ipcComando from '@/finanzas/indices/ipc/ipc.comando.js'
+import preciosPromedioComando from '@/finanzas/indices/ipc/precios-promedio/preciosPromedio.comando.js'
 import canastasComando from '@/finanzas/indices/canastas/canastas.comando.js'
 import comercioExteriorComando from '@/comercio-exterior/comercioExterior.comando.js'
 import consumoComando from '@/consumo/consumo.comando.js'
@@ -64,6 +65,7 @@ const predefinidos = {
     '/v1/geo',
     '/v1/eph',
     '/v1/finanzas/indices/ipc',
+    '/v1/finanzas/indices/ipc/precios-promedio',
     '/v1/finanzas/indices/canastas',
     '/v1/comercio-exterior',
     '/v1/consumo/supermercados',
@@ -168,6 +170,11 @@ export async function iniciar(comando) {
     case '/v1/finanzas/indices/ipc/series':
     case '/v1/finanzas/indices/salarios':
       await ipcComando()
+      break
+
+    case '/v1/finanzas/indices/ipc/precios-promedio':
+    case '/v1/finanzas/indices/ipc/precios-promedio/series':
+      await preciosPromedioComando()
       break
 
     case '/v1/finanzas/indices/canastas':

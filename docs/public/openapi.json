@@ -19825,6 +19825,223 @@
         ]
       }
     },
+    "/v1/finanzas/indices/ipc/precios-promedio": {
+      "get": {
+        "summary": "Precios promedio del IPC",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Catálogo de precios promedio mensuales de una selección de productos de la canasta del IPC. Incluye las seis regiones, productos con unidad de medida y rubro COICOP cuando el mapeo es evidente, y el último período publicado. Algunos productos solo están en GBA.",
+        "responses": {
+          "200": {
+            "description": "Catálogo de precios promedio del IPC",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "description": "Fecha de publicación en esta API, formato YYYY-MM-DD."
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "regiones": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "gba"
+                          },
+                          "nombre": {
+                            "type": "string",
+                            "example": "Gran Buenos Aires"
+                          }
+                        }
+                      }
+                    },
+                    "productos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "asado"
+                          },
+                          "nombre": {
+                            "type": "string",
+                            "example": "Asado"
+                          },
+                          "unidad": {
+                            "type": "string",
+                            "example": "kg"
+                          },
+                          "rubro": {
+                            "type": "string",
+                            "nullable": true,
+                            "example": "coicop-argentina-2019-01-1-2"
+                          },
+                          "regiones": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "ultimo": {
+                      "type": "object",
+                      "properties": {
+                        "periodo": {
+                          "type": "string",
+                          "example": "2026-11"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-ipc-precios-promedio",
+        "x-sidebar-title": "Precios promedio",
+        "x-data-source": [
+          "[INDEC — Índice de precios al consumidor](https://www.indec.gob.ar/Nivel4/Tema/3/5/31)",
+          "[INDEC — Precios promedio de artículos seleccionados](https://www.indec.gob.ar/ftp/cuadros/economia/sh_ipc_precios_promedio.xls)",
+          "[INDEC — Metodología n.º 32](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipc_nacional_2019.pdf)"
+        ]
+      }
+    },
+    "/v1/finanzas/indices/ipc/precios-promedio/series": {
+      "get": {
+        "summary": "Series de precios promedio del IPC",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Serie mensual de precios promedio por período, región y producto. periodo usa formato YYYY-MM. precio está en pesos de la unidad del producto. La cobertura regional empieza en 2017-06; GBA suma productos y meses desde 2016-04. Un valor null indica que INDEC no publicó esa celda.",
+        "responses": {
+          "200": {
+            "description": "Series de precios promedio del IPC",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "example": "2026-11"
+                      },
+                      "regionId": {
+                        "type": "string",
+                        "example": "gba"
+                      },
+                      "productoId": {
+                        "type": "string",
+                        "example": "asado"
+                      },
+                      "precio": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-ipc-precios-promedio-series",
+        "x-sidebar-title": "Series de precios promedio",
+        "x-data-source": [
+          "[INDEC — Índice de precios al consumidor](https://www.indec.gob.ar/Nivel4/Tema/3/5/31)",
+          "[INDEC — Precios promedio de artículos seleccionados](https://www.indec.gob.ar/ftp/cuadros/economia/sh_ipc_precios_promedio.xls)",
+          "[INDEC — Metodología n.º 32](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipc_nacional_2019.pdf)"
+        ]
+      }
+    },
     "/v1/finanzas/indices/salarios": {
       "get": {
         "summary": "Índice de salarios",
