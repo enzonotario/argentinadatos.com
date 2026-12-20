@@ -3,6 +3,7 @@ import {
   CATEGORIA_IDS,
   CATEGORIA_NIVEL_IDS,
 } from '@/censo/2022/educacion/catalogo.js'
+import { filasGrupo25Mas } from '@/censo/2022/educacion/parseo/edades.js'
 import { normalizarNombre } from '@/geo/normalizacion/nombres.js'
 
 const HOJAS_IGNORADAS = new Set(['caratula', 'indice'])
@@ -53,7 +54,7 @@ export function nombreDepartamentoDesdeTitulo(titulo) {
   if (comuna) return comuna[1]
 
   const depto = texto.match(
-    /,\s*(?:partido|departamento)\s+(.+?)\s*\.\s+Poblaci[oó]n/i,
+    /,\s*(?:partido|departamento)\s+(.+?)\s*\.\s+(?:Total de )?[Pp]oblaci[oó]n/i,
   )
   return depto ? depto[1].trim() : null
 }
@@ -125,21 +126,19 @@ function columnaAsistio(filas) {
   return 3
 }
 
-export function parsearHojaEducacion(filas) {
-  const columnas = mapaColumnas(filas)
-  const totalFila = filaTotal(filas)
+function categoriasDesdeFila(fila, columnas) {
   const categorias = categoriasNivelVacias()
-
   for (const id of CATEGORIA_NIVEL_IDS) {
-    categorias[id] = parsearEnteroCenso(totalFila[columnas[id]])
+    categorias[id] = parsearEnteroCenso(fila[columnas[id]])
   }
+  return categorias
+}
 
-  const total = CATEGORIA_NIVEL_IDS.reduce(
-    (suma, id) => suma + categorias[id],
-    0,
-  )
-  const asistio = parsearEnteroCenso(totalFila[columnaAsistio(filas)])
+function totalCategoriasNivel(categorias) {
+  return CATEGORIA_NIVEL_IDS.reduce((suma, id) => suma + categorias[id], 0)
+}
 
+function verificarAsistio(asistio, total) {
   // Tucumán Cuadro 3.24 publishes Secundario completo as 239.838, one below
   // the department tables and the level total. Category counts stay canonical.
   if (asistio && Math.abs(asistio - total) > 1) {
@@ -147,12 +146,39 @@ export function parsearHojaEducacion(filas) {
       `Education categories sum to ${total}, expected attended population ${asistio}`,
     )
   }
+}
+
+export function parsearHojaEducacion(filas) {
+  const columnas = mapaColumnas(filas)
+  const asistioColumna = columnaAsistio(filas)
+  const totalFila = filaTotal(filas)
+  const categorias = categoriasDesdeFila(totalFila, columnas)
+  const total = totalCategoriasNivel(categorias)
+  const asistio = parsearEnteroCenso(totalFila[asistioColumna])
+  verificarAsistio(asistio, total)
+
+  const categorias25 = categoriasNivelVacias()
+  let asistio25 = 0
+  for (const fila of filasGrupo25Mas(filas)) {
+    const parcial = categoriasDesdeFila(fila, columnas)
+    for (const id of CATEGORIA_NIVEL_IDS) {
+      categorias25[id] += parcial[id]
+    }
+    asistio25 += parsearEnteroCenso(fila[asistioColumna])
+  }
+  const total25 = totalCategoriasNivel(categorias25)
+  verificarAsistio(asistio25, total25)
 
   return {
     titulo: String(filas[1]?.[0] || filas[0]?.[0] || ''),
     total,
     asistio,
     categorias,
+    veinticincoMas: {
+      total: total25,
+      asistio: asistio25,
+      categorias: categorias25,
+    },
   }
 }
 

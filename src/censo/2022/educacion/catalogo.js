@@ -4,6 +4,15 @@ export const FUENTE_EDUCACION =
 export const POBLACION_BASE =
   'Población en viviendas particulares de 5 años y más'
 
+export const POBLACION_BASE_25_MAS =
+  'Población en viviendas particulares de 25 años y más'
+
+export const METODOLOGIA_EDUCACION =
+  'Base: población en viviendas particulares de 5 años y más. El Cuadro 3 aporta el máximo nivel de quienes asistieron y ya no asisten; EGB se homologa a primario y Polimodal a secundario. Quienes nunca asistieron se suman a sin instrucción. Quienes asisten actualmente se asignan según el nivel al que asisten (Cuadro 2): inicial a sin instrucción; primario a primario incompleto; secundario a secundario incompleto; terciario no universitario a terciario incompleto; universitario de grado a universitario incompleto; posgrado a posgrado incompleto. El total coincide con la población de 5 años y más.'
+
+export const METODOLOGIA_EDUCACION_25_MAS =
+  'Base: población en viviendas particulares de 25 años y más. Se suman los grupos quinquenales desde 25-29 hasta 90 y más de los Cuadros 1, 2 y 3 por departamento. INDEC no publica un cuadro de máximo nivel de instrucción (MNI) cruzado por edad y departamento: el Cuadro 3 cubre solo a quienes ya no asisten, el Cuadro 1 a quienes nunca asistieron y el Cuadro 2 al nivel actual de quienes asisten. Por eso se aplica la misma asignación que en la serie de 5 años y más. Las bases REDATAM publicadas en datos.gob.ar son frecuencias univariadas por radio y no permiten cruzar MNI con edad.'
+
 export const URL_PAGINA_CENSO =
   'https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165'
 
@@ -11,10 +20,11 @@ export const URL_BASE_CUADROS = 'https://www.indec.gob.ar/ftp/cuadros/poblacion'
 
 export const URL_CUADRO_NACIONAL_ASISTENCIA = `${URL_BASE_CUADROS}/c2022_tp_educacion_c1.xlsx`
 
+export const URL_CUADRO_NACIONAL_NIVEL_ACTUAL = `${URL_BASE_CUADROS}/c2022_tp_educacion_c2.xlsx`
+
 export const URL_CUADRO_NACIONAL = `${URL_BASE_CUADROS}/c2022_tp_educacion_c3.xlsx`
 
-// Cuadro 3 max-level categories. EGB and Polimodal stay separate, matching
-// the published tables rather than the REDATAM homologation.
+// Cuadro 3 max-level categories as published, including EGB and Polimodal.
 export const CATEGORIAS_NIVEL = [
   { id: 'sin-instruccion', nombre: 'Sin instrucción' },
   { id: 'primario-incompleto', nombre: 'Primario incompleto' },
@@ -44,13 +54,24 @@ export const CATEGORIA_NIVEL_IDS = CATEGORIAS_NIVEL.map(
   categoria => categoria.id,
 )
 
-// Published contract. Cuadro 2 reports the level currently attended, not the
-// max level attained, and it has no EGB/Polimodal split, so currently
-// attending people stay in `asiste` instead of being merged into level bins.
 export const CATEGORIAS = [
-  { id: 'nunca-asistio', nombre: 'Nunca asistió' },
-  ...CATEGORIAS_NIVEL.filter(categoria => categoria.id !== 'sin-dato'),
-  { id: 'asiste', nombre: 'Asiste actualmente' },
+  { id: 'sin-instruccion', nombre: 'Sin instrucción' },
+  { id: 'primario-incompleto', nombre: 'Primario incompleto' },
+  { id: 'primario-completo', nombre: 'Primario completo' },
+  { id: 'secundario-incompleto', nombre: 'Secundario incompleto' },
+  { id: 'secundario-completo', nombre: 'Secundario completo' },
+  {
+    id: 'terciario-incompleto',
+    nombre: 'Terciario no universitario incompleto',
+  },
+  { id: 'terciario-completo', nombre: 'Terciario no universitario completo' },
+  {
+    id: 'universitario-incompleto',
+    nombre: 'Universitario de grado incompleto',
+  },
+  { id: 'universitario-completo', nombre: 'Universitario de grado completo' },
+  { id: 'posgrado-incompleto', nombre: 'Posgrado incompleto' },
+  { id: 'posgrado-completo', nombre: 'Posgrado completo' },
   { id: 'sin-dato', nombre: 'Ignorado' },
 ]
 
@@ -157,6 +178,10 @@ export const JURISDICCIONES = [
 
 export function archivoCuadroAsistencia(archivoNivel) {
   return archivoNivel.replace('_educacion_c3_', '_educacion_c1_')
+}
+
+export function archivoCuadroNivelActual(archivoNivel) {
+  return archivoNivel.replace('_educacion_c3_', '_educacion_c2_')
 }
 
 export function urlCuadroJurisdiccion(archivo) {

@@ -2,6 +2,7 @@ import {
   CATEGORIA_IDS,
   CATEGORIAS,
   FUENTE_EDUCACION,
+  METODOLOGIA_EDUCACION,
   POBLACION_BASE,
 } from '@/censo/2022/educacion/catalogo.js'
 import { categoriasVacias } from '@/censo/2022/educacion/parseo/parsearCuadroEducacion.js'
@@ -122,6 +123,8 @@ export function construirEducacionPublica({
   nacional,
   jurisdicciones,
   departamentosGeo,
+  poblacionBase = POBLACION_BASE,
+  metodologia = METODOLOGIA_EDUCACION,
 }) {
   const indice = indexarDepartamentosGeo(departamentosGeo)
   const provinciasPorId = new Map()
@@ -181,7 +184,8 @@ export function construirEducacionPublica({
 
   const pais = {
     fuente: FUENTE_EDUCACION,
-    poblacionBase: POBLACION_BASE,
+    poblacionBase,
+    metodologia,
     categorias: CATEGORIAS,
     pais: {
       total: nacional.jurisdiccion.total,
@@ -192,7 +196,8 @@ export function construirEducacionPublica({
 
   const porDepartamento = {
     fuente: FUENTE_EDUCACION,
-    poblacionBase: POBLACION_BASE,
+    poblacionBase,
+    metodologia,
     categorias: CATEGORIAS,
     departamentos,
   }

@@ -13578,7 +13578,7 @@
         "tags": [
           "Censo"
         ],
-        "description": "Educación de la población en viviendas particulares de 5 años y más según el Censo Nacional de Población, Hogares y Viviendas 2022. Combina el Cuadro 1 de INDEC (condición de asistencia escolar: nunca asistió, asiste, asistió) con el Cuadro 3 (máximo nivel alcanzado por quienes asistieron y ya no asisten). INDEC no publica por departamento el máximo nivel de quienes asisten actualmente: el Cuadro 2 informa el nivel al que asisten, con otra taxonomía y sin desglose de EGB o Polimodal, por eso esas personas quedan en la categoría asiste. Incluye el total nacional y las 24 jurisdicciones. Los conteos son personas. Las categorías de nivel conservan EGB y Polimodal como las publica INDEC. Los totales provinciales se obtienen sumando los cuadros departamentales.",
+        "description": "Educación de la población en viviendas particulares de 5 años y más según el Censo Nacional de Población, Hogares y Viviendas 2022. Combina el Cuadro 1 (nunca asistió, asiste, asistió), el Cuadro 2 (nivel al que asisten quienes están cursando) y el Cuadro 3 (máximo nivel de quienes asistieron y ya no asisten). Metodología: quienes nunca asistieron se suman a sin instrucción; EGB se homologa a primario y Polimodal a secundario; quienes asisten actualmente se asignan según el nivel cursado (inicial a sin instrucción; primario a primario incompleto; secundario a secundario incompleto; terciario a terciario incompleto; universitario a universitario incompleto; posgrado a posgrado incompleto). El campo metodologia describe ese criterio. El total coincide con la población de 5 años y más. Incluye el total nacional y las 24 jurisdicciones. Los conteos son personas. Los totales provinciales se obtienen sumando los cuadros departamentales.",
         "responses": {
           "200": {
             "description": "Educación Censo 2022",
@@ -13592,6 +13592,10 @@
                     },
                     "poblacionBase": {
                       "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string",
+                      "description": "Criterio usado para construir las categorías a partir de los cuadros INDEC."
                     },
                     "categorias": {
                       "type": "array",
@@ -13615,7 +13619,7 @@
                         },
                         "categorias": {
                           "type": "object",
-                          "description": "Conteos por categoría: nunca asistió, máximo nivel de quienes asistieron y ya no asisten, asiste actualmente e ignorado.",
+                          "description": "Conteos por categoría homologada: sin instrucción, primario, secundario, terciario no universitario, universitario de grado, posgrado e ignorado.",
                           "additionalProperties": {
                             "type": "integer"
                           }
@@ -13639,7 +13643,7 @@
                           },
                           "categorias": {
                             "type": "object",
-                            "description": "Conteos por categoría: nunca asistió, máximo nivel de quienes asistieron y ya no asisten, asiste actualmente e ignorado.",
+                            "description": "Conteos por categoría homologada: sin instrucción, primario, secundario, terciario no universitario, universitario de grado, posgrado e ignorado.",
                             "additionalProperties": {
                               "type": "integer"
                             }
@@ -13701,7 +13705,7 @@
         "tags": [
           "Censo"
         ],
-        "description": "Educación de la población en viviendas particulares de 5 años y más por departamento, partido o comuna según el Censo 2022. Combina el Cuadro 1 (nunca asistió, asiste, asistió) con el Cuadro 3 (máximo nivel de quienes ya no asisten). Quienes asisten actualmente quedan en asiste porque INDEC no publica su máximo nivel por departamento. Usa los mismos códigos de 5 dígitos que `/v1/geo/poblacion/departamentos`. Las comunas de CABA son `02007` a `02105`. No incluye Islas del Atlántico Sur ni Antártida Argentina, porque INDEC no publicó esos cuadros.",
+        "description": "Educación de la población en viviendas particulares de 5 años y más por departamento, partido o comuna según el Censo 2022. Usa la misma metodología que `/v1/censo/2022/educacion`: Cuadros 1, 2 y 3, nunca asistió dentro de sin instrucción, EGB y Polimodal homologados, y asistencia actual asignada al nivel incompleto correspondiente. El campo metodologia describe ese criterio. Usa los mismos códigos de 5 dígitos que `/v1/geo/poblacion/departamentos`. Las comunas de CABA son `02007` a `02105`. No incluye Islas del Atlántico Sur ni Antártida Argentina, porque INDEC no publicó esos cuadros.",
         "responses": {
           "200": {
             "description": "Educación Censo 2022 por departamento",
@@ -13715,6 +13719,10 @@
                     },
                     "poblacionBase": {
                       "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string",
+                      "description": "Criterio usado para construir las categorías a partir de los cuadros INDEC."
                     },
                     "categorias": {
                       "type": "array",
@@ -13758,7 +13766,7 @@
                           },
                           "categorias": {
                             "type": "object",
-                            "description": "Conteos por categoría: nunca asistió, máximo nivel de quienes asistieron y ya no asisten, asiste actualmente e ignorado.",
+                            "description": "Conteos por categoría homologada: sin instrucción, primario, secundario, terciario no universitario, universitario de grado, posgrado e ignorado.",
                             "additionalProperties": {
                               "type": "integer"
                             }
@@ -13809,6 +13817,256 @@
         },
         "operationId": "get-censo-2022-educacion-departamentos",
         "x-sidebar-title": "Educación por departamento",
+        "x-data-source": [
+          "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
+        ]
+      }
+    },
+    "/v1/censo/2022/educacion/25-y-mas": {
+      "get": {
+        "summary": "Educación Censo 2022, 25 años y más",
+        "tags": [
+          "Censo"
+        ],
+        "description": "Educación de la población en viviendas particulares de 25 años y más según el Censo 2022. INDEC no publica un cuadro de máximo nivel de instrucción cruzado por edad y departamento. El Cuadro 3 informa el máximo nivel por grupo de edad solo para quienes asistieron y ya no asisten; el Cuadro 1 aporta a quienes nunca asistieron; el Cuadro 2 informa el nivel actual de quienes asisten. Se suman los grupos quinquenales desde 25-29 hasta 90 y más y se aplica la misma homologación y asignación que en la serie de 5 años y más. Las bases REDATAM publicadas en datos.gob.ar son frecuencias univariadas por radio y no permiten cruzar máximo nivel con edad. El campo metodologia describe ese criterio. Incluye el total nacional y las 24 jurisdicciones.",
+        "responses": {
+          "200": {
+            "description": "Educación Censo 2022, 25 años y más",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "poblacionBase": {
+                      "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string",
+                      "description": "Criterio usado para construir las categorías a partir de los cuadros INDEC."
+                    },
+                    "categorias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "pais": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        },
+                        "categorias": {
+                          "type": "object",
+                          "description": "Conteos por categoría homologada: sin instrucción, primario, secundario, terciario no universitario, universitario de grado, posgrado e ignorado.",
+                          "additionalProperties": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC de 2 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "total": {
+                            "type": "integer"
+                          },
+                          "categorias": {
+                            "type": "object",
+                            "description": "Conteos por categoría homologada: sin instrucción, primario, secundario, terciario no universitario, universitario de grado, posgrado e ignorado.",
+                            "additionalProperties": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-censo-2022-educacion-25-y-mas",
+        "x-sidebar-title": "Educación 25 y más",
+        "x-data-source": [
+          "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
+        ]
+      }
+    },
+    "/v1/censo/2022/educacion/25-y-mas/departamentos": {
+      "get": {
+        "summary": "Educación Censo 2022, 25 años y más por departamento",
+        "tags": [
+          "Censo"
+        ],
+        "description": "Educación de la población en viviendas particulares de 25 años y más por departamento, partido o comuna según el Censo 2022. Suma los grupos de edad de 25 años y más de los Cuadros 1, 2 y 3 y aplica la misma metodología que `/v1/censo/2022/educacion/25-y-mas`. El campo metodologia describe ese criterio. Usa los mismos códigos de 5 dígitos que `/v1/geo/poblacion/departamentos`. Las comunas de CABA son `02007` a `02105`. No incluye Islas del Atlántico Sur ni Antártida Argentina, porque INDEC no publicó esos cuadros.",
+        "responses": {
+          "200": {
+            "description": "Educación Censo 2022, 25 años y más por departamento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "poblacionBase": {
+                      "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string",
+                      "description": "Criterio usado para construir las categorías a partir de los cuadros INDEC."
+                    },
+                    "categorias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "departamentos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC/Georef de 5 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "provincia": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "total": {
+                            "type": "integer"
+                          },
+                          "categorias": {
+                            "type": "object",
+                            "description": "Conteos por categoría homologada: sin instrucción, primario, secundario, terciario no universitario, universitario de grado, posgrado e ignorado.",
+                            "additionalProperties": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-censo-2022-educacion-25-y-mas-departamentos",
+        "x-sidebar-title": "Educación 25 y más por departamento",
         "x-data-source": [
           "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
         ]

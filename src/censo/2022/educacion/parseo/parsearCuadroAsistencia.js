@@ -1,5 +1,9 @@
 import * as XLSX from 'xlsx'
 import {
+  filaCeroACuatro,
+  filasGrupo25Mas,
+} from '@/censo/2022/educacion/parseo/edades.js'
+import {
   parsearEnteroCenso,
   nombreDepartamentoDesdeTitulo,
 } from '@/censo/2022/educacion/parseo/parsearCuadroEducacion.js'
@@ -56,18 +60,6 @@ function filaTotal(filas) {
   return fila
 }
 
-function filaCeroACuatro(filas) {
-  const indiceTotal = filas.findIndex(
-    item => normalizarNombre(item?.[0]) === 'total',
-  )
-  for (let i = indiceTotal + 1; i < filas.length; i++) {
-    const sexo = normalizarNombre(filas[i]?.[0])
-    if (sexo.startsWith('mujer') || sexo.startsWith('varon')) break
-    if (normalizarNombre(filas[i]?.[1]) === '0 4') return filas[i]
-  }
-  throw new Error('Attendance table is missing the 0-4 age group')
-}
-
 function conteosFila(fila, columnas) {
   return {
     poblacion: parsearEnteroCenso(fila[columnas.poblacion]),
@@ -77,29 +69,55 @@ function conteosFila(fila, columnas) {
   }
 }
 
+function verificarAsistencia(conteos, etiqueta) {
+  const suma = conteos.asiste + conteos.asistio + conteos.nunca
+  if (conteos.poblacion !== suma) {
+    throw new Error(
+      `Attendance ${etiqueta} counts sum to ${suma}, expected population ${conteos.poblacion}`,
+    )
+  }
+}
+
 export function parsearHojaAsistencia(filas) {
   const columnas = mapaColumnas(filas)
   const total = conteosFila(filaTotal(filas), columnas)
   const menores = conteosFila(filaCeroACuatro(filas), columnas)
 
-  const poblacion = total.poblacion - menores.poblacion
-  const asiste = total.asiste - menores.asiste
-  const asistio = total.asistio - menores.asistio
-  const nunca = total.nunca - menores.nunca
-  const suma = asiste + asistio + nunca
-
-  if (poblacion !== suma) {
-    throw new Error(
-      `Attendance 5+ counts sum to ${suma}, expected population ${poblacion}`,
-    )
+  const cincoMas = {
+    poblacion: total.poblacion - menores.poblacion,
+    asiste: total.asiste - menores.asiste,
+    asistio: total.asistio - menores.asistio,
+    nunca: total.nunca - menores.nunca,
   }
+  verificarAsistencia(cincoMas, '5+')
+
+  const veinticincoMas = {
+    poblacion: 0,
+    asiste: 0,
+    asistio: 0,
+    nunca: 0,
+  }
+  for (const fila of filasGrupo25Mas(filas)) {
+    const parcial = conteosFila(fila, columnas)
+    veinticincoMas.poblacion += parcial.poblacion
+    veinticincoMas.asiste += parcial.asiste
+    veinticincoMas.asistio += parcial.asistio
+    veinticincoMas.nunca += parcial.nunca
+  }
+  verificarAsistencia(veinticincoMas, '25+')
 
   return {
     titulo: String(filas[1]?.[0] || filas[0]?.[0] || ''),
-    total: poblacion,
-    asiste,
-    asistio,
-    nunca,
+    total: cincoMas.poblacion,
+    asiste: cincoMas.asiste,
+    asistio: cincoMas.asistio,
+    nunca: cincoMas.nunca,
+    veinticincoMas: {
+      total: veinticincoMas.poblacion,
+      asiste: veinticincoMas.asiste,
+      asistio: veinticincoMas.asistio,
+      nunca: veinticincoMas.nunca,
+    },
   }
 }
 

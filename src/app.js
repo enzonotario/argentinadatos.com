@@ -108,6 +108,8 @@ export async function iniciar(comando) {
 
     case '/v1/censo/2022/educacion':
     case '/v1/censo/2022/educacion/departamentos':
+    case '/v1/censo/2022/educacion/25-y-mas':
+    case '/v1/censo/2022/educacion/25-y-mas/departamentos':
       await educacionCensoComando()
       break
 
