@@ -19088,6 +19088,505 @@
         ]
       }
     },
+    "/v1/consumo/supermercados": {
+      "get": {
+        "summary": "Encuesta de supermercados",
+        "tags": [
+          "Consumo"
+        ],
+        "description": "Metadatos de la Encuesta de Supermercados de INDEC: fuente, metodología, unidades, rubros, medios de pago, canales y jurisdicciones. Las ventas están en miles de pesos. Buenos Aires se publica partida en 24 partidos del Gran Buenos Aires y el resto de la provincia. El detalle mensual está en /v1/consumo/supermercados/ventas y /v1/consumo/supermercados/provincias.",
+        "responses": {
+          "200": {
+            "description": "Encuesta de supermercados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-20"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string",
+                      "example": "miles de pesos"
+                    },
+                    "unidadConstantes": {
+                      "type": "string",
+                      "example": "miles de pesos a precios de 2017"
+                    },
+                    "unidadBocas": {
+                      "type": "string",
+                      "example": "unidades"
+                    },
+                    "unidadSuperficie": {
+                      "type": "string",
+                      "example": "metros cuadrados"
+                    },
+                    "periodoDesde": {
+                      "type": "string",
+                      "example": "2017-01-01"
+                    },
+                    "periodoHasta": {
+                      "type": "string",
+                      "example": "2026-09-01"
+                    },
+                    "rubros": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "mediosDePago": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "canales": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "jurisdicciones": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "02"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "provinciaId": {
+                            "type": "string",
+                            "example": "02",
+                            "description": "Id de provincia de /v1/geo. gba-24 y resto-buenos-aires usan 06."
+                          }
+                        }
+                      }
+                    },
+                    "autoserviciosMayoristas": {
+                      "type": "object",
+                      "properties": {
+                        "fuente": {
+                          "type": "string"
+                        },
+                        "periodoDesde": {
+                          "type": "string"
+                        },
+                        "periodoHasta": {
+                          "type": "string"
+                        },
+                        "rubros": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "ultimo": {
+                      "type": "object",
+                      "properties": {
+                        "fecha": {
+                          "type": "string",
+                          "example": "2026-09-01"
+                        },
+                        "ventasCorrientes": {
+                          "type": "number"
+                        },
+                        "ventasConstantes": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "variacionInteranualConstantes": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-consumo-supermercados",
+        "x-sidebar-title": "Supermercados",
+        "x-data-source": [
+          "[INDEC — Encuesta de supermercados](https://www.indec.gob.ar/ftp/cuadros/economia/serie_supermercados.xlsx)",
+          "[INDEC — Encuesta de autoservicios mayoristas](https://www.indec.gob.ar/ftp/cuadros/economia/serie_autoservicios_mayoristas.xlsx)",
+          "[INDEC — Metodología de supermercados y mayoristas](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia30_supermercados_mayoristas.pdf)"
+        ]
+      }
+    },
+    "/v1/consumo/supermercados/ventas": {
+      "get": {
+        "summary": "Ventas mensuales de supermercados",
+        "tags": [
+          "Consumo"
+        ],
+        "description": "Serie mensual nacional de la Encuesta de Supermercados desde enero de 2017. Cada fila trae ventas a precios corrientes y constantes, apertura por rubro, medio de pago y canal. Los importes están en miles de pesos; las constantes, en miles de pesos a precios de 2017. Un valor null indica secreto estadístico.",
+        "responses": {
+          "200": {
+            "description": "Ventas mensuales de supermercados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-09-01"
+                      },
+                      "ventasCorrientes": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "ventasConstantes": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "rubros": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      },
+                      "mediosDePago": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      },
+                      "canal": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-consumo-supermercados-ventas",
+        "x-sidebar-title": "Ventas",
+        "x-data-source": [
+          "[INDEC — Encuesta de supermercados](https://www.indec.gob.ar/ftp/cuadros/economia/serie_supermercados.xlsx)",
+          "[INDEC — Encuesta de autoservicios mayoristas](https://www.indec.gob.ar/ftp/cuadros/economia/serie_autoservicios_mayoristas.xlsx)",
+          "[INDEC — Metodología de supermercados y mayoristas](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia30_supermercados_mayoristas.pdf)"
+        ]
+      }
+    },
+    "/v1/consumo/supermercados/provincias": {
+      "get": {
+        "summary": "Ventas de supermercados por jurisdicción",
+        "tags": [
+          "Consumo"
+        ],
+        "description": "Serie mensual por jurisdicción de ventas a precios corrientes, bocas de expendio y superficie del área de ventas. INDEC no publica ventas a precios constantes por jurisdicción. Los ids 02, 10, 14 y el resto coinciden con /v1/geo; gba-24 y resto-buenos-aires parten la provincia 06.",
+        "responses": {
+          "200": {
+            "description": "Ventas de supermercados por jurisdicción",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-09-01"
+                      },
+                      "jurisdiccionId": {
+                        "type": "string",
+                        "example": "02"
+                      },
+                      "ventasCorrientes": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "bocas": {
+                        "type": "integer",
+                        "nullable": true
+                      },
+                      "superficie": {
+                        "type": "integer",
+                        "nullable": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-consumo-supermercados-provincias",
+        "x-sidebar-title": "Provincias",
+        "x-data-source": [
+          "[INDEC — Encuesta de supermercados](https://www.indec.gob.ar/ftp/cuadros/economia/serie_supermercados.xlsx)",
+          "[INDEC — Encuesta de autoservicios mayoristas](https://www.indec.gob.ar/ftp/cuadros/economia/serie_autoservicios_mayoristas.xlsx)",
+          "[INDEC — Metodología de supermercados y mayoristas](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia30_supermercados_mayoristas.pdf)"
+        ]
+      }
+    },
+    "/v1/consumo/autoservicios-mayoristas/ventas": {
+      "get": {
+        "summary": "Ventas mensuales de autoservicios mayoristas",
+        "tags": [
+          "Consumo"
+        ],
+        "description": "Serie mensual nacional de la Encuesta de Autoservicios Mayoristas desde enero de 2017. Incluye ventas a precios corrientes y constantes, rubros, medios de pago y canal. En varios meses INDEC oculta el canal por secreto estadístico y esas celdas llegan en null. Los rubros no incluyen alimentos preparados y rotisería.",
+        "responses": {
+          "200": {
+            "description": "Ventas mensuales de autoservicios mayoristas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-09-01"
+                      },
+                      "ventasCorrientes": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "ventasConstantes": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "rubros": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      },
+                      "mediosDePago": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      },
+                      "canal": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-consumo-autoservicios-mayoristas-ventas",
+        "x-sidebar-title": "Mayoristas",
+        "x-data-source": [
+          "[INDEC — Encuesta de supermercados](https://www.indec.gob.ar/ftp/cuadros/economia/serie_supermercados.xlsx)",
+          "[INDEC — Encuesta de autoservicios mayoristas](https://www.indec.gob.ar/ftp/cuadros/economia/serie_autoservicios_mayoristas.xlsx)",
+          "[INDEC — Metodología de supermercados y mayoristas](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia30_supermercados_mayoristas.pdf)"
+        ]
+      }
+    },
     "/v1/finanzas/indices/ipc": {
       "get": {
         "summary": "IPC detallado",

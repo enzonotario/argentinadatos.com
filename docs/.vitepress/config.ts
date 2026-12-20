@@ -464,6 +464,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Consumo',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Consumo',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Seguridad',
         items: [
           addDocsPrefix(
