@@ -18533,6 +18533,561 @@
         ]
       }
     },
+    "/v1/comercio-exterior": {
+      "get": {
+        "summary": "Comercio exterior",
+        "tags": [
+          "Comercio exterior"
+        ],
+        "description": "Catálogo de comercio exterior de bienes: países INDEC con ISO 3166-1, grandes rubros de exportación, usos económicos de importación y último período publicado. Los valores de las series están en dólares estadounidenses. Los códigos residuales de INDEC quedan con iso2 e iso3 nulos.",
+        "responses": {
+          "200": {
+            "description": "Comercio exterior",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-20"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string",
+                      "example": "dólares estadounidenses"
+                    },
+                    "paises": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC de país.",
+                            "example": "BR"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "iso3": {
+                            "type": "string",
+                            "nullable": true,
+                            "example": "BRA"
+                          },
+                          "iso2": {
+                            "type": "string",
+                            "nullable": true,
+                            "example": "BR"
+                          }
+                        }
+                      }
+                    },
+                    "rubros": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "tipo": {
+                            "type": "string",
+                            "example": "exportacion"
+                          }
+                        }
+                      }
+                    },
+                    "usos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "tipo": {
+                            "type": "string",
+                            "example": "importacion"
+                          }
+                        }
+                      }
+                    },
+                    "ultimo": {
+                      "type": "object",
+                      "properties": {
+                        "periodo": {
+                          "type": "string",
+                          "example": "2026-11"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-comercio-exterior",
+        "x-sidebar-title": "Catálogo",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, comercio exterior](https://api.indec.gob.ar/)",
+          "[INDEC — Comercio exterior](https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-2-40)",
+          "[INDEC — Metodología n.º 26](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_comex.pdf)"
+        ]
+      }
+    },
+    "/v1/comercio-exterior/paises/anual": {
+      "get": {
+        "summary": "Comercio exterior anual por país",
+        "tags": [
+          "Comercio exterior"
+        ],
+        "description": "Exportaciones FOB, importaciones CIF y saldo por país y año, en dólares. Incluye todos los años completos desde 1986 y el año en curso marcado parcial: true con mesHasta.",
+        "responses": {
+          "200": {
+            "description": "Comercio exterior anual por país",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "anio": {
+                        "type": "integer",
+                        "example": 2025
+                      },
+                      "paisId": {
+                        "type": "string",
+                        "example": "BR"
+                      },
+                      "exportaciones": {
+                        "type": "number"
+                      },
+                      "importaciones": {
+                        "type": "number"
+                      },
+                      "saldo": {
+                        "type": "number"
+                      },
+                      "parcial": {
+                        "type": "boolean"
+                      },
+                      "mesHasta": {
+                        "type": "integer",
+                        "example": 11
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-comercio-exterior-paises-anual",
+        "x-sidebar-title": "Países anual",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, comercio exterior](https://api.indec.gob.ar/)",
+          "[INDEC — Comercio exterior](https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-2-40)",
+          "[INDEC — Metodología n.º 26](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_comex.pdf)"
+        ]
+      }
+    },
+    "/v1/comercio-exterior/paises/mensual": {
+      "get": {
+        "summary": "Comercio exterior mensual por país",
+        "tags": [
+          "Comercio exterior"
+        ],
+        "description": "Exportaciones FOB e importaciones CIF por país y mes, en dólares, para los últimos 36 meses. El período usa el formato YYYY-MM.",
+        "responses": {
+          "200": {
+            "description": "Comercio exterior mensual por país",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "example": "2026-11"
+                      },
+                      "paisId": {
+                        "type": "string",
+                        "example": "BR"
+                      },
+                      "exportaciones": {
+                        "type": "number"
+                      },
+                      "importaciones": {
+                        "type": "number"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-comercio-exterior-paises-mensual",
+        "x-sidebar-title": "Países mensual",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, comercio exterior](https://api.indec.gob.ar/)",
+          "[INDEC — Comercio exterior](https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-2-40)",
+          "[INDEC — Metodología n.º 26](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_comex.pdf)"
+        ]
+      }
+    },
+    "/v1/comercio-exterior/rubros/anual": {
+      "get": {
+        "summary": "Comercio exterior anual por rubro",
+        "tags": [
+          "Comercio exterior"
+        ],
+        "description": "Totales anuales de todos los países por gran rubro de exportación y por uso económico de importación, en dólares. El año en curso va marcado parcial: true con mesHasta.",
+        "responses": {
+          "200": {
+            "description": "Comercio exterior anual por rubro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "anio": {
+                        "type": "integer",
+                        "example": 2025
+                      },
+                      "tipo": {
+                        "type": "string",
+                        "example": "exportacion"
+                      },
+                      "rubroId": {
+                        "type": "string",
+                        "example": "1"
+                      },
+                      "usoId": {
+                        "type": "string",
+                        "example": "2"
+                      },
+                      "valor": {
+                        "type": "number"
+                      },
+                      "parcial": {
+                        "type": "boolean"
+                      },
+                      "mesHasta": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-comercio-exterior-rubros-anual",
+        "x-sidebar-title": "Rubros anual",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, comercio exterior](https://api.indec.gob.ar/)",
+          "[INDEC — Comercio exterior](https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-2-40)",
+          "[INDEC — Metodología n.º 26](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_comex.pdf)"
+        ]
+      }
+    },
+    "/v1/comercio-exterior/paises/{paisId}/rubros": {
+      "get": {
+        "summary": "Rubros de comercio exterior por país",
+        "tags": [
+          "Comercio exterior"
+        ],
+        "description": "Exportaciones por gran rubro e importaciones por uso económico de un país INDEC, para el último año completo y el acumulado del año en curso. paisId es el código INDEC, por ejemplo BR.",
+        "parameters": [
+          {
+            "name": "paisId",
+            "in": "path",
+            "required": true,
+            "description": "Código INDEC de país",
+            "schema": {
+              "type": "string",
+              "example": "BR"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Rubros de comercio exterior por país",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "paisId": {
+                      "type": "string",
+                      "example": "BR"
+                    },
+                    "nombre": {
+                      "type": "string"
+                    },
+                    "iso3": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "iso2": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "exportaciones": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "rubroId": {
+                            "type": "string"
+                          },
+                          "valor": {
+                            "type": "number"
+                          },
+                          "parcial": {
+                            "type": "boolean"
+                          },
+                          "mesHasta": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "importaciones": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "usoId": {
+                            "type": "string"
+                          },
+                          "valor": {
+                            "type": "number"
+                          },
+                          "parcial": {
+                            "type": "boolean"
+                          },
+                          "mesHasta": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-comercio-exterior-pais-rubros",
+        "x-sidebar-title": "Rubros por país",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, comercio exterior](https://api.indec.gob.ar/)",
+          "[INDEC — Comercio exterior](https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-2-40)",
+          "[INDEC — Metodología n.º 26](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_comex.pdf)"
+        ]
+      }
+    },
     "/v1/finanzas/indices/ipc": {
       "get": {
         "summary": "IPC detallado",

@@ -446,6 +446,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Comercio exterior',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Comercio exterior',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Seguridad',
         items: [
           addDocsPrefix(
