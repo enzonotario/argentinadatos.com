@@ -13572,6 +13572,236 @@
         ]
       }
     },
+    "/v1/geo/barrios-populares": {
+      "get": {
+        "summary": "Barrios populares",
+        "tags": [
+          "Geo"
+        ],
+        "description": "Totales del Registro Nacional de Barrios Populares (RENABAP): cantidad de barrios y familias aproximadas para el país, las 24 jurisdicciones y cada departamento, partido o comuna. Usa los mismos códigos de 5 dígitos que `/v1/geo/poblacion/departamentos`. Las comunas de CABA son `02007` a `02105`. El campo `actualizado` es la fecha del dataset oficial.",
+        "responses": {
+          "200": {
+            "description": "Barrios populares",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "description": "Fecha del dataset RENABAP"
+                    },
+                    "pais": {
+                      "type": "object",
+                      "properties": {
+                        "barrios": {
+                          "type": "integer"
+                        },
+                        "familias": {
+                          "type": "integer"
+                        }
+                      }
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "barrios": {
+                            "type": "integer"
+                          },
+                          "familias": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "departamentos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "provincia": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "barrios": {
+                            "type": "integer"
+                          },
+                          "familias": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-geo-barrios-populares",
+        "x-sidebar-title": "Barrios populares",
+        "x-data-source": [
+          "[RENABAP — Registro Nacional de Barrios Populares](https://datos.gob.ar/dataset/registro-nacional-de-barrios-populares)"
+        ]
+      }
+    },
+    "/v1/geo/barrios-populares/puntos": {
+      "get": {
+        "summary": "Puntos de barrios populares",
+        "tags": [
+          "Geo"
+        ],
+        "description": "Listado compacto de barrios populares RENABAP para mapas de puntos. Cada ítem trae `id`, `nombre`, centroide `lat`/`lon` con 5 decimales, `familias`, `departamentoId` y `provinciaId`. No incluye polígonos.",
+        "responses": {
+          "200": {
+            "description": "Puntos de barrios populares",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "barrios": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "lat": {
+                            "type": "number"
+                          },
+                          "lon": {
+                            "type": "number"
+                          },
+                          "familias": {
+                            "type": "integer"
+                          },
+                          "departamentoId": {
+                            "type": "string"
+                          },
+                          "provinciaId": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-geo-barrios-populares-puntos",
+        "x-sidebar-title": "Barrios populares: puntos",
+        "x-data-source": [
+          "[RENABAP — Registro Nacional de Barrios Populares](https://datos.gob.ar/dataset/registro-nacional-de-barrios-populares)"
+        ]
+      }
+    },
     "/v1/censo/2022/educacion": {
       "get": {
         "summary": "Educación Censo 2022",
@@ -14067,6 +14297,262 @@
         },
         "operationId": "get-censo-2022-educacion-25-y-mas-departamentos",
         "x-sidebar-title": "Educación 25 y más por departamento",
+        "x-data-source": [
+          "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
+        ]
+      }
+    },
+    "/v1/censo/2022/hogares/servicios": {
+      "get": {
+        "summary": "Servicios de hogares Censo 2022",
+        "tags": [
+          "Censo"
+        ],
+        "description": "Servicios e infraestructura de los hogares en viviendas particulares según el Censo 2022. Indicadores: agua de red pública, desagüe a cloaca, gas de red para cocinar, internet en la vivienda y computadora o tablet. Incluye el total nacional y las 24 jurisdicciones. Los conteos son hogares.",
+        "responses": {
+          "200": {
+            "description": "Servicios de hogares Censo 2022",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "base": {
+                      "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string",
+                      "description": "Criterio usado para construir los indicadores a partir de los cuadros INDEC."
+                    },
+                    "indicadores": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "descripcion": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "pais": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "integer"
+                        },
+                        "indicadores": {
+                          "type": "object",
+                          "description": "Conteos de hogares por indicador: agua-red, cloacas, gas-red, internet y computadora.",
+                          "additionalProperties": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC de 2 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "total": {
+                            "type": "integer"
+                          },
+                          "indicadores": {
+                            "type": "object",
+                            "description": "Conteos de hogares por indicador: agua-red, cloacas, gas-red, internet y computadora.",
+                            "additionalProperties": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-censo-2022-hogares-servicios",
+        "x-sidebar-title": "Servicios de hogares",
+        "x-data-source": [
+          "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
+        ]
+      }
+    },
+    "/v1/censo/2022/hogares/servicios/departamentos": {
+      "get": {
+        "summary": "Servicios de hogares Censo 2022 por departamento",
+        "tags": [
+          "Censo"
+        ],
+        "description": "Servicios e infraestructura de los hogares en viviendas particulares por departamento, partido o comuna según el Censo 2022. Usa la misma metodología que `/v1/censo/2022/hogares/servicios`. Usa los mismos códigos de 5 dígitos que `/v1/geo/poblacion/departamentos`. Las comunas de CABA son `02007` a `02105`. No incluye Islas del Atlántico Sur ni Antártida Argentina, porque INDEC no publicó esos cuadros.",
+        "responses": {
+          "200": {
+            "description": "Servicios de hogares Censo 2022 por departamento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "base": {
+                      "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string",
+                      "description": "Criterio usado para construir los indicadores a partir de los cuadros INDEC."
+                    },
+                    "indicadores": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "descripcion": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "departamentos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC de 5 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "provincia": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "total": {
+                            "type": "integer"
+                          },
+                          "indicadores": {
+                            "type": "object",
+                            "description": "Conteos de hogares por indicador: agua-red, cloacas, gas-red, internet y computadora.",
+                            "additionalProperties": {
+                              "type": "integer"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-censo-2022-hogares-servicios-departamentos",
+        "x-sidebar-title": "Servicios de hogares por departamento",
         "x-data-source": [
           "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
         ]
