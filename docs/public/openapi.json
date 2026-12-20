@@ -19088,6 +19088,567 @@
         ]
       }
     },
+    "/v1/comercio-exterior/provincias": {
+      "get": {
+        "summary": "Exportaciones por provincia",
+        "tags": [
+          "Comercio exterior"
+        ],
+        "description": "Catálogo del origen provincial de las exportaciones OPEX: provincias con código INDEC/Georef, regiones económicas, destinos del anexo semestral, subrubros publicados y último año o semestre. Los valores de las series están en dólares estadounidenses FOB.",
+        "responses": {
+          "200": {
+            "description": "Exportaciones por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-20"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string",
+                      "example": "dólares estadounidenses"
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "06"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "region": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "ultimo": {
+                      "type": "object",
+                      "properties": {
+                        "anio": {
+                          "type": "integer",
+                          "example": 2025
+                        },
+                        "semestre": {
+                          "type": "string",
+                          "example": "2026-S1"
+                        },
+                        "destinos": {
+                          "type": "string",
+                          "example": "2026-S1"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-comercio-exterior-provincias",
+        "x-sidebar-title": "Provincias",
+        "x-data-source": [
+          "[INDEC — Origen provincial de las exportaciones](https://www.indec.gob.ar/Nivel4/Tema/3/2/79)",
+          "[INDEC — Cuadro de regiones y provincias](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_provincias_1993_2025.xls)",
+          "[INDEC — Cuadro de grandes rubros por provincia](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_grubros_1993_2025.xls)",
+          "[INDEC — Cuadro de principales subrubros por provincia](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_principales_grubros_1993_2025.xls)"
+        ]
+      }
+    },
+    "/v1/comercio-exterior/provincias/anual": {
+      "get": {
+        "summary": "Exportaciones anuales por provincia",
+        "tags": [
+          "Comercio exterior"
+        ],
+        "description": "Exportaciones FOB anuales por provincia y gran rubro, en dólares. Incluye total nacional, regiones, extranjero y plataforma continental, e indeterminado. provisorio marca los años publicados con asterisco.",
+        "responses": {
+          "200": {
+            "description": "Exportaciones anuales por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "anio": {
+                        "type": "integer",
+                        "example": 2025
+                      },
+                      "tipo": {
+                        "type": "string",
+                        "example": "provincia"
+                      },
+                      "provinciaId": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "06"
+                      },
+                      "provincia": {
+                        "type": "string",
+                        "example": "Buenos Aires"
+                      },
+                      "region": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "Pampeana"
+                      },
+                      "total": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "primarios": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "moa": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "moi": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "combustibles": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "provisorio": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-comercio-exterior-provincias-anual",
+        "x-sidebar-title": "Provincias anual",
+        "x-data-source": [
+          "[INDEC — Origen provincial de las exportaciones](https://www.indec.gob.ar/Nivel4/Tema/3/2/79)",
+          "[INDEC — Cuadro de regiones y provincias](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_provincias_1993_2025.xls)",
+          "[INDEC — Cuadro de grandes rubros por provincia](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_grubros_1993_2025.xls)",
+          "[INDEC — Cuadro de principales subrubros por provincia](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_principales_grubros_1993_2025.xls)"
+        ]
+      }
+    },
+    "/v1/comercio-exterior/provincias/semestral": {
+      "get": {
+        "summary": "Exportaciones semestrales por provincia",
+        "tags": [
+          "Comercio exterior"
+        ],
+        "description": "Exportaciones FOB del primer semestre por provincia, en dólares, desde 2016 según el anexo vigente de OPEX. periodo usa el formato YYYY-S1.",
+        "responses": {
+          "200": {
+            "description": "Exportaciones semestrales por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "example": "2026-S1"
+                      },
+                      "anio": {
+                        "type": "integer",
+                        "example": 2026
+                      },
+                      "semestre": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "tipo": {
+                        "type": "string",
+                        "example": "provincia"
+                      },
+                      "provinciaId": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "06"
+                      },
+                      "provincia": {
+                        "type": "string",
+                        "example": "Buenos Aires"
+                      },
+                      "region": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "Pampeana"
+                      },
+                      "total": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "provisorio": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-comercio-exterior-provincias-semestral",
+        "x-sidebar-title": "Provincias semestral",
+        "x-data-source": [
+          "[INDEC — Origen provincial de las exportaciones](https://www.indec.gob.ar/Nivel4/Tema/3/2/79)",
+          "[INDEC — Cuadro de regiones y provincias](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_provincias_1993_2025.xls)",
+          "[INDEC — Cuadro de grandes rubros por provincia](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_grubros_1993_2025.xls)",
+          "[INDEC — Cuadro de principales subrubros por provincia](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_principales_grubros_1993_2025.xls)"
+        ]
+      }
+    },
+    "/v1/comercio-exterior/provincias/destinos": {
+      "get": {
+        "summary": "Destinos de exportación por provincia",
+        "tags": [
+          "Comercio exterior"
+        ],
+        "description": "Exportaciones FOB del primer semestre por provincia y zona o país de destino, según las hojas OP-Zonas del anexo vigente. Algunas columnas son agregados que incluyen países también listados por separado.",
+        "responses": {
+          "200": {
+            "description": "Destinos de exportación por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "example": "2026-S1"
+                      },
+                      "anio": {
+                        "type": "integer",
+                        "example": 2026
+                      },
+                      "semestre": {
+                        "type": "integer",
+                        "example": 1
+                      },
+                      "tipo": {
+                        "type": "string",
+                        "example": "provincia"
+                      },
+                      "provinciaId": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "06"
+                      },
+                      "provincia": {
+                        "type": "string",
+                        "example": "Buenos Aires"
+                      },
+                      "region": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "Pampeana"
+                      },
+                      "destinoId": {
+                        "type": "string",
+                        "example": "brasil"
+                      },
+                      "destino": {
+                        "type": "string",
+                        "example": "Brasil"
+                      },
+                      "valor": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "provisorio": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-comercio-exterior-provincias-destinos",
+        "x-sidebar-title": "Provincias destinos",
+        "x-data-source": [
+          "[INDEC — Origen provincial de las exportaciones](https://www.indec.gob.ar/Nivel4/Tema/3/2/79)",
+          "[INDEC — Cuadro de regiones y provincias](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_provincias_1993_2025.xls)",
+          "[INDEC — Cuadro de grandes rubros por provincia](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_grubros_1993_2025.xls)",
+          "[INDEC — Cuadro de principales subrubros por provincia](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_principales_grubros_1993_2025.xls)"
+        ]
+      }
+    },
+    "/v1/comercio-exterior/provincias/{provinciaId}/productos": {
+      "get": {
+        "summary": "Productos exportados por provincia",
+        "tags": [
+          "Comercio exterior"
+        ],
+        "description": "Principales subrubros de exportación de una provincia, por año, en dólares FOB. provinciaId es el código INDEC/Georef de dos dígitos, por ejemplo 06.",
+        "parameters": [
+          {
+            "name": "provinciaId",
+            "in": "path",
+            "required": true,
+            "description": "Código INDEC/Georef de provincia",
+            "schema": {
+              "type": "string",
+              "example": "06"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Productos exportados por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "provinciaId": {
+                      "type": "string",
+                      "example": "06"
+                    },
+                    "provincia": {
+                      "type": "string"
+                    },
+                    "region": {
+                      "type": "string"
+                    },
+                    "productos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "productoId": {
+                            "type": "string"
+                          },
+                          "producto": {
+                            "type": "string"
+                          },
+                          "valor": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "provisorio": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-comercio-exterior-provincias-productos",
+        "x-sidebar-title": "Productos por provincia",
+        "x-data-source": [
+          "[INDEC — Origen provincial de las exportaciones](https://www.indec.gob.ar/Nivel4/Tema/3/2/79)",
+          "[INDEC — Cuadro de regiones y provincias](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_provincias_1993_2025.xls)",
+          "[INDEC — Cuadro de grandes rubros por provincia](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_regiones_economicas_grubros_1993_2025.xls)",
+          "[INDEC — Cuadro de principales subrubros por provincia](https://www.indec.gob.ar/ftp/cuadros/economia/sh_opex_principales_grubros_1993_2025.xls)"
+        ]
+      }
+    },
     "/v1/consumo/supermercados": {
       "get": {
         "summary": "Encuesta de supermercados",

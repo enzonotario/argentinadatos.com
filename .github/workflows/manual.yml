@@ -51,6 +51,7 @@ on:
           - pnpm run cron /v1/eph/pobreza
           - pnpm run cron /v1/eph/mercado-trabajo
           - pnpm run cron /v1/comercio-exterior
+          - pnpm run cron /v1/comercio-exterior/provincias
           - pnpm run cron /v1/finanzas/indices/canastas
           - pnpm run cron /v1/seguridad/delitos
           # --- Utilidades ---

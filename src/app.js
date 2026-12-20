@@ -12,6 +12,7 @@ import ipcComando from '@/finanzas/indices/ipc/ipc.comando.js'
 import preciosPromedioComando from '@/finanzas/indices/ipc/precios-promedio/preciosPromedio.comando.js'
 import canastasComando from '@/finanzas/indices/canastas/canastas.comando.js'
 import comercioExteriorComando from '@/comercio-exterior/comercioExterior.comando.js'
+import provinciasOpexComando from '@/comercio-exterior/provincias/provincias.comando.js'
 import consumoComando from '@/consumo/consumo.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
@@ -68,6 +69,7 @@ const predefinidos = {
     '/v1/finanzas/indices/ipc/precios-promedio',
     '/v1/finanzas/indices/canastas',
     '/v1/comercio-exterior',
+    '/v1/comercio-exterior/provincias',
     '/v1/consumo/supermercados',
     '/v1/finanzas/cuentas-remuneradas-usd',
     '/v1/finanzas/remesas',
@@ -189,6 +191,14 @@ export async function iniciar(comando) {
     case '/v1/comercio-exterior/paises/mensual':
     case '/v1/comercio-exterior/rubros/anual':
       await comercioExteriorComando()
+      break
+
+    case '/v1/comercio-exterior/provincias':
+    case '/v1/comercio-exterior/provincias/anual':
+    case '/v1/comercio-exterior/provincias/semestral':
+    case '/v1/comercio-exterior/provincias/destinos':
+    case '/v1/comercio-exterior/provincias/productos':
+      await provinciasOpexComando()
       break
 
     case '/v1/consumo/supermercados':
