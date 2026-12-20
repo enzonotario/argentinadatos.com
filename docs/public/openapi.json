@@ -13802,6 +13802,341 @@
         ]
       }
     },
+    "/v1/censo/2022/poblacion": {
+      "get": {
+        "summary": "Población Censo 2022",
+        "tags": [
+          "Censo"
+        ],
+        "description": "Población del Censo 2022 por jurisdicción. Incluye el total nacional y las 24 jurisdicciones. poblacion es el total censado e incluye viviendas particulares, viviendas colectivas y situación de calle. También publica población 2010, sexo registrado al nacer, grupos de edad, superficie, densidad y viviendas. El campo metodologia describe la cobertura de cada cuadro y los departamentos no comparables con 2010.",
+        "responses": {
+          "200": {
+            "description": "Población Censo 2022",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string",
+                      "description": "Criterio usado para construir los indicadores a partir de los cuadros INDEC."
+                    },
+                    "pais": {
+                      "type": "object",
+                      "properties": {
+                        "poblacion": {
+                          "type": "integer",
+                          "nullable": true,
+                          "description": "Población total 2022. Incluye viviendas particulares, viviendas colectivas y situación de calle."
+                        },
+                        "poblacion2010": {
+                          "type": "integer",
+                          "nullable": true,
+                          "description": "Población 2010. Null si el departamento no es comparable con 2022."
+                        },
+                        "varones": {
+                          "type": "integer",
+                          "nullable": true
+                        },
+                        "mujeres": {
+                          "type": "integer",
+                          "nullable": true
+                        },
+                        "poblacion0a14": {
+                          "type": "integer",
+                          "nullable": true
+                        },
+                        "poblacion15a64": {
+                          "type": "integer",
+                          "nullable": true
+                        },
+                        "poblacion65ymas": {
+                          "type": "integer",
+                          "nullable": true
+                        },
+                        "superficieKm2": {
+                          "type": "number",
+                          "nullable": true
+                        },
+                        "densidad": {
+                          "type": "number",
+                          "nullable": true,
+                          "description": "Habitantes por km2, según el Cuadro 2."
+                        },
+                        "viviendas": {
+                          "type": "integer",
+                          "nullable": true
+                        }
+                      }
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC de 2 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "poblacion": {
+                            "type": "integer",
+                            "nullable": true,
+                            "description": "Población total 2022. Incluye viviendas particulares, viviendas colectivas y situación de calle."
+                          },
+                          "poblacion2010": {
+                            "type": "integer",
+                            "nullable": true,
+                            "description": "Población 2010. Null si el departamento no es comparable con 2022."
+                          },
+                          "varones": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "mujeres": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "poblacion0a14": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "poblacion15a64": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "poblacion65ymas": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "superficieKm2": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "densidad": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Habitantes por km2, según el Cuadro 2."
+                          },
+                          "viviendas": {
+                            "type": "integer",
+                            "nullable": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-censo-2022-poblacion",
+        "x-sidebar-title": "Población",
+        "x-data-source": [
+          "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
+        ]
+      }
+    },
+    "/v1/censo/2022/poblacion/departamentos": {
+      "get": {
+        "summary": "Población Censo 2022 por departamento",
+        "tags": [
+          "Censo"
+        ],
+        "description": "Población del Censo 2022 por departamento, partido o comuna. Usa la misma metodología que `/v1/censo/2022/poblacion`. Usa los mismos códigos de 5 dígitos que `/v1/geo/poblacion/departamentos`. Las comunas de CABA son `02007` a `02105`. Publica la unidad combinada de Antártida Argentina e Islas del Atlántico Sur con id `94028`. No incluye `94021` porque INDEC no desagrega esa unidad en 2022.",
+        "responses": {
+          "200": {
+            "description": "Población Censo 2022 por departamento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string",
+                      "description": "Criterio usado para construir los indicadores a partir de los cuadros INDEC."
+                    },
+                    "departamentos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Código INDEC de 5 dígitos"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "provincia": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "poblacion": {
+                            "type": "integer",
+                            "nullable": true,
+                            "description": "Población total 2022. Incluye viviendas particulares, viviendas colectivas y situación de calle."
+                          },
+                          "poblacion2010": {
+                            "type": "integer",
+                            "nullable": true,
+                            "description": "Población 2010. Null si el departamento no es comparable con 2022."
+                          },
+                          "varones": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "mujeres": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "poblacion0a14": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "poblacion15a64": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "poblacion65ymas": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "superficieKm2": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "densidad": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Habitantes por km2, según el Cuadro 2."
+                          },
+                          "viviendas": {
+                            "type": "integer",
+                            "nullable": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-censo-2022-poblacion-departamentos",
+        "x-sidebar-title": "Población por departamento",
+        "x-data-source": [
+          "[INDEC — Censo 2022, resultados definitivos](https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165)"
+        ]
+      }
+    },
     "/v1/censo/2022/educacion": {
       "get": {
         "summary": "Educación Censo 2022",

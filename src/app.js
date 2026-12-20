@@ -2,6 +2,7 @@ import geoComando from '@/geo/geo.comando.js'
 import barriosPopularesComando from '@/geo/barrios-populares/barriosPopulares.comando.js'
 import educacionCensoComando from '@/censo/2022/educacion/educacion.comando.js'
 import hogaresCensoComando from '@/censo/2022/hogares/hogares.comando.js'
+import poblacionCensoComando from '@/censo/2022/poblacion/poblacion.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
 import { cronFeriadosBancarios } from '@/feriados-bancarios/feriadosBancarios.cron.js'
@@ -123,6 +124,11 @@ export async function iniciar(comando) {
     case '/v1/censo/2022/hogares/servicios':
     case '/v1/censo/2022/hogares/servicios/departamentos':
       await hogaresCensoComando()
+      break
+
+    case '/v1/censo/2022/poblacion':
+    case '/v1/censo/2022/poblacion/departamentos':
+      await poblacionCensoComando()
       break
 
     case '/v1/seguridad':
