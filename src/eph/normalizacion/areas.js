@@ -3,6 +3,7 @@ import { normalizarNombre } from '@/geo/normalizacion/nombres.js'
 
 const POR_CODIGO = new Map()
 const POR_NOMBRE = new Map()
+const POR_NOMBRE_CUADRO = new Map()
 
 for (const area of AREAS_EPH) {
   if (area.codigo != null) {
@@ -14,6 +15,18 @@ for (const area of AREAS_EPH) {
   POR_NOMBRE.set(normalizarNombre(area.nombre), area)
   POR_NOMBRE.set(normalizarNombre(area.id), area)
 }
+
+for (const area of AREAS_EPH) {
+  // Spreadsheet label "Gran Buenos Aires" is the region, not aglomerado 01.
+  if (area.id === '01') continue
+  for (const nombre of area.nombres) {
+    POR_NOMBRE_CUADRO.set(normalizarNombre(nombre), area)
+  }
+  POR_NOMBRE_CUADRO.set(normalizarNombre(area.nombre), area)
+  POR_NOMBRE_CUADRO.set(normalizarNombre(area.id), area)
+}
+
+const AREAS_PUBLICADAS_CUADRO = AREAS_EPH.filter(area => area.id !== '01')
 
 function tipoDesdeNombre(nombre) {
   const clave = normalizarNombre(nombre)
@@ -42,6 +55,25 @@ function idDesdeFila(fila) {
   }
   const nombre = String(fila.area_geografica_nom || '').trim()
   return nombre || 'desconocido'
+}
+
+export function limpiarNombreCuadro(nombre) {
+  return String(nombre || '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\(\d+\)/g, ' ')
+    .replace(/\*+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+export function resolverAreaCuadro(nombre) {
+  const clave = normalizarNombre(limpiarNombreCuadro(nombre))
+  if (!clave) return null
+  return POR_NOMBRE_CUADRO.get(clave) || null
+}
+
+export function areasPublicadasCuadro() {
+  return AREAS_PUBLICADAS_CUADRO
 }
 
 export function resolverArea(fila) {

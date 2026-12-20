@@ -18048,7 +18048,7 @@
         "tags": [
           "EPH"
         ],
-        "description": "Incidencia de la pobreza y la indigencia de la EPH por aglomerado urbano. Incluye el último semestre disponible, el tipo de área y los departamentos que cubre cada aglomerado. Las tasas están en porcentaje.",
+        "description": "Incidencia de la pobreza y la indigencia de la EPH por aglomerado urbano, región y total de 31 aglomerados. Incluye el último semestre disponible, el tipo de área y los departamentos que cubre cada aglomerado. Las tasas están en porcentaje. El total sale del catálogo API-INDEC cuando está disponible; regiones y aglomerados salen de los cuadros 4.3 y 4.4 del informe técnico.",
         "responses": {
           "200": {
             "description": "Pobreza EPH",
@@ -18058,6 +18058,9 @@
                   "type": "object",
                   "properties": {
                     "fuente": {
+                      "type": "string"
+                    },
+                    "metodologia": {
                       "type": "string"
                     },
                     "actualizado": {
@@ -18178,7 +18181,7 @@
         "x-sidebar-title": "Pobreza",
         "x-data-source": [
           "[INDEC — Catálogo API-INDEC, EPH](https://api.indec.gob.ar/)",
-          "[INDEC — Condiciones de vida](https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58)"
+          "[INDEC — Incidencia de la pobreza y la indigencia](https://www.indec.gob.ar/Nivel4/Tema/4/46/152)"
         ]
       }
     },
@@ -18188,7 +18191,7 @@
         "tags": [
           "EPH"
         ],
-        "description": "Serie semestral de pobreza e indigencia de la EPH por aglomerado. El período usa el formato YYYY-S1. Las tasas están en porcentaje.",
+        "description": "Serie semestral de pobreza e indigencia de la EPH por aglomerado, región y total de 31 aglomerados, desde 2016-S2. El período usa el formato YYYY-S1. Las tasas están en porcentaje. Un valor null indica que INDEC no publicó esa celda.",
         "responses": {
           "200": {
             "description": "Series de pobreza EPH",
@@ -18273,7 +18276,7 @@
         "x-sidebar-title": "Series de pobreza",
         "x-data-source": [
           "[INDEC — Catálogo API-INDEC, EPH](https://api.indec.gob.ar/)",
-          "[INDEC — Condiciones de vida](https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58)"
+          "[INDEC — Incidencia de la pobreza y la indigencia](https://www.indec.gob.ar/Nivel4/Tema/4/46/152)"
         ]
       }
     },
@@ -18283,7 +18286,7 @@
         "tags": [
           "EPH"
         ],
-        "description": "Tasas de actividad, empleo, desocupación, empleo informal y subocupación de la EPH por aglomerado urbano. Incluye el último trimestre disponible y los departamentos que cubre cada aglomerado. Las tasas están en porcentaje.",
+        "description": "Tasas de actividad, empleo, desocupación, empleo informal y subocupación de la EPH por aglomerado urbano, región y total de 31 aglomerados. Incluye el último trimestre disponible y los departamentos que cubre cada aglomerado. Las tasas están en porcentaje. El total sale del catálogo API-INDEC cuando está disponible; regiones y aglomerados salen de los cuadros de series del informe técnico. El empleo informal por aglomerado no está publicado y queda en null.",
         "responses": {
           "200": {
             "description": "Mercado de trabajo EPH",
@@ -18293,6 +18296,9 @@
                   "type": "object",
                   "properties": {
                     "fuente": {
+                      "type": "string"
+                    },
+                    "metodologia": {
                       "type": "string"
                     },
                     "actualizado": {
@@ -18418,7 +18424,7 @@
         "x-sidebar-title": "Mercado de trabajo",
         "x-data-source": [
           "[INDEC — Catálogo API-INDEC, EPH](https://api.indec.gob.ar/)",
-          "[INDEC — Condiciones de vida](https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58)"
+          "[INDEC — Mercado de trabajo. Tasas e indicadores socioeconómicos (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/58)"
         ]
       }
     },
@@ -18428,7 +18434,7 @@
         "tags": [
           "EPH"
         ],
-        "description": "Serie trimestral de mercado de trabajo de la EPH por aglomerado. El período usa el formato YYYY-T2. Las tasas están en porcentaje.",
+        "description": "Serie trimestral de mercado de trabajo de la EPH por aglomerado, región y total de 31 aglomerados, desde 2016-T2. El período usa el formato YYYY-T2. Las tasas están en porcentaje. empleoFormal y empleoInformal solo están publicados para el total. Un valor null indica que INDEC no publicó esa celda.",
         "responses": {
           "200": {
             "description": "Series de mercado de trabajo EPH",
@@ -18523,7 +18529,7 @@
         "x-sidebar-title": "Series de mercado de trabajo",
         "x-data-source": [
           "[INDEC — Catálogo API-INDEC, EPH](https://api.indec.gob.ar/)",
-          "[INDEC — Condiciones de vida](https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58)"
+          "[INDEC — Mercado de trabajo. Tasas e indicadores socioeconómicos (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/58)"
         ]
       }
     }

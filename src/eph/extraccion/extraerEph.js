@@ -1,7 +1,17 @@
 import { readFileSync } from 'node:fs'
+import { homedir } from 'node:os'
+import { join } from 'node:path'
 import { TABLA_MERCADO, TABLA_POBREZA, URL_BASE_INDEC } from '@/eph/catalogo.js'
 
 const TAMANO_PAGINA = 1000
+
+function leerClaveDesdeArchivo(ruta) {
+  try {
+    return readFileSync(ruta, 'utf8').trim()
+  } catch {
+    return ''
+  }
+}
 
 function leerClaveDesdeDotEnv() {
   try {
@@ -19,7 +29,14 @@ function leerClaveDesdeDotEnv() {
 export function leerClaveIndec(env = process.env) {
   const clave = env?.INDEC_API_KEY
   if (typeof clave === 'string' && clave.trim()) return clave.trim()
-  if (env === process.env) return leerClaveDesdeDotEnv()
+  if (env === process.env) {
+    return (
+      leerClaveDesdeDotEnv() ||
+      leerClaveDesdeArchivo(
+        join(homedir(), '.config/argentinadatos/indec_api_key'),
+      )
+    )
+  }
   return ''
 }
 

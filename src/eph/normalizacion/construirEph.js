@@ -1,4 +1,9 @@
-import { FUENTE_MERCADO, FUENTE_POBREZA } from '@/eph/catalogo.js'
+import {
+  FUENTE_MERCADO,
+  FUENTE_POBREZA,
+  METODOLOGIA_MERCADO,
+  METODOLOGIA_POBREZA,
+} from '@/eph/catalogo.js'
 import {
   metadatosArea,
   ordenarAreas,
@@ -78,6 +83,7 @@ export function construirPobreza(filas, { actualizado } = {}) {
   return {
     resumen: {
       fuente: FUENTE_POBREZA,
+      metodologia: METODOLOGIA_POBREZA,
       actualizado: actualizado || fechaActualizado(),
       aglomerados,
     },
@@ -134,6 +140,7 @@ export function construirMercado(filas, { actualizado } = {}) {
   return {
     resumen: {
       fuente: FUENTE_MERCADO,
+      metodologia: METODOLOGIA_MERCADO,
       actualizado: actualizado || fechaActualizado(),
       aglomerados,
     },

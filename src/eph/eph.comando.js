@@ -1,32 +1,61 @@
 import {
+  extraerCuadroMercado,
+  extraerCuadroPobreza,
+} from '@/eph/extraccion/extraerCuadrosEph.js'
+import {
   extraerMercadoEph,
   extraerPobrezaEph,
   leerClaveIndec,
 } from '@/eph/extraccion/extraerEph.js'
 import {
+  combinarMercado,
+  combinarPobreza,
+} from '@/eph/normalizacion/combinarEph.js'
+import {
   aglomeradosSinMapeo,
   construirMercado,
   construirPobreza,
 } from '@/eph/normalizacion/construirEph.js'
+import { parsearLibroMercado } from '@/eph/parseo/parsearMercado.js'
+import { parsearLibroPobreza } from '@/eph/parseo/parsearPobreza.js'
 import { escribirRuta } from '@/utils/rutas.js'
 
-function omitirSiFaltaClave(env) {
+async function filasApiSiHayClave(extractor, { env, fetchImpl }) {
   const token = leerClaveIndec(env)
-  if (token) return token
-  console.log(
-    'EPH: se omite la extracción porque falta la variable de entorno INDEC_API_KEY',
-  )
-  return ''
+  if (!token) {
+    console.log(
+      'EPH: no hay INDEC_API_KEY; el total 31 aglomerados sale de los cuadros oficiales',
+    )
+    return []
+  }
+
+  try {
+    return await extractor({ token, fetchImpl })
+  } catch (error) {
+    console.log(
+      `EPH: la API INDEC no respondió (${error.message}); el total 31 aglomerados sale de los cuadros oficiales`,
+    )
+    return []
+  }
 }
 
 export async function pobrezaEphComando({
   env = process.env,
   fetchImpl = fetch,
+  ahora = new Date(),
+  cacheDir,
 } = {}) {
-  const token = omitirSiFaltaClave(env)
-  if (!token) return { omitido: true }
-
-  const filas = await extraerPobrezaEph({ token, fetchImpl })
+  const cuadro = await extraerCuadroPobreza({
+    fetchImpl,
+    ahora,
+    ...(cacheDir ? { cacheDir } : {}),
+  })
+  const filasCuadro = parsearLibroPobreza(cuadro.buffer)
+  const filasApi = await filasApiSiHayClave(extraerPobrezaEph, {
+    env,
+    fetchImpl,
+  })
+  const filas = combinarPobreza(filasApi, filasCuadro)
   if (!filas.length) {
     throw new Error('INDEC poverty EPH extraction produced no rows')
   }
@@ -37,7 +66,7 @@ export async function pobrezaEphComando({
 
   const sinMapeo = aglomeradosSinMapeo(pobreza.resumen.aglomerados)
   console.log(
-    `EPH pobreza: ${pobreza.resumen.aglomerados.length} áreas, ${pobreza.series.length} filas, último ${pobreza.resumen.aglomerados[0]?.ultimo?.periodo}`,
+    `EPH pobreza: ${pobreza.resumen.aglomerados.length} áreas, ${pobreza.series.length} filas, último ${pobreza.resumen.aglomerados[0]?.ultimo?.periodo}, cuadro ${cuadro.archivo}`,
   )
   if (sinMapeo.length) {
     console.log(
@@ -51,11 +80,20 @@ export async function pobrezaEphComando({
 export async function mercadoEphComando({
   env = process.env,
   fetchImpl = fetch,
+  ahora = new Date(),
+  cacheDir,
 } = {}) {
-  const token = omitirSiFaltaClave(env)
-  if (!token) return { omitido: true }
-
-  const filas = await extraerMercadoEph({ token, fetchImpl })
+  const cuadro = await extraerCuadroMercado({
+    fetchImpl,
+    ahora,
+    ...(cacheDir ? { cacheDir } : {}),
+  })
+  const filasCuadro = parsearLibroMercado(cuadro.buffer)
+  const filasApi = await filasApiSiHayClave(extraerMercadoEph, {
+    env,
+    fetchImpl,
+  })
+  const filas = combinarMercado(filasApi, filasCuadro)
   if (!filas.length) {
     throw new Error('INDEC labor EPH extraction produced no rows')
   }
@@ -66,7 +104,7 @@ export async function mercadoEphComando({
 
   const sinMapeo = aglomeradosSinMapeo(mercado.resumen.aglomerados)
   console.log(
-    `EPH mercado de trabajo: ${mercado.resumen.aglomerados.length} áreas, ${mercado.series.length} filas, último ${mercado.resumen.aglomerados[0]?.ultimo?.periodo}`,
+    `EPH mercado de trabajo: ${mercado.resumen.aglomerados.length} áreas, ${mercado.series.length} filas, último ${mercado.resumen.aglomerados[0]?.ultimo?.periodo}, cuadro ${cuadro.archivo}`,
   )
   if (sinMapeo.length) {
     console.log(
@@ -79,7 +117,6 @@ export async function mercadoEphComando({
 
 export default async function ephComando(opciones = {}) {
   const pobreza = await pobrezaEphComando(opciones)
-  if (pobreza?.omitido) return pobreza
   const mercado = await mercadoEphComando(opciones)
   return { pobreza, mercado }
 }

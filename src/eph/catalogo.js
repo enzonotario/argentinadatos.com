@@ -4,13 +4,32 @@ export const TABLA_POBREZA = 'pobreza_eph'
 export const TABLA_MERCADO = 'mercado_trabajo_eph'
 
 export const FUENTE_POBREZA =
-  'INDEC. Encuesta Permanente de Hogares. Incidencia de la pobreza y la indigencia. Catálogo API-INDEC.'
+  'INDEC. Encuesta Permanente de Hogares. Incidencia de la pobreza y la indigencia. Total 31 aglomerados: Catálogo API-INDEC. Regiones y aglomerados: cuadros del informe técnico.'
 
 export const FUENTE_MERCADO =
-  'INDEC. Encuesta Permanente de Hogares. Principales tasas del mercado de trabajo. Catálogo API-INDEC.'
+  'INDEC. Encuesta Permanente de Hogares. Principales tasas del mercado de trabajo. Total 31 aglomerados: Catálogo API-INDEC. Regiones y aglomerados: cuadros del informe técnico.'
+
+export const METODOLOGIA_POBREZA =
+  'Las tasas están en porcentaje de hogares o de personas. El total 31 aglomerados (id 00) sale del catálogo API-INDEC cuando la extracción de esa API está disponible; si no, sale de los cuadros 4.3 y 4.4 del informe técnico. Las regiones y los aglomerados salen de esos mismos cuadros, que cubren la serie desde el segundo semestre de 2016. Los ids de aglomerado son los códigos INDEC de la EPH. El aglomerado Gran Buenos Aires (id 01) no se publica en esos cuadros: INDEC informa por separado la Ciudad Autónoma de Buenos Aires (32) y los Partidos del Gran Buenos Aires (33), y la región Gran Buenos Aires (gba). Un valor null indica que INDEC no publicó esa celda, por ejemplo Gran Resistencia en el segundo semestre de 2019 o Ushuaia-Río Grande en el segundo semestre de 2020.'
+
+export const METODOLOGIA_MERCADO =
+  'Las tasas están en porcentaje. El total 31 aglomerados (id 00) sale del catálogo API-INDEC cuando la extracción de esa API está disponible; si no, sale de los cuadros 1.6, 1.7, 1.8 y 1.10 del libro de series del informe de mercado de trabajo. Las regiones y los aglomerados salen de esos cuadros, con serie desde el segundo trimestre de 2016. empleoFormal y empleoInformal solo están publicados para el total 31 aglomerados, desde el cuarto trimestre de 2023; en regiones y aglomerados quedan en null. Los ids de aglomerado son los códigos INDEC de la EPH. El aglomerado Gran Buenos Aires (id 01) no se publica en esos cuadros: INDEC informa por separado la Ciudad Autónoma de Buenos Aires (32) y los Partidos del Gran Buenos Aires (33), y la región Gran Buenos Aires (gba). Un valor null indica que INDEC no publicó esa celda, por ejemplo Gran Resistencia en el tercer trimestre de 2019 o Ushuaia-Río Grande en el tercer trimestre de 2020.'
 
 export const PAGINA_INDEC_EPH =
   'https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58'
+
+export const PAGINA_POBREZA_EPH =
+  'https://www.indec.gob.ar/Nivel4/Tema/4/46/152'
+
+export const PAGINA_MERCADO_EPH = 'https://www.indec.gob.ar/Nivel4/Tema/4/31/58'
+
+export const URL_BASE_CUADROS_EPH =
+  'https://www.indec.gob.ar/ftp/cuadros/sociedad'
+
+export const PATRON_CUADRO_POBREZA =
+  /cuadros_informe_pobreza_(\d{2})_(\d{2})\.xls/i
+
+export const PATRON_CUADRO_MERCADO = /cuadros_eph_informe_(\d{2})_(\d{2})\.xls/i
 
 const CABA_COMUNAS = [
   '02007',
@@ -319,7 +338,11 @@ export const AREAS_EPH = [
   {
     id: '26',
     codigo: 26,
-    nombres: ['San Luis - El Chorrillo', 'San Luis-El Chorrillo'],
+    nombres: [
+      'San Luis - El Chorrillo',
+      'San Luis-El Chorrillo',
+      'Gran San Luis',
+    ],
     nombre: 'San Luis - El Chorrillo',
     tipo: 'aglomerado',
     provinciaId: '74',
@@ -474,7 +497,7 @@ export const AREAS_EPH = [
   {
     id: 'gba',
     codigo: null,
-    nombres: ['Región Gran Buenos Aires'],
+    nombres: ['Región Gran Buenos Aires', 'Gran Buenos Aires'],
     nombre: 'Gran Buenos Aires',
     tipo: 'region',
     provinciaId: null,

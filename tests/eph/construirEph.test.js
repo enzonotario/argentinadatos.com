@@ -80,6 +80,7 @@ describe('construcción de series EPH', () => {
   it('arma pobreza con tasas en porcentaje y último período', () => {
     const publicado = construirPobreza(pobreza, { actualizado: '2026-12-20' })
     expect(publicado.resumen.actualizado).toBe('2026-12-20')
+    expect(publicado.resumen.metodologia).toMatch(/API-INDEC/)
     expect(publicado.resumen.aglomerados.map(item => item.id)).toEqual([
       '00',
       '13',
@@ -106,6 +107,7 @@ describe('construcción de series EPH', () => {
 
   it('arma mercado de trabajo y conserva tasas nulas', () => {
     const publicado = construirMercado(mercado, { actualizado: '2026-12-20' })
+    expect(publicado.resumen.metodologia).toMatch(/empleoInformal/)
     expect(publicado.resumen.aglomerados[0].ultimo).toEqual({
       periodo: '2026-T3',
       actividad: 48.6,
