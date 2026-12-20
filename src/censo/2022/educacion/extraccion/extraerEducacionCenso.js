@@ -3,6 +3,8 @@ import { join } from 'node:path'
 import {
   JURISDICCIONES,
   URL_CUADRO_NACIONAL,
+  URL_CUADRO_NACIONAL_ASISTENCIA,
+  archivoCuadroAsistencia,
   urlCuadroJurisdiccion,
 } from '@/censo/2022/educacion/catalogo.js'
 import { descargarAArchivo } from '@/shared/extraction/descargarArchivo.js'
@@ -31,27 +33,38 @@ async function descargarConReintento(url, destino, intentos = 4) {
   throw ultimoError
 }
 
+async function leerCuadro(archivo) {
+  const destino = join(CACHE_DIR, archivo)
+  await descargarConReintento(urlCuadroJurisdiccion(archivo), destino)
+  return readFile(destino)
+}
+
 export async function extraerCuadrosEducacionCenso() {
   await mkdir(CACHE_DIR, { recursive: true })
-  const nacionalPath = join(CACHE_DIR, 'c2022_tp_educacion_c3.xlsx')
-  await descargarConReintento(URL_CUADRO_NACIONAL, nacionalPath)
+
+  const nacional = {
+    asistencia: await (async () => {
+      const destino = join(CACHE_DIR, 'c2022_tp_educacion_c1.xlsx')
+      await descargarConReintento(URL_CUADRO_NACIONAL_ASISTENCIA, destino)
+      return readFile(destino)
+    })(),
+    nivel: await (async () => {
+      const destino = join(CACHE_DIR, 'c2022_tp_educacion_c3.xlsx')
+      await descargarConReintento(URL_CUADRO_NACIONAL, destino)
+      return readFile(destino)
+    })(),
+  }
 
   const jurisdicciones = []
   for (const jurisdiccion of JURISDICCIONES) {
-    const destino = join(CACHE_DIR, jurisdiccion.archivo)
-    await descargarConReintento(
-      urlCuadroJurisdiccion(jurisdiccion.archivo),
-      destino,
-    )
     jurisdicciones.push({
       id: jurisdiccion.id,
-      archivo: jurisdiccion.archivo,
-      buffer: await readFile(destino),
+      asistencia: await leerCuadro(
+        archivoCuadroAsistencia(jurisdiccion.archivo),
+      ),
+      nivel: await leerCuadro(jurisdiccion.archivo),
     })
   }
 
-  return {
-    nacional: await readFile(nacionalPath),
-    jurisdicciones,
-  }
+  return { nacional, jurisdicciones }
 }

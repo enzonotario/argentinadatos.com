@@ -1,5 +1,8 @@
 import * as XLSX from 'xlsx'
-import { CATEGORIA_IDS } from '@/censo/2022/educacion/catalogo.js'
+import {
+  CATEGORIA_IDS,
+  CATEGORIA_NIVEL_IDS,
+} from '@/censo/2022/educacion/catalogo.js'
 import { normalizarNombre } from '@/geo/normalizacion/nombres.js'
 
 const HOJAS_IGNORADAS = new Set(['caratula', 'indice'])
@@ -23,6 +26,10 @@ const NIVELES_CON_COMPLETITUD = [
   { clave: 'posgrado', ids: ['posgrado-incompleto', 'posgrado-completo'] },
 ]
 
+export function categoriasNivelVacias() {
+  return Object.fromEntries(CATEGORIA_NIVEL_IDS.map(id => [id, 0]))
+}
+
 export function categoriasVacias() {
   return Object.fromEntries(CATEGORIA_IDS.map(id => [id, 0]))
 }
@@ -42,11 +49,11 @@ export function parsearEnteroCenso(valor) {
 
 export function nombreDepartamentoDesdeTitulo(titulo) {
   const texto = String(titulo || '').replace(/\u00a0/g, ' ')
-  const comuna = texto.match(/,\s*(Comuna\s+\d+)\./i)
+  const comuna = texto.match(/,\s*(Comuna\s+\d+)\s*\./i)
   if (comuna) return comuna[1]
 
   const depto = texto.match(
-    /,\s*(?:partido|departamento)\s+(.+?)\.\s+Poblaci[oó]n/i,
+    /,\s*(?:partido|departamento)\s+(.+?)\s*\.\s+Poblaci[oó]n/i,
   )
   return depto ? depto[1].trim() : null
 }
@@ -93,7 +100,7 @@ function mapaColumnas(filas) {
     if (completitud === 'completo') columnas[nivel.ids[1]] = i
   }
 
-  for (const id of CATEGORIA_IDS) {
+  for (const id of CATEGORIA_NIVEL_IDS) {
     if (columnas[id] == null) {
       throw new Error(`Education table is missing column ${id}`)
     }
@@ -121,13 +128,16 @@ function columnaAsistio(filas) {
 export function parsearHojaEducacion(filas) {
   const columnas = mapaColumnas(filas)
   const totalFila = filaTotal(filas)
-  const categorias = categoriasVacias()
+  const categorias = categoriasNivelVacias()
 
-  for (const id of CATEGORIA_IDS) {
+  for (const id of CATEGORIA_NIVEL_IDS) {
     categorias[id] = parsearEnteroCenso(totalFila[columnas[id]])
   }
 
-  const total = CATEGORIA_IDS.reduce((suma, id) => suma + categorias[id], 0)
+  const total = CATEGORIA_NIVEL_IDS.reduce(
+    (suma, id) => suma + categorias[id],
+    0,
+  )
   const asistio = parsearEnteroCenso(totalFila[columnaAsistio(filas)])
 
   // Tucumán Cuadro 3.24 publishes Secundario completo as 239.838, one below

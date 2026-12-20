@@ -2,18 +2,20 @@ export const FUENTE_EDUCACION =
   'INDEC. Censo Nacional de Población, Hogares y Viviendas 2022. Resultados definitivos. Cuadros de educación.'
 
 export const POBLACION_BASE =
-  'Población en viviendas particulares de 5 años y más que asistió a un establecimiento educativo'
+  'Población en viviendas particulares de 5 años y más'
 
 export const URL_PAGINA_CENSO =
   'https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-41-165'
 
 export const URL_BASE_CUADROS = 'https://www.indec.gob.ar/ftp/cuadros/poblacion'
 
+export const URL_CUADRO_NACIONAL_ASISTENCIA = `${URL_BASE_CUADROS}/c2022_tp_educacion_c1.xlsx`
+
 export const URL_CUADRO_NACIONAL = `${URL_BASE_CUADROS}/c2022_tp_educacion_c3.xlsx`
 
-// INDEC publication order for Cuadro 3. EGB and Polimodal stay separate,
-// matching the published tables rather than the REDATAM homologation.
-export const CATEGORIAS = [
+// Cuadro 3 max-level categories. EGB and Polimodal stay separate, matching
+// the published tables rather than the REDATAM homologation.
+export const CATEGORIAS_NIVEL = [
   { id: 'sin-instruccion', nombre: 'Sin instrucción' },
   { id: 'primario-incompleto', nombre: 'Primario incompleto' },
   { id: 'primario-completo', nombre: 'Primario completo' },
@@ -35,6 +37,20 @@ export const CATEGORIAS = [
   { id: 'universitario-completo', nombre: 'Universitario de grado completo' },
   { id: 'posgrado-incompleto', nombre: 'Posgrado incompleto' },
   { id: 'posgrado-completo', nombre: 'Posgrado completo' },
+  { id: 'sin-dato', nombre: 'Ignorado' },
+]
+
+export const CATEGORIA_NIVEL_IDS = CATEGORIAS_NIVEL.map(
+  categoria => categoria.id,
+)
+
+// Published contract. Cuadro 2 reports the level currently attended, not the
+// max level attained, and it has no EGB/Polimodal split, so currently
+// attending people stay in `asiste` instead of being merged into level bins.
+export const CATEGORIAS = [
+  { id: 'nunca-asistio', nombre: 'Nunca asistió' },
+  ...CATEGORIAS_NIVEL.filter(categoria => categoria.id !== 'sin-dato'),
+  { id: 'asiste', nombre: 'Asiste actualmente' },
   { id: 'sin-dato', nombre: 'Ignorado' },
 ]
 
@@ -138,6 +154,10 @@ export const JURISDICCIONES = [
     archivo: 'c2022_tdf_educacion_c3_23.xlsx',
   },
 ]
+
+export function archivoCuadroAsistencia(archivoNivel) {
+  return archivoNivel.replace('_educacion_c3_', '_educacion_c1_')
+}
 
 export function urlCuadroJurisdiccion(archivo) {
   return `${URL_BASE_CUADROS}/${archivo}`

@@ -17,9 +17,19 @@ function sumarCategorias(destino, origen) {
   return destino
 }
 
+function sumaCategorias(categorias) {
+  return CATEGORIA_IDS.reduce((suma, id) => suma + (categorias[id] || 0), 0)
+}
+
 function totalesIguales(a, b) {
   if (a.total !== b.total) return false
   return CATEGORIA_IDS.every(id => a.categorias[id] === b.categorias[id])
+}
+
+function verificarSumaUnidad(unidad, etiqueta) {
+  if (sumaCategorias(unidad.categorias) !== unidad.total) {
+    throw new Error(`Category counts do not match total for ${etiqueta}`)
+  }
 }
 
 export function indexarDepartamentosGeo(departamentos) {
@@ -64,9 +74,12 @@ export function verificarConsistenciaEducacion(
   payloadPais,
   payloadDepartamentos,
 ) {
+  verificarSumaUnidad(payloadPais.pais, 'país')
+
   const porProvincia = new Map()
 
   for (const departamento of payloadDepartamentos.departamentos) {
+    verificarSumaUnidad(departamento, `departamento ${departamento.id}`)
     const provinciaId = departamento.provincia.id
     if (!porProvincia.has(provinciaId)) {
       porProvincia.set(provinciaId, {
@@ -85,6 +98,7 @@ export function verificarConsistenciaEducacion(
   }
 
   for (const provincia of payloadPais.provincias) {
+    verificarSumaUnidad(provincia, `provincia ${provincia.id}`)
     const suma = porProvincia.get(provincia.id)
     if (!suma || !totalesIguales(suma, provincia)) {
       throw new Error(`Department totals do not match province ${provincia.id}`)

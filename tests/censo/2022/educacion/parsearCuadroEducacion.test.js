@@ -1,11 +1,19 @@
 import { readFile } from 'node:fs/promises'
 import { describe, expect, it } from 'vitest'
 import * as XLSX from 'xlsx'
-import { CATEGORIA_IDS } from '@/censo/2022/educacion/catalogo.js'
+import {
+  CATEGORIA_IDS,
+  CATEGORIA_NIVEL_IDS,
+} from '@/censo/2022/educacion/catalogo.js'
+import { combinarHojaEducacion } from '@/censo/2022/educacion/normalizacion/combinarEducacion.js'
 import {
   construirEducacionPublica,
   verificarConsistenciaEducacion,
 } from '@/censo/2022/educacion/normalizacion/construirEducacion.js'
+import {
+  parsearHojaAsistencia,
+  parsearLibroAsistencia,
+} from '@/censo/2022/educacion/parseo/parsearCuadroAsistencia.js'
 import {
   nombreDepartamentoDesdeTitulo,
   parsearEnteroCenso,
@@ -118,7 +126,7 @@ function hojaEducacion({ titulo, asistio, valores }) {
   ]
 }
 
-function valoresBase(overrides = {}) {
+function valoresNivel(overrides = {}) {
   return {
     'sin-instruccion': 1,
     'primario-incompleto': 2,
@@ -140,8 +148,54 @@ function valoresBase(overrides = {}) {
   }
 }
 
+function valoresBase(overrides = {}) {
+  return {
+    'nunca-asistio': 20,
+    ...valoresNivel(),
+    asiste: 30,
+    ...overrides,
+  }
+}
+
+function sumaNivel(valores) {
+  return CATEGORIA_NIVEL_IDS.reduce((acc, id) => acc + valores[id], 0)
+}
+
 function suma(valores) {
   return CATEGORIA_IDS.reduce((acc, id) => acc + valores[id], 0)
+}
+
+function hojaAsistencia({
+  titulo,
+  total,
+  asiste,
+  asistio,
+  nunca,
+  menores = { total: 10, asiste: 6, asistio: 1, nunca: 3 },
+}) {
+  return [
+    ['Censo Nacional de Población, Hogares y Viviendas 2022'],
+    [titulo],
+    [
+      'Sexo registrado al nacer y edad',
+      '',
+      'Población en viviendas particulares',
+      'Condición de asistencia escolar',
+    ],
+    [
+      '',
+      '',
+      '',
+      'Población que asiste',
+      'Población que no asiste pero asistió',
+      'Población que nunca asistió',
+    ],
+    ['Total', 'Total', total, asiste, asistio, nunca],
+    ['', '0-4', menores.total, menores.asiste, menores.asistio, menores.nunca],
+    ['', '0', 4, 1, 0, 3],
+    ['Mujer/Femenino', 'Total', total, asiste, asistio, nunca],
+    ['', '0-4', menores.total, menores.asiste, menores.asistio, menores.nunca],
+  ]
 }
 
 describe('parsearEnteroCenso', () => {
@@ -175,29 +229,39 @@ describe('nombreDepartamentoDesdeTitulo', () => {
         'Cuadro 3.2.61. Provincia de Buenos Aires, partido José C. Paz. Población en viviendas particulares.',
       ),
     ).toBe('José C. Paz')
+    expect(
+      nombreDepartamentoDesdeTitulo(
+        'Cuadro 1.1.1. Ciudad Autónoma de Buenos Aires, Comuna 1 . Población en viviendas particulares por condición de asistencia escolar.',
+      ),
+    ).toBe('Comuna 1')
+    expect(
+      nombreDepartamentoDesdeTitulo(
+        'Cuadro 1.2.1. Provincia de Buenos Aires, partido Adolfo Alsina . Población en viviendas particulares por condición de asistencia escolar.',
+      ),
+    ).toBe('Adolfo Alsina')
   })
 })
 
 describe('parsearHojaEducacion', () => {
   it('reads the Total row and keeps INDEC category order', () => {
-    const valores = valoresBase()
+    const valores = valoresNivel()
     const parseada = parsearHojaEducacion(
       hojaEducacion({
         titulo: 'Cuadro 3. Total del país.',
-        asistio: suma(valores),
+        asistio: sumaNivel(valores),
         valores,
       }),
     )
 
-    expect(parseada.total).toBe(suma(valores))
+    expect(parseada.total).toBe(sumaNivel(valores))
     expect(parseada.categorias).toEqual(valores)
   })
 })
 
 describe('parsearLibroEducacion', () => {
   it('separates the jurisdiction sheet from department sheets', () => {
-    const valoresProvincia = valoresBase()
-    const valoresDepto = valoresBase({ 'sin-instruccion': 1, 'sin-dato': 16 })
+    const valoresProvincia = valoresNivel()
+    const valoresDepto = valoresNivel({ 'sin-instruccion': 1, 'sin-dato': 16 })
     const libro = XLSX.utils.book_new()
     XLSX.utils.book_append_sheet(
       libro,
@@ -210,7 +274,7 @@ describe('parsearLibroEducacion', () => {
         hojaEducacion({
           titulo:
             'Cuadro 3.1. Ciudad Autónoma de Buenos Aires. Población en viviendas particulares.',
-          asistio: suma(valoresProvincia),
+          asistio: sumaNivel(valoresProvincia),
           valores: valoresProvincia,
         }),
       ),
@@ -222,7 +286,7 @@ describe('parsearLibroEducacion', () => {
         hojaEducacion({
           titulo:
             'Cuadro 3.1.1. Ciudad Autónoma de Buenos Aires, Comuna 1. Población en viviendas particulares.',
-          asistio: suma(valoresDepto),
+          asistio: sumaNivel(valoresDepto),
           valores: valoresDepto,
         }),
       ),
@@ -232,9 +296,99 @@ describe('parsearLibroEducacion', () => {
     const buffer = XLSX.write(libro, { type: 'buffer', bookType: 'xlsx' })
     const parseado = parsearLibroEducacion(buffer)
 
-    expect(parseado.jurisdiccion.total).toBe(suma(valoresProvincia))
+    expect(parseado.jurisdiccion.total).toBe(sumaNivel(valoresProvincia))
     expect(parseado.departamentos).toHaveLength(1)
     expect(parseado.departamentos[0].departamento).toBe('Comuna 1')
+  })
+})
+
+describe('parsearHojaAsistencia', () => {
+  it('subtracts ages 0-4 from the both-sexes total', () => {
+    const parseada = parsearHojaAsistencia(
+      hojaAsistencia({
+        titulo: 'Cuadro 1. Total del país.',
+        total: 110,
+        asiste: 40,
+        asistio: 50,
+        nunca: 20,
+      }),
+    )
+
+    expect(parseada.total).toBe(100)
+    expect(parseada.asiste).toBe(34)
+    expect(parseada.asistio).toBe(49)
+    expect(parseada.nunca).toBe(17)
+  })
+})
+
+describe('parsearLibroAsistencia', () => {
+  it('separates the jurisdiction sheet from department sheets', () => {
+    const libro = XLSX.utils.book_new()
+    XLSX.utils.book_append_sheet(
+      libro,
+      XLSX.utils.aoa_to_sheet([['caratula']]),
+      'Carátula',
+    )
+    XLSX.utils.book_append_sheet(
+      libro,
+      XLSX.utils.aoa_to_sheet(
+        hojaAsistencia({
+          titulo:
+            'Cuadro 1.1. Ciudad Autónoma de Buenos Aires. Población en viviendas particulares.',
+          total: 110,
+          asiste: 40,
+          asistio: 50,
+          nunca: 20,
+        }),
+      ),
+      'Cuadro 1.1',
+    )
+    XLSX.utils.book_append_sheet(
+      libro,
+      XLSX.utils.aoa_to_sheet(
+        hojaAsistencia({
+          titulo:
+            'Cuadro 1.1.1. Ciudad Autónoma de Buenos Aires, Comuna 1 . Población en viviendas particulares.',
+          total: 80,
+          asiste: 30,
+          asistio: 40,
+          nunca: 10,
+        }),
+      ),
+      'Cuadro 1.1.1',
+    )
+
+    const buffer = XLSX.write(libro, { type: 'buffer', bookType: 'xlsx' })
+    const parseado = parsearLibroAsistencia(buffer)
+
+    expect(parseado.jurisdiccion.nunca).toBe(17)
+    expect(parseado.departamentos).toHaveLength(1)
+    expect(parseado.departamentos[0].departamento).toBe('Comuna 1')
+  })
+})
+
+describe('combinarHojaEducacion', () => {
+  it('keeps currently attending people in asiste', () => {
+    const nivel = valoresNivel()
+    const combinada = combinarHojaEducacion(
+      {
+        titulo: 'Cuadro 1. Total del país.',
+        total: sumaNivel(nivel) + 20 + 30,
+        asiste: 30,
+        asistio: sumaNivel(nivel),
+        nunca: 20,
+      },
+      {
+        titulo: 'Cuadro 3. Total del país.',
+        total: sumaNivel(nivel),
+        categorias: nivel,
+      },
+    )
+
+    expect(combinada.categorias['nunca-asistio']).toBe(20)
+    expect(combinada.categorias.asiste).toBe(30)
+    expect(combinada.categorias['sin-instruccion']).toBe(1)
+    expect(combinada.total).toBe(suma(combinada.categorias))
   })
 })
 
@@ -297,7 +451,11 @@ describe('published Censo 2022 education JSON', () => {
     const geoIds = new Set(geo.departamentos.map(item => item.id))
 
     expect(pais.fuente).toBeTruthy()
-    expect(pais.poblacionBase).toContain('5 años y más')
+    expect(pais.poblacionBase).toBe(
+      'Población en viviendas particulares de 5 años y más',
+    )
+    expect(pais.categorias[0].id).toBe('nunca-asistio')
+    expect(pais.categorias.at(-2).id).toBe('asiste')
     expect(pais.categorias.at(-1).id).toBe('sin-dato')
     expect(pais.provincias).toHaveLength(24)
     expect(pais.provincias[0].id).toBe('02')

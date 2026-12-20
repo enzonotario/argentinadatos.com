@@ -1,7 +1,16 @@
 import { extraerCuadrosEducacionCenso } from '@/censo/2022/educacion/extraccion/extraerEducacionCenso.js'
+import { combinarLibroEducacion } from '@/censo/2022/educacion/normalizacion/combinarEducacion.js'
 import { construirEducacionPublica } from '@/censo/2022/educacion/normalizacion/construirEducacion.js'
+import { parsearLibroAsistencia } from '@/censo/2022/educacion/parseo/parsearCuadroAsistencia.js'
 import { parsearLibroEducacion } from '@/censo/2022/educacion/parseo/parsearCuadroEducacion.js'
 import { leerRuta, escribirRuta } from '@/utils/rutas.js'
+
+function parsearJurisdiccion(item) {
+  return combinarLibroEducacion(
+    parsearLibroAsistencia(item.asistencia),
+    parsearLibroEducacion(item.nivel),
+  )
+}
 
 export default async function educacionCensoComando() {
   const indiceGeo = leerRuta('/geo/departamentos/indice')
@@ -10,10 +19,10 @@ export default async function educacionCensoComando() {
   }
 
   const extraccion = await extraerCuadrosEducacionCenso()
-  const nacional = parsearLibroEducacion(extraccion.nacional)
+  const nacional = parsearJurisdiccion(extraccion.nacional)
   const jurisdicciones = extraccion.jurisdicciones.map(item => ({
     id: item.id,
-    parseada: parsearLibroEducacion(item.buffer),
+    parseada: parsearJurisdiccion(item),
   }))
 
   const publicado = construirEducacionPublica({
