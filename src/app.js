@@ -23,6 +23,7 @@ import isacComando from '@/actividad/isac/isac.comando.js'
 import consumoComando from '@/consumo/consumo.comando.js'
 import turismoComando from '@/turismo/turismo.comando.js'
 import sectorExternoComando from '@/sector-externo/sectorExterno.comando.js'
+import balanceCambiarioComando from '@/sector-externo/balance-cambiario/balanceCambiario.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
 import { cronFeriadosBancarios } from '@/feriados-bancarios/feriadosBancarios.cron.js'
@@ -108,6 +109,7 @@ const predefinidos = {
     '/v1/consumo/supermercados',
     '/v1/turismo',
     '/v1/sector-externo',
+    '/v1/sector-externo/balance-cambiario',
   ],
 }
 
@@ -291,6 +293,12 @@ export async function iniciar(comando) {
     case '/v1/sector-externo/deuda-externa':
     case '/v1/sector-externo/posicion-inversion':
       await sectorExternoComando()
+      break
+
+    case '/v1/sector-externo/balance-cambiario':
+    case '/v1/sector-externo/balance-cambiario/conceptos':
+    case '/v1/sector-externo/balance-cambiario/meta':
+      await balanceCambiarioComando()
       break
 
     case '/v1/seguridad':

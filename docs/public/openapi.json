@@ -23450,6 +23450,486 @@
         ]
       }
     },
+    "/v1/sector-externo/balance-cambiario": {
+      "get": {
+        "summary": "Balance cambiario",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Serie mensual del balance cambiario del BCRA (Indicadores Cambiarios). Una fila por mes en formato ancho, ordenada ascendente. fecha es el primer día del mes (YYYY-MM-DD). Montos en millones de USD. Agregados principales mapeados por código BCRA: cuenta corriente (1013), bienes (1014), servicios (1017), ingreso primario (1020), ingreso secundario (1027), cuenta de capital (2003), cuenta financiera (3014), IED (3015), portafolio (3018), préstamos financieros (3021), FMI (3024), otros organismos (3027), compra-venta de billetes del sector privado no financiero (3030), formación de activos del sector financiero (3034) y público (3035), otros movimientos (3038), variación de reservas por transacciones (4002), variación contable (4003) y ajuste por valuación (4004).",
+        "responses": {
+          "200": {
+            "description": "Balance cambiario",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-09-01"
+                      },
+                      "anio": {
+                        "type": "integer",
+                        "example": 2026
+                      },
+                      "mes": {
+                        "type": "integer",
+                        "example": 9
+                      },
+                      "cuentaCorriente": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 1520.8749
+                      },
+                      "bienes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "servicios": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ingresoPrimario": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ingresoSecundario": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cuentaCapital": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cuentaFinanciera": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "inversionDirecta": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "inversionPortafolio": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "prestamosFinancieros": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "fmi": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "otrosOrganismos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "compraVentaBilletesPrivado": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": -2537.5031
+                      },
+                      "formacionActivosSectorFinanciero": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "formacionActivosSectorPublico": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "otrosMovimientos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionReservas": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": -1641.5617
+                      },
+                      "variacionContableReservas": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ajusteValuacion": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "fecha": "2026-09-01",
+                    "anio": 2026,
+                    "mes": 9,
+                    "cuentaCorriente": 1520.8749,
+                    "bienes": 3317.3628,
+                    "servicios": -1061.0044,
+                    "ingresoPrimario": -721.9548,
+                    "ingresoSecundario": -13.5287,
+                    "cuentaCapital": 22.5546,
+                    "cuentaFinanciera": -3184.9912,
+                    "inversionDirecta": 132.0148,
+                    "inversionPortafolio": -96.1326,
+                    "prestamosFinancieros": 1248.3837,
+                    "fmi": -794.2,
+                    "otrosOrganismos": -388.6262,
+                    "compraVentaBilletesPrivado": -2537.5031,
+                    "formacionActivosSectorFinanciero": -1303.7307,
+                    "formacionActivosSectorPublico": -19.8646,
+                    "otrosMovimientos": 1009.5974,
+                    "variacionReservas": -1641.5617,
+                    "variacionContableReservas": -2167.0101,
+                    "ajusteValuacion": -525.4484
+                  }
+                ]
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-balance-cambiario",
+        "x-sidebar-title": "Balance cambiario",
+        "x-data-source": [
+          "[BCRA — Indicadores Cambiarios (API)](https://api.bcra.gob.ar/indicadorescambiarios/v1/balance)",
+          "[BCRA — OpenAPI Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/json/indicadorescambiarios-v1.json)",
+          "[BCRA — Serie histórica del balance cambiario](https://www.bcra.gob.ar/Pdfs/PublicacionesEstadisticas/Serieshistoricas/SeriehistoricaBalanceCambiario.pdf)"
+        ]
+      }
+    },
+    "/v1/sector-externo/balance-cambiario/conceptos": {
+      "get": {
+        "summary": "Balance cambiario — conceptos",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Árbol completo del balance cambiario aplanado en formato largo. Cada fila es un concepto (código BCRA) en un mes: fecha (YYYY-MM-DD, primer día del mes), codigo, concepto, codigoPadre (null en raíces), nivel y valor en millones de USD.",
+        "responses": {
+          "200": {
+            "description": "Conceptos del balance cambiario",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-09-01"
+                      },
+                      "codigo": {
+                        "type": "integer",
+                        "example": 1013
+                      },
+                      "concepto": {
+                        "type": "string",
+                        "example": "Cuenta Corriente cambiaria"
+                      },
+                      "codigoPadre": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "example": null
+                      },
+                      "nivel": {
+                        "type": "integer",
+                        "example": 0
+                      },
+                      "valor": {
+                        "type": "number",
+                        "example": 1520.8749
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "fecha": "2026-09-01",
+                    "codigo": 1013,
+                    "concepto": "Cuenta Corriente cambiaria",
+                    "codigoPadre": null,
+                    "nivel": 0,
+                    "valor": 1520.8749
+                  },
+                  {
+                    "fecha": "2026-09-01",
+                    "codigo": 3030,
+                    "concepto": "Compra-venta de billetes y divisas sin fines específicos del sector privado no financiero",
+                    "codigoPadre": 3014,
+                    "nivel": 1,
+                    "valor": -2537.5031
+                  },
+                  {
+                    "fecha": "2026-09-01",
+                    "codigo": 4002,
+                    "concepto": "Variación de Reservas Internacionales por transacciones",
+                    "codigoPadre": null,
+                    "nivel": 0,
+                    "valor": -1641.5617
+                  }
+                ]
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-balance-cambiario-conceptos",
+        "x-sidebar-title": "Balance cambiario — conceptos",
+        "x-data-source": [
+          "[BCRA — Indicadores Cambiarios (API)](https://api.bcra.gob.ar/indicadorescambiarios/v1/balance)",
+          "[BCRA — OpenAPI Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/json/indicadorescambiarios-v1.json)",
+          "[BCRA — Serie histórica del balance cambiario](https://www.bcra.gob.ar/Pdfs/PublicacionesEstadisticas/Serieshistoricas/SeriehistoricaBalanceCambiario.pdf)"
+        ]
+      }
+    },
+    "/v1/sector-externo/balance-cambiario/meta": {
+      "get": {
+        "summary": "Balance cambiario — meta",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Metadatos del balance cambiario: fuente BCRA (Indicadores Cambiarios), unidad en millones de USD, frecuencia mensual, cobertura desde/hasta, ultimaActualizacion y diccionario de conceptos (codigo, concepto, codigoPadre, nivel).",
+        "responses": {
+          "200": {
+            "description": "Metadatos del balance cambiario",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "fuenteUrl": {
+                      "type": "string"
+                    },
+                    "apiUrl": {
+                      "type": "string"
+                    },
+                    "openapiUrl": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string",
+                      "example": "millones de USD"
+                    },
+                    "frecuencia": {
+                      "type": "string",
+                      "example": "mensual"
+                    },
+                    "desde": {
+                      "type": "string",
+                      "example": "2003-01-01"
+                    },
+                    "hasta": {
+                      "type": "string",
+                      "example": "2026-09-01"
+                    },
+                    "ultimaActualizacion": {
+                      "type": "string",
+                      "example": "2026-12-21T22:00:00.000Z"
+                    },
+                    "conceptos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "codigo": {
+                            "type": "integer"
+                          },
+                          "concepto": {
+                            "type": "string"
+                          },
+                          "codigoPadre": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          },
+                          "nivel": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "fuente": "BCRA. Indicadores Cambiarios — Balance cambiario mensual.",
+                  "unidad": "millones de USD",
+                  "frecuencia": "mensual",
+                  "desde": "2003-01-01",
+                  "hasta": "2026-09-01",
+                  "ultimaActualizacion": "2026-12-21T22:00:00.000Z",
+                  "conceptos": [
+                    {
+                      "codigo": 1013,
+                      "concepto": "Cuenta Corriente cambiaria",
+                      "codigoPadre": null,
+                      "nivel": 0
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-balance-cambiario-meta",
+        "x-sidebar-title": "Balance cambiario — meta",
+        "x-data-source": [
+          "[BCRA — Indicadores Cambiarios (API)](https://api.bcra.gob.ar/indicadorescambiarios/v1/balance)",
+          "[BCRA — OpenAPI Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/json/indicadorescambiarios-v1.json)",
+          "[BCRA — Serie histórica del balance cambiario](https://www.bcra.gob.ar/Pdfs/PublicacionesEstadisticas/Serieshistoricas/SeriehistoricaBalanceCambiario.pdf)"
+        ]
+      }
+    },
     "/v1/finanzas/indices/ipc": {
       "get": {
         "summary": "IPC detallado",
