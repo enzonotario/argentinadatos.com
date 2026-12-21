@@ -55,6 +55,7 @@ on:
           - pnpm run cron /v1/actividad/provincias
           - pnpm run cron /v1/actividad/emae
           - pnpm run cron /v1/actividad/ipi
+          - pnpm run cron /v1/actividad/isac
           - pnpm run cron /v1/turismo
           - pnpm run cron /v1/sector-externo
           - pnpm run cron /v1/finanzas/indices/sipm

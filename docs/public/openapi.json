@@ -19649,6 +19649,304 @@
         ]
       }
     },
+    "/v1/actividad/isac": {
+      "get": {
+        "summary": "ISAC nivel general",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Serie mensual del Indicador sintético de la actividad de la construcción (ISAC) de INDEC, nivel general, base 2004=100, desde enero 2012 hasta el último mes publicado. original, desestacionalizado y tendenciaCiclo son números índice. variacionInteranual es la variación porcentual de la serie original respecto del mismo mes del año anterior. variacionMensual es la variación porcentual de la serie desestacionalizada respecto del mes anterior. Un valor null indica que INDEC no publicó esa celda. Los insumos están en /v1/actividad/isac/insumos y el catálogo en /v1/actividad/isac/meta.",
+        "responses": {
+          "200": {
+            "description": "ISAC nivel general",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-10"
+                      },
+                      "original": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "desestacionalizado": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "tendenciaCiclo": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Variación porcentual interanual de la serie original."
+                      },
+                      "variacionMensual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Variación porcentual mensual de la serie desestacionalizada."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-isac",
+        "x-sidebar-title": "ISAC",
+        "x-data-source": [
+          "[INDEC — Actividad de la construcción (ISAC)](https://www.indec.gob.ar/Nivel4/Tema/3/3/42)",
+          "[INDEC — Cuadros ISAC](https://www.indec.gob.ar/ftp/cuadros/economia/sh_isac_2026.xls)",
+          "[INDEC — Metodología n.º 28, ISAC](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_isac_2018.pdf)"
+        ]
+      }
+    },
+    "/v1/actividad/isac/insumos": {
+      "get": {
+        "summary": "ISAC por insumo",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Serie mensual de los insumos del ISAC, serie original, base 2004=100. Cada fila trae fecha, insumoId (slug apto para URL), insumo, indice y variacionInteranual. INDEC agrupa grifería, tubos de acero sin costura y vidrio plano en resto por secreto estadístico. Un valor null indica que INDEC no publicó esa celda: la variación interanual de 2012 es null.",
+        "responses": {
+          "200": {
+            "description": "ISAC por insumo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-10"
+                      },
+                      "insumoId": {
+                        "type": "string",
+                        "example": "cemento-portland"
+                      },
+                      "insumo": {
+                        "type": "string",
+                        "example": "Cemento portland"
+                      },
+                      "indice": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Variación porcentual interanual de la serie original."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-isac-insumos",
+        "x-sidebar-title": "ISAC por insumo",
+        "x-data-source": [
+          "[INDEC — Actividad de la construcción (ISAC)](https://www.indec.gob.ar/Nivel4/Tema/3/3/42)",
+          "[INDEC — Cuadros ISAC](https://www.indec.gob.ar/ftp/cuadros/economia/sh_isac_2026.xls)",
+          "[INDEC — Metodología n.º 28, ISAC](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_isac_2018.pdf)"
+        ]
+      }
+    },
+    "/v1/actividad/isac/meta": {
+      "get": {
+        "summary": "Metadatos del ISAC",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Fuente, año base, último mes publicado y catálogo de insumos del ISAC, con id, nombre y nombreCorto.",
+        "responses": {
+          "200": {
+            "description": "Metadatos del ISAC",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-21"
+                    },
+                    "anioBase": {
+                      "type": "integer",
+                      "example": 2004
+                    },
+                    "ultimoMes": {
+                      "type": "string",
+                      "example": "2026-10"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "insumos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "cemento-portland"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "nombreCorto": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-isac-meta",
+        "x-sidebar-title": "Metadatos del ISAC",
+        "x-data-source": [
+          "[INDEC — Actividad de la construcción (ISAC)](https://www.indec.gob.ar/Nivel4/Tema/3/3/42)",
+          "[INDEC — Cuadros ISAC](https://www.indec.gob.ar/ftp/cuadros/economia/sh_isac_2026.xls)",
+          "[INDEC — Metodología n.º 28, ISAC](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_isac_2018.pdf)"
+        ]
+      }
+    },
     "/v1/actividad/ipi/manufacturero": {
       "get": {
         "summary": "IPI manufacturero nivel general",
