@@ -31,6 +31,27 @@ export const PATRON_CUADRO_POBREZA =
 
 export const PATRON_CUADRO_MERCADO = /cuadros_eph_informe_(\d{2})_(\d{2})\.xls/i
 
+export const PAGINA_INGRESOS_EPH =
+  'https://www.indec.gob.ar/Nivel4/Tema/4/31/60'
+
+export const PATRON_SERIE_PC_FLIAR = /pob_ingreso_pc_fliar_(\d)t(\d{2})\.xls/i
+
+export const PATRON_SERIE_INDIVIDUAL =
+  /pob_ingreso_individual_(\d)t(\d{2})\.xls/i
+
+export const PATRON_INFORME_INGRESOS =
+  /cuadros_informe_ingresos_(\d{2})_(\d{2})\.xls/i
+
+export const PATRON_AGLO_INGRESOS = /eph_ingresos_aglo_(\d)t(\d{2})\.zip/i
+
+export const ARCHIVO_SERIE_GINI = 'serie_coeficiente_gini.xlsx'
+
+export const FUENTE_INGRESOS =
+  'INDEC. Encuesta Permanente de Hogares. Evolución de la distribución del ingreso. Total 31 aglomerados urbanos.'
+
+export const METODOLOGIA_INGRESOS =
+  'Los deciles cubren el ingreso per cápita familiar de las personas y el ingreso individual de la población perceptora, en pesos corrientes, desde 2016-T2. participacion es el porcentaje del ingreso de cada decil. limiteInferior y limiteSuperior son los cortes de la escala publicada. El Gini corresponde al ingreso per cápita familiar de las personas. La brecha del ingreso per cápita familiar es el cociente entre la mediana del decil 10 y la del decil 1, tal como publica INDEC en el cuadro 2.1 del informe técnico; en 2016 esa brecha no está en el último informe y queda en null. El ingreso mediano per cápita familiar se obtiene duplicando el valor publicado del 50% de la mediana. INDEC no publica Gini, brecha ni mediana del ingreso individual en estas series: gini, brecha e ingresoMediano quedan en null para tipo individual. El ingreso medio individual es el de la población con ingresos. Por aglomerado, INDEC publicó cuadros de ingreso medio per cápita familiar entre 2016-T2 y 2017-T3 y después dejó de difundirlos; el Gini por aglomerado no figura en esos archivos y queda en null. El total 31 aglomerados se publica como id 00 en todo el período. Los ids de aglomerado coinciden con el catálogo EPH. Un valor null indica dato no publicado.'
+
 const CABA_COMUNAS = [
   '02007',
   '02014',

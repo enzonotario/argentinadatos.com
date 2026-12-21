@@ -5,6 +5,7 @@ import hogaresCensoComando from '@/censo/2022/hogares/hogares.comando.js'
 import poblacionCensoComando from '@/censo/2022/poblacion/poblacion.comando.js'
 import trabajoCensoComando from '@/censo/2022/trabajo/trabajo.comando.js'
 import ephComando, {
+  ingresosEphComando,
   mercadoEphComando,
   pobrezaEphComando,
 } from '@/eph/eph.comando.js'
@@ -92,6 +93,7 @@ const predefinidos = {
   semanal: [
     '/v1/seguridad/delitos',
     '/v1/eph',
+    '/v1/eph/ingresos',
     '/v1/finanzas/indices/ipc',
     '/v1/finanzas/indices/ipc/precios-promedio',
     '/v1/finanzas/indices/sipm',
@@ -184,6 +186,14 @@ export async function iniciar(comando) {
     case '/v1/eph/mercado-trabajo':
     case '/v1/eph/mercado-trabajo/series':
       await mercadoEphComando()
+      break
+
+    case '/v1/eph/ingresos':
+    case '/v1/eph/ingresos/meta':
+    case '/v1/eph/ingresos/deciles':
+    case '/v1/eph/ingresos/desigualdad':
+    case '/v1/eph/ingresos/regiones':
+      await ingresosEphComando()
       break
 
     case '/v1/finanzas/indices/ipc':

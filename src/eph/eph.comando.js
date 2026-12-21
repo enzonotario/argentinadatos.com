@@ -1,7 +1,9 @@
+import { extraerLibrosIngresos } from '@/eph/extraccion/extraerIngresosEph.js'
 import {
   extraerCuadroMercado,
   extraerCuadroPobreza,
 } from '@/eph/extraccion/extraerCuadrosEph.js'
+import { AREAS_EPH } from '@/eph/catalogo.js'
 import {
   extraerMercadoEph,
   extraerPobrezaEph,
@@ -16,6 +18,13 @@ import {
   construirMercado,
   construirPobreza,
 } from '@/eph/normalizacion/construirEph.js'
+import { construirIngresos } from '@/eph/normalizacion/construirIngresos.js'
+import {
+  parsearInformeIngresos,
+  parsearLibroDeciles,
+  parsearSerieGini,
+  parsearZipIngresosAglo,
+} from '@/eph/parseo/parsearIngresos.js'
 import { parsearLibroMercado } from '@/eph/parseo/parsearMercado.js'
 import { parsearLibroPobreza } from '@/eph/parseo/parsearPobreza.js'
 import { escribirRuta } from '@/utils/rutas.js'
@@ -115,8 +124,77 @@ export async function mercadoEphComando({
   return mercado
 }
 
+export async function ingresosEphComando({
+  fetchImpl = fetch,
+  ahora = new Date(),
+  cacheDir,
+} = {}) {
+  const libros = await extraerLibrosIngresos({
+    fetchImpl,
+    ahora,
+    ...(cacheDir ? { cacheDir } : {}),
+  })
+  const perCapita = parsearLibroDeciles(
+    libros.perCapita.buffer,
+    'per-capita-familiar',
+  )
+  const individual = parsearLibroDeciles(libros.individual.buffer, 'individual')
+  const gini = parsearSerieGini(libros.gini.buffer)
+  const informe = parsearInformeIngresos(libros.informe.buffer)
+  const total = AREAS_EPH.find(area => area.id === '00')
+  const giniPorPeriodo = gini
+
+  const regiones = []
+  for (const totalFila of perCapita.totales) {
+    regiones.push({
+      periodo: totalFila.periodo,
+      anio: totalFila.anio,
+      trimestre: totalFila.trimestre,
+      area: total,
+      gini: giniPorPeriodo.get(totalFila.periodo)?.gini ?? null,
+      ingresoMedio: totalFila.ingresoMedio,
+    })
+  }
+  for (const zip of libros.zips) {
+    regiones.push(...parsearZipIngresosAglo(zip.buffer, zip.archivo))
+  }
+
+  const publicado = construirIngresos(
+    {
+      deciles: [...perCapita.deciles, ...individual.deciles],
+      totales: [...perCapita.totales, ...individual.totales],
+      gini,
+      brechas: informe.brechas,
+      medianas: informe.medianas,
+      regiones,
+    },
+    { actualizado: ahora.toISOString().slice(0, 10) },
+  )
+
+  if (!publicado.deciles.length) {
+    throw new Error('INDEC income EPH extraction produced no rows')
+  }
+
+  escribirRuta('/eph/ingresos', publicado.meta, true)
+  escribirRuta('/eph/ingresos/meta', publicado.meta, true)
+  escribirRuta('/eph/ingresos/deciles', publicado.deciles, true)
+  escribirRuta('/eph/ingresos/desigualdad', publicado.desigualdad, true)
+  escribirRuta('/eph/ingresos/regiones', publicado.regiones, true)
+
+  const ultimo = publicado.meta.ultimo.perCapitaFamiliar
+  console.log(
+    `EPH ingresos: ${publicado.deciles.length} deciles, ${publicado.desigualdad.length} desigualdad, ${publicado.regiones.length} regiones, último ${publicado.meta.ultimoPeriodo}, Gini ${ultimo?.gini}, brecha ${ultimo?.brecha}, medio ${ultimo?.ingresoMedio}, mediano ${ultimo?.ingresoMediano}`,
+  )
+  console.log(
+    `EPH ingresos fuentes: ${libros.perCapita.url} | ${libros.individual.url} | ${libros.gini.url} | ${libros.informe.url}`,
+  )
+
+  return publicado
+}
+
 export default async function ephComando(opciones = {}) {
   const pobreza = await pobrezaEphComando(opciones)
   const mercado = await mercadoEphComando(opciones)
-  return { pobreza, mercado }
+  const ingresos = await ingresosEphComando(opciones)
+  return { pobreza, mercado, ingresos }
 }

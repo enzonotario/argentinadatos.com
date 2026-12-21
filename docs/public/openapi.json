@@ -18533,6 +18533,453 @@
         ]
       }
     },
+    "/v1/eph/ingresos": {
+      "get": {
+        "summary": "Distribución del ingreso EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Metadatos de la distribución del ingreso de la EPH para el total de 31 aglomerados urbanos. El mismo contenido está en /v1/eph/ingresos/meta. Incluye el último trimestre, Gini, brecha, ingreso medio e ingreso mediano del ingreso per cápita familiar.",
+        "responses": {
+          "200": {
+            "description": "Distribución del ingreso EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "description": "Fecha de publicación en esta API, formato YYYY-MM-DD."
+                    },
+                    "pagina": {
+                      "type": "string"
+                    },
+                    "ultimoPeriodo": {
+                      "type": "string",
+                      "description": "Último trimestre publicado, formato YYYY-T2."
+                    },
+                    "cobertura": {
+                      "type": "object"
+                    },
+                    "ultimo": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-ingresos",
+        "x-sidebar-title": "Distribución del ingreso",
+        "x-data-source": [
+          "[INDEC — Distribución del ingreso (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/60)",
+          "[INDEC — Serie del coeficiente de Gini](https://www.indec.gob.ar/ftp/cuadros/sociedad/serie_coeficiente_gini.xlsx)"
+        ]
+      }
+    },
+    "/v1/eph/ingresos/meta": {
+      "get": {
+        "summary": "Metadatos de distribución del ingreso EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Fuente, metodología, cobertura y últimos indicadores de la distribución del ingreso EPH. Los montos están en pesos corrientes.",
+        "responses": {
+          "200": {
+            "description": "Metadatos de distribución del ingreso EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "description": "Fecha de publicación en esta API, formato YYYY-MM-DD."
+                    },
+                    "pagina": {
+                      "type": "string"
+                    },
+                    "ultimoPeriodo": {
+                      "type": "string",
+                      "description": "Último trimestre publicado, formato YYYY-T2."
+                    },
+                    "cobertura": {
+                      "type": "object"
+                    },
+                    "ultimo": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-ingresos-meta",
+        "x-sidebar-title": "Metadatos de ingresos",
+        "x-data-source": [
+          "[INDEC — Distribución del ingreso (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/60)",
+          "[INDEC — Serie del coeficiente de Gini](https://www.indec.gob.ar/ftp/cuadros/sociedad/serie_coeficiente_gini.xlsx)"
+        ]
+      }
+    },
+    "/v1/eph/ingresos/deciles": {
+      "get": {
+        "summary": "Deciles de ingreso EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Serie trimestral de deciles de ingreso per cápita familiar e ingreso individual, desde 2016-T2. Cada fila trae periodo, tipo, decil, ingresoMedio, participacion, limiteInferior y limiteSuperior. Los montos están en pesos corrientes. participacion es el porcentaje del ingreso del decil.",
+        "responses": {
+          "200": {
+            "description": "Deciles de ingreso EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "description": "Trimestre YYYY-T1 a YYYY-T4."
+                      },
+                      "tipo": {
+                        "type": "string",
+                        "enum": [
+                          "per-capita-familiar",
+                          "individual"
+                        ]
+                      },
+                      "decil": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 10
+                      },
+                      "ingresoMedio": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "participacion": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Porcentaje del ingreso del decil."
+                      },
+                      "limiteInferior": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "limiteSuperior": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-ingresos-deciles",
+        "x-sidebar-title": "Deciles de ingreso",
+        "x-data-source": [
+          "[INDEC — Distribución del ingreso (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/60)",
+          "[INDEC — Serie del coeficiente de Gini](https://www.indec.gob.ar/ftp/cuadros/sociedad/serie_coeficiente_gini.xlsx)"
+        ]
+      }
+    },
+    "/v1/eph/ingresos/desigualdad": {
+      "get": {
+        "summary": "Desigualdad de ingresos EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Serie trimestral de desigualdad del ingreso, desde 2016-T2. Para tipo per-capita-familiar incluye Gini, brecha de medianas del decil 10 sobre el decil 1, ingreso medio e ingreso mediano. Para tipo individual, INDEC no publica Gini, brecha ni mediana en estas series y esos campos quedan en null; ingresoMedio es el de la población perceptora.",
+        "responses": {
+          "200": {
+            "description": "Desigualdad de ingresos EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string"
+                      },
+                      "tipo": {
+                        "type": "string",
+                        "enum": [
+                          "per-capita-familiar",
+                          "individual"
+                        ]
+                      },
+                      "gini": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "brecha": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Cociente entre la mediana del decil 10 y la del decil 1 del ingreso per cápita familiar."
+                      },
+                      "ingresoMedio": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "ingresoMediano": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-ingresos-desigualdad",
+        "x-sidebar-title": "Desigualdad de ingresos",
+        "x-data-source": [
+          "[INDEC — Distribución del ingreso (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/60)",
+          "[INDEC — Serie del coeficiente de Gini](https://www.indec.gob.ar/ftp/cuadros/sociedad/serie_coeficiente_gini.xlsx)"
+        ]
+      }
+    },
+    "/v1/eph/ingresos/regiones": {
+      "get": {
+        "summary": "Ingresos EPH por aglomerado",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Ingreso medio per cápita familiar y Gini por área. El total 31 aglomerados (id 00) cubre toda la serie. INDEC publicó ingreso medio por aglomerado entre 2016-T2 y 2017-T3; el Gini por aglomerado no está en esos archivos y queda en null. aglomeradoId coincide con los ids EPH y provinciaId sirve para mapas.",
+        "responses": {
+          "200": {
+            "description": "Ingresos EPH por aglomerado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string"
+                      },
+                      "aglomeradoId": {
+                        "type": "string"
+                      },
+                      "nombre": {
+                        "type": "string"
+                      },
+                      "tipo": {
+                        "type": "string",
+                        "enum": [
+                          "total",
+                          "region",
+                          "aglomerado"
+                        ]
+                      },
+                      "provinciaId": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "lat": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "lon": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "gini": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "ingresoMedio": {
+                        "type": "number",
+                        "nullable": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-ingresos-regiones",
+        "x-sidebar-title": "Ingresos por aglomerado",
+        "x-data-source": [
+          "[INDEC — Distribución del ingreso (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/60)",
+          "[INDEC — Serie del coeficiente de Gini](https://www.indec.gob.ar/ftp/cuadros/sociedad/serie_coeficiente_gini.xlsx)"
+        ]
+      }
+    },
     "/v1/comercio-exterior": {
       "get": {
         "summary": "Comercio exterior",
