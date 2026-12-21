@@ -464,6 +464,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Actividad',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Actividad',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Actividad por provincia',
         items: [
           addDocsPrefix(

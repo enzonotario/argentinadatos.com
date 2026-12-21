@@ -14,6 +14,7 @@ import canastasComando from '@/finanzas/indices/canastas/canastas.comando.js'
 import comercioExteriorComando from '@/comercio-exterior/comercioExterior.comando.js'
 import provinciasOpexComando from '@/comercio-exterior/provincias/provincias.comando.js'
 import provinciasVabComando from '@/actividad/provincias/provincias.comando.js'
+import emaeComando from '@/actividad/emae/emae.comando.js'
 import consumoComando from '@/consumo/consumo.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
@@ -91,6 +92,7 @@ const predefinidos = {
     '/v1/comercio-exterior',
     '/v1/comercio-exterior/provincias',
     '/v1/actividad/provincias',
+    '/v1/actividad/emae',
     '/v1/consumo/supermercados',
   ],
 }
@@ -210,6 +212,12 @@ export async function iniciar(comando) {
     case '/v1/actividad/provincias/sectores':
     case '/v1/actividad/provincias/ramas':
       await provinciasVabComando()
+      break
+
+    case '/v1/actividad/emae':
+    case '/v1/actividad/emae/sectores':
+    case '/v1/actividad/emae/meta':
+      await emaeComando()
       break
 
     case '/v1/consumo/supermercados':

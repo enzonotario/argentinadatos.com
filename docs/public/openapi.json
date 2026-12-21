@@ -19649,6 +19649,310 @@
         ]
       }
     },
+    "/v1/actividad/emae": {
+      "get": {
+        "summary": "EMAE nivel general",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Serie mensual del Estimador mensual de actividad económica (EMAE) de INDEC, nivel general, base 2004=100, desde enero 2004 hasta el último mes publicado. original, desestacionalizada y tendenciaCiclo son números índice. variacionInteranual es la variación porcentual de la serie original respecto del mismo mes del año anterior. variacionMensual es la variación porcentual de la serie desestacionalizada respecto del mes anterior. Un valor null indica que INDEC no publicó esa celda. El catálogo y la metodología están en /v1/actividad/emae/meta.",
+        "responses": {
+          "200": {
+            "description": "EMAE nivel general",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-09"
+                      },
+                      "original": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "desestacionalizada": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "tendenciaCiclo": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Variación porcentual interanual de la serie original."
+                      },
+                      "variacionMensual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Variación porcentual mensual de la serie desestacionalizada."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-emae",
+        "x-sidebar-title": "EMAE nivel general",
+        "x-data-source": [
+          "[INDEC — Estimador mensual de actividad económica](https://www.indec.gob.ar/Nivel4/Tema/3/9/48)",
+          "[INDEC — Metodología n.º 20, EMAE base 2004](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_emae_ago_16.pdf)",
+          "[INDEC — Serie mensual del EMAE, base 2004](https://www.indec.gob.ar/ftp/cuadros/economia/sh_emae_mensual_base2004.xls)",
+          "[INDEC — Catálogo API, nivel general](https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general)",
+          "[INDEC — Catálogo API, sectores](https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores)"
+        ]
+      }
+    },
+    "/v1/actividad/emae/sectores": {
+      "get": {
+        "summary": "EMAE por sector",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Serie mensual del EMAE por sector de actividad, base 2004=100, serie original. sectorId usa las letras A–O de la ClaNAE 2004 y T_S para Impuestos netos de subsidios. indice es el número índice y variacionInteranual la variación porcentual respecto del mismo mes del año anterior. La variación interanual sectorial empieza en enero 2005 y es null en 2004. INDEC publica incidencias en el informe técnico, pero la tabla API de sectores no trae incidencia ni ponderaciones, así que ese campo se omite.",
+        "responses": {
+          "200": {
+            "description": "EMAE por sector",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-09"
+                      },
+                      "sectorId": {
+                        "type": "string",
+                        "example": "D"
+                      },
+                      "sector": {
+                        "type": "string",
+                        "example": "Industria manufacturera"
+                      },
+                      "indice": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-emae-sectores",
+        "x-sidebar-title": "EMAE por sector",
+        "x-data-source": [
+          "[INDEC — Estimador mensual de actividad económica](https://www.indec.gob.ar/Nivel4/Tema/3/9/48)",
+          "[INDEC — Metodología n.º 20, EMAE base 2004](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_emae_ago_16.pdf)",
+          "[INDEC — Serie mensual del EMAE, base 2004](https://www.indec.gob.ar/ftp/cuadros/economia/sh_emae_mensual_base2004.xls)",
+          "[INDEC — Catálogo API, nivel general](https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general)",
+          "[INDEC — Catálogo API, sectores](https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores)"
+        ]
+      }
+    },
+    "/v1/actividad/emae/meta": {
+      "get": {
+        "summary": "Metadatos del EMAE",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Fuente, año base, último mes publicado y catálogo de sectores del EMAE, con id, nombre y nombreCorto.",
+        "responses": {
+          "200": {
+            "description": "Metadatos del EMAE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-21"
+                    },
+                    "anioBase": {
+                      "type": "integer",
+                      "example": 2004
+                    },
+                    "ultimoMes": {
+                      "type": "string",
+                      "example": "2026-09"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "sectores": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "A"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "nombreCorto": {
+                            "type": "string",
+                            "example": "Agricultura"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-emae-meta",
+        "x-sidebar-title": "Metadatos",
+        "x-data-source": [
+          "[INDEC — Estimador mensual de actividad económica](https://www.indec.gob.ar/Nivel4/Tema/3/9/48)",
+          "[INDEC — Metodología n.º 20, EMAE base 2004](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_emae_ago_16.pdf)",
+          "[INDEC — Serie mensual del EMAE, base 2004](https://www.indec.gob.ar/ftp/cuadros/economia/sh_emae_mensual_base2004.xls)",
+          "[INDEC — Catálogo API, nivel general](https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-nivel-general)",
+          "[INDEC — Catálogo API, sectores](https://api.indec.gob.ar/v1/estimador-mensual-de-actividad-economica-sectores)"
+        ]
+      }
+    },
     "/v1/actividad/provincias": {
       "get": {
         "summary": "Actividad por provincia",
