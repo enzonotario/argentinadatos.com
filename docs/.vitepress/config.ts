@@ -497,6 +497,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Turismo',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Turismo',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Seguridad',
         items: [
           addDocsPrefix(

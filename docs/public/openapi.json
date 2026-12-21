@@ -21453,6 +21453,607 @@
         ]
       }
     },
+    "/v1/turismo": {
+      "get": {
+        "summary": "Turismo",
+        "tags": [
+          "Turismo"
+        ],
+        "description": "Catálogo de turismo INDEC: fuentes, último mes de hotelería e internacional, regiones EOH con provincias, destinos, pasos y orígenes. El mismo contenido está en /v1/turismo/meta.",
+        "responses": {
+          "200": {
+            "description": "Turismo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-21"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "paginas": {
+                      "type": "object"
+                    },
+                    "ultimoMes": {
+                      "type": "object"
+                    },
+                    "cobertura": {
+                      "type": "object"
+                    },
+                    "regiones": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "destinos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "pasos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "origenes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-turismo",
+        "x-sidebar-title": "Turismo",
+        "x-data-source": [
+          "[INDEC — Ocupación hotelera](https://www.indec.gob.ar/Nivel4/Tema/3/13/56)",
+          "[INDEC — Turismo internacional](https://www.indec.gob.ar/Nivel4/Tema/3/13/55)",
+          "[INDEC — Aspectos metodológicos EOH](https://www.indec.gob.ar/ftp/cuadros/economia/eoh_aspectos_metodologicos.pdf)"
+        ]
+      }
+    },
+    "/v1/turismo/meta": {
+      "get": {
+        "summary": "Metadatos de turismo",
+        "tags": [
+          "Turismo"
+        ],
+        "description": "Fuente, metodología, cobertura y catálogos de regiones, destinos, pasos y orígenes de las series de turismo.",
+        "responses": {
+          "200": {
+            "description": "Metadatos de turismo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-21"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "paginas": {
+                      "type": "object"
+                    },
+                    "ultimoMes": {
+                      "type": "object"
+                    },
+                    "cobertura": {
+                      "type": "object"
+                    },
+                    "regiones": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "destinos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "pasos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "origenes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-turismo-meta",
+        "x-sidebar-title": "Metadatos de turismo",
+        "x-data-source": [
+          "[INDEC — Ocupación hotelera](https://www.indec.gob.ar/Nivel4/Tema/3/13/56)",
+          "[INDEC — Turismo internacional](https://www.indec.gob.ar/Nivel4/Tema/3/13/55)",
+          "[INDEC — Aspectos metodológicos EOH](https://www.indec.gob.ar/ftp/cuadros/economia/eoh_aspectos_metodologicos.pdf)"
+        ]
+      }
+    },
+    "/v1/turismo/hoteleria/regiones": {
+      "get": {
+        "summary": "Hotelería por región",
+        "tags": [
+          "Turismo"
+        ],
+        "description": "Serie mensual EOH por región turística, con una fila total por mes. viajeros y pernoctaciones son personas y noches. ocupacionHabitaciones y ocupacionPlazas son porcentajes. regionId usa slugs (caba, buenos-aires, cordoba, cuyo, litoral, norte, patagonia) y total.",
+        "responses": {
+          "200": {
+            "description": "Hotelería por región",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2025-11"
+                      },
+                      "viajeros": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "viajerosResidentes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "viajerosNoResidentes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "pernoctaciones": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ocupacionHabitaciones": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Porcentaje de ocupación de habitaciones."
+                      },
+                      "ocupacionPlazas": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Porcentaje de ocupación de plazas."
+                      },
+                      "estadiaMedia": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Estadía media en noches."
+                      },
+                      "provisorio": {
+                        "type": "boolean"
+                      },
+                      "regionId": {
+                        "type": "string",
+                        "example": "caba"
+                      },
+                      "region": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-turismo-hoteleria-regiones",
+        "x-sidebar-title": "Hotelería por región",
+        "x-data-source": [
+          "[INDEC — Ocupación hotelera](https://www.indec.gob.ar/Nivel4/Tema/3/13/56)",
+          "[INDEC — Turismo internacional](https://www.indec.gob.ar/Nivel4/Tema/3/13/55)",
+          "[INDEC — Aspectos metodológicos EOH](https://www.indec.gob.ar/ftp/cuadros/economia/eoh_aspectos_metodologicos.pdf)"
+        ]
+      }
+    },
+    "/v1/turismo/hoteleria/destinos": {
+      "get": {
+        "summary": "Hotelería por destino",
+        "tags": [
+          "Turismo"
+        ],
+        "description": "Serie mensual EOH por localidad o destino. provinciaId es el código INDEC de dos dígitos cuando el destino pertenece a una sola provincia, para cruzarlo con el mapa.",
+        "responses": {
+          "200": {
+            "description": "Hotelería por destino",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2025-11"
+                      },
+                      "viajeros": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "viajerosResidentes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "viajerosNoResidentes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "pernoctaciones": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ocupacionHabitaciones": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Porcentaje de ocupación de habitaciones."
+                      },
+                      "ocupacionPlazas": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Porcentaje de ocupación de plazas."
+                      },
+                      "estadiaMedia": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Estadía media en noches."
+                      },
+                      "provisorio": {
+                        "type": "boolean"
+                      },
+                      "destinoId": {
+                        "type": "string",
+                        "example": "mar-del-plata"
+                      },
+                      "destino": {
+                        "type": "string"
+                      },
+                      "provinciaId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "example": "06"
+                      },
+                      "regionId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-turismo-hoteleria-destinos",
+        "x-sidebar-title": "Hotelería por destino",
+        "x-data-source": [
+          "[INDEC — Ocupación hotelera](https://www.indec.gob.ar/Nivel4/Tema/3/13/56)",
+          "[INDEC — Turismo internacional](https://www.indec.gob.ar/Nivel4/Tema/3/13/55)",
+          "[INDEC — Aspectos metodológicos EOH](https://www.indec.gob.ar/ftp/cuadros/economia/eoh_aspectos_metodologicos.pdf)"
+        ]
+      }
+    },
+    "/v1/turismo/internacional": {
+      "get": {
+        "summary": "Turismo internacional",
+        "tags": [
+          "Turismo"
+        ],
+        "description": "Serie mensual de turistas receptivos y emisivos. tipo es receptivo o emisivo. Las filas nacionales usan pasoId total-vias. También hay aperturas por vía, por país o región de origen/destino, por pasos ETI y por Ezeiza/Aeroparque cuando INDEC publica el mes. turistas está en personas, gasto en dólares y estadiaMedia en noches.",
+        "responses": {
+          "200": {
+            "description": "Turismo internacional",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-10"
+                      },
+                      "tipo": {
+                        "type": "string",
+                        "example": "receptivo"
+                      },
+                      "pasoId": {
+                        "type": "string"
+                      },
+                      "paso": {
+                        "type": "string"
+                      },
+                      "origenId": {
+                        "type": "string"
+                      },
+                      "origen": {
+                        "type": "string"
+                      },
+                      "turistas": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "pernoctaciones": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "gasto": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "estadiaMedia": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "saldo": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-turismo-internacional",
+        "x-sidebar-title": "Turismo internacional",
+        "x-data-source": [
+          "[INDEC — Ocupación hotelera](https://www.indec.gob.ar/Nivel4/Tema/3/13/56)",
+          "[INDEC — Turismo internacional](https://www.indec.gob.ar/Nivel4/Tema/3/13/55)",
+          "[INDEC — Aspectos metodológicos EOH](https://www.indec.gob.ar/ftp/cuadros/economia/eoh_aspectos_metodologicos.pdf)"
+        ]
+      }
+    },
     "/v1/finanzas/indices/ipc": {
       "get": {
         "summary": "IPC detallado",
@@ -22218,7 +22819,6 @@
         ]
       }
     },
-
     "/v1/finanzas/indices/sipm/aperturas/recientes": {
       "get": {
         "summary": "SIPM aperturas recientes",

@@ -19,6 +19,7 @@ import provinciasVabComando from '@/actividad/provincias/provincias.comando.js'
 import emaeComando from '@/actividad/emae/emae.comando.js'
 import ipiComando from '@/actividad/ipi/ipi.comando.js'
 import consumoComando from '@/consumo/consumo.comando.js'
+import turismoComando from '@/turismo/turismo.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
 import { cronFeriadosBancarios } from '@/feriados-bancarios/feriadosBancarios.cron.js'
@@ -100,6 +101,7 @@ const predefinidos = {
     '/v1/actividad/emae',
     '/v1/actividad/ipi',
     '/v1/consumo/supermercados',
+    '/v1/turismo',
   ],
 }
 
@@ -252,6 +254,14 @@ export async function iniciar(comando) {
     case '/v1/consumo/supermercados/provincias':
     case '/v1/consumo/autoservicios-mayoristas/ventas':
       await consumoComando()
+      break
+
+    case '/v1/turismo':
+    case '/v1/turismo/meta':
+    case '/v1/turismo/hoteleria/regiones':
+    case '/v1/turismo/hoteleria/destinos':
+    case '/v1/turismo/internacional':
+      await turismoComando()
       break
 
     case '/v1/seguridad':
