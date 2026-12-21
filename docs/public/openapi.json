@@ -22009,6 +22009,798 @@
         ]
       }
     },
+    "/v1/finanzas/indices/sipm": {
+      "get": {
+        "summary": "SIPM nivel general",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Serie mensual del Sistema de índices de precios mayoristas de INDEC: IPIM, IPIB e IPP, nivel general, base 1993, diciembre 2015 = 100, desde 2015-12. Cada fila trae fecha, indice (ipim, ipib o ipp), valor, variacionMensual y variacionInteranual. Las aperturas están en /v1/finanzas/indices/sipm/aperturas y el catálogo en /v1/finanzas/indices/sipm/meta.",
+        "responses": {
+          "200": {
+            "description": "SIPM nivel general",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-11"
+                      },
+                      "indice": {
+                        "type": "string",
+                        "example": "ipim"
+                      },
+                      "valor": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionMensual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-sipm",
+        "x-sidebar-title": "SIPM nivel general",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, SIPM](https://api.indec.gob.ar/v1/sipm_precios_mayoristas)",
+          "[INDEC — Sistema de índices de precios mayoristas](https://www.indec.gob.ar/Nivel4/Tema/3/5/32)",
+          "[INDEC — Metodología n.º 8](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia1_8_sipm.pdf)"
+        ]
+      }
+    },
+    "/v1/finanzas/indices/sipm/aperturas": {
+      "get": {
+        "summary": "SIPM aperturas",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Serie mensual completa de las aperturas del IPIM, el IPIB y el IPP: origen, sector, categoría, división, grupo y clase. Cada fila trae fecha, indice, aperturaId, apertura, nivel, parentId, valor, variacionMensual y variacionInteranual. Los ids son URL-safe. El archivo pesa varios megabytes: para el tablero usar /v1/finanzas/indices/sipm/aperturas/recientes o /v1/finanzas/indices/sipm/aperturas/{aperturaId}. El IPP no incluye productos importados.",
+        "responses": {
+          "200": {
+            "description": "SIPM aperturas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-11"
+                      },
+                      "indice": {
+                        "type": "string",
+                        "example": "ipim"
+                      },
+                      "aperturaId": {
+                        "type": "string",
+                        "example": "origen-n"
+                      },
+                      "apertura": {
+                        "type": "string",
+                        "example": "Productos nacionales"
+                      },
+                      "nivel": {
+                        "type": "string",
+                        "example": "origen"
+                      },
+                      "parentId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "example": "nivel-general"
+                      },
+                      "valor": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionMensual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-sipm-aperturas",
+        "x-sidebar-title": "SIPM aperturas",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, SIPM](https://api.indec.gob.ar/v1/sipm_precios_mayoristas)",
+          "[INDEC — Sistema de índices de precios mayoristas](https://www.indec.gob.ar/Nivel4/Tema/3/5/32)",
+          "[INDEC — Metodología n.º 8](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia1_8_sipm.pdf)"
+        ]
+      }
+    },
+
+    "/v1/finanzas/indices/sipm/aperturas/recientes": {
+      "get": {
+        "summary": "SIPM aperturas recientes",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Mismas filas que /v1/finanzas/indices/sipm/aperturas, limitadas a los últimos 25 meses publicados. Sirve para el tablero sin descargar la serie completa.",
+        "responses": {
+          "200": {
+            "description": "SIPM aperturas recientes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-11"
+                      },
+                      "indice": {
+                        "type": "string",
+                        "example": "ipim"
+                      },
+                      "aperturaId": {
+                        "type": "string",
+                        "example": "origen-n"
+                      },
+                      "apertura": {
+                        "type": "string",
+                        "example": "Productos nacionales"
+                      },
+                      "nivel": {
+                        "type": "string",
+                        "example": "origen"
+                      },
+                      "parentId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "example": "nivel-general"
+                      },
+                      "valor": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionMensual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-sipm-aperturas-recientes",
+        "x-sidebar-title": "SIPM aperturas recientes",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, SIPM](https://api.indec.gob.ar/v1/sipm_precios_mayoristas)",
+          "[INDEC — Sistema de índices de precios mayoristas](https://www.indec.gob.ar/Nivel4/Tema/3/5/32)",
+          "[INDEC — Metodología n.º 8](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia1_8_sipm.pdf)"
+        ]
+      }
+    },
+    "/v1/finanzas/indices/sipm/aperturas/{aperturaId}": {
+      "get": {
+        "summary": "SIPM serie por apertura",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Serie mensual completa de una apertura del SIPM para el IPIM, el IPIB y el IPP. Cada fila trae fecha, indice, valor, variacionMensual y variacionInteranual. aperturaId es el id URL-safe del catálogo, por ejemplo origen-n o division-15.",
+        "parameters": [
+          {
+            "name": "aperturaId",
+            "in": "path",
+            "required": true,
+            "description": "Id URL-safe de la apertura, según /v1/finanzas/indices/sipm/meta.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]+$"
+            },
+            "example": "origen-n"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "SIPM serie por apertura",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-11"
+                      },
+                      "indice": {
+                        "type": "string",
+                        "example": "ipim"
+                      },
+                      "valor": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionMensual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-sipm-aperturas-aperturaid",
+        "x-sidebar-title": "SIPM serie por apertura",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, SIPM](https://api.indec.gob.ar/v1/sipm_precios_mayoristas)",
+          "[INDEC — Sistema de índices de precios mayoristas](https://www.indec.gob.ar/Nivel4/Tema/3/5/32)",
+          "[INDEC — Metodología n.º 8](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia1_8_sipm.pdf)"
+        ]
+      }
+    },
+    "/v1/finanzas/indices/sipm/meta": {
+      "get": {
+        "summary": "Metadatos del SIPM",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Fuente, período base, último mes publicado, índices y catálogo del SIPM, con id, nombre, nombreCorto, nivel y parentId.",
+        "responses": {
+          "200": {
+            "description": "Metadatos del SIPM",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-21"
+                    },
+                    "periodoBase": {
+                      "type": "string",
+                      "example": "2015-12"
+                    },
+                    "anioBase": {
+                      "type": "integer",
+                      "example": 1993
+                    },
+                    "ultimoMes": {
+                      "type": "string",
+                      "example": "2026-11"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "indices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "ipim"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "nombreCorto": {
+                            "type": "string",
+                            "example": "IPIM"
+                          }
+                        }
+                      }
+                    },
+                    "catalogo": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "origen-n"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "nombreCorto": {
+                            "type": "string"
+                          },
+                          "nivel": {
+                            "type": "string",
+                            "example": "origen"
+                          },
+                          "parentId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-sipm-meta",
+        "x-sidebar-title": "Metadatos SIPM",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, SIPM](https://api.indec.gob.ar/v1/sipm_precios_mayoristas)",
+          "[INDEC — Sistema de índices de precios mayoristas](https://www.indec.gob.ar/Nivel4/Tema/3/5/32)",
+          "[INDEC — Metodología n.º 8](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia1_8_sipm.pdf)"
+        ]
+      }
+    },
+    "/v1/finanzas/indices/icc": {
+      "get": {
+        "summary": "ICC",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Serie mensual del Índice del costo de la construcción en el Gran Buenos Aires, base 1993, enero 2022 = 100, desde 2015-11. Incluye el nivel general (aperturaId nivel-general), los capítulos Materiales, Mano de obra y Gastos generales, los ítems de obra, los grupos de mano de obra y productos seleccionados. Cada fila trae fecha, aperturaId, apertura, nivel, parentId, valor, variacionMensual y variacionInteranual. INDEC no publica el número índice de grupos y productos: esas filas traen valor null.",
+        "responses": {
+          "200": {
+            "description": "ICC",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-11"
+                      },
+                      "aperturaId": {
+                        "type": "string",
+                        "example": "nivel-general"
+                      },
+                      "apertura": {
+                        "type": "string",
+                        "example": "Nivel general"
+                      },
+                      "nivel": {
+                        "type": "string",
+                        "example": "general"
+                      },
+                      "parentId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "valor": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionMensual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-icc",
+        "x-sidebar-title": "ICC",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, ICC](https://api.indec.gob.ar/v1/icc_precios_construccion)",
+          "[INDEC — Índice del costo de la construcción](https://www.indec.gob.ar/Nivel4/Tema/3/5/33)",
+          "[INDEC — Metodología n.º 9](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_icc.pdf)"
+        ]
+      }
+    },
+    "/v1/finanzas/indices/icc/meta": {
+      "get": {
+        "summary": "Metadatos del ICC",
+        "tags": [
+          "Finanzas",
+          "IPC detallado"
+        ],
+        "description": "Fuente, período base, último mes publicado y catálogo del ICC, con id, nombre, nombreCorto, nivel y parentId.",
+        "responses": {
+          "200": {
+            "description": "Metadatos del ICC",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-21"
+                    },
+                    "periodoBase": {
+                      "type": "string",
+                      "example": "2022-01"
+                    },
+                    "anioBase": {
+                      "type": "integer",
+                      "example": 1993
+                    },
+                    "ultimoMes": {
+                      "type": "string",
+                      "example": "2026-11"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "catalogo": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "nivel-general"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "nombreCorto": {
+                            "type": "string"
+                          },
+                          "nivel": {
+                            "type": "string",
+                            "example": "origen"
+                          },
+                          "parentId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-indices-icc-meta",
+        "x-sidebar-title": "Metadatos ICC",
+        "x-data-source": [
+          "[INDEC — Catálogo API-INDEC, ICC](https://api.indec.gob.ar/v1/icc_precios_construccion)",
+          "[INDEC — Índice del costo de la construcción](https://www.indec.gob.ar/Nivel4/Tema/3/5/33)",
+          "[INDEC — Metodología n.º 9](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_icc.pdf)"
+        ]
+      }
+    },
     "/v1/finanzas/indices/canastas": {
       "get": {
         "summary": "Canastas básicas por adulto equivalente",

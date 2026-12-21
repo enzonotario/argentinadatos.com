@@ -10,6 +10,8 @@ import ephComando, {
 } from '@/eph/eph.comando.js'
 import ipcComando from '@/finanzas/indices/ipc/ipc.comando.js'
 import preciosPromedioComando from '@/finanzas/indices/ipc/precios-promedio/preciosPromedio.comando.js'
+import sipmComando from '@/finanzas/indices/sipm/sipm.comando.js'
+import iccComando from '@/finanzas/indices/icc/icc.comando.js'
 import canastasComando from '@/finanzas/indices/canastas/canastas.comando.js'
 import comercioExteriorComando from '@/comercio-exterior/comercioExterior.comando.js'
 import provinciasOpexComando from '@/comercio-exterior/provincias/provincias.comando.js'
@@ -89,6 +91,8 @@ const predefinidos = {
     '/v1/eph',
     '/v1/finanzas/indices/ipc',
     '/v1/finanzas/indices/ipc/precios-promedio',
+    '/v1/finanzas/indices/sipm',
+    '/v1/finanzas/indices/icc',
     '/v1/finanzas/indices/canastas',
     '/v1/comercio-exterior',
     '/v1/comercio-exterior/provincias',
@@ -185,6 +189,18 @@ export async function iniciar(comando) {
     case '/v1/finanzas/indices/ipc/precios-promedio':
     case '/v1/finanzas/indices/ipc/precios-promedio/series':
       await preciosPromedioComando()
+      break
+
+    case '/v1/finanzas/indices/sipm':
+    case '/v1/finanzas/indices/sipm/aperturas':
+    case '/v1/finanzas/indices/sipm/aperturas/recientes':
+    case '/v1/finanzas/indices/sipm/meta':
+      await sipmComando()
+      break
+
+    case '/v1/finanzas/indices/icc':
+    case '/v1/finanzas/indices/icc/meta':
+      await iccComando()
       break
 
     case '/v1/finanzas/indices/canastas':
