@@ -73,9 +73,7 @@ export async function extraerBcraApi(serie, desde, hasta) {
       logError(log, error)
     }
 
-    await new Promise(resuelve => {
-      setTimeout(resuelve, 700)
-    })
+    await esperarBackoff(intento)
   }
 
   throw new Error(
@@ -120,9 +118,7 @@ export async function extraerBcraApiPaginado(serie, desde, hasta) {
         logError(log, error)
       }
 
-      await new Promise(resuelve => {
-        setTimeout(resuelve, 700)
-      })
+      await esperarBackoff(intento)
     }
 
     if (!pagina) {
@@ -140,4 +136,11 @@ export async function extraerBcraApiPaginado(serie, desde, hasta) {
   }
 
   return detalle
+}
+
+async function esperarBackoff(intento) {
+  const ms = 700 * Math.pow(2, intento)
+  await new Promise(resuelve => {
+    setTimeout(resuelve, ms)
+  })
 }

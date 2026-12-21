@@ -42,6 +42,7 @@ on:
           - pnpm run cron /v1/finanzas/rem
           - pnpm run cron /v1/finanzas/remesas
           - pnpm run cron /v1/finanzas/bonos-cer
+          - pnpm run cron /v1/finanzas/bcra/series
           - pnpm run cron /v1/finanzas/cobros/comisiones
           - pnpm run cron /v1/finanzas/brokers/comisiones
           - pnpm run cron /v1/politica/indices/confianza-gobierno

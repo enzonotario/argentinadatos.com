@@ -25731,6 +25731,263 @@
           "[INDEC — Metodología de costos de consumos y cuidados](https://www.indec.gob.ar/ftp/cuadros/sociedad/metodologia_costo_de_consumos_y_cuidados.pdf)"
         ]
       }
+    },
+    "/v1/finanzas/bcra/series": {
+      "get": {
+        "summary": "Series monetarias BCRA (catálogo)",
+        "tags": [
+          "Finanzas",
+          "BCRA"
+        ],
+        "description": "Catálogo curado de series monetarias del BCRA (Estadísticas Monetarias v4.0): tipo de cambio y bandas, depósitos y préstamos del sector privado. Cada entrada incluye slug, idVariable BCRA, metadatos y el último valor disponible. Los datos históricos completos están en `/v1/finanzas/bcra/series/{slug}`.",
+        "responses": {
+          "200": {
+            "description": "Catálogo de series monetarias curadas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "title": "BcraSerieCatalogo",
+                    "properties": {
+                      "slug": {
+                        "type": "string",
+                        "example": "tipo-cambio-mayorista"
+                      },
+                      "id": {
+                        "type": "integer",
+                        "description": "idVariable del BCRA",
+                        "example": 5
+                      },
+                      "descripcion": {
+                        "type": "string",
+                        "example": "Tipo de cambio mayorista de referencia"
+                      },
+                      "categoria": {
+                        "type": "string",
+                        "example": "Principales Variables"
+                      },
+                      "grupo": {
+                        "type": "string",
+                        "enum": [
+                          "tipo-de-cambio",
+                          "depositos",
+                          "prestamos"
+                        ],
+                        "example": "tipo-de-cambio"
+                      },
+                      "unidad": {
+                        "type": "string",
+                        "example": "Pesos argentinos por dólar estadounidense"
+                      },
+                      "moneda": {
+                        "type": "string",
+                        "description": "ML (pesos), ME (USD) o MEyML",
+                        "example": "ML"
+                      },
+                      "periodicidad": {
+                        "type": "string",
+                        "enum": [
+                          "D",
+                          "M"
+                        ],
+                        "example": "D"
+                      },
+                      "desde": {
+                        "type": "string",
+                        "example": "2002-03-04"
+                      },
+                      "hasta": {
+                        "type": "string",
+                        "example": "2026-12-21"
+                      },
+                      "ultimoValor": {
+                        "type": "number",
+                        "example": 1627.8935
+                      }
+                    },
+                    "x-examples": {
+                      "Example 1": {
+                        "slug": "tipo-cambio-mayorista",
+                        "id": 5,
+                        "descripcion": "Tipo de cambio mayorista de referencia",
+                        "categoria": "Principales Variables",
+                        "grupo": "tipo-de-cambio",
+                        "unidad": "Pesos argentinos por dólar estadounidense",
+                        "moneda": "ML",
+                        "periodicidad": "D",
+                        "desde": "2002-03-04",
+                        "hasta": "2026-12-21",
+                        "ultimoValor": 1627.8935
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-bcra-series",
+        "x-data-source": [
+          "[BCRA](https://bcra.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/finanzas/bcra/series/{slug}": {
+      "get": {
+        "summary": "Serie monetaria BCRA por slug",
+        "tags": [
+          "Finanzas",
+          "BCRA"
+        ],
+        "description": "Historia completa de una serie monetaria curada del BCRA, ordenada por fecha ascendente. Cada punto es `{ fecha: YYYY-MM-DD, valor }`.",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "description": "Identificador kebab-case de la serie curada",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "tipo-cambio-mayorista",
+                "tipo-cambio-minorista",
+                "banda-inferior",
+                "banda-superior",
+                "depositos-privados-pesos",
+                "depositos-privados-usd",
+                "depositos-cuentas-corrientes-pesos",
+                "depositos-cajas-ahorro-pesos",
+                "depositos-plazo-fijo-pesos",
+                "depositos-plazo-fijo-tradicional-pesos",
+                "depositos-plazo-fijo-uva-pesos",
+                "depositos-cuentas-corrientes-usd",
+                "depositos-cajas-ahorro-usd",
+                "depositos-plazo-fijo-usd",
+                "prestamos-privados-pesos",
+                "prestamos-privados-usd",
+                "prestamos-adelantos-pesos",
+                "prestamos-documentos-pesos",
+                "prestamos-descuento-documentos-pesos",
+                "prestamos-hipotecarios-pesos",
+                "prestamos-prendarios-pesos",
+                "prestamos-personales-pesos",
+                "prestamos-tarjetas-pesos",
+                "prestamos-otros-pesos",
+                "prestamos-efectivo-pesos"
+              ]
+            },
+            "example": "tipo-cambio-mayorista"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Serie histórica completa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "title": "BcraSeriePunto",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-12-21"
+                      },
+                      "valor": {
+                        "type": "number",
+                        "example": 1627.8935
+                      }
+                    },
+                    "x-examples": {
+                      "Example 1": {
+                        "fecha": "2026-12-21",
+                        "valor": 1627.8935
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-bcra-series-slug",
+        "x-data-source": [
+          "[BCRA](https://bcra.gob.ar/)"
+        ]
+      }
     }
   },
   "components": {
