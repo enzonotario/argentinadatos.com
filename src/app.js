@@ -65,14 +65,6 @@ const predefinidos = {
     '/v1/feriados',
     '/v1/feriados-bancarios',
     '/v1/geo',
-    '/v1/eph',
-    '/v1/finanzas/indices/ipc',
-    '/v1/finanzas/indices/ipc/precios-promedio',
-    '/v1/finanzas/indices/canastas',
-    '/v1/comercio-exterior',
-    '/v1/comercio-exterior/provincias',
-    '/v1/actividad/provincias',
-    '/v1/consumo/supermercados',
     '/v1/finanzas/cuentas-remuneradas-usd',
     '/v1/finanzas/remesas',
     '/v1/finanzas/cobros/comisiones',
@@ -90,7 +82,17 @@ const predefinidos = {
   criptopesos: ['/v1/finanzas/criptopesos'],
   rem: ['/v1/finanzas/rem'],
   actualizarOpenApiAño: ['actualizar-openapi-year'],
-  semanal: ['/v1/seguridad/delitos'],
+  semanal: [
+    '/v1/seguridad/delitos',
+    '/v1/eph',
+    '/v1/finanzas/indices/ipc',
+    '/v1/finanzas/indices/ipc/precios-promedio',
+    '/v1/finanzas/indices/canastas',
+    '/v1/comercio-exterior',
+    '/v1/comercio-exterior/provincias',
+    '/v1/actividad/provincias',
+    '/v1/consumo/supermercados',
+  ],
 }
 
 export async function iniciar(comando) {
