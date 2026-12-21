@@ -508,6 +508,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Sector externo',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Sector externo',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Seguridad',
         items: [
           addDocsPrefix(

@@ -20,6 +20,7 @@ import emaeComando from '@/actividad/emae/emae.comando.js'
 import ipiComando from '@/actividad/ipi/ipi.comando.js'
 import consumoComando from '@/consumo/consumo.comando.js'
 import turismoComando from '@/turismo/turismo.comando.js'
+import sectorExternoComando from '@/sector-externo/sectorExterno.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
 import { cronFeriadosBancarios } from '@/feriados-bancarios/feriadosBancarios.cron.js'
@@ -102,6 +103,7 @@ const predefinidos = {
     '/v1/actividad/ipi',
     '/v1/consumo/supermercados',
     '/v1/turismo',
+    '/v1/sector-externo',
   ],
 }
 
@@ -262,6 +264,15 @@ export async function iniciar(comando) {
     case '/v1/turismo/hoteleria/destinos':
     case '/v1/turismo/internacional':
       await turismoComando()
+      break
+
+    case '/v1/sector-externo':
+    case '/v1/sector-externo/meta':
+    case '/v1/sector-externo/balanza-pagos':
+    case '/v1/sector-externo/balanza-pagos/servicios':
+    case '/v1/sector-externo/deuda-externa':
+    case '/v1/sector-externo/posicion-inversion':
+      await sectorExternoComando()
       break
 
     case '/v1/seguridad':

@@ -22054,6 +22054,654 @@
         ]
       }
     },
+    "/v1/sector-externo": {
+      "get": {
+        "summary": "Sector externo",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Catálogo de cuentas internacionales INDEC: fuente, unidad en millones de dólares, cobertura trimestral, sectores de deuda y servicios de la balanza. El mismo contenido está en /v1/sector-externo/meta.",
+        "responses": {
+          "200": {
+            "description": "Sector externo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-21"
+                    },
+                    "unidad": {
+                      "type": "string",
+                      "example": "millones de dólares estadounidenses"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "paginas": {
+                      "type": "object"
+                    },
+                    "archivo": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ultimoTrimestre": {
+                      "type": "object"
+                    },
+                    "cobertura": {
+                      "type": "object"
+                    },
+                    "sectoresDeuda": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "servicios": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo",
+        "x-sidebar-title": "Sector externo",
+        "x-data-source": [
+          "[INDEC — Balanza de pagos, PII y deuda externa](https://www.indec.gob.ar/Nivel4/Tema/3/35/45)",
+          "[INDEC — Cuentas internacionales](https://www.indec.gob.ar/Nivel3/Tema/3/35)",
+          "[INDEC — Metodología n.º 23](https://www.indec.gob.ar/ftp/cuadros/economia/bdp_pii_de_metodologia_23.pdf)"
+        ]
+      }
+    },
+    "/v1/sector-externo/meta": {
+      "get": {
+        "summary": "Metadatos de sector externo",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Fuente, metodología, unidad (millones de dólares), cobertura y catálogos de la balanza de pagos, la deuda externa y la posición de inversión internacional.",
+        "responses": {
+          "200": {
+            "description": "Metadatos de sector externo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-21"
+                    },
+                    "unidad": {
+                      "type": "string",
+                      "example": "millones de dólares estadounidenses"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "paginas": {
+                      "type": "object"
+                    },
+                    "archivo": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "ultimoTrimestre": {
+                      "type": "object"
+                    },
+                    "cobertura": {
+                      "type": "object"
+                    },
+                    "sectoresDeuda": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    },
+                    "servicios": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-meta",
+        "x-sidebar-title": "Metadatos de sector externo",
+        "x-data-source": [
+          "[INDEC — Balanza de pagos, PII y deuda externa](https://www.indec.gob.ar/Nivel4/Tema/3/35/45)",
+          "[INDEC — Cuentas internacionales](https://www.indec.gob.ar/Nivel3/Tema/3/35)",
+          "[INDEC — Metodología n.º 23](https://www.indec.gob.ar/ftp/cuadros/economia/bdp_pii_de_metodologia_23.pdf)"
+        ]
+      }
+    },
+    "/v1/sector-externo/balanza-pagos": {
+      "get": {
+        "summary": "Balanza de pagos",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Serie trimestral de la balanza de pagos INDEC desde 2006-Q1. fecha usa YYYY-Qn. Montos en millones de dólares. Incluye cuenta corriente, bienes, servicios, ingreso primario y secundario, cuenta de capital, cuenta financiera, errores y omisiones y variación de reservas. provisorio marca trimestres con asterisco.",
+        "responses": {
+          "200": {
+            "description": "Balanza de pagos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-Q2"
+                      },
+                      "anio": {
+                        "type": "integer",
+                        "example": 2026
+                      },
+                      "trimestre": {
+                        "type": "integer",
+                        "example": 2
+                      },
+                      "cuentaCorriente": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "bienes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "servicios": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ingresoPrimario": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ingresoSecundario": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cuentaCapital": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cuentaFinanciera": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "erroresOmisiones": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionReservas": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "provisorio": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-balanza-pagos",
+        "x-sidebar-title": "Balanza de pagos",
+        "x-data-source": [
+          "[INDEC — Balanza de pagos, PII y deuda externa](https://www.indec.gob.ar/Nivel4/Tema/3/35/45)",
+          "[INDEC — Cuentas internacionales](https://www.indec.gob.ar/Nivel3/Tema/3/35)",
+          "[INDEC — Metodología n.º 23](https://www.indec.gob.ar/ftp/cuadros/economia/bdp_pii_de_metodologia_23.pdf)"
+        ]
+      }
+    },
+    "/v1/sector-externo/balanza-pagos/servicios": {
+      "get": {
+        "summary": "Balanza de servicios",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Detalle trimestral del comercio de servicios de la balanza de pagos. Cada trimestre trae una fila total y las doce categorías MBP6. saldo, credito y debito están en millones de dólares.",
+        "responses": {
+          "200": {
+            "description": "Balanza de servicios",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-Q2"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "trimestre": {
+                        "type": "integer"
+                      },
+                      "servicioId": {
+                        "type": "string",
+                        "example": "viajes"
+                      },
+                      "servicio": {
+                        "type": "string"
+                      },
+                      "saldo": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "credito": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "debito": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "provisorio": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-balanza-pagos-servicios",
+        "x-sidebar-title": "Balanza de servicios",
+        "x-data-source": [
+          "[INDEC — Balanza de pagos, PII y deuda externa](https://www.indec.gob.ar/Nivel4/Tema/3/35/45)",
+          "[INDEC — Cuentas internacionales](https://www.indec.gob.ar/Nivel3/Tema/3/35)",
+          "[INDEC — Metodología n.º 23](https://www.indec.gob.ar/ftp/cuadros/economia/bdp_pii_de_metodologia_23.pdf)"
+        ]
+      }
+    },
+    "/v1/sector-externo/deuda-externa": {
+      "get": {
+        "summary": "Deuda externa",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Deuda externa bruta a valor nominal, trimestral, en millones de dólares. sectorId es total, gobierno-general, banco-central, sociedades-depositos, otros-sectores o inversion-directa.",
+        "responses": {
+          "200": {
+            "description": "Deuda externa",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-Q2"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "trimestre": {
+                        "type": "integer"
+                      },
+                      "sectorId": {
+                        "type": "string",
+                        "example": "gobierno-general"
+                      },
+                      "sector": {
+                        "type": "string"
+                      },
+                      "monto": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "provisorio": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-deuda-externa",
+        "x-sidebar-title": "Deuda externa",
+        "x-data-source": [
+          "[INDEC — Balanza de pagos, PII y deuda externa](https://www.indec.gob.ar/Nivel4/Tema/3/35/45)",
+          "[INDEC — Cuentas internacionales](https://www.indec.gob.ar/Nivel3/Tema/3/35)",
+          "[INDEC — Metodología n.º 23](https://www.indec.gob.ar/ftp/cuadros/economia/bdp_pii_de_metodologia_23.pdf)"
+        ]
+      }
+    },
+    "/v1/sector-externo/posicion-inversion": {
+      "get": {
+        "summary": "Posición de inversión internacional",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Posición de inversión internacional a valor de mercado, en millones de dólares. neta = activos − pasivos. 2006-2015 son saldos de fin de año publicados como YYYY-Q4; desde 2016 hay un saldo por trimestre.",
+        "responses": {
+          "200": {
+            "description": "Posición de inversión internacional",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-Q2"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "trimestre": {
+                        "type": "integer"
+                      },
+                      "activos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "pasivos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "neta": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "provisorio": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-posicion-inversion",
+        "x-sidebar-title": "Posición de inversión internacional",
+        "x-data-source": [
+          "[INDEC — Balanza de pagos, PII y deuda externa](https://www.indec.gob.ar/Nivel4/Tema/3/35/45)",
+          "[INDEC — Cuentas internacionales](https://www.indec.gob.ar/Nivel3/Tema/3/35)",
+          "[INDEC — Metodología n.º 23](https://www.indec.gob.ar/ftp/cuadros/economia/bdp_pii_de_metodologia_23.pdf)"
+        ]
+      }
+    },
     "/v1/finanzas/indices/ipc": {
       "get": {
         "summary": "IPC detallado",
