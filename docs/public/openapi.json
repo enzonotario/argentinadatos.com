@@ -19649,6 +19649,580 @@
         ]
       }
     },
+    "/v1/actividad/ipi/manufacturero": {
+      "get": {
+        "summary": "IPI manufacturero nivel general",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Serie mensual del Índice de producción industrial manufacturero (IPI manufacturero) de INDEC, nivel general, base 2004=100, desde enero 2016 hasta el último mes publicado. original, desestacionalizada y tendenciaCiclo son números índice. variacionInteranual es la variación porcentual de la serie original respecto del mismo mes del año anterior. variacionMensual es la variación porcentual de la serie desestacionalizada respecto del mes anterior. Un valor null indica que INDEC no publicó esa celda. Las aperturas están en /v1/actividad/ipi/manufacturero/divisiones y el catálogo en /v1/actividad/ipi/meta.",
+        "responses": {
+          "200": {
+            "description": "IPI manufacturero nivel general",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-10"
+                      },
+                      "original": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "desestacionalizada": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "tendenciaCiclo": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Variación porcentual interanual de la serie original."
+                      },
+                      "variacionMensual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Variación porcentual mensual de la serie desestacionalizada."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-ipi-manufacturero",
+        "x-sidebar-title": "IPI manufacturero",
+        "x-data-source": [
+          "[INDEC — Índice de producción industrial manufacturero](https://www.indec.gob.ar/Nivel4/Tema/3/6/14)",
+          "[INDEC — Metodología n.º 31, IPI manufacturero](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipi_manufacturero_2019.pdf)",
+          "[INDEC — Catálogo API, IPI manufacturero](https://api.indec.gob.ar/v1/ipi_manufacturero)"
+        ]
+      }
+    },
+    "/v1/actividad/ipi/manufacturero/divisiones": {
+      "get": {
+        "summary": "IPI manufacturero por división y rama",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Serie mensual del IPI manufacturero por división y rama de actividad, base 2004=100, serie original. Incluye las 16 divisiones (por ejemplo Alimentos y bebidas, Vehículos automotores e Industrias metálicas básicas) y las ramas que publica INDEC. nivel es division o rama. parentId apunta a D en las divisiones y a la división en las ramas. indice es el número índice y variacionInteranual la variación porcentual respecto del mismo mes del año anterior. Un valor null indica secreto estadístico u otra celda no publicada.",
+        "responses": {
+          "200": {
+            "description": "IPI manufacturero por división y rama",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-10"
+                      },
+                      "divisionId": {
+                        "type": "string",
+                        "example": "15"
+                      },
+                      "division": {
+                        "type": "string",
+                        "example": "Alimentos y bebidas"
+                      },
+                      "nivel": {
+                        "type": "string",
+                        "example": "division"
+                      },
+                      "parentId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "example": "D"
+                      },
+                      "indice": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-ipi-manufacturero-divisiones",
+        "x-sidebar-title": "IPI manufacturero por división",
+        "x-data-source": [
+          "[INDEC — Índice de producción industrial manufacturero](https://www.indec.gob.ar/Nivel4/Tema/3/6/14)",
+          "[INDEC — Metodología n.º 31, IPI manufacturero](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipi_manufacturero_2019.pdf)",
+          "[INDEC — Catálogo API, IPI manufacturero](https://api.indec.gob.ar/v1/ipi_manufacturero)"
+        ]
+      }
+    },
+    "/v1/actividad/ipi/minero": {
+      "get": {
+        "summary": "IPI minero nivel general",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Serie mensual del Índice de producción industrial minero (IPI minero) de INDEC, nivel general, base 2016=100, desde enero 2017 hasta el último mes publicado. original, desestacionalizada y tendenciaCiclo son números índice. variacionInteranual es la variación porcentual de la serie original respecto del mismo mes del año anterior. variacionMensual es la variación porcentual de la serie desestacionalizada respecto del mes anterior. El desglose por petróleo crudo, gas natural, minerales metalíferos, no metalíferos y demás aperturas está en /v1/actividad/ipi/minero/desglose.",
+        "responses": {
+          "200": {
+            "description": "IPI minero nivel general",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-10"
+                      },
+                      "original": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "desestacionalizada": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "tendenciaCiclo": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Variación porcentual interanual de la serie original."
+                      },
+                      "variacionMensual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "description": "Variación porcentual mensual de la serie desestacionalizada."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-ipi-minero",
+        "x-sidebar-title": "IPI minero",
+        "x-data-source": [
+          "[INDEC — Índice de producción industrial minero](https://www.indec.gob.ar/Nivel4/Tema/3/6/13)",
+          "[INDEC — Metodología n.º 41, IPI minero](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipi_minero.pdf)",
+          "[INDEC — Catálogo API, IPI minero](https://api.indec.gob.ar/v1/ipi_minero)"
+        ]
+      }
+    },
+    "/v1/actividad/ipi/minero/desglose": {
+      "get": {
+        "summary": "IPI minero por apertura",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Serie mensual del IPI minero por apertura, base 2016=100, serie original. Incluye los grupos de petróleo crudo y gas natural, minerales metalíferos y minerales no metalíferos y rocas de aplicación, más subgrupos y productos publicados en los cuadros de índice. No incluye unidades físicas. nivel es division, subdivision o rama. divisionId combina el código ClaNAE 2010 y el CPC 2.1 cuando hace falta distinguir productos. indice es el número índice y variacionInteranual la variación porcentual interanual.",
+        "responses": {
+          "200": {
+            "description": "IPI minero por apertura",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-10"
+                      },
+                      "divisionId": {
+                        "type": "string",
+                        "example": "06.100|12010"
+                      },
+                      "division": {
+                        "type": "string",
+                        "example": "Petróleo crudo"
+                      },
+                      "nivel": {
+                        "type": "string",
+                        "example": "division"
+                      },
+                      "parentId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "example": "06 y 09.1|12010/20 y 86221"
+                      },
+                      "indice": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "variacionInteranual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-ipi-minero-desglose",
+        "x-sidebar-title": "IPI minero por apertura",
+        "x-data-source": [
+          "[INDEC — Índice de producción industrial minero](https://www.indec.gob.ar/Nivel4/Tema/3/6/13)",
+          "[INDEC — Metodología n.º 41, IPI minero](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipi_minero.pdf)",
+          "[INDEC — Catálogo API, IPI minero](https://api.indec.gob.ar/v1/ipi_minero)"
+        ]
+      }
+    },
+    "/v1/actividad/ipi/meta": {
+      "get": {
+        "summary": "Metadatos del IPI",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Fuente, años base, último mes publicado de cada índice y catálogos del IPI manufacturero y minero, con id, nombre, nombreCorto, nivel y parentId.",
+        "responses": {
+          "200": {
+            "description": "Metadatos del IPI",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-21"
+                    },
+                    "anioBase": {
+                      "type": "object",
+                      "properties": {
+                        "manufacturero": {
+                          "type": "integer",
+                          "example": 2004
+                        },
+                        "minero": {
+                          "type": "integer",
+                          "example": 2016
+                        }
+                      }
+                    },
+                    "ultimoMes": {
+                      "type": "object",
+                      "properties": {
+                        "manufacturero": {
+                          "type": "string",
+                          "example": "2026-10"
+                        },
+                        "minero": {
+                          "type": "string",
+                          "example": "2026-10"
+                        }
+                      }
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "manufacturero": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "15"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "nombreCorto": {
+                            "type": "string"
+                          },
+                          "nivel": {
+                            "type": "string",
+                            "example": "division"
+                          },
+                          "parentId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "minero": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "15"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "nombreCorto": {
+                            "type": "string"
+                          },
+                          "nivel": {
+                            "type": "string",
+                            "example": "division"
+                          },
+                          "parentId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-ipi-meta",
+        "x-sidebar-title": "Metadatos del IPI",
+        "x-data-source": [
+          "[INDEC — Índice de producción industrial manufacturero](https://www.indec.gob.ar/Nivel4/Tema/3/6/14)",
+          "[INDEC — Metodología n.º 31, IPI manufacturero](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipi_manufacturero_2019.pdf)",
+          "[INDEC — Catálogo API, IPI manufacturero](https://api.indec.gob.ar/v1/ipi_manufacturero)",
+          "[INDEC — Índice de producción industrial minero](https://www.indec.gob.ar/Nivel4/Tema/3/6/13)",
+          "[INDEC — Metodología n.º 41, IPI minero](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_ipi_minero.pdf)",
+          "[INDEC — Catálogo API, IPI minero](https://api.indec.gob.ar/v1/ipi_minero)"
+        ]
+      }
+    },
     "/v1/actividad/emae": {
       "get": {
         "summary": "EMAE nivel general",

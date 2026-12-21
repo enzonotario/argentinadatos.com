@@ -54,6 +54,7 @@ on:
           - pnpm run cron /v1/comercio-exterior/provincias
           - pnpm run cron /v1/actividad/provincias
           - pnpm run cron /v1/actividad/emae
+          - pnpm run cron /v1/actividad/ipi
           - pnpm run cron /v1/finanzas/indices/canastas
           - pnpm run cron /v1/seguridad/delitos
           # --- Utilidades ---
