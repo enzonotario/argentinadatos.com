@@ -44,6 +44,18 @@ describe('EMAE publicado', () => {
         expect(redondearDecima(ultimo.variacionMensual)).toBe(1.1)
       }
 
+      if (ultimo.fecha === '2026-10') {
+        expect(ultimo.original).toBeCloseTo(150.0175, 3)
+        expect(ultimo.desestacionalizada).toBeCloseTo(152.1512, 3)
+        expect(redondearDecima(ultimo.variacionInteranual)).toBe(-1.8)
+        const septiembre = general.find(fila => fila.fecha === '2026-09')
+        expect(septiembre.variacionInteranual).toBeCloseTo(-1.1, 1)
+        expect(ultimo.variacionMensual).toBeCloseTo(
+          (ultimo.desestacionalizada / septiembre.desestacionalizada - 1) * 100,
+          10,
+        )
+      }
+
       const idsCatalogo = meta.sectores.map(item => item.id)
       expect(idsCatalogo.length).toBeGreaterThanOrEqual(15)
       const delUltimoMes = sectores.filter(fila => fila.fecha === ultimo.fecha)

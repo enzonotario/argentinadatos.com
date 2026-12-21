@@ -7,6 +7,7 @@ import {
   TIPO_INDICE_SECTOR,
   TIPO_YOY_SECTOR,
 } from '@/actividad/emae/catalogo.js'
+import { aplicarVariacionMensualDesest } from '@/actividad/emae/normalizacion/filasEmae.js'
 import {
   fechaActualizado,
   periodoMensual,
@@ -50,9 +51,18 @@ function seriesPresentes(filas) {
 export function construirEmae(
   filasGeneral,
   filasSectores,
-  { actualizado } = {},
+  { actualizado, fuente, variacionMensualDesdeDesest = false } = {},
 ) {
-  const camposGeneral = seriesPresentes(filasGeneral)
+  let camposGeneral = seriesPresentes(filasGeneral)
+  if (
+    variacionMensualDesdeDesest &&
+    camposGeneral.includes('desestacionalizada') &&
+    !camposGeneral.includes('variacionMensual')
+  ) {
+    camposGeneral = SERIES_GENERAL.map(serie => serie.campo).filter(
+      campo => camposGeneral.includes(campo) || campo === 'variacionMensual',
+    )
+  }
   const seriesMap = new Map()
 
   for (const fila of filasGeneral || []) {
@@ -67,9 +77,12 @@ export function construirEmae(
     seriesMap.get(fecha)[campo] = valorPublicado(fila.valor)
   }
 
-  const general = [...seriesMap.values()].sort((a, b) =>
+  let general = [...seriesMap.values()].sort((a, b) =>
     a.fecha.localeCompare(b.fecha),
   )
+  if (variacionMensualDesdeDesest) {
+    general = aplicarVariacionMensualDesest(general)
+  }
 
   const sectoresMap = new Map()
   const idsSectores = new Set()
@@ -151,7 +164,7 @@ export function construirEmae(
     general,
     sectores,
     meta: {
-      fuente: FUENTE_EMAE,
+      fuente: fuente || FUENTE_EMAE,
       actualizado: actualizado || fechaActualizado(),
       anioBase: ANIO_BASE_EMAE,
       ultimoMes,

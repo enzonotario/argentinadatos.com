@@ -20,8 +20,12 @@ export const METODOLOGIA_EMAE_PDF =
   'https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_emae_ago_16.pdf'
 export const CUADRO_EMAE_XLS =
   'https://www.indec.gob.ar/ftp/cuadros/economia/sh_emae_mensual_base2004.xls'
+export const CUADRO_EMAE_SECTORES_XLS =
+  'https://www.indec.gob.ar/ftp/cuadros/economia/sh_emae_actividad_base2004.xls'
 
 export const FUENTE_EMAE =
+  'INDEC. Estimador mensual de actividad económica (EMAE), base 2004=100. Cuadros sh_emae_mensual_base2004.xls y sh_emae_actividad_base2004.xls. El catálogo API-INDEC (tablas estimador-mensual-de-actividad-economica-nivel-general y estimador-mensual-de-actividad-economica-sectores) queda como respaldo si falla la descarga o el parseo de las planillas, o para completar campos que el xls no traiga.'
+export const FUENTE_EMAE_API =
   'INDEC. Estimador mensual de actividad económica (EMAE), base 2004=100. Catálogo API-INDEC, tablas estimador-mensual-de-actividad-economica-nivel-general y estimador-mensual-de-actividad-economica-sectores.'
 
 export const SERIES_GENERAL = [
@@ -123,5 +127,54 @@ export const SECTORES_EMAE = [
   },
 ]
 
+export const MESES_EMAE = {
+  enero: 1,
+  febrero: 2,
+  marzo: 3,
+  abril: 4,
+  mayo: 5,
+  junio: 6,
+  julio: 7,
+  agosto: 8,
+  septiembre: 9,
+  setiembre: 9,
+  octubre: 10,
+  noviembre: 11,
+  diciembre: 12,
+}
+
 export const METODOLOGIA_EMAE =
-  'El EMAE usa base 2004 = 100. original, desestacionalizada y tendenciaCiclo son números índice del nivel general. variacionInteranual es la variación porcentual de la serie original respecto del mismo mes del año anterior; variacionMensual es la variación porcentual de la serie desestacionalizada respecto del mes anterior. Las series cubren enero 2004 a la última publicación. Un valor null indica que INDEC no publicó esa celda: la variación interanual del nivel general es null en 2004 y la mensual desestacionalizada es null en enero 2004. Los sectores usan las letras A–O de la ClaNAE 2004 más T_S (Impuestos netos de subsidios). El índice sectorial es serie original. La variación interanual sectorial empieza en enero 2005. INDEC publica incidencias en el informe técnico, pero la tabla API de sectores solo trae índice y variación interanual, sin ponderaciones: incidencia queda omitida. Metodología INDEC n.º 20: https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_emae_ago_16.pdf'
+  'El EMAE usa base 2004 = 100. original, desestacionalizada y tendenciaCiclo son números índice del nivel general. variacionInteranual es la variación porcentual de la serie original respecto del mismo mes del año anterior; variacionMensual es la variación porcentual de la serie desestacionalizada respecto del mes anterior. Las series cubren enero 2004 a la última publicación. Un valor null indica que INDEC no publicó esa celda: la variación interanual del nivel general es null en 2004 y la mensual desestacionalizada es null en enero 2004. Los sectores usan las letras A–O de la ClaNAE 2004 más T_S (Impuestos netos de subsidios). El índice sectorial es serie original. La variación interanual sectorial empieza en enero 2005. INDEC publica incidencias en el informe técnico, pero las planillas y la tabla API de sectores solo traen índice y variación interanual, sin ponderaciones: incidencia queda omitida. Metodología INDEC n.º 20: https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_emae_ago_16.pdf'
+
+function claveSector(texto) {
+  return String(texto || '')
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ')
+}
+
+export function resolverSectorEmae(encabezado) {
+  const texto = String(encabezado || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (!texto) return null
+  const letra = texto.match(/^([A-O])\s*-/i)
+  if (letra) {
+    return (
+      SECTORES_EMAE.find(item => item.id === letra[1].toUpperCase()) || null
+    )
+  }
+  const clave = claveSector(texto)
+  if (clave.includes('impuestos netos')) {
+    return SECTORES_EMAE.find(item => item.id === 'T_S') || null
+  }
+  return (
+    SECTORES_EMAE.find(
+      item =>
+        claveSector(item.nombre) === clave || claveSector(item.id) === clave,
+    ) || null
+  )
+}
