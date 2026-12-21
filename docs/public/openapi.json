@@ -19649,6 +19649,433 @@
         ]
       }
     },
+    "/v1/actividad/provincias": {
+      "get": {
+        "summary": "Actividad por provincia",
+        "tags": [
+          "Actividad por provincia"
+        ],
+        "description": "Catálogo del valor agregado bruto provincial de CEPAL, base 2004: fuente, unidad, etiqueta de actualización, último año, provincias con código INDEC/Georef y sectores CIIU Rev. 3. Los valores están en millones de pesos constantes de 2004.",
+        "responses": {
+          "200": {
+            "description": "Actividad por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-21"
+                    },
+                    "actualizacion": {
+                      "type": "string",
+                      "example": "Actualización preliminar 2025"
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string",
+                      "example": "millones de pesos a precios básicos constantes de 2004"
+                    },
+                    "pagina": {
+                      "type": "string"
+                    },
+                    "ultimoAnio": {
+                      "type": "integer",
+                      "example": 2025
+                    },
+                    "provincias": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "06"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "sectores": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "D"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-provincias",
+        "x-sidebar-title": "Catálogo",
+        "x-data-source": [
+          "[CEPAL — Desagregación provincial del valor agregado bruto de la Argentina, base 2004](https://www.cepal.org/es/publicaciones/47900-desagregacion-provincial-valor-agregado-bruto-la-argentina-base-2004)",
+          "[CEPAL — Jurisdiccion_52sectores.xlsx](https://repositorio.cepal.org/server/api/core/bitstreams/7936eea2-1c7e-426f-bda1-b5ca3701b74f/content)"
+        ]
+      }
+    },
+    "/v1/actividad/provincias/vab": {
+      "get": {
+        "summary": "VAB anual por provincia",
+        "tags": [
+          "Actividad por provincia"
+        ],
+        "description": "Valor agregado bruto anual por jurisdicción, en millones de pesos constantes de 2004. Incluye el total nacional, las 24 provincias y No distribuido. participacion es el porcentaje del total nacional. variacion es la variación real interanual. estado es provisorio o preliminar en los últimos años publicados.",
+        "responses": {
+          "200": {
+            "description": "VAB anual por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "anio": {
+                        "type": "integer",
+                        "example": 2025
+                      },
+                      "tipo": {
+                        "type": "string",
+                        "example": "provincia"
+                      },
+                      "provinciaId": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "06"
+                      },
+                      "provincia": {
+                        "type": "string",
+                        "example": "Buenos Aires"
+                      },
+                      "valor": {
+                        "type": "number"
+                      },
+                      "participacion": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "variacion": {
+                        "type": "number",
+                        "nullable": true
+                      },
+                      "estado": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "preliminar"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-provincias-vab",
+        "x-sidebar-title": "VAB",
+        "x-data-source": [
+          "[CEPAL — Desagregación provincial del valor agregado bruto de la Argentina, base 2004](https://www.cepal.org/es/publicaciones/47900-desagregacion-provincial-valor-agregado-bruto-la-argentina-base-2004)",
+          "[CEPAL — Jurisdiccion_52sectores.xlsx](https://repositorio.cepal.org/server/api/core/bitstreams/7936eea2-1c7e-426f-bda1-b5ca3701b74f/content)"
+        ]
+      }
+    },
+    "/v1/actividad/provincias/sectores": {
+      "get": {
+        "summary": "VAB por provincia y sector",
+        "tags": [
+          "Actividad por provincia"
+        ],
+        "description": "Valor agregado bruto por provincia, sector CIIU Rev. 3 y año, en millones de pesos constantes de 2004. Incluye filas de total nacional por sector. El total nacional suma las 24 provincias y No distribuido.",
+        "responses": {
+          "200": {
+            "description": "VAB por provincia y sector",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "anio": {
+                        "type": "integer",
+                        "example": 2025
+                      },
+                      "provinciaId": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "06"
+                      },
+                      "provincia": {
+                        "type": "string",
+                        "example": "Buenos Aires"
+                      },
+                      "sectorId": {
+                        "type": "string",
+                        "example": "D"
+                      },
+                      "sector": {
+                        "type": "string"
+                      },
+                      "valor": {
+                        "type": "number"
+                      },
+                      "estado": {
+                        "type": "string",
+                        "nullable": true,
+                        "example": "preliminar"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-provincias-sectores",
+        "x-sidebar-title": "Sectores",
+        "x-data-source": [
+          "[CEPAL — Desagregación provincial del valor agregado bruto de la Argentina, base 2004](https://www.cepal.org/es/publicaciones/47900-desagregacion-provincial-valor-agregado-bruto-la-argentina-base-2004)",
+          "[CEPAL — Jurisdiccion_52sectores.xlsx](https://repositorio.cepal.org/server/api/core/bitstreams/7936eea2-1c7e-426f-bda1-b5ca3701b74f/content)"
+        ]
+      }
+    },
+    "/v1/actividad/provincias/{provinciaId}/ramas": {
+      "get": {
+        "summary": "VAB por provincia y rama",
+        "tags": [
+          "Actividad por provincia"
+        ],
+        "description": "Valor agregado bruto de una provincia abierto en las 52 ramas de actividad de CEPAL, por año, en millones de pesos constantes de 2004. provinciaId es el código INDEC/Georef de dos dígitos, por ejemplo 06.",
+        "parameters": [
+          {
+            "name": "provinciaId",
+            "in": "path",
+            "required": true,
+            "description": "Código INDEC/Georef de provincia",
+            "schema": {
+              "type": "string",
+              "example": "06"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "VAB por provincia y rama",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "provinciaId": {
+                      "type": "string",
+                      "example": "06"
+                    },
+                    "provincia": {
+                      "type": "string"
+                    },
+                    "ramas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "ramaId": {
+                            "type": "string",
+                            "example": "D1"
+                          },
+                          "rama": {
+                            "type": "string"
+                          },
+                          "sectorId": {
+                            "type": "string",
+                            "example": "D"
+                          },
+                          "valor": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "estado": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-provincias-ramas",
+        "x-sidebar-title": "Ramas por provincia",
+        "x-data-source": [
+          "[CEPAL — Desagregación provincial del valor agregado bruto de la Argentina, base 2004](https://www.cepal.org/es/publicaciones/47900-desagregacion-provincial-valor-agregado-bruto-la-argentina-base-2004)",
+          "[CEPAL — Jurisdiccion_52sectores.xlsx](https://repositorio.cepal.org/server/api/core/bitstreams/7936eea2-1c7e-426f-bda1-b5ca3701b74f/content)"
+        ]
+      }
+    },
     "/v1/consumo/supermercados": {
       "get": {
         "summary": "Encuesta de supermercados",

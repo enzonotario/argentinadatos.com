@@ -464,6 +464,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Actividad por provincia',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Actividad por provincia',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Consumo',
         items: [
           addDocsPrefix(
