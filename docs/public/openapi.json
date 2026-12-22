@@ -25739,7 +25739,7 @@
           "Finanzas",
           "BCRA"
         ],
-        "description": "Catálogo curado de series monetarias del BCRA (Estadísticas Monetarias v4.0): tipo de cambio y bandas, depósitos y préstamos del sector privado. Cada entrada incluye slug, idVariable BCRA, metadatos y el último valor disponible. Los datos históricos completos están en `/v1/finanzas/bcra/series/{slug}`.",
+        "description": "Catálogo curado de series monetarias del BCRA (Estadísticas Monetarias v4.0): tipo de cambio y bandas, depósitos y préstamos del sector privado, y tasas activas por línea (% TNA). Cada entrada incluye slug, idVariable BCRA, metadatos y el último valor disponible. Los datos históricos completos están en `/v1/finanzas/bcra/series/{slug}`.",
         "responses": {
           "200": {
             "description": "Catálogo de series monetarias curadas",
@@ -25773,7 +25773,8 @@
                         "enum": [
                           "tipo-de-cambio",
                           "depositos",
-                          "prestamos"
+                          "prestamos",
+                          "tasas-activas"
                         ],
                         "example": "tipo-de-cambio"
                       },
@@ -25876,7 +25877,7 @@
           "Finanzas",
           "BCRA"
         ],
-        "description": "Historia completa de una serie monetaria curada del BCRA, ordenada por fecha ascendente. Cada punto es `{ fecha: YYYY-MM-DD, valor }`.",
+        "description": "Historia completa de una serie monetaria curada del BCRA, ordenada por fecha ascendente. Cada punto es `{ fecha: YYYY-MM-DD, valor }`. Incluye tipo de cambio, depósitos, préstamos y tasas activas por línea (`tasa-*`, en % TNA; las mensuales usan el último día del mes).",
         "parameters": [
           {
             "name": "slug",
@@ -25910,7 +25911,17 @@
                 "prestamos-personales-pesos",
                 "prestamos-tarjetas-pesos",
                 "prestamos-otros-pesos",
-                "prestamos-efectivo-pesos"
+                "prestamos-efectivo-pesos",
+                "tasa-adelantos-empresas",
+                "tasa-personales",
+                "tasa-baibar",
+                "tasa-adelantos",
+                "tasa-documentos",
+                "tasa-hipotecarios",
+                "tasa-hipotecarios-uva",
+                "tasa-prendarios",
+                "tasa-personales-fija",
+                "tasa-tarjetas"
               ]
             },
             "example": "tipo-cambio-mayorista"

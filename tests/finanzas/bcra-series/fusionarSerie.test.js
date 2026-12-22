@@ -6,9 +6,9 @@ import {
 import { SERIES, SLUGS } from '@/finanzas/bcra-series/catalogo.js'
 
 describe('bcra-series catalogo', () => {
-  it('tiene slugs únicos y entre 25 y 35 series', () => {
-    expect(SERIES.length).toBeGreaterThanOrEqual(25)
-    expect(SERIES.length).toBeLessThanOrEqual(35)
+  it('tiene slugs únicos y entre 35 y 45 series', () => {
+    expect(SERIES.length).toBeGreaterThanOrEqual(35)
+    expect(SERIES.length).toBeLessThanOrEqual(45)
     expect(new Set(SLUGS).size).toBe(SLUGS.length)
     expect(new Set(SERIES.map(s => s.id)).size).toBe(SERIES.length)
   })
@@ -23,6 +23,56 @@ describe('bcra-series catalogo', () => {
     expect(bySlug['depositos-privados-usd'].moneda).toBe('ME')
     expect(bySlug['prestamos-privados-pesos'].id).toBe(1341)
     expect(bySlug['prestamos-tarjetas-pesos'].id).toBe(1351)
+  })
+
+  it('incluye tasas activas diarias y mensuales', () => {
+    const bySlug = Object.fromEntries(SERIES.map(s => [s.slug, s]))
+    const tasas = SERIES.filter(s => s.grupo === 'tasas-activas')
+
+    expect(tasas).toHaveLength(10)
+    expect(tasas.every(s => s.unidad === '% TNA')).toBe(true)
+    expect(tasas.every(s => s.moneda === 'ML')).toBe(true)
+
+    expect(bySlug['tasa-adelantos-empresas']).toMatchObject({
+      id: 145,
+      periodicidad: 'D',
+    })
+    expect(bySlug['tasa-personales']).toMatchObject({
+      id: 14,
+      periodicidad: 'D',
+    })
+    expect(bySlug['tasa-baibar']).toMatchObject({
+      id: 146,
+      periodicidad: 'D',
+    })
+    expect(bySlug['tasa-adelantos']).toMatchObject({
+      id: 1199,
+      periodicidad: 'M',
+    })
+    expect(bySlug['tasa-documentos']).toMatchObject({
+      id: 1216,
+      periodicidad: 'M',
+    })
+    expect(bySlug['tasa-hipotecarios']).toMatchObject({
+      id: 1217,
+      periodicidad: 'M',
+    })
+    expect(bySlug['tasa-hipotecarios-uva']).toMatchObject({
+      id: 1240,
+      periodicidad: 'M',
+    })
+    expect(bySlug['tasa-prendarios']).toMatchObject({
+      id: 1218,
+      periodicidad: 'M',
+    })
+    expect(bySlug['tasa-personales-fija']).toMatchObject({
+      id: 1219,
+      periodicidad: 'M',
+    })
+    expect(bySlug['tasa-tarjetas']).toMatchObject({
+      id: 1215,
+      periodicidad: 'M',
+    })
   })
 })
 

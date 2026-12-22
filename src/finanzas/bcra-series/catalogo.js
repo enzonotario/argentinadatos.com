@@ -21,7 +21,7 @@ export const CONCURRENCIA = 3
  * @property {number} id idVariable BCRA
  * @property {string} descripcion
  * @property {string} categoria
- * @property {'tipo-de-cambio'|'depositos'|'prestamos'} grupo
+ * @property {'tipo-de-cambio'|'depositos'|'prestamos'|'tasas-activas'} grupo
  * @property {string} unidad
  * @property {string} moneda ML | ME | MEyML
  * @property {'D'|'M'} periodicidad
@@ -314,6 +314,119 @@ export const SERIES = [
     moneda: 'ML',
     periodicidad: 'D',
     desde: '1996-04-01',
+  },
+
+  // D. Tasas activas por línea
+  {
+    slug: 'tasa-adelantos-empresas',
+    id: 145,
+    descripcion:
+      'Tasa de interés de adelantos en cuenta corriente, con acuerdo de 1 a 7 días y de 10 millones o más, a empresas del sector privado',
+    categoria: 'Series.xlsm',
+    grupo: 'tasas-activas',
+    unidad: '% TNA',
+    moneda: 'ML',
+    periodicidad: 'D',
+    desde: '2009-01-02',
+  },
+  {
+    slug: 'tasa-personales',
+    id: 14,
+    descripcion: 'Tasa de interés de préstamos personales',
+    categoria: 'Principales Variables',
+    grupo: 'tasas-activas',
+    unidad: '% TNA',
+    moneda: 'ML',
+    periodicidad: 'D',
+    desde: '2010-07-01',
+  },
+  {
+    slug: 'tasa-baibar',
+    id: 146,
+    descripcion: 'Tasa de interés de préstamos entre bancos privados (BAIBAR)',
+    categoria: 'Series.xlsm',
+    grupo: 'tasas-activas',
+    unidad: '% TNA',
+    moneda: 'ML',
+    periodicidad: 'D',
+    desde: '2003-01-02',
+  },
+  {
+    slug: 'tasa-adelantos',
+    id: 1199,
+    descripcion: 'Tasa de interés de adelantos en cuenta corriente a tasa fija',
+    categoria: 'Informe Monetario Diario',
+    grupo: 'tasas-activas',
+    unidad: '% TNA',
+    moneda: 'ML',
+    periodicidad: 'M',
+    desde: '1990-01-31',
+  },
+  {
+    slug: 'tasa-documentos',
+    id: 1216,
+    descripcion: 'Tasa de interés de documentos a sola firma a tasa fija',
+    categoria: 'Informe Monetario Diario',
+    grupo: 'tasas-activas',
+    unidad: '% TNA',
+    moneda: 'ML',
+    periodicidad: 'M',
+    desde: '1993-06-30',
+  },
+  {
+    slug: 'tasa-hipotecarios',
+    id: 1217,
+    descripcion: 'Tasa de interés de préstamos hipotecarios a tasa fija',
+    categoria: 'Informe Monetario Diario',
+    grupo: 'tasas-activas',
+    unidad: '% TNA',
+    moneda: 'ML',
+    periodicidad: 'M',
+    desde: '1993-06-30',
+  },
+  {
+    slug: 'tasa-hipotecarios-uva',
+    id: 1240,
+    descripcion: 'Tasa de interés de préstamos hipotecarios de UVA',
+    categoria: 'Informe Monetario Diario',
+    grupo: 'tasas-activas',
+    unidad: '% TNA',
+    moneda: 'ML',
+    periodicidad: 'M',
+    desde: '2016-05-31',
+  },
+  {
+    slug: 'tasa-prendarios',
+    id: 1218,
+    descripcion: 'Tasa de interés de préstamos prendarios a tasa fija',
+    categoria: 'Informe Monetario Diario',
+    grupo: 'tasas-activas',
+    unidad: '% TNA',
+    moneda: 'ML',
+    periodicidad: 'M',
+    desde: '1993-06-30',
+  },
+  {
+    slug: 'tasa-personales-fija',
+    id: 1219,
+    descripcion: 'Tasa de interés de préstamos personales a tasa fija',
+    categoria: 'Informe Monetario Diario',
+    grupo: 'tasas-activas',
+    unidad: '% TNA',
+    moneda: 'ML',
+    periodicidad: 'M',
+    desde: '2002-01-31',
+  },
+  {
+    slug: 'tasa-tarjetas',
+    id: 1215,
+    descripcion: 'Tasa de interés de financiaciones con tarjetas de crédito',
+    categoria: 'Informe Monetario Diario',
+    grupo: 'tasas-activas',
+    unidad: '% TNA',
+    moneda: 'ML',
+    periodicidad: 'M',
+    desde: '2002-01-31',
   },
 ]
 
