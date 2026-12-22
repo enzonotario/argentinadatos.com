@@ -37,12 +37,12 @@ describe('budget bill legislative status', () => {
       tramite: null,
     })
     expect(ESTADO_LEY_POR_ANIO[2027]).toEqual({
-      leyAprobada: null,
+      leyAprobada: true,
       tramite: TRAMITE_2027,
     })
     expect(leyAprobada(2026)).toBe(true)
     expect(tramite(2026)).toBeNull()
-    expect(leyAprobada(2027)).toBeNull()
+    expect(leyAprobada(2027)).toBe(true)
     expect(tramite(2027)).toBe(TRAMITE_2027)
     expect(estadoLey(2018)).toEqual({ leyAprobada: true, tramite: null })
   })

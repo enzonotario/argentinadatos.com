@@ -13,19 +13,19 @@ export const URL_ARCHIVOS_BASE =
   'https://www.argentina.gob.ar/sites/default/files'
 
 export const NOTA_PROYECTO =
-  'Montos del proyecto de ley de presupuesto, no de la ejecución. 2024 y 2025 no tuvieron ley aprobada: el presupuesto se prorrogó por los decretos 88/2023 y 1131/2024. 2027 está en trámite legislativo: el Senado lo aprobó con cambios el 17/12/2026 y vuelve a Diputados para su sanción definitiva. El promedio anual del CER no está disponible para 2027. Los recursos excluyen contribuciones figurativas cuando el archivo las publica; esas filas se informan aparte.'
+  'Montos del proyecto de ley de presupuesto, no de la ejecución. 2024 y 2025 no tuvieron ley aprobada: el presupuesto se prorrogó por los decretos 88/2023 y 1131/2024. 2027 fue sancionada por el Congreso el 22/12/2026 y está pendiente de promulgación. Los montos publicados de 2027 siguen siendo los del proyecto: no incluyen los cambios del Senado, como el financiamiento universitario de $9,3 billones. El promedio anual del CER no está disponible para 2027. Los recursos excluyen contribuciones figurativas cuando el archivo las publica; esas filas se informan aparte.'
 
 export const NOTA_LEY =
-  'leyAprobada es false en 2024 y 2025 porque el presupuesto se prorrogó por decreto, true en los años con ley, y null en 2027 porque el proyecto sigue en trámite. tramite describe el estado legislativo cuando leyAprobada es null; en los demás años es null. creditoInicialEjecucion y devengado salen de la serie de ejecución cuando ese año ya está publicado.'
+  'leyAprobada es false en 2024 y 2025 porque el presupuesto se prorrogó por decreto, y true en los años con ley, incluido 2027. tramite describe el estado legislativo cuando aún no hay ley, o una nota cuando la ley está sancionada y pendiente de promulgación; en los demás años es null. creditoInicialEjecucion y devengado salen de la serie de ejecución cuando ese año ya está publicado.'
 
 export const TRAMITE_2027 =
-  'En trámite: el Senado lo aprobó con cambios el 17/12/2026 y vuelve a Diputados para su sanción definitiva.'
+  'Sancionada por el Congreso el 22/12/2026, pendiente de promulgación. Los montos son los del proyecto: no incluyen los cambios del Senado, como el financiamiento universitario de $9,3 billones.'
 
 /** Year → legislative status. Update this map when a bill is approved, rejected or moves in Congress. */
 export const ESTADO_LEY_POR_ANIO = {
   2024: { leyAprobada: false, tramite: null },
   2025: { leyAprobada: false, tramite: null },
-  2027: { leyAprobada: null, tramite: TRAMITE_2027 },
+  2027: { leyAprobada: true, tramite: TRAMITE_2027 },
 }
 
 export const NOTA_RECURSOS =
