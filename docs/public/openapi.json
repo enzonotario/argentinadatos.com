@@ -25739,7 +25739,7 @@
           "Finanzas",
           "BCRA"
         ],
-        "description": "Catálogo curado de series monetarias del BCRA (Estadísticas Monetarias v4.0): tipo de cambio y bandas, depósitos y préstamos del sector privado, y tasas activas por línea (% TNA). Cada entrada incluye slug, idVariable BCRA, metadatos y el último valor disponible. Los datos históricos completos están en `/v1/finanzas/bcra/series/{slug}`.",
+        "description": "Catálogo curado de series monetarias del BCRA (Estadísticas Monetarias v4.0): tipo de cambio y bandas, depósitos y préstamos del sector privado, tasas activas por línea (% TNA), agregados monetarios, balance del BCRA y factores de explicación de la base monetaria. Cada entrada incluye slug, idVariable BCRA, metadatos y el último valor disponible. Los datos históricos completos están en `/v1/finanzas/bcra/series/{slug}`.",
         "responses": {
           "200": {
             "description": "Catálogo de series monetarias curadas",
@@ -25774,7 +25774,10 @@
                           "tipo-de-cambio",
                           "depositos",
                           "prestamos",
-                          "tasas-activas"
+                          "tasas-activas",
+                          "agregados-monetarios",
+                          "balance-bcra",
+                          "factores-base-monetaria"
                         ],
                         "example": "tipo-de-cambio"
                       },
@@ -25877,7 +25880,7 @@
           "Finanzas",
           "BCRA"
         ],
-        "description": "Historia completa de una serie monetaria curada del BCRA, ordenada por fecha ascendente. Cada punto es `{ fecha: YYYY-MM-DD, valor }`. Incluye tipo de cambio, depósitos, préstamos y tasas activas por línea (`tasa-*`, en % TNA; las mensuales usan el último día del mes).",
+        "description": "Historia completa de una serie monetaria curada del BCRA, ordenada por fecha ascendente. Cada punto es `{ fecha: YYYY-MM-DD, valor }`. Incluye tipo de cambio, depósitos, préstamos, tasas activas por línea (`tasa-*`, en % TNA; las mensuales usan el último día del mes), agregados monetarios, balance del BCRA y factores de explicación de la base monetaria (`factor-*`, flujos diarios).",
         "parameters": [
           {
             "name": "slug",
@@ -25921,7 +25924,42 @@
                 "tasa-hipotecarios-uva",
                 "tasa-prendarios",
                 "tasa-personales-fija",
-                "tasa-tarjetas"
+                "tasa-tarjetas",
+                "base-monetaria",
+                "circulacion-monetaria",
+                "billetes-monedas-publico",
+                "m1",
+                "m2",
+                "m3",
+                "m2-privado",
+                "m2-transaccional-privado",
+                "m2-privado-variacion-interanual",
+                "reservas-internacionales",
+                "reservas-internacionales-pesos",
+                "pasivos-monetarios",
+                "letras-bcra-pesos",
+                "letras-bcra-usd",
+                "leliq",
+                "pases-pasivos",
+                "pases-activos",
+                "pases-posicion-neta",
+                "adelantos-transitorios",
+                "creditos-sistema-financiero",
+                "legar-lemin",
+                "depositos-tesoro-bcra",
+                "factor-total",
+                "factor-compras-divisas-privado",
+                "factor-compras-divisas-tesoro",
+                "factor-adelantos-transitorios",
+                "factor-utilidades",
+                "factor-resto-tesoro",
+                "factor-pases",
+                "factor-leliq",
+                "factor-redescuentos",
+                "factor-intereses",
+                "factor-lebac",
+                "factor-letras-fiscales-liquidez",
+                "factor-otros"
               ]
             },
             "example": "tipo-cambio-mayorista"

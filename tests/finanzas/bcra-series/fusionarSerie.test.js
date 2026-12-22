@@ -6,9 +6,9 @@ import {
 import { SERIES, SLUGS } from '@/finanzas/bcra-series/catalogo.js'
 
 describe('bcra-series catalogo', () => {
-  it('tiene slugs únicos y entre 35 y 45 series', () => {
-    expect(SERIES.length).toBeGreaterThanOrEqual(35)
-    expect(SERIES.length).toBeLessThanOrEqual(45)
+  it('tiene slugs únicos y entre 65 y 75 series', () => {
+    expect(SERIES.length).toBeGreaterThanOrEqual(65)
+    expect(SERIES.length).toBeLessThanOrEqual(75)
     expect(new Set(SLUGS).size).toBe(SLUGS.length)
     expect(new Set(SERIES.map(s => s.id)).size).toBe(SERIES.length)
   })
@@ -73,6 +73,76 @@ describe('bcra-series catalogo', () => {
       id: 1215,
       periodicidad: 'M',
     })
+  })
+
+  it('incluye agregados monetarios, balance BCRA y factores de la base', () => {
+    const bySlug = Object.fromEntries(SERIES.map(s => [s.slug, s]))
+    const agregados = SERIES.filter(s => s.grupo === 'agregados-monetarios')
+    const balance = SERIES.filter(s => s.grupo === 'balance-bcra')
+    const factores = SERIES.filter(s => s.grupo === 'factores-base-monetaria')
+
+    expect(agregados).toHaveLength(9)
+    expect(agregados.every(s => s.periodicidad === 'D')).toBe(true)
+    expect(bySlug['base-monetaria']).toMatchObject({
+      id: 15,
+      unidad: 'En millones de ARS',
+    })
+    expect(bySlug['circulacion-monetaria'].id).toBe(16)
+    expect(bySlug['billetes-monedas-publico'].id).toBe(17)
+    expect(bySlug['m1'].id).toBe(1232)
+    expect(bySlug['m2'].id).toBe(1233)
+    expect(bySlug['m3'].id).toBe(1234)
+    expect(bySlug['m2-privado'].id).toBe(1239)
+    expect(bySlug['m2-transaccional-privado'].id).toBe(197)
+    expect(bySlug['m2-privado-variacion-interanual']).toMatchObject({
+      id: 25,
+      unidad: 'En porcentaje',
+    })
+
+    expect(balance).toHaveLength(13)
+    expect(balance.every(s => s.periodicidad === 'D')).toBe(true)
+    expect(bySlug['reservas-internacionales']).toMatchObject({
+      id: 1,
+      unidad: 'En millones de USD',
+      moneda: 'ME',
+    })
+    expect(bySlug['reservas-internacionales-pesos'].id).toBe(1226)
+    expect(bySlug['pasivos-monetarios']).toMatchObject({
+      id: 1247,
+      unidad: 'En millones de ARS',
+    })
+    expect(bySlug['letras-bcra-pesos'].id).toBe(1258)
+    expect(bySlug['letras-bcra-usd']).toMatchObject({
+      id: 1259,
+      unidad: 'En millones de ARS',
+      moneda: 'ME',
+    })
+    expect(bySlug['leliq'].id).toBe(1260)
+    expect(bySlug['pases-pasivos'].id).toBe(1262)
+    expect(bySlug['pases-activos'].id).toBe(1263)
+    expect(bySlug['pases-posicion-neta'].id).toBe(1261)
+    expect(bySlug['adelantos-transitorios'].id).toBe(1225)
+    expect(bySlug['creditos-sistema-financiero'].id).toBe(1224)
+    expect(bySlug['legar-lemin'].id).toBe(1223)
+    expect(bySlug['depositos-tesoro-bcra'].id).toBe(1264)
+
+    expect(factores).toHaveLength(13)
+    expect(factores.every(s => s.slug.startsWith('factor-'))).toBe(true)
+    expect(factores.every(s => s.unidad === 'En millones de ARS')).toBe(true)
+    expect(factores.every(s => s.periodicidad === 'D')).toBe(true)
+    expect(bySlug['factor-total'].id).toBe(46)
+    expect(bySlug['factor-compras-divisas-privado'].id).toBe(47)
+    expect(bySlug['factor-compras-divisas-tesoro'].id).toBe(48)
+    expect(bySlug['factor-adelantos-transitorios'].id).toBe(49)
+    expect(bySlug['factor-utilidades'].id).toBe(50)
+    expect(bySlug['factor-resto-tesoro'].id).toBe(51)
+    expect(bySlug['factor-pases'].id).toBe(52)
+    expect(bySlug['factor-leliq'].id).toBe(53)
+    expect(bySlug['factor-redescuentos'].id).toBe(54)
+    expect(bySlug['factor-intereses'].id).toBe(55)
+    expect(bySlug['factor-lebac'].id).toBe(56)
+    expect(bySlug['factor-letras-fiscales-liquidez'].id).toBe(58)
+    expect(bySlug['factor-otros'].id).toBe(59)
   })
 })
 
