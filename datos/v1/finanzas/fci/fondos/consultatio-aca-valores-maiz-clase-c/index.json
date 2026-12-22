@@ -1,0 +1,111 @@
+{
+  "fondoId": "763",
+  "claseId": "1692",
+  "nombre": "Consultatio Aca Valores Maiz - Clase C",
+  "fecha": "2026-12-21",
+  "administradora": "Consultatio Asset Management S.G.F.C.I.S.A.",
+  "depositaria": "Banco de Valores S.A.",
+  "tipoRenta": "Renta Mixta",
+  "tipoDD": "No Aplica",
+  "region": "Argentina",
+  "benchmark": "No Registrado",
+  "horizonte": "Largo Plazo",
+  "duracion": "No Aplicable",
+  "moneda": "Peso Argentino",
+  "codigoCNV": "968",
+  "patrimonio": 5625791506.75,
+  "cantidadCuotapartes": 248133812.28,
+  "inversionMinima": 3000000000,
+  "monedaInversion": "Peso Argentino",
+  "plazoLiquidacionDias": 2,
+  "rendimientos": {
+    "valorCuotaparte": 22672.41,
+    "variacionDiariaPct": 1.685,
+    "ultimos7Dias": 0.1972,
+    "diasUltimos7Dias": 7,
+    "unMes": 1.3982,
+    "diasUnMes": 31,
+    "noventaDias": 0.2215,
+    "diasNoventaDias": 90,
+    "cientoOchentaDias": -10.7936,
+    "diasCientoOchentaDias": 180,
+    "enElAnio": -18.4496,
+    "diasEnElAnio": 356,
+    "doceMeses": -19.3098,
+    "diasDoceMeses": 364,
+    "tnaEstimada": 10.2826,
+    "tnaEstimadaDias": 7,
+    "tnaEstimadaPeriodo": "ultimos7Dias"
+  },
+  "composicionCartera": [
+    {
+      "nombre": "FCI Argenfunds Liquidez - Clase B",
+      "porcentaje": 33.25
+    },
+    {
+      "nombre": "FCI MEGAQM Pesos - Clase A",
+      "porcentaje": 3.86
+    },
+    {
+      "nombre": "FCI Champaquí Fondo Inmediato - Clase B",
+      "porcentaje": 2.82
+    },
+    {
+      "nombre": "FCI SBS Ahorro Pesos Cl B",
+      "porcentaje": 1.87
+    },
+    {
+      "nombre": "FCI 1822 Raices Ahorro Pesos",
+      "porcentaje": 1.85
+    },
+    {
+      "nombre": "FCI Allaria Ahorro - Clase C",
+      "porcentaje": 1.64
+    },
+    {
+      "nombre": "FCI BM Smart Money Market - Clase B",
+      "porcentaje": 0.82
+    },
+    {
+      "nombre": "FCI Fima Premium Clase B",
+      "porcentaje": 0.65
+    },
+    {
+      "nombre": "FCI MAF Money Market - Clase B",
+      "porcentaje": 0.15
+    },
+    {
+      "nombre": "FCI Max Money Market - Clase B",
+      "porcentaje": 0.07
+    }
+  ],
+  "calificaciones": [
+    {
+      "calificadora": "Moodys Local Calif. Riesgo",
+      "calificacion": "Af.ar",
+      "fecha": "2023-08-28"
+    }
+  ],
+  "honorarios": {
+    "honorarioGerente": 0.75,
+    "honorarioDepositaria": 0.1089,
+    "comisionIngreso": 0,
+    "comisionEgreso": 0,
+    "comisionTransferencia": 0,
+    "gastosOrdinariosGestion": 0,
+    "comisionExito": null,
+    "otros": null
+  },
+  "sociedades": [
+    {
+      "tipo": "Administradora",
+      "nombre": "Consultatio Asset Management S.G.F.C.I.S.A.",
+      "logo": "https://api.argentinadatos.com/static/logos/fondos/00022G-3c173d8e.jpg"
+    },
+    {
+      "tipo": "Depositaria",
+      "nombre": "Banco de Valores S.A.",
+      "logo": "https://api.argentinadatos.com/static/logos/fondos/00065-6aaeaf00.jpg"
+    }
+  ]
+}

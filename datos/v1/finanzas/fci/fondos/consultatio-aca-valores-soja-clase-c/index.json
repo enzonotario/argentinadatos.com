@@ -1,0 +1,73 @@
+{
+  "fondoId": "785",
+  "claseId": "1779",
+  "nombre": "Consultatio Aca Valores Soja - Clase C",
+  "fecha": "2026-12-21",
+  "administradora": "Consultatio Asset Management S.G.F.C.I.S.A.",
+  "depositaria": "Banco de Valores S.A.",
+  "tipoRenta": "Renta Fija",
+  "tipoDD": "No Aplica",
+  "region": "Argentina",
+  "benchmark": "No Registrado",
+  "horizonte": "Mediano Plazo",
+  "duracion": "Mayor a 3 Años",
+  "moneda": "Peso Argentino",
+  "codigoCNV": "988",
+  "patrimonio": 2897170233.34,
+  "cantidadCuotapartes": 192793692.53,
+  "inversionMinima": 3000000000,
+  "monedaInversion": "Peso Argentino",
+  "plazoLiquidacionDias": 1,
+  "rendimientos": {
+    "valorCuotaparte": 15027.308,
+    "variacionDiariaPct": 1.744,
+    "ultimos7Dias": 2.333,
+    "diasUltimos7Dias": 7,
+    "unMes": 3.1516,
+    "diasUnMes": 31,
+    "noventaDias": 2.9198,
+    "diasNoventaDias": 90,
+    "cientoOchentaDias": 4.0099,
+    "diasCientoOchentaDias": 180,
+    "enElAnio": 2.8558,
+    "diasEnElAnio": 356,
+    "doceMeses": 3.2505,
+    "diasDoceMeses": 364,
+    "tnaEstimada": 121.6493,
+    "tnaEstimadaDias": 7,
+    "tnaEstimadaPeriodo": "ultimos7Dias"
+  },
+  "composicionCartera": [
+    {
+      "nombre": "FCI Argenfunds Liquidez - Clase B",
+      "porcentaje": 83.73
+    },
+    {
+      "nombre": "FCI Fima Premium Clase B",
+      "porcentaje": 1.25
+    }
+  ],
+  "calificaciones": [],
+  "honorarios": {
+    "honorarioGerente": 0.75,
+    "honorarioDepositaria": 0.115,
+    "comisionIngreso": 0,
+    "comisionEgreso": 0,
+    "comisionTransferencia": 0,
+    "gastosOrdinariosGestion": 0,
+    "comisionExito": null,
+    "otros": null
+  },
+  "sociedades": [
+    {
+      "tipo": "Administradora",
+      "nombre": "Consultatio Asset Management S.G.F.C.I.S.A.",
+      "logo": "https://api.argentinadatos.com/static/logos/fondos/00022G-3c173d8e.jpg"
+    },
+    {
+      "tipo": "Depositaria",
+      "nombre": "Banco de Valores S.A.",
+      "logo": "https://api.argentinadatos.com/static/logos/fondos/00065-6aaeaf00.jpg"
+    }
+  ]
+}
