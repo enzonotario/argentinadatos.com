@@ -56,12 +56,12 @@
   },
   {
     "fondo": "BNA",
-    "tna": 0.04,
-    "tea": 0.0408,
-    "tope": 600000,
+    "tna": 0.14,
+    "tea": 0.1502,
+    "tope": 2000000,
     "fecha": "2026-12-22",
-    "condiciones": "**CUENTA REMUNERADA EN PESOS:**\nLos saldos de la cuenta remunerada en pesos de la Cuenta Sueldo, que no superen el tope de $600,000, se encontrarán sometidos a una Tasa Nominal Anual (TNA) del 4% y una Tasa Efectiva Anual (TEA) del 4.09%. La cuenta está disponible solamente para clientes que perciban sus haberes mensualmente por dicho medio y cuya suma sea igual o superior a $500.000 mensuales. Los saldos que superen dicho límite no devengarán interés. Este beneficio es válido para nuevos clientes hasta el 31/12/2023.",
-    "condicionesCorto": "Aplica a clientes que perciben sus haberes por el banco.",
+    "condiciones": "**CUENTA REMUNERADA EN PESOS**\nLa Cuenta Remunerada en Pesos ofrece una TNA de 14% y un saldo máximo remunerado de $2.000.000. \nEstán excluidos los saldos que superen dicho tope. La tasa de interés se calcula sobre el saldo promedio diario durante el mes. La TNA está sujeta a cambios.",
+    "condicionesCorto": "Clientes que perciban sus haberes a través del BNA.",
     "plazoMinDias": 0,
     "plazoMaxDias": 0
   },
@@ -116,7 +116,7 @@
     "tope": 750000,
     "fecha": "2026-12-22",
     "condiciones": "Tené en cuenta que esta bonificación es una iniciativa propia de fiwind y no tiene fecha de vigencia garantizada: puede ser modificada o descontinuada en cualquier momento.",
-    "condicionesCorto": "La bonificación no tiene vigencia garantizada y puede ser modificada.",
+    "condicionesCorto": "Bonificación sin vigencia garantizada, puede ser cambiada o eliminada.",
     "plazoMinDias": 0,
     "plazoMaxDias": 0
   },
@@ -148,8 +148,8 @@
     "tea": 0.2213,
     "tope": 30000000,
     "fecha": "2026-12-22",
-    "condiciones": "Podés guardar desde $1.000 hasta $30.000.000, sin contar los rendimientos. Además, podés crear todos los Frascos que quieras, siempre que entre todos no superen ese total.",
-    "condicionesCorto": "plazo elegible entre 7 y 28 días",
+    "condiciones": "Frascos te permite guardar hasta $ 30.000.000 y generar rendimientos. Podés mantener tu dinero creciendo durante 7, 14 o 28 días, con distintos porcentajes de TNA.",
+    "condicionesCorto": "Plazo elegible entre 7 y 28 días.",
     "plazoMinDias": 14,
     "plazoMaxDias": 27
   },
@@ -159,8 +159,8 @@
     "tea": 0.2213,
     "tope": 30000000,
     "fecha": "2026-12-22",
-    "condiciones": "Podés guardar desde $1.000 hasta $30.000.000, sin contar los rendimientos. Además, podés crear todos los Frascos que quieras, siempre que entre todos no superen ese total.",
-    "condicionesCorto": "plazo elegible entre 7 y 28 días",
+    "condiciones": "Frascos te permite guardar hasta $ 30.000.000 y generar rendimientos. Podés mantener tu dinero creciendo durante 7, 14 o 28 días, con distintos porcentajes de TNA.",
+    "condicionesCorto": "Plazo elegible entre 7 y 28 días.",
     "plazoMinDias": 28,
     "plazoMaxDias": 28
   },
@@ -170,8 +170,8 @@
     "tea": 0.2213,
     "tope": 30000000,
     "fecha": "2026-12-22",
-    "condiciones": "Podés guardar desde $1.000 hasta $30.000.000, sin contar los rendimientos. Además, podés crear todos los Frascos que quieras, siempre que entre todos no superen ese total.",
-    "condicionesCorto": "plazo elegible entre 7 y 28 días",
+    "condiciones": "Frascos te permite guardar hasta $ 30.000.000 y generar rendimientos. Podés mantener tu dinero creciendo durante 7, 14 o 28 días, con distintos porcentajes de TNA.",
+    "condicionesCorto": "Plazo elegible entre 7 y 28 días.",
     "plazoMinDias": 7,
     "plazoMaxDias": 13
   },
@@ -226,7 +226,7 @@
     "tope": 1000000,
     "fecha": "2026-12-22",
     "condiciones": "Si acumulás $50.000 en ciertas operaciones este mes, tu tasa sube hasta 20% TNA.",
-    "condicionesCorto": "Acumular $50.000 en operaciones este mes.",
+    "condicionesCorto": "Acumulá $50.000 en ciertas operaciones este mes.",
     "plazoMinDias": 0,
     "plazoMaxDias": 0
   },
@@ -237,7 +237,7 @@
     "tope": 1000000,
     "fecha": "2026-12-22",
     "condiciones": "Si sumás $500.000 sube hasta 24% TNA. ¡La más alta del mercado!",
-    "condicionesCorto": "Acumular $500.000 en operaciones.",
+    "condicionesCorto": "Sumá $500.000 en ciertas operaciones este mes.",
     "plazoMinDias": 0,
     "plazoMaxDias": 0
   }
