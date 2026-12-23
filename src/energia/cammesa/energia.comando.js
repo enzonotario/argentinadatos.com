@@ -67,6 +67,22 @@ function leerCrudoGeneracion(fecha) {
   }
 }
 
+/** Raw intraday files are only needed to merge the current day; daily aggregates persist in the series. */
+const DIAS_RETENCION_CRUDO = 3
+
+function borrarCrudosViejos(hoy) {
+  if (!fs.existsSync(DIR_RAW_GENERACION)) return
+  const corte = new Date(`${hoy}T00:00:00Z`)
+  corte.setUTCDate(corte.getUTCDate() - DIAS_RETENCION_CRUDO)
+  const limite = corte.toISOString().slice(0, 10)
+  for (const nombre of fs.readdirSync(DIR_RAW_GENERACION)) {
+    const fecha = nombre.replace(/\.json$/, '')
+    if (/^\d{4}-\d{2}-\d{2}$/.test(fecha) && fecha < limite) {
+      fs.unlinkSync(path.join(DIR_RAW_GENERACION, nombre))
+    }
+  }
+}
+
 function escribirCrudoGeneracion(fecha, regiones) {
   fs.mkdirSync(DIR_RAW_GENERACION, { recursive: true })
   fs.writeFileSync(
@@ -282,6 +298,7 @@ export default async function energiaComando({
   }
 
   escribirCrudoGeneracion(hoy, crudo.regiones)
+  borrarCrudosViejos(hoy)
 
   const generacion = upsertFilas(leerSerie(RUTA_GENERACION), generacionNueva)
   escribirRuta(RUTA_GENERACION, generacion, true)
