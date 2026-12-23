@@ -519,6 +519,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Clima',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Clima',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Energía',
         items: [
           addDocsPrefix(

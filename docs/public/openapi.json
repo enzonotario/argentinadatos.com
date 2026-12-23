@@ -26998,6 +26998,800 @@
         ]
       }
     },
+    "/v1/clima": {
+      "get": {
+        "summary": "Clima",
+        "tags": [
+          "Clima"
+        ],
+        "description": "Catálogo del clima publicado por ArgentinaDatos a partir de los ZIP abiertos del SMN: fuente, unidades, cobertura y notas. El mismo contenido está en /v1/clima/meta. No se usan las APIs JSON ws.smn.gob.ar ni ws1.smn.gob.ar.",
+        "responses": {
+          "200": {
+            "description": "Clima",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "fuenteUrl": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-23"
+                    },
+                    "hora": {
+                      "type": "string",
+                      "example": "19:00"
+                    },
+                    "frecuencia": {
+                      "type": "string",
+                      "example": "cada 3 horas"
+                    },
+                    "unidades": {
+                      "type": "object"
+                    },
+                    "observacionFecha": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "observacionHora": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "estaciones": {
+                      "type": "integer"
+                    },
+                    "estadoTiempo": {
+                      "type": "integer"
+                    },
+                    "pronosticoEstaciones": {
+                      "type": "integer"
+                    },
+                    "temperaturasDesde": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "temperaturasHasta": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "temperaturasFilas": {
+                      "type": "integer"
+                    },
+                    "recursos": {
+                      "type": "object"
+                    },
+                    "fuentes": {
+                      "type": "object"
+                    },
+                    "notas": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-clima",
+        "x-sidebar-title": "Clima",
+        "x-data-source": [
+          "[SMN — Descarga de datos](https://www.smn.gob.ar/descarga-de-datos)",
+          "[SMN — estado del tiempo (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=tiepre)",
+          "[SMN — pronóstico 5 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=pron5d)",
+          "[SMN — estaciones (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=estaciones)",
+          "[SMN — registro de temperaturas 365 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=regtemp)"
+        ]
+      }
+    },
+    "/v1/clima/meta": {
+      "get": {
+        "summary": "Clima — meta",
+        "tags": [
+          "Clima"
+        ],
+        "description": "Metadatos de la captura SMN: fuente, unidades (°C, %, hPa, km, km/h, mm, m), fecha y hora de la corrida, y cobertura de temperaturas diarias. Incluye las URLs de los ZIP oficiales.",
+        "responses": {
+          "200": {
+            "description": "Clima — meta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "fuenteUrl": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-23"
+                    },
+                    "hora": {
+                      "type": "string",
+                      "example": "19:00"
+                    },
+                    "frecuencia": {
+                      "type": "string",
+                      "example": "cada 3 horas"
+                    },
+                    "unidades": {
+                      "type": "object"
+                    },
+                    "observacionFecha": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "observacionHora": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "estaciones": {
+                      "type": "integer"
+                    },
+                    "estadoTiempo": {
+                      "type": "integer"
+                    },
+                    "pronosticoEstaciones": {
+                      "type": "integer"
+                    },
+                    "temperaturasDesde": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "temperaturasHasta": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "temperaturasFilas": {
+                      "type": "integer"
+                    },
+                    "recursos": {
+                      "type": "object"
+                    },
+                    "fuentes": {
+                      "type": "object"
+                    },
+                    "notas": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-clima-meta",
+        "x-sidebar-title": "Clima — meta",
+        "x-data-source": [
+          "[SMN — Descarga de datos](https://www.smn.gob.ar/descarga-de-datos)",
+          "[SMN — estado del tiempo (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=tiepre)",
+          "[SMN — pronóstico 5 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=pron5d)",
+          "[SMN — estaciones (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=estaciones)",
+          "[SMN — registro de temperaturas 365 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=regtemp)"
+        ]
+      }
+    },
+    "/v1/clima/estado-tiempo": {
+      "get": {
+        "summary": "Estado del tiempo",
+        "tags": [
+          "Clima"
+        ],
+        "description": "Última observación por estación publicada por el SMN (dato=tiepre). provincia, lat y lon salen del catálogo cuando el nombre se puede cruzar. sensacionTermica es null si el SMN informa \"No se calcula\". vientoVelocidad es 0 cuando el viento es Calma. visibilidadKm, temperatura, humedad y presion usan las unidades de /v1/clima/meta.",
+        "responses": {
+          "200": {
+            "description": "Estado del tiempo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "estacion": {
+                        "type": "string",
+                        "example": "Azul"
+                      },
+                      "slug": {
+                        "type": "string",
+                        "example": "azul"
+                      },
+                      "provincia": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "lat": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "lon": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-12-23"
+                      },
+                      "hora": {
+                        "type": "string",
+                        "example": "15:00"
+                      },
+                      "estadoCielo": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "visibilidadKm": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "temperatura": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "sensacionTermica": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "humedad": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "vientoDireccion": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "vientoVelocidad": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "presion": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-clima-estado-tiempo",
+        "x-sidebar-title": "Estado del tiempo",
+        "x-data-source": [
+          "[SMN — Descarga de datos](https://www.smn.gob.ar/descarga-de-datos)",
+          "[SMN — estado del tiempo (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=tiepre)",
+          "[SMN — pronóstico 5 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=pron5d)",
+          "[SMN — estaciones (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=estaciones)",
+          "[SMN — registro de temperaturas 365 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=regtemp)"
+        ]
+      }
+    },
+    "/v1/clima/pronostico": {
+      "get": {
+        "summary": "Pronóstico a 5 días",
+        "tags": [
+          "Clima"
+        ],
+        "description": "Pronóstico numérico a 5 días del SMN (dato=pron5d), un bloque por estación con filas cada 3 horas. Es un producto de modelo y puede diferir del pronóstico emitido por el SMN. vientoDireccion está en grados meteorológicos. precipitacion está en mm.",
+        "responses": {
+          "200": {
+            "description": "Pronóstico a 5 días",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "estacion": {
+                        "type": "string",
+                        "example": "AZUL_AERO"
+                      },
+                      "slug": {
+                        "type": "string",
+                        "example": "azul"
+                      },
+                      "provincia": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "lat": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "lon": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "pronostico": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "fecha": {
+                              "type": "string",
+                              "example": "2026-12-23"
+                            },
+                            "hora": {
+                              "type": "string",
+                              "example": "15:00"
+                            },
+                            "temperatura": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "vientoDireccion": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "vientoVelocidad": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "precipitacion": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-clima-pronostico",
+        "x-sidebar-title": "Pronóstico a 5 días",
+        "x-data-source": [
+          "[SMN — Descarga de datos](https://www.smn.gob.ar/descarga-de-datos)",
+          "[SMN — estado del tiempo (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=tiepre)",
+          "[SMN — pronóstico 5 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=pron5d)",
+          "[SMN — estaciones (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=estaciones)",
+          "[SMN — registro de temperaturas 365 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=regtemp)"
+        ]
+      }
+    },
+    "/v1/clima/estaciones": {
+      "get": {
+        "summary": "Estaciones meteorológicas",
+        "tags": [
+          "Clima"
+        ],
+        "description": "Catálogo de estaciones del SMN (dato=estaciones): nombre, provincia, latitud, longitud, altitud, número y código OACI. Las coordenadas se publican en grados decimales.",
+        "responses": {
+          "200": {
+            "description": "Estaciones meteorológicas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "estacion": {
+                        "type": "string",
+                        "example": "AZUL AERO"
+                      },
+                      "slug": {
+                        "type": "string",
+                        "example": "azul"
+                      },
+                      "provincia": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "lat": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "lon": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "altitud": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "numero": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      },
+                      "oaci": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-clima-estaciones",
+        "x-sidebar-title": "Estaciones meteorológicas",
+        "x-data-source": [
+          "[SMN — Descarga de datos](https://www.smn.gob.ar/descarga-de-datos)",
+          "[SMN — estado del tiempo (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=tiepre)",
+          "[SMN — pronóstico 5 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=pron5d)",
+          "[SMN — estaciones (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=estaciones)",
+          "[SMN — registro de temperaturas 365 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=regtemp)"
+        ]
+      }
+    },
+    "/v1/clima/temperaturas": {
+      "get": {
+        "summary": "Temperaturas diarias",
+        "tags": [
+          "Clima"
+        ],
+        "description": "Máximas y mínimas diarias por estación. El SMN publica una ventana móvil de 365 días (dato=regtemp); ArgentinaDatos hace upsert de esas filas para conservar historia compacta más allá de esa ventana. Cada estación trae una serie ordenada por fecha. temperaturaMaxima o temperaturaMinima pueden ser null si el SMN dejó el valor en blanco.",
+        "responses": {
+          "200": {
+            "description": "Temperaturas diarias",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "slug": {
+                        "type": "string",
+                        "example": "azul"
+                      },
+                      "estacion": {
+                        "type": "string",
+                        "example": "AZUL AERO"
+                      },
+                      "provincia": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "lat": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "lon": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "serie": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "fecha": {
+                              "type": "string",
+                              "example": "2026-12-22"
+                            },
+                            "temperaturaMaxima": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            },
+                            "temperaturaMinima": {
+                              "type": [
+                                "number",
+                                "null"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-clima-temperaturas",
+        "x-sidebar-title": "Temperaturas diarias",
+        "x-data-source": [
+          "[SMN — Descarga de datos](https://www.smn.gob.ar/descarga-de-datos)",
+          "[SMN — estado del tiempo (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=tiepre)",
+          "[SMN — pronóstico 5 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=pron5d)",
+          "[SMN — estaciones (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=estaciones)",
+          "[SMN — registro de temperaturas 365 días (ZIP)](https://ssl.smn.gob.ar/dpd/zipopendata.php?dato=regtemp)"
+        ]
+      }
+    },
     "/v1/energia": {
       "get": {
         "summary": "Energía",

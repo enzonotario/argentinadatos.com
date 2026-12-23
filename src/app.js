@@ -26,6 +26,7 @@ import sectorExternoComando from '@/sector-externo/sectorExterno.comando.js'
 import balanceCambiarioComando from '@/sector-externo/balance-cambiario/balanceCambiario.comando.js'
 import mercadoCambiosComando from '@/sector-externo/mercado-cambios/mercadoCambios.comando.js'
 import energiaComando from '@/energia/energia.comando.js'
+import climaComando from '@/clima/clima.comando.js'
 import bcraSeriesComando from '@/finanzas/bcra-series/bcraSeries.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
@@ -117,6 +118,7 @@ const predefinidos = {
     '/v1/sector-externo/mercado-cambios',
   ],
   energia: ['/v1/energia'],
+  clima: ['/v1/clima'],
 }
 
 export async function iniciar(comando) {
@@ -143,6 +145,7 @@ export async function iniciar(comando) {
     case 'criptopesos':
     case 'rem':
     case 'energia':
+    case 'clima':
       for (const path of predefinidos[comando]) {
         console.log('- ' + path)
         await iniciar(path)
@@ -325,6 +328,15 @@ export async function iniciar(comando) {
     case '/v1/energia/embalses/caudales-programados':
     case '/v1/energia/embalses/meta':
       await energiaComando()
+      break
+
+    case '/v1/clima':
+    case '/v1/clima/meta':
+    case '/v1/clima/estado-tiempo':
+    case '/v1/clima/pronostico':
+    case '/v1/clima/estaciones':
+    case '/v1/clima/temperaturas':
+      await climaComando()
       break
 
     case '/v1/seguridad':
