@@ -2,7 +2,7 @@
   "fondoId": "791",
   "claseId": "1819",
   "nombre": "Balanz Institucional - Clase B",
-  "fechaActualizacion": "2026-12-22T14:01:35.000Z",
+  "fechaActualizacion": "2026-12-23T00:16:49.000Z",
   "historico": [
     {
       "slug": "balanz-institucional-clase-b",
@@ -26846,10 +26846,26 @@
       "categoriaKey": "rentaFija",
       "horizonte": "Mediano Plazo",
       "valorCuotaparte": 48372.229,
-      "patrimonio": 33148546106.76,
+      "patrimonio": 32748546106.76,
       "retornoDiario": 0.682044,
       "retornoAcumulado": 4373.715612,
-      "flujoEstimado": 257.310547,
+      "flujoEstimado": -399999742.689453,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "balanz-institucional-clase-b",
+      "fondoId": "791",
+      "claseId": "1819",
+      "nombre": "Balanz Institucional - Clase B",
+      "fecha": "2026-12-22",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 48364.381,
+      "patrimonio": 36743233012.87,
+      "retornoDiario": -0.016224,
+      "retornoAcumulado": 4372.989788,
+      "flujoEstimado": 4000000030.230366,
       "origen": "cnv-excel"
     }
   ]

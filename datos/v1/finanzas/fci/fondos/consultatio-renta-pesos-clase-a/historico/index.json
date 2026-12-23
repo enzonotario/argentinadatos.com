@@ -2,7 +2,7 @@
   "fondoId": "647",
   "claseId": "1331",
   "nombre": "Consultatio Renta Pesos - Clase A",
-  "fechaActualizacion": "2026-12-22T14:01:35.000Z",
+  "fechaActualizacion": "2026-12-23T00:16:49.000Z",
   "historico": [
     {
       "slug": "consultatio-renta-pesos-clase-a",
@@ -26850,6 +26850,22 @@
       "retornoDiario": 0.500149,
       "retornoAcumulado": 2383.591249,
       "flujoEstimado": -0.21135,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "consultatio-renta-pesos-clase-a",
+      "fondoId": "647",
+      "claseId": "1331",
+      "nombre": "Consultatio Renta Pesos - Clase A",
+      "fecha": "2026-12-22",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 31098.456,
+      "patrimonio": 11322776.45,
+      "retornoDiario": -0.035864,
+      "retornoAcumulado": 2382.700546,
+      "flujoEstimado": 0.107396,
       "origen": "cnv-excel"
     }
   ]

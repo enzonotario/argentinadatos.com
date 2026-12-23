@@ -2,7 +2,7 @@
   "fondoId": "1988",
   "claseId": "6663",
   "nombre": "Puente Renta Fija Pesos II - Clase B",
-  "fechaActualizacion": "2026-12-22T14:01:35.000Z",
+  "fechaActualizacion": "2026-12-23T00:16:49.000Z",
   "historico": [
     {
       "slug": "puente-renta-fija-pesos-ii-clase-b",
@@ -1186,6 +1186,22 @@
       "retornoDiario": -0.011333,
       "retornoAcumulado": 0.5805,
       "flujoEstimado": -0.01891,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "puente-renta-fija-pesos-ii-clase-b",
+      "fondoId": "1988",
+      "claseId": "6663",
+      "nombre": "Puente Renta Fija Pesos II - Clase B",
+      "fecha": "2026-12-22",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 1005.805,
+      "patrimonio": 25154.56,
+      "retornoDiario": 0,
+      "retornoAcumulado": 0.5805,
+      "flujoEstimado": 0.01,
       "origen": "cnv-excel"
     }
   ]
