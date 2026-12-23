@@ -1,0 +1,24 @@
+name: Actualización de energía CAMMESA
+
+on:
+  schedule:
+    - cron: '40 2 * * *' # 23:40 ART, captura principal de fin de día
+    - cron: '0 15 * * *' # 12:00 ART
+    - cron: '0 21 * * *' # 18:00 ART
+  workflow_dispatch:
+
+concurrency:
+  group: data-update-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    uses: ./.github/workflows/reusable-data-update.yml
+    with:
+      run_command: pnpm run cron energia
+      needs_build: true
+      env_preset: full
+    secrets: inherit

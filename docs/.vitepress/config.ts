@@ -519,6 +519,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Energía',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Energía',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Seguridad',
         items: [
           addDocsPrefix(

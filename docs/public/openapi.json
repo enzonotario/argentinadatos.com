@@ -26997,6 +26997,652 @@
           "[BCRA — Manual Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/pdf/manual-desarrollador-api-sector-externo-evolucion-mercado-cambios-v1.pdf)"
         ]
       }
+    },
+    "/v1/energia": {
+      "get": {
+        "summary": "Energía",
+        "tags": [
+          "Energía"
+        ],
+        "description": "Catálogo de la serie eléctrica diaria construida por ArgentinaDatos a partir de CAMMESA: fuente, unidades, cobertura de demanda y generación, y notas. El mismo contenido está en /v1/energia/meta. CAMMESA conserva poca historia; la demanda se reconstruye desde la ventana aún publicada y la generación se captura día a día porque la API solo entrega el día en curso.",
+        "responses": {
+          "200": {
+            "description": "Energía",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "fuenteUrl": {
+                      "type": "string"
+                    },
+                    "documentacionApi": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-23"
+                    },
+                    "frecuencia": {
+                      "type": "string",
+                      "example": "diaria"
+                    },
+                    "unidades": {
+                      "type": "object",
+                      "properties": {
+                        "demanda": {
+                          "type": "string",
+                          "example": "MW"
+                        },
+                        "energia": {
+                          "type": "string",
+                          "example": "GWh"
+                        },
+                        "temperatura": {
+                          "type": "string",
+                          "example": "°C"
+                        },
+                        "potencia": {
+                          "type": "string",
+                          "example": "MW"
+                        },
+                        "participacion": {
+                          "type": "string",
+                          "example": "%"
+                        }
+                      }
+                    },
+                    "demandaDesde": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "demandaHasta": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "generacionDesde": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "generacionHasta": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "regiones": {
+                      "type": "integer"
+                    },
+                    "demandaPrincipal": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "demandaDividida": {
+                      "type": "boolean"
+                    },
+                    "notas": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-energia",
+        "x-sidebar-title": "Energía",
+        "x-data-source": [
+          "[CAMMESA — API pública demanda-svc](https://api.cammesa.com/demanda-svc)",
+          "[CAMMESA — sitio institucional](https://cammesaweb.cammesa.com/)",
+          "[Documentación no oficial de la API CAMMESA](https://cammesa.apidocs.ar/openapi.json)"
+        ]
+      }
+    },
+    "/v1/energia/meta": {
+      "get": {
+        "summary": "Energía — meta",
+        "tags": [
+          "Energía"
+        ],
+        "description": "Metadatos de la serie eléctrica: fuente CAMMESA, unidades (MW, GWh, °C), fechas de cobertura y notas. La historia de generación empieza cuando ArgentinaDatos comenzó a capturar las muestras intradía. Los últimos ~20 minutos de un día pueden faltar en generación si la captura de las 23:40 ART es la última corrida exitosa.",
+        "responses": {
+          "200": {
+            "description": "Energía — meta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "fuenteUrl": {
+                      "type": "string"
+                    },
+                    "documentacionApi": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-23"
+                    },
+                    "frecuencia": {
+                      "type": "string",
+                      "example": "diaria"
+                    },
+                    "unidades": {
+                      "type": "object",
+                      "properties": {
+                        "demanda": {
+                          "type": "string",
+                          "example": "MW"
+                        },
+                        "energia": {
+                          "type": "string",
+                          "example": "GWh"
+                        },
+                        "temperatura": {
+                          "type": "string",
+                          "example": "°C"
+                        },
+                        "potencia": {
+                          "type": "string",
+                          "example": "MW"
+                        },
+                        "participacion": {
+                          "type": "string",
+                          "example": "%"
+                        }
+                      }
+                    },
+                    "demandaDesde": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "demandaHasta": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "generacionDesde": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "generacionHasta": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "regiones": {
+                      "type": "integer"
+                    },
+                    "demandaPrincipal": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "demandaDividida": {
+                      "type": "boolean"
+                    },
+                    "notas": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-energia-meta",
+        "x-sidebar-title": "Energía — meta",
+        "x-data-source": [
+          "[CAMMESA — API pública demanda-svc](https://api.cammesa.com/demanda-svc)",
+          "[CAMMESA — sitio institucional](https://cammesaweb.cammesa.com/)",
+          "[Documentación no oficial de la API CAMMESA](https://cammesa.apidocs.ar/openapi.json)"
+        ]
+      }
+    },
+    "/v1/energia/demanda": {
+      "get": {
+        "summary": "Demanda eléctrica",
+        "tags": [
+          "Energía"
+        ],
+        "description": "Serie diaria de demanda y temperatura del SADI por región. Una fila por fecha y región. demandaMaxima, demandaMedia y energia se calculan con las muestras de 5 minutos de CAMMESA del día calendario en Argentina. energia está en GWh = suma(MW × 5 min) / 60 / 1000. horaDemandaMaxima usa HH:mm. temperaturaMedia, temperaturaMaxima y temperaturaMinima usan las muestras de temperatura disponibles (CAMMESA suele informarlas cada 15 minutos) y son null si no hubo ninguna. Si el archivo supera ~5 MB, este endpoint queda con el total SADI y las regiones grandes, y cada región se publica en /v1/energia/demanda/{regionSlug}. El día en curso puede estar incompleto.",
+        "responses": {
+          "200": {
+            "description": "Demanda eléctrica",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-12-22"
+                      },
+                      "region": {
+                        "type": "integer",
+                        "example": 1002
+                      },
+                      "regionNombre": {
+                        "type": "string",
+                        "example": "Total del SADI"
+                      },
+                      "demandaMaxima": {
+                        "type": "number",
+                        "example": 25000
+                      },
+                      "horaDemandaMaxima": {
+                        "type": "string",
+                        "example": "14:35"
+                      },
+                      "demandaMedia": {
+                        "type": "number",
+                        "example": 21000
+                      },
+                      "energia": {
+                        "type": "number",
+                        "example": 504.123
+                      },
+                      "temperaturaMedia": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "temperaturaMaxima": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "temperaturaMinima": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "muestras": {
+                        "type": "integer"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-energia-demanda",
+        "x-sidebar-title": "Demanda eléctrica",
+        "x-data-source": [
+          "[CAMMESA — API pública demanda-svc](https://api.cammesa.com/demanda-svc)",
+          "[CAMMESA — sitio institucional](https://cammesaweb.cammesa.com/)",
+          "[Documentación no oficial de la API CAMMESA](https://cammesa.apidocs.ar/openapi.json)"
+        ]
+      }
+    },
+    "/v1/energia/generacion": {
+      "get": {
+        "summary": "Generación eléctrica",
+        "tags": [
+          "Energía"
+        ],
+        "description": "Serie diaria de generación por fuente para el total del SADI y las regiones grandes. hidraulica, termica, nuclear, renovable, importacion y total están en GWh, integrando las muestras de 5 minutos. participacion expresa el porcentaje de cada fuente sobre el total. potenciaMaxima está en MW. completo es true cuando hay al menos 280 muestras. La historia empieza cuando ArgentinaDatos comenzó a capturar el feed intradía: CAMMESA solo publica el día actual. En cada corrida se fusionan las muestras por timestamp.",
+        "responses": {
+          "200": {
+            "description": "Generación eléctrica",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-12-23"
+                      },
+                      "region": {
+                        "type": "integer",
+                        "example": 1002
+                      },
+                      "regionNombre": {
+                        "type": "string",
+                        "example": "Total del SADI"
+                      },
+                      "hidraulica": {
+                        "type": "number"
+                      },
+                      "termica": {
+                        "type": "number"
+                      },
+                      "nuclear": {
+                        "type": "number"
+                      },
+                      "renovable": {
+                        "type": "number"
+                      },
+                      "importacion": {
+                        "type": "number"
+                      },
+                      "total": {
+                        "type": "number"
+                      },
+                      "participacion": {
+                        "type": "object",
+                        "properties": {
+                          "hidraulica": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "termica": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "nuclear": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "renovable": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "importacion": {
+                            "type": [
+                              "number",
+                              "null"
+                            ]
+                          }
+                        }
+                      },
+                      "potenciaMaxima": {
+                        "type": "number"
+                      },
+                      "muestras": {
+                        "type": "integer"
+                      },
+                      "completo": {
+                        "type": "boolean"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-energia-generacion",
+        "x-sidebar-title": "Generación eléctrica",
+        "x-data-source": [
+          "[CAMMESA — API pública demanda-svc](https://api.cammesa.com/demanda-svc)",
+          "[CAMMESA — sitio institucional](https://cammesaweb.cammesa.com/)",
+          "[Documentación no oficial de la API CAMMESA](https://cammesa.apidocs.ar/openapi.json)"
+        ]
+      }
+    },
+    "/v1/energia/regiones": {
+      "get": {
+        "summary": "Regiones eléctricas",
+        "tags": [
+          "Energía"
+        ],
+        "description": "Catálogo de regiones de demanda de CAMMESA. id es el código usado por la API de origen (1002 es el total del SADI). tipo es total, region, provincia o distribuidora. El id 425 aparece dos veces en CAMMESA y se publica una sola vez como Provincia de Buenos Aires.",
+        "responses": {
+          "200": {
+            "description": "Regiones eléctricas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "integer"
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "example": "Total del SADI"
+                      },
+                      "slug": {
+                        "type": "string",
+                        "example": "sadi"
+                      },
+                      "tipo": {
+                        "type": "string",
+                        "example": "total"
+                      },
+                      "idPadre": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-energia-regiones",
+        "x-sidebar-title": "Regiones eléctricas",
+        "x-data-source": [
+          "[CAMMESA — API pública demanda-svc](https://api.cammesa.com/demanda-svc)",
+          "[CAMMESA — sitio institucional](https://cammesaweb.cammesa.com/)",
+          "[Documentación no oficial de la API CAMMESA](https://cammesa.apidocs.ar/openapi.json)"
+        ]
+      }
     }
   },
   "components": {
