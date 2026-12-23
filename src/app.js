@@ -25,7 +25,7 @@ import turismoComando from '@/turismo/turismo.comando.js'
 import sectorExternoComando from '@/sector-externo/sectorExterno.comando.js'
 import balanceCambiarioComando from '@/sector-externo/balance-cambiario/balanceCambiario.comando.js'
 import mercadoCambiosComando from '@/sector-externo/mercado-cambios/mercadoCambios.comando.js'
-import energiaComando from '@/energia/cammesa/energia.comando.js'
+import energiaComando from '@/energia/energia.comando.js'
 import bcraSeriesComando from '@/finanzas/bcra-series/bcraSeries.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
@@ -320,6 +320,10 @@ export async function iniciar(comando) {
     case '/v1/energia/demanda':
     case '/v1/energia/generacion':
     case '/v1/energia/regiones':
+    case '/v1/energia/embalses':
+    case '/v1/energia/embalses/serie':
+    case '/v1/energia/embalses/caudales-programados':
+    case '/v1/energia/embalses/meta':
       await energiaComando()
       break
 

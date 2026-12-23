@@ -27004,7 +27004,7 @@
         "tags": [
           "Energía"
         ],
-        "description": "Catálogo de la serie eléctrica diaria construida por ArgentinaDatos a partir de CAMMESA: fuente, unidades, cobertura de demanda y generación, y notas. El mismo contenido está en /v1/energia/meta. CAMMESA conserva poca historia; la demanda se reconstruye desde la ventana aún publicada y la generación se captura día a día porque la API solo entrega el día en curso.",
+        "description": "Catálogo de la serie eléctrica diaria construida por ArgentinaDatos a partir de CAMMESA: fuente, unidades, cobertura de demanda y generación, y notas. El mismo contenido está en /v1/energia/meta. CAMMESA conserva poca historia; la demanda se reconstruye desde la ventana aún publicada y la generación se captura día a día porque la API solo entrega el día en curso. También enlaza los embalses del Comahue capturados desde AIC en /v1/energia/embalses.",
         "responses": {
           "200": {
             "description": "Energía",
@@ -27096,6 +27096,31 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "embalses": {
+                      "type": "object",
+                      "properties": {
+                        "fuente": {
+                          "type": "string",
+                          "example": "AIC"
+                        },
+                        "snapshot": {
+                          "type": "string",
+                          "example": "/v1/energia/embalses"
+                        },
+                        "serie": {
+                          "type": "string",
+                          "example": "/v1/energia/embalses/serie"
+                        },
+                        "caudalesProgramados": {
+                          "type": "string",
+                          "example": "/v1/energia/embalses/caudales-programados"
+                        },
+                        "meta": {
+                          "type": "string",
+                          "example": "/v1/energia/embalses/meta"
+                        }
+                      }
                     }
                   }
                 }
@@ -27143,7 +27168,9 @@
         "x-data-source": [
           "[CAMMESA — API pública demanda-svc](https://api.cammesa.com/demanda-svc)",
           "[CAMMESA — sitio institucional](https://cammesaweb.cammesa.com/)",
-          "[Documentación no oficial de la API CAMMESA](https://cammesa.apidocs.ar/openapi.json)"
+          "[Documentación no oficial de la API CAMMESA](https://cammesa.apidocs.ar/openapi.json)",
+          "[AIC — Embalses del Comahue](https://www.aic.gob.ar/sitio/embalses)",
+          "[AIC — Caudales programados](https://www.aic.gob.ar/sitio/caudales)"
         ]
       }
     },
@@ -27153,7 +27180,7 @@
         "tags": [
           "Energía"
         ],
-        "description": "Metadatos de la serie eléctrica: fuente CAMMESA, unidades (MW, GWh, °C), fechas de cobertura y notas. La historia de generación empieza cuando ArgentinaDatos comenzó a capturar las muestras intradía. Los últimos ~20 minutos de un día pueden faltar en generación si la captura de las 23:40 ART es la última corrida exitosa.",
+        "description": "Metadatos de la serie eléctrica: fuente CAMMESA, unidades (MW, GWh, °C), fechas de cobertura y notas. La historia de generación empieza cuando ArgentinaDatos comenzó a capturar las muestras intradía. Los últimos ~20 minutos de un día pueden faltar en generación si la captura de las 23:40 ART es la última corrida exitosa. También enlaza los embalses del Comahue capturados desde AIC en /v1/energia/embalses.",
         "responses": {
           "200": {
             "description": "Energía — meta",
@@ -27245,6 +27272,31 @@
                       "items": {
                         "type": "string"
                       }
+                    },
+                    "embalses": {
+                      "type": "object",
+                      "properties": {
+                        "fuente": {
+                          "type": "string",
+                          "example": "AIC"
+                        },
+                        "snapshot": {
+                          "type": "string",
+                          "example": "/v1/energia/embalses"
+                        },
+                        "serie": {
+                          "type": "string",
+                          "example": "/v1/energia/embalses/serie"
+                        },
+                        "caudalesProgramados": {
+                          "type": "string",
+                          "example": "/v1/energia/embalses/caudales-programados"
+                        },
+                        "meta": {
+                          "type": "string",
+                          "example": "/v1/energia/embalses/meta"
+                        }
+                      }
                     }
                   }
                 }
@@ -27292,7 +27344,9 @@
         "x-data-source": [
           "[CAMMESA — API pública demanda-svc](https://api.cammesa.com/demanda-svc)",
           "[CAMMESA — sitio institucional](https://cammesaweb.cammesa.com/)",
-          "[Documentación no oficial de la API CAMMESA](https://cammesa.apidocs.ar/openapi.json)"
+          "[Documentación no oficial de la API CAMMESA](https://cammesa.apidocs.ar/openapi.json)",
+          "[AIC — Embalses del Comahue](https://www.aic.gob.ar/sitio/embalses)",
+          "[AIC — Caudales programados](https://www.aic.gob.ar/sitio/caudales)"
         ]
       }
     },
@@ -27641,6 +27695,574 @@
           "[CAMMESA — API pública demanda-svc](https://api.cammesa.com/demanda-svc)",
           "[CAMMESA — sitio institucional](https://cammesaweb.cammesa.com/)",
           "[Documentación no oficial de la API CAMMESA](https://cammesa.apidocs.ar/openapi.json)"
+        ]
+      }
+    },
+    "/v1/energia/embalses": {
+      "get": {
+        "summary": "Embalses del Comahue",
+        "tags": [
+          "Energía"
+        ],
+        "description": "Última captura por embalse del Comahue publicada por AIC: niveles (msnm), caudales (m³/s), posición relativa y estado. AIC solo muestra el valor actual; ArgentinaDatos guarda cada corrida. posicionNormal usa cotas normales cuando existen; si no, cotas extraordinarias y posicionBase indica el par usado. estado es debajo-minimo-normal, normal, sobre-maximo-normal o null.",
+        "responses": {
+          "200": {
+            "description": "Embalses del Comahue",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "example": "piedra-del-aguila"
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "example": "Piedra del Águila"
+                      },
+                      "rio": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "example": "Limay"
+                      },
+                      "lat": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "lon": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-12-23"
+                      },
+                      "hora": {
+                        "type": "string",
+                        "example": "18:00"
+                      },
+                      "coronamiento": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "nivelMaximo": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "nivelMaximoNormal": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "nivelActual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "nivelMinimoNormal": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "nivelMinimoExtraordinario": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "caudalEntrante": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "caudalTurbinado": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "caudalVertido": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "caudalErogado": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "caudalDerivado": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "destino": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "posicionNormal": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "posicionBase": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "example": "normal"
+                      },
+                      "estado": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "example": "normal"
+                      },
+                      "otros": {
+                        "type": "object",
+                        "additionalProperties": true
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-energia-embalses",
+        "x-sidebar-title": "Embalses del Comahue",
+        "x-data-source": [
+          "[AIC — Embalses del Comahue](https://www.aic.gob.ar/sitio/embalses)",
+          "[AIC — Caudales programados](https://www.aic.gob.ar/sitio/caudales)"
+        ]
+      }
+    },
+    "/v1/energia/embalses/serie": {
+      "get": {
+        "summary": "Serie diaria de embalses",
+        "tags": [
+          "Energía"
+        ],
+        "description": "Serie diaria construida por ArgentinaDatos a partir de las capturas AIC. Una fila por embalse y día calendario en Argentina; si hay varias capturas el mismo día, queda la última. La historia empieza en la primera captura propia: AIC no publica una serie histórica en estas páginas.",
+        "responses": {
+          "200": {
+            "description": "Serie diaria de embalses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-12-23"
+                      },
+                      "id": {
+                        "type": "string",
+                        "example": "piedra-del-aguila"
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "example": "Piedra del Águila"
+                      },
+                      "nivelActual": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "caudalEntrante": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "caudalTurbinado": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "caudalVertido": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "caudalErogado": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "posicionNormal": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-energia-embalses-serie",
+        "x-sidebar-title": "Serie diaria de embalses",
+        "x-data-source": [
+          "[AIC — Embalses del Comahue](https://www.aic.gob.ar/sitio/embalses)",
+          "[AIC — Caudales programados](https://www.aic.gob.ar/sitio/caudales)"
+        ]
+      }
+    },
+    "/v1/energia/embalses/caudales-programados": {
+      "get": {
+        "summary": "Caudales programados",
+        "tags": [
+          "Energía"
+        ],
+        "description": "Última tabla AIC de caudales salientes programados (máximos y mínimos) en m³/s. La primera columna es el erogado informado, no un día programado. Incluye Portezuelo Grande, El Chañar, Pichi Picún Leufú, Arroyito y la suma El Chañar + Arroyito.",
+        "responses": {
+          "200": {
+            "description": "Caudales programados",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fechaPublicacion": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "example": "2026-12-23"
+                    },
+                    "embalses": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "portezuelo-grande"
+                          },
+                          "nombre": {
+                            "type": "string",
+                            "example": "Portezuelo Grande"
+                          },
+                          "erogadoActual": {
+                            "type": "object",
+                            "properties": {
+                              "fecha": {
+                                "type": "string",
+                                "example": "2026-12-22"
+                              },
+                              "valor": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            }
+                          },
+                          "programado": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "fecha": {
+                                  "type": "string",
+                                  "example": "2026-12-23"
+                                },
+                                "maximo": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                },
+                                "minimo": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ]
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-energia-embalses-caudales-programados",
+        "x-sidebar-title": "Caudales programados",
+        "x-data-source": [
+          "[AIC — Embalses del Comahue](https://www.aic.gob.ar/sitio/embalses)",
+          "[AIC — Caudales programados](https://www.aic.gob.ar/sitio/caudales)"
+        ]
+      }
+    },
+    "/v1/energia/embalses/meta": {
+      "get": {
+        "summary": "Embalses — meta",
+        "tags": [
+          "Energía"
+        ],
+        "description": "Metadatos de la captura AIC: fuente, URLs, unidades (msnm, m³/s), cobertura de la serie propia y notas. AIC publica una foto actual, no volumen almacenado.",
+        "responses": {
+          "200": {
+            "description": "Embalses — meta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "fuenteUrl": {
+                      "type": "string"
+                    },
+                    "caudalesUrl": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "example": "2026-12-23"
+                    },
+                    "hora": {
+                      "type": "string",
+                      "example": "18:00"
+                    },
+                    "frecuencia": {
+                      "type": "string",
+                      "example": "diaria"
+                    },
+                    "unidades": {
+                      "type": "object",
+                      "properties": {
+                        "nivel": {
+                          "type": "string",
+                          "example": "msnm"
+                        },
+                        "caudal": {
+                          "type": "string",
+                          "example": "m³/s"
+                        },
+                        "posicionNormal": {
+                          "type": "string",
+                          "example": "%"
+                        }
+                      }
+                    },
+                    "serieDesde": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "serieHasta": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "embalses": {
+                      "type": "integer"
+                    },
+                    "recursos": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "string"
+                      }
+                    },
+                    "notas": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-energia-embalses-meta",
+        "x-sidebar-title": "Embalses — meta",
+        "x-data-source": [
+          "[AIC — Embalses del Comahue](https://www.aic.gob.ar/sitio/embalses)",
+          "[AIC — Caudales programados](https://www.aic.gob.ar/sitio/caudales)"
         ]
       }
     }
