@@ -58522,6 +58522,35 @@
     }
   },
   {
+    "codigoEntidad": "70212",
+    "entidad": "CREDI-PAZ S.A.",
+    "nombreComercial": "CREDI-PAZ S.A.",
+    "producto": "PRESTAMOS PERSONALES",
+    "productoCorto": "PRESTAMOS PERSONALES",
+    "moneda": "ARS",
+    "teaMax": 7.7378,
+    "cftTeaMax": 7.7378,
+    "tipoTasa": "fija",
+    "requiereCliente": false,
+    "condiciones": "Todos los beneficiarios",
+    "vigenciaDesde": "2026-12-21",
+    "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
+    "metadata": {
+      "montoMin": 50000,
+      "montoMax": 3500000,
+      "plazoMaxMeses": 15,
+      "ingresoMinMensual": 450000,
+      "antiguedadLaboralMinMeses": 6,
+      "edadMax": 80,
+      "afectacionIngresos": "20%",
+      "cargoCancelacionAnticipada": 0,
+      "cuotaInicialPor10000": 212100,
+      "territorio": "Todo el territorio nacional",
+      "notas": null,
+      "fuente": "bcra-csv"
+    }
+  },
+  {
     "codigoEntidad": "55330",
     "entidad": "CREDILOW S.A.",
     "nombreComercial": "CREDILOW S.A.",
@@ -62345,35 +62374,6 @@
       "cargoCancelacionAnticipada": 0.484,
       "cuotaInicialPor10000": 184225,
       "territorio": "Provincia de Catamarca",
-      "notas": null,
-      "fuente": "bcra-csv"
-    }
-  },
-  {
-    "codigoEntidad": "70212",
-    "entidad": "CREDI-PAZ S.A.",
-    "nombreComercial": "CREDI-PAZ S.A.",
-    "producto": "PRESTAMOS PERSONALES",
-    "productoCorto": "CPE",
-    "moneda": "ARS",
-    "teaMax": 6.8973,
-    "cftTeaMax": 8.3458,
-    "tipoTasa": "fija",
-    "requiereCliente": false,
-    "condiciones": "Todos los beneficiarios",
-    "vigenciaDesde": "2026-10-15",
-    "enlace": "https://www.bcra.gob.ar/archivos/Pdfs/BCRAyVos/PERSONALES.CSV",
-    "metadata": {
-      "montoMin": 50000,
-      "montoMax": 3500000,
-      "plazoMaxMeses": 24,
-      "ingresoMinMensual": 350000,
-      "antiguedadLaboralMinMeses": 6,
-      "edadMax": 80,
-      "afectacionIngresos": "20%",
-      "cargoCancelacionAnticipada": 0,
-      "cuotaInicialPor10000": 131000,
-      "territorio": "Todo el territorio nacional",
       "notas": null,
       "fuente": "bcra-csv"
     }
