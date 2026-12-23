@@ -7,6 +7,7 @@ import {
 } from '@/sector-externo/balance-cambiario/extraccion/extraerBalanceCambiario.js'
 import {
   aplanarRubros,
+  filaAnchaDesdeConceptos,
   filaAnchaDesdePayload,
 } from '@/sector-externo/balance-cambiario/normalizacion/construirBalanceCambiario.js'
 
@@ -22,7 +23,20 @@ const muestra = {
           codigo: 1014,
           descripción: 'Bienes',
           monto: 3317.3628,
-          hijos: [],
+          hijos: [
+            {
+              codigo: 1015,
+              descripción: 'Cobros por exportaciones de bienes',
+              monto: 9534.169,
+              hijos: [],
+            },
+            {
+              codigo: 1016,
+              descripción: 'Pagos por importaciones de bienes',
+              monto: 6216.8062,
+              hijos: [],
+            },
+          ],
         },
       ],
     },
@@ -83,6 +97,19 @@ describe('balance cambiario', () => {
     expect(fila.bienes).toBe(3317.3628)
     expect(fila.compraVentaBilletesPrivado).toBe(-2537.5031)
     expect(fila.variacionReservas).toBe(-1641.5617)
+    expect(fila.cobrosExportacionesBienes).toBe(9534.169)
+    expect(fila.pagosImportacionesBienes).toBe(6216.8062)
+  })
+
+  it('reconstruye campos anchos desde conceptos ya aplanados', () => {
+    const fila = filaAnchaDesdeConceptos([
+      { codigo: 4002, valor: -1641.5617 },
+      { codigo: 3024, valor: -794.2 },
+      { codigo: 1015, valor: 9534.169 },
+    ])
+    expect(fila.variacionReservas).toBe(-1641.5617)
+    expect(fila.fmi).toBe(-794.2)
+    expect(fila.cobrosExportacionesBienes).toBe(9534.169)
   })
 
   it('aplana el arbol con padre y nivel', () => {
@@ -115,9 +142,7 @@ describe('balance cambiario', () => {
     for (let anio = 2003; anio <= 2026; anio++) {
       const hastaMes = anio === 2026 ? 3 : 12
       for (let mes = 1; mes <= hastaMes; mes++) {
-        existentes.push(
-          `${anio}-${String(mes).padStart(2, '0')}-01`,
-        )
+        existentes.push(`${anio}-${String(mes).padStart(2, '0')}-01`)
       }
     }
     const periodos = periodosAConsultar({

@@ -24,6 +24,7 @@ import consumoComando from '@/consumo/consumo.comando.js'
 import turismoComando from '@/turismo/turismo.comando.js'
 import sectorExternoComando from '@/sector-externo/sectorExterno.comando.js'
 import balanceCambiarioComando from '@/sector-externo/balance-cambiario/balanceCambiario.comando.js'
+import mercadoCambiosComando from '@/sector-externo/mercado-cambios/mercadoCambios.comando.js'
 import bcraSeriesComando from '@/finanzas/bcra-series/bcraSeries.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
@@ -112,6 +113,7 @@ const predefinidos = {
     '/v1/turismo',
     '/v1/sector-externo',
     '/v1/sector-externo/balance-cambiario',
+    '/v1/sector-externo/mercado-cambios',
   ],
 }
 
@@ -301,6 +303,13 @@ export async function iniciar(comando) {
     case '/v1/sector-externo/balance-cambiario/conceptos':
     case '/v1/sector-externo/balance-cambiario/meta':
       await balanceCambiarioComando()
+      break
+
+    case '/v1/sector-externo/mercado-cambios':
+    case '/v1/sector-externo/mercado-cambios/conceptos':
+    case '/v1/sector-externo/mercado-cambios/meta':
+    case '/v1/sector-externo/mercado-cambios/sectores':
+      await mercadoCambiosComando()
       break
 
     case '/v1/seguridad':

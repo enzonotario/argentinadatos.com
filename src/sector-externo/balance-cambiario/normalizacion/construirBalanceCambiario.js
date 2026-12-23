@@ -59,9 +59,20 @@ export function aplanarRubros(payload) {
  * @returns {Record<string, number|null>}
  */
 export function filaAnchaDesdePayload(payload) {
+  return filaAnchaDesdeConceptos(aplanarRubros(payload))
+}
+
+/**
+ * Rebuild the wide monthly row from the already flattened tree.
+ * Used to add gross fields to historical months without refetching.
+ *
+ * @param {Array<{ codigo: number, valor: number }>} conceptosDeUnMes
+ * @returns {Record<string, number|null>}
+ */
+export function filaAnchaDesdeConceptos(conceptosDeUnMes) {
   const porCodigo = new Map()
-  for (const fila of aplanarRubros(payload)) {
-    porCodigo.set(fila.codigo, fila.valor)
+  for (const fila of conceptosDeUnMes || []) {
+    porCodigo.set(Number(fila.codigo), Number(fila.valor))
   }
 
   const out = {}
@@ -174,6 +185,18 @@ export function construirBalanceCambiario({
         valor: fila.valor,
       })),
     )
+  }
+
+  for (const [fecha, fila] of seriePorFecha) {
+    const conceptosDelMes = conceptosPorFecha.get(fecha) || []
+    if (!conceptosDelMes.length) continue
+    const anchos = filaAnchaDesdeConceptos(conceptosDelMes)
+    seriePorFecha.set(fecha, {
+      ...fila,
+      ...Object.fromEntries(
+        CAMPOS_ANCHO.map(c => [c, anchos[c] ?? fila[c] ?? null]),
+      ),
+    })
   }
 
   const serie = [...seriePorFecha.values()].sort((a, b) =>

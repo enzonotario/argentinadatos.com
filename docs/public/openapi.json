@@ -23456,7 +23456,7 @@
         "tags": [
           "Sector externo"
         ],
-        "description": "Serie mensual del balance cambiario del BCRA (Indicadores Cambiarios). Una fila por mes en formato ancho, ordenada ascendente. fecha es el primer día del mes (YYYY-MM-DD). Montos en millones de USD. Agregados principales mapeados por código BCRA: cuenta corriente (1013), bienes (1014), servicios (1017), ingreso primario (1020), ingreso secundario (1027), cuenta de capital (2003), cuenta financiera (3014), IED (3015), portafolio (3018), préstamos financieros (3021), FMI (3024), otros organismos (3027), compra-venta de billetes del sector privado no financiero (3030), formación de activos del sector financiero (3034) y público (3035), otros movimientos (3038), variación de reservas por transacciones (4002), variación contable (4003) y ajuste por valuación (4004).",
+        "description": "Serie mensual del balance cambiario del BCRA (Indicadores Cambiarios). Una fila por mes en formato ancho, ordenada ascendente. fecha es el primer día del mes (YYYY-MM-DD). Montos en millones de USD. Agregados principales mapeados por código BCRA: cuenta corriente (1013), bienes (1014), servicios (1017), ingreso primario (1020), ingreso secundario (1027), cuenta de capital (2003), cuenta financiera (3014), IED (3015), portafolio (3018), préstamos financieros (3021), FMI (3024), otros organismos (3027), compra-venta de billetes del sector privado no financiero (3030), formación de activos del sector financiero (3034) y público (3035), otros movimientos (3038), variación de reservas por transacciones (4002), variación contable (4003) y ajuste por valuación (4004). Se agregan los flujos brutos del árbol: cobros/pagos de bienes (1015/1016), ingresos/egresos de servicios (1018/1019), intereses e ingreso secundario, IED, portafolio, préstamos, FMI (3025/3026), otros organismos (3028/3029), billetes y pagos de intereses 69-72. En el balance los egresos brutos vienen con signo positivo. Los campos netos previos no cambian.",
         "responses": {
           "200": {
             "description": "Balance cambiario",
@@ -23595,6 +23595,188 @@
                           "number",
                           "null"
                         ]
+                      },
+                      "cobrosExportacionesBienes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 9534.169
+                      },
+                      "pagosImportacionesBienes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 6216.8062
+                      },
+                      "serviciosIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 1279.5598
+                      },
+                      "serviciosEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 2340.5642
+                      },
+                      "interesesIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 60.1177
+                      },
+                      "interesesEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 576.8194
+                      },
+                      "utilidadesIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 8.3299
+                      },
+                      "utilidadesEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 213.583
+                      },
+                      "ingresoSecundarioIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 48.1051
+                      },
+                      "ingresoSecundarioEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 61.6338
+                      },
+                      "inversionDirectaIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 132.0408
+                      },
+                      "inversionDirectaEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 0.026
+                      },
+                      "inversionPortafolioIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 62.3299
+                      },
+                      "inversionPortafolioEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 158.4625
+                      },
+                      "prestamosFinancierosIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 3903.6848
+                      },
+                      "prestamosFinancierosEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 2655.3011
+                      },
+                      "fmiIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 0
+                      },
+                      "fmiEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 794.2
+                      },
+                      "otrosOrganismosIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 214.6798
+                      },
+                      "otrosOrganismosEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 603.306
+                      },
+                      "compraVentaBilletesIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 1014.7765
+                      },
+                      "compraVentaBilletesEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 3552.2796
+                      },
+                      "pagosInteresesFmi": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 0
+                      },
+                      "pagosInteresesOtrosOrganismos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 212.9
+                      },
+                      "otrosPagosIntereses": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 325.9194
+                      },
+                      "otrosPagosGobiernoNacional": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 38
                       }
                     }
                   }
@@ -23622,7 +23804,33 @@
                     "otrosMovimientos": 1009.5974,
                     "variacionReservas": -1641.5617,
                     "variacionContableReservas": -2167.0101,
-                    "ajusteValuacion": -525.4484
+                    "ajusteValuacion": -525.4484,
+                    "cobrosExportacionesBienes": 9534.169,
+                    "pagosImportacionesBienes": 6216.8062,
+                    "serviciosIngresos": 1279.5598,
+                    "serviciosEgresos": 2340.5642,
+                    "interesesIngresos": 60.1177,
+                    "interesesEgresos": 576.8194,
+                    "utilidadesIngresos": 8.3299,
+                    "utilidadesEgresos": 213.583,
+                    "ingresoSecundarioIngresos": 48.1051,
+                    "ingresoSecundarioEgresos": 61.6338,
+                    "inversionDirectaIngresos": 132.0408,
+                    "inversionDirectaEgresos": 0.026,
+                    "inversionPortafolioIngresos": 62.3299,
+                    "inversionPortafolioEgresos": 158.4625,
+                    "prestamosFinancierosIngresos": 3903.6848,
+                    "prestamosFinancierosEgresos": 2655.3011,
+                    "fmiIngresos": 0,
+                    "fmiEgresos": 794.2,
+                    "otrosOrganismosIngresos": 214.6798,
+                    "otrosOrganismosEgresos": 603.306,
+                    "compraVentaBilletesIngresos": 1014.7765,
+                    "compraVentaBilletesEgresos": 3552.2796,
+                    "pagosInteresesFmi": 0,
+                    "pagosInteresesOtrosOrganismos": 212.9,
+                    "otrosPagosIntereses": 325.9194,
+                    "otrosPagosGobiernoNacional": 38
                   }
                 ]
               }
@@ -26035,6 +26243,758 @@
         "operationId": "get-finanzas-bcra-series-slug",
         "x-data-source": [
           "[BCRA](https://bcra.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/sector-externo/mercado-cambios": {
+      "get": {
+        "summary": "Mercado de cambios",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Serie mensual del mercado de cambios del BCRA (Indicadores Cambiarios, GET /mercado). Una fila por mes en formato ancho. fecha es el primer día del mes (YYYY-MM-DD). Montos en millones de USD, con la convención de signos del mercado: ingresos positivos y egresos negativos. ingresos y egresos son totales brutos derivados del árbol: ingresos suma las hojas con monto > 0 bajo el resultado 5000; egresos suma el valor absoluto de las hojas con monto < 0 bajo 5000. El ítem de memorándum 6000 no entra en esos totales. neto = ingresos − egresos y coincide con resultado (código 5000) salvo redondeo. Equivale a sumar los nodos de ingreso BCRA (1002, 1005, 1008, 1011, 2001, 3002, 3005, 3008) más las hojas netas positivas, y el valor absoluto de los nodos de egreso (1003, 1006, 1009, 1012, 2002, 3003, 3006, 3009) más las hojas netas negativas. En septiembre 2026: ingresos ≈ 16186, egresos ≈ 15968, neto 218.35.",
+        "responses": {
+          "200": {
+            "description": "Mercado de cambios",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-09-01"
+                      },
+                      "anio": {
+                        "type": "integer",
+                        "example": 2026
+                      },
+                      "mes": {
+                        "type": "integer",
+                        "example": 9
+                      },
+                      "ingresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 16186.2863
+                      },
+                      "egresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 15967.9394
+                      },
+                      "neto": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 218.3469
+                      },
+                      "resultado": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 218.3467
+                      },
+                      "cuentaCorriente": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "bienes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cobrosExportacionesBienes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "pagosImportacionesBienes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "servicios": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "serviciosIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "serviciosEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ingresoPrimario": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ingresoPrimarioIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ingresoPrimarioEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ingresoSecundario": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ingresoSecundarioIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "ingresoSecundarioEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cuentaCapital": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cuentaCapitalIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cuentaCapitalEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cuentaFinanciera": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "inversionDirectaPortafolio": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "inversionDirectaPortafolioIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "inversionDirectaPortafolioEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "prestamosFinancieros": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "prestamosFinancierosIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "prestamosFinancierosEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "compraVentaBilletes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "compraVentaBilletesIngresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "compraVentaBilletesEgresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "canjes": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "titulosValoresEntidades": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "suscripcionPrimaria": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "otrosMovimientosFinancieros": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "noInformado": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "memorandumTarjetas": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "fecha": "2026-09-01",
+                    "anio": 2026,
+                    "mes": 9,
+                    "ingresos": 16186.2863,
+                    "egresos": 15967.9394,
+                    "neto": 218.3469,
+                    "resultado": 218.3467,
+                    "cuentaCorriente": 1718.675,
+                    "bienes": 3317.3628,
+                    "cobrosExportacionesBienes": 9534.169,
+                    "pagosImportacionesBienes": -6216.8062,
+                    "servicios": -1060.4044,
+                    "serviciosIngresos": 1279.5598,
+                    "serviciosEgresos": -2339.9642,
+                    "ingresoPrimario": -524.7547,
+                    "ingresoPrimarioIngresos": 14.7476,
+                    "ingresoPrimarioEgresos": -539.5023,
+                    "ingresoSecundario": -13.5287,
+                    "ingresoSecundarioIngresos": 48.1051,
+                    "ingresoSecundarioEgresos": -61.6338,
+                    "cuentaCapital": 22.5547,
+                    "cuentaCapitalIngresos": 26.4561,
+                    "cuentaCapitalEgresos": -3.9014,
+                    "cuentaFinanciera": -1522.8828,
+                    "inversionDirectaPortafolio": 35.8822,
+                    "inversionDirectaPortafolioIngresos": 194.3707,
+                    "inversionDirectaPortafolioEgresos": -158.4885,
+                    "prestamosFinancieros": 1391.3943,
+                    "prestamosFinancierosIngresos": 4074.1015,
+                    "prestamosFinancierosEgresos": -2682.7072,
+                    "compraVentaBilletes": -2537.5033,
+                    "compraVentaBilletesIngresos": 1014.7764,
+                    "compraVentaBilletesEgresos": -3552.2797,
+                    "canjes": -84.6626,
+                    "titulosValoresEntidades": -0.3867,
+                    "suscripcionPrimaria": -252.4805,
+                    "otrosMovimientosFinancieros": -75.1262,
+                    "noInformado": 0,
+                    "memorandumTarjetas": 190.2354
+                  }
+                ]
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-mercado-cambios",
+        "x-sidebar-title": "Mercado de cambios",
+        "x-data-source": [
+          "[BCRA — Indicadores Cambiarios (API mercado)](https://api.bcra.gob.ar/indicadorescambiarios/v1/mercado)",
+          "[BCRA — Indicadores Cambiarios (API sectores)](https://api.bcra.gob.ar/indicadorescambiarios/v1/sectores)",
+          "[BCRA — OpenAPI Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/json/indicadorescambiarios-v1.json)",
+          "[BCRA — Anexo estadístico del mercado de cambios y balance cambiario](https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/anexo-estadistico-mercado-cambios-balance-cambiario.xlsx)",
+          "[BCRA — Manual Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/pdf/manual-desarrollador-api-sector-externo-evolucion-mercado-cambios-v1.pdf)"
+        ]
+      }
+    },
+    "/v1/sector-externo/mercado-cambios/conceptos": {
+      "get": {
+        "summary": "Mercado de cambios — conceptos",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Árbol mensual del mercado de cambios aplanado en formato largo. Cada fila es un concepto BCRA en un mes: fecha, codigo, concepto, codigoPadre (null en raíces), nivel, monto (millones de USD, signos del mercado), hoja y signo (ingreso, egreso, neto, resultado o memorandum). Permite obtener, por mes, el monto de cada concepto junto con su código padre.",
+        "responses": {
+          "200": {
+            "description": "Conceptos del mercado de cambios",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-09-01"
+                      },
+                      "codigo": {
+                        "type": "integer",
+                        "example": 1002
+                      },
+                      "concepto": {
+                        "type": "string",
+                        "example": "Cobros de exportaciones de bienes"
+                      },
+                      "codigoPadre": {
+                        "type": [
+                          "integer",
+                          "null"
+                        ],
+                        "example": 1001
+                      },
+                      "nivel": {
+                        "type": "integer",
+                        "example": 2
+                      },
+                      "monto": {
+                        "type": "number",
+                        "example": 9534.169
+                      },
+                      "hoja": {
+                        "type": "boolean",
+                        "example": false
+                      },
+                      "signo": {
+                        "type": "string",
+                        "example": "ingreso"
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "fecha": "2026-09-01",
+                    "codigo": 5000,
+                    "concepto": "RESULTADO MERCADO DE CAMBIOS",
+                    "codigoPadre": null,
+                    "nivel": 0,
+                    "monto": 218.3467,
+                    "hoja": false,
+                    "signo": "resultado"
+                  },
+                  {
+                    "fecha": "2026-09-01",
+                    "codigo": 1002,
+                    "concepto": "Cobros de exportaciones de bienes",
+                    "codigoPadre": 1001,
+                    "nivel": 2,
+                    "monto": 9534.169,
+                    "hoja": false,
+                    "signo": "ingreso"
+                  }
+                ]
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-mercado-cambios-conceptos",
+        "x-sidebar-title": "Mercado de cambios — conceptos",
+        "x-data-source": [
+          "[BCRA — Indicadores Cambiarios (API mercado)](https://api.bcra.gob.ar/indicadorescambiarios/v1/mercado)",
+          "[BCRA — Indicadores Cambiarios (API sectores)](https://api.bcra.gob.ar/indicadorescambiarios/v1/sectores)",
+          "[BCRA — OpenAPI Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/json/indicadorescambiarios-v1.json)",
+          "[BCRA — Anexo estadístico del mercado de cambios y balance cambiario](https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/anexo-estadistico-mercado-cambios-balance-cambiario.xlsx)",
+          "[BCRA — Manual Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/pdf/manual-desarrollador-api-sector-externo-evolucion-mercado-cambios-v1.pdf)"
+        ]
+      }
+    },
+    "/v1/sector-externo/mercado-cambios/meta": {
+      "get": {
+        "summary": "Mercado de cambios — meta",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Metadatos del mercado de cambios: fuente BCRA, unidad en millones de USD, frecuencia mensual, cobertura desde/hasta del mercado y de sectores, ultimaActualizacion, definición de ingresos/egresos, catálogo de conceptos (codigo, concepto, codigoPadre, nivel, hoja, signo) y catálogo de sectores.",
+        "responses": {
+          "200": {
+            "description": "Metadatos del mercado de cambios",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "fuenteUrl": {
+                      "type": "string"
+                    },
+                    "apiUrl": {
+                      "type": "string"
+                    },
+                    "apiSectoresUrl": {
+                      "type": "string"
+                    },
+                    "openapiUrl": {
+                      "type": "string"
+                    },
+                    "unidad": {
+                      "type": "string",
+                      "example": "millones de USD"
+                    },
+                    "frecuencia": {
+                      "type": "string",
+                      "example": "mensual"
+                    },
+                    "desde": {
+                      "type": "string",
+                      "example": "2003-01-01"
+                    },
+                    "hasta": {
+                      "type": "string",
+                      "example": "2026-09-01"
+                    },
+                    "sectoresDesde": {
+                      "type": "string"
+                    },
+                    "sectoresHasta": {
+                      "type": "string"
+                    },
+                    "ultimaActualizacion": {
+                      "type": "string"
+                    },
+                    "totales": {
+                      "type": "object"
+                    },
+                    "conceptos": {
+                      "type": "array"
+                    },
+                    "sectores": {
+                      "type": "array"
+                    },
+                    "sectoresFuente": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "fuente": "BCRA. Indicadores Cambiarios — Mercado de cambios mensual.",
+                  "unidad": "millones de USD",
+                  "frecuencia": "mensual",
+                  "desde": "2003-01-01",
+                  "hasta": "2026-09-01",
+                  "sectoresHasta": "2026-10-01"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-mercado-cambios-meta",
+        "x-sidebar-title": "Mercado de cambios — meta",
+        "x-data-source": [
+          "[BCRA — Indicadores Cambiarios (API mercado)](https://api.bcra.gob.ar/indicadorescambiarios/v1/mercado)",
+          "[BCRA — Indicadores Cambiarios (API sectores)](https://api.bcra.gob.ar/indicadorescambiarios/v1/sectores)",
+          "[BCRA — OpenAPI Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/json/indicadorescambiarios-v1.json)",
+          "[BCRA — Anexo estadístico del mercado de cambios y balance cambiario](https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/anexo-estadistico-mercado-cambios-balance-cambiario.xlsx)",
+          "[BCRA — Manual Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/pdf/manual-desarrollador-api-sector-externo-evolucion-mercado-cambios-v1.pdf)"
+        ]
+      }
+    },
+    "/v1/sector-externo/mercado-cambios/sectores": {
+      "get": {
+        "summary": "Mercado de cambios — sectores",
+        "tags": [
+          "Sector externo"
+        ],
+        "description": "Serie mensual compacta del mercado de cambios por sector. Una fila por mes y sector. Los montos originales de GET /sectores están en dólares; aquí se publican en millones de USD. sector 0 es el total (suma de 1-29). Campos de primer nivel: noInformado (70), cuentaCorriente (1000), cuentaCapital (2000), cuentaFinanciera (3000) y neto = suma de esos cuatro. ingresos y egresos se derivan de las hojas del árbol del sector con la misma regla de signos que el mercado. El catálogo de nombres está en /meta. GET /sectores/maestro responde ERR002; los nombres se tomaron del Anexo estadístico del BCRA.",
+        "responses": {
+          "200": {
+            "description": "Mercado de cambios por sector",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "fecha": {
+                        "type": "string",
+                        "example": "2026-09-01"
+                      },
+                      "anio": {
+                        "type": "integer",
+                        "example": 2026
+                      },
+                      "mes": {
+                        "type": "integer",
+                        "example": 9
+                      },
+                      "sector": {
+                        "type": "integer",
+                        "example": 20
+                      },
+                      "sectorNombre": {
+                        "type": "string",
+                        "example": "Oleaginosos y Cerealeros"
+                      },
+                      "noInformado": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cuentaCorriente": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cuentaCapital": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "cuentaFinanciera": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "neto": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 3312.016
+                      },
+                      "ingresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "egresos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "example": [
+                  {
+                    "fecha": "2026-09-01",
+                    "anio": 2026,
+                    "mes": 9,
+                    "sector": 0,
+                    "sectorNombre": "Total",
+                    "neto": 218.3467
+                  },
+                  {
+                    "fecha": "2026-09-01",
+                    "anio": 2026,
+                    "mes": 9,
+                    "sector": 20,
+                    "sectorNombre": "Oleaginosos y Cerealeros",
+                    "cuentaCorriente": 3292.417272,
+                    "cuentaFinanciera": 19.598685,
+                    "neto": 3312.016
+                  }
+                ]
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-sector-externo-mercado-cambios-sectores",
+        "x-sidebar-title": "Mercado de cambios — sectores",
+        "x-data-source": [
+          "[BCRA — Indicadores Cambiarios (API mercado)](https://api.bcra.gob.ar/indicadorescambiarios/v1/mercado)",
+          "[BCRA — Indicadores Cambiarios (API sectores)](https://api.bcra.gob.ar/indicadorescambiarios/v1/sectores)",
+          "[BCRA — OpenAPI Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/json/indicadorescambiarios-v1.json)",
+          "[BCRA — Anexo estadístico del mercado de cambios y balance cambiario](https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/anexo-estadistico-mercado-cambios-balance-cambiario.xlsx)",
+          "[BCRA — Manual Indicadores Cambiarios v1](https://www.bcra.gob.ar/archivos/Catalogo/Content/files/pdf/manual-desarrollador-api-sector-externo-evolucion-mercado-cambios-v1.pdf)"
         ]
       }
     }
