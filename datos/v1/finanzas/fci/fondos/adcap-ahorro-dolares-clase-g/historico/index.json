@@ -2,7 +2,7 @@
   "fondoId": "712",
   "claseId": "6046",
   "nombre": "Adcap Ahorro Dólares - Clase G",
-  "fechaActualizacion": "2026-12-23T00:16:49.000Z",
+  "fechaActualizacion": "2026-12-23T23:39:34.000Z",
   "historico": [
     {
       "slug": "adcap-ahorro-dolares-clase-g",
@@ -3950,10 +3950,26 @@
       "categoriaKey": "mercadoDinero",
       "horizonte": "Corto Plazo",
       "valorCuotaparte": 1019.883,
-      "patrimonio": 1065874.8,
+      "patrimonio": 965874.8,
       "retornoDiario": 0.004511,
       "retornoAcumulado": 1.9883,
-      "flujoEstimado": -0.259455,
+      "flujoEstimado": -100000.259455,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "adcap-ahorro-dolares-clase-g",
+      "fondoId": "712",
+      "claseId": "6046",
+      "nombre": "Adcap Ahorro Dólares - Clase G",
+      "fecha": "2026-12-23",
+      "categoria": "Mercado de Dinero",
+      "categoriaKey": "mercadoDinero",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 1019.928,
+      "patrimonio": 965917.93,
+      "retornoDiario": 0.004412,
+      "retornoAcumulado": 1.9928,
+      "flujoEstimado": 0.515604,
       "origen": "cnv-excel"
     }
   ]

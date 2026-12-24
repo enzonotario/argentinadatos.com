@@ -2,10 +2,10 @@
   "fondoId": "2032",
   "claseId": "6969",
   "nombre": "Bull Market Tactico - Clase C",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-23",
   "administradora": "Bull Market Asset Management S.A.",
   "depositaria": "Banco de Valores S.A.",
-  "tipoRenta": "Retorno Total",
+  "tipoRenta": "Renta Fija",
   "tipoDD": "No Aplica",
   "region": "Argentina",
   "benchmark": null,
@@ -24,7 +24,7 @@
     "ultimos7Dias": 0,
     "diasUltimos7Dias": 7,
     "unMes": 0,
-    "diasUnMes": 30,
+    "diasUnMes": 26,
     "noventaDias": null,
     "diasNoventaDias": null,
     "cientoOchentaDias": null,
@@ -37,7 +37,16 @@
     "tnaEstimadaDias": 7,
     "tnaEstimadaPeriodo": "ultimos7Dias"
   },
-  "composicionCartera": [],
+  "composicionCartera": [
+    {
+      "nombre": "Bono del Tesoro Nacional TY30P",
+      "porcentaje": 62.81
+    },
+    {
+      "nombre": "Bono del Tesoro Nacional TMVE8",
+      "porcentaje": 27.38
+    }
+  ],
   "calificaciones": [],
   "honorarios": {
     "honorarioGerente": 1,

@@ -2,7 +2,7 @@
   "fondoId": "2031",
   "claseId": "6971",
   "nombre": "Bull Market Ahorro Plus - Clase B",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-23",
   "administradora": "Bull Market Asset Management S.A.",
   "depositaria": "Banco de Valores S.A.",
   "tipoRenta": "Renta Fija",
@@ -24,7 +24,7 @@
     "ultimos7Dias": 0,
     "diasUltimos7Dias": 7,
     "unMes": 0,
-    "diasUnMes": 30,
+    "diasUnMes": 26,
     "noventaDias": null,
     "diasNoventaDias": null,
     "cientoOchentaDias": null,
@@ -37,7 +37,28 @@
     "tnaEstimadaDias": 7,
     "tnaEstimadaPeriodo": "ultimos7Dias"
   },
-  "composicionCartera": [],
+  "composicionCartera": [
+    {
+      "nombre": "Lelink D29E7",
+      "porcentaje": 29.09
+    },
+    {
+      "nombre": "Bono del Tesoro Nacional TMVE8",
+      "porcentaje": 29.02
+    },
+    {
+      "nombre": "Letra Tesoro Nac D15E7",
+      "porcentaje": 28.97
+    },
+    {
+      "nombre": "Bono Prov de Buenos Aires TZV28",
+      "porcentaje": 9.46
+    },
+    {
+      "nombre": "Caucion Colocadora $ Merval",
+      "porcentaje": 3.31
+    }
+  ],
   "calificaciones": [],
   "honorarios": {
     "honorarioGerente": 1.5,

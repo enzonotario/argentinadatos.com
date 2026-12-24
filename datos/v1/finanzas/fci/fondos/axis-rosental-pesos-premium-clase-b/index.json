@@ -2,7 +2,7 @@
   "fondoId": "1691",
   "claseId": "5747",
   "nombre": "Axis Rosental Pesos Premium - Clase B",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-23",
   "administradora": "Axis S.G.F.C.I.S.A.",
   "depositaria": "Banco Comafi S.A.",
   "tipoRenta": "Renta Mixta",
@@ -13,15 +13,15 @@
   "duracion": null,
   "moneda": "Peso Argentino",
   "codigoCNV": "1691",
-  "patrimonio": 940406978.54,
-  "cantidadCuotapartes": 928622430.15,
+  "patrimonio": 889336878.31,
+  "cantidadCuotapartes": 875633289.3,
   "inversionMinima": 10000,
   "monedaInversion": "Peso Argentino",
   "plazoLiquidacionDias": 1,
   "rendimientos": {
-    "valorCuotaparte": 1012.69,
-    "variacionDiariaPct": 0.005,
-    "ultimos7Dias": 0.8901,
+    "valorCuotaparte": 1015.65,
+    "variacionDiariaPct": 0.292,
+    "ultimos7Dias": 1.0033,
     "diasUltimos7Dias": 7,
     "unMes": null,
     "diasUnMes": null,
@@ -33,11 +33,20 @@
     "diasEnElAnio": null,
     "doceMeses": null,
     "diasDoceMeses": null,
-    "tnaEstimada": 46.4124,
+    "tnaEstimada": 52.3149,
     "tnaEstimadaDias": 7,
     "tnaEstimadaPeriodo": "ultimos7Dias"
   },
-  "composicionCartera": [],
+  "composicionCartera": [
+    {
+      "nombre": "Caucion Colocadora $ Merval",
+      "porcentaje": 24.94
+    },
+    {
+      "nombre": "FCI MEGAQM Pesos - Clase B",
+      "porcentaje": 99.75
+    }
+  ],
   "calificaciones": [],
   "honorarios": {
     "honorarioGerente": 1.8,

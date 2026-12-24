@@ -2,7 +2,7 @@
   "fondoId": "2031",
   "claseId": "6970",
   "nombre": "Bull Market Ahorro Plus - Clase A",
-  "fecha": "2026-12-22",
+  "fecha": "2026-12-23",
   "administradora": "Bull Market Asset Management S.A.",
   "depositaria": "Banco de Valores S.A.",
   "tipoRenta": "Renta Fija",
@@ -13,18 +13,18 @@
   "duracion": null,
   "moneda": "Peso Argentino",
   "codigoCNV": "2031",
-  "patrimonio": 55464936.14,
+  "patrimonio": 55680816.14,
   "cantidadCuotapartes": 55422642.21,
   "inversionMinima": 1,
   "monedaInversion": "Peso Argentino",
   "plazoLiquidacionDias": 1,
   "rendimientos": {
-    "valorCuotaparte": 1000.763,
-    "variacionDiariaPct": -0.066,
-    "ultimos7Dias": -0.2499,
+    "valorCuotaparte": 1004.658,
+    "variacionDiariaPct": 0.389,
+    "ultimos7Dias": 0.5692,
     "diasUltimos7Dias": 7,
-    "unMes": 0.096,
-    "diasUnMes": 30,
+    "unMes": 0.4658,
+    "diasUnMes": 26,
     "noventaDias": null,
     "diasNoventaDias": null,
     "cientoOchentaDias": null,
@@ -33,11 +33,32 @@
     "diasEnElAnio": null,
     "doceMeses": null,
     "diasDoceMeses": null,
-    "tnaEstimada": -13.0305,
+    "tnaEstimada": 29.6797,
     "tnaEstimadaDias": 7,
     "tnaEstimadaPeriodo": "ultimos7Dias"
   },
-  "composicionCartera": [],
+  "composicionCartera": [
+    {
+      "nombre": "Lelink D29E7",
+      "porcentaje": 29.09
+    },
+    {
+      "nombre": "Bono del Tesoro Nacional TMVE8",
+      "porcentaje": 29.02
+    },
+    {
+      "nombre": "Letra Tesoro Nac D15E7",
+      "porcentaje": 28.97
+    },
+    {
+      "nombre": "Bono Prov de Buenos Aires TZV28",
+      "porcentaje": 9.46
+    },
+    {
+      "nombre": "Caucion Colocadora $ Merval",
+      "porcentaje": 3.31
+    }
+  ],
   "calificaciones": [],
   "honorarios": {
     "honorarioGerente": 2.3,
