@@ -30,4 +30,31 @@ export const COORDENADAS_MANUALES = {
     lat: -31.6333,
     lon: -60.7,
   },
+  // Forecast names: CORONEL_PRINGLES_AERO, EL_TREBOL, SANTA_TERESITA_AERO,
+  // SAN_CARLOS_(MZA), SAN_MIGUEL (Observatorio San Miguel).
+  'coronel-pringles': {
+    provincia: 'Buenos Aires',
+    lat: -37.9667,
+    lon: -61.3333,
+  },
+  'el-trebol': {
+    provincia: 'Santa Fe',
+    lat: -32.2,
+    lon: -61.7,
+  },
+  'santa-teresita': {
+    provincia: 'Buenos Aires',
+    lat: -36.5425,
+    lon: -56.7217,
+  },
+  'san-carlos-mza': {
+    provincia: 'Mendoza',
+    lat: -33.7742,
+    lon: -69.0461,
+  },
+  'san-miguel': {
+    provincia: 'Buenos Aires',
+    lat: -34.55,
+    lon: -58.7333,
+  },
 }

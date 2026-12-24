@@ -211,6 +211,37 @@ describe('SMN station catalog and daily temperatures', () => {
       lat: -31.6333,
       lon: -60.7,
     })
+    expect(resolverEstacion('SAN_CARLOS_(MZA)', indice)).toMatchObject({
+      slug: 'san-carlos-mza',
+      provincia: 'Mendoza',
+      lat: -33.7742,
+      lon: -69.0461,
+      estacionCatalogo: null,
+    })
+    expect(resolverEstacion('CORONEL_PRINGLES_AERO', indice)).toMatchObject({
+      slug: 'coronel-pringles',
+      provincia: 'Buenos Aires',
+      lat: -37.9667,
+      lon: -61.3333,
+    })
+    expect(resolverEstacion('EL_TREBOL', indice)).toMatchObject({
+      slug: 'el-trebol',
+      provincia: 'Santa Fe',
+      lat: -32.2,
+      lon: -61.7,
+    })
+    expect(resolverEstacion('SANTA_TERESITA_AERO', indice)).toMatchObject({
+      slug: 'santa-teresita',
+      provincia: 'Buenos Aires',
+      lat: -36.5425,
+      lon: -56.7217,
+    })
+    expect(resolverEstacion('SAN_MIGUEL', indice)).toMatchObject({
+      slug: 'san-miguel',
+      provincia: 'Buenos Aires',
+      lat: -34.55,
+      lon: -58.7333,
+    })
     expect(resolverEstacion('Sauce Viejo', indice).slug).toBe('sauce-viejo')
     expect(resolverEstacion('Estacion Inventada', indice)).toMatchObject({
       slug: 'estacion-inventada',
@@ -286,6 +317,17 @@ describe('SMN station catalog and daily temperatures', () => {
       provincia: 'Río Negro',
       lat: -38.9833,
       lon: -64.0833,
+    })
+
+    const pronosticoSanCarlos = construirPronostico(
+      [{ estacion: 'SAN_CARLOS_(MZA)', pronostico: [] }],
+      catalogo,
+    )
+    expect(pronosticoSanCarlos[0]).toMatchObject({
+      slug: 'san-carlos-mza',
+      provincia: 'Mendoza',
+      lat: -33.7742,
+      lon: -69.0461,
     })
 
     const temperaturas = fusionarTemperaturas(
