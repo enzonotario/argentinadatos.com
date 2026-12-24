@@ -1,4 +1,5 @@
 import { ALIAS_ESTACION } from '@/clima/smn/catalogo.js'
+import { COORDENADAS_MANUALES } from '@/clima/smn/normalizacion/coordenadasManuales.js'
 import { claveEstacion, slugEstacion } from '@/clima/smn/normalizacion/texto.js'
 
 /**
@@ -41,12 +42,14 @@ export function resolverEstacion(nombre, indice) {
     }
   }
 
+  const slug = slugEstacion(nombre)
+  const manual = COORDENADAS_MANUALES[slug]
   return {
-    slug: slugEstacion(nombre),
+    slug,
     estacionCatalogo: null,
-    provincia: null,
-    lat: null,
-    lon: null,
+    provincia: manual?.provincia ?? null,
+    lat: manual?.lat ?? null,
+    lon: manual?.lon ?? null,
     altitud: null,
     numero: null,
     oaci: null,

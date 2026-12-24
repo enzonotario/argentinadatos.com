@@ -179,6 +179,135 @@ describe('SMN station catalog and daily temperatures', () => {
     expect(azul.slug).toBe('azul')
   })
 
+  it('fills coordinates from the manual table when the catalog has no match', () => {
+    const indice = indexarCatalogo(
+      parsearEstaciones(leerBytes('estaciones_smn.txt')),
+    )
+
+    expect(
+      resolverEstacion('Mount Pleasant Airport (Islas Malvinas)', indice),
+    ).toMatchObject({
+      slug: 'mount-pleasant-airport-islas-malvinas',
+      provincia: 'Tierra del Fuego',
+      lat: -51.8228,
+      lon: -58.4472,
+      estacionCatalogo: null,
+    })
+    expect(resolverEstacion('Cipolletti', indice)).toMatchObject({
+      slug: 'cipolletti',
+      provincia: 'Río Negro',
+      lat: -38.9333,
+      lon: -67.9833,
+    })
+    expect(resolverEstacion('Río Colorado', indice)).toMatchObject({
+      slug: 'rio-colorado',
+      provincia: 'Río Negro',
+      lat: -38.9833,
+      lon: -64.0833,
+    })
+    expect(resolverEstacion('Santa Fe', indice)).toMatchObject({
+      slug: 'santa-fe',
+      provincia: 'Santa Fe',
+      lat: -31.6333,
+      lon: -60.7,
+    })
+    expect(resolverEstacion('Sauce Viejo', indice).slug).toBe('sauce-viejo')
+    expect(resolverEstacion('Estacion Inventada', indice)).toMatchObject({
+      slug: 'estacion-inventada',
+      provincia: null,
+      lat: null,
+      lon: null,
+    })
+  })
+
+  it('lets catalog coordinates win over the manual override table', () => {
+    const indice = indexarCatalogo([
+      {
+        estacion: 'CIPOLLETTI',
+        provincia: 'Neuquén',
+        lat: -38.9,
+        lon: -68,
+        altitud: 265,
+        numero: 1,
+        oaci: 'TEST',
+      },
+    ])
+    expect(resolverEstacion('Cipolletti', indice)).toMatchObject({
+      slug: 'cipolletti',
+      provincia: 'Neuquén',
+      lat: -38.9,
+      lon: -68,
+      estacionCatalogo: 'CIPOLLETTI',
+    })
+  })
+
+  it('applies the same unmatched-station fallback to estado, pronostico and temperaturas', () => {
+    const catalogo = parsearEstaciones(leerBytes('estaciones_smn.txt'))
+    const estado = construirEstadoTiempo(
+      [
+        {
+          estacion: 'Santa Fe',
+          fecha: '2026-12-23',
+          hora: '15:00',
+          estadoCielo: 'Despejado',
+          visibilidadKm: 10,
+          temperatura: 30,
+          sensacionTermica: 31,
+          humedad: 40,
+          vientoDireccion: 'Norte',
+          vientoVelocidad: 10,
+          presion: 1010,
+        },
+      ],
+      catalogo,
+    )
+    expect(estado[0]).toMatchObject({
+      slug: 'santa-fe',
+      provincia: 'Santa Fe',
+      lat: -31.6333,
+      lon: -60.7,
+    })
+
+    const pronostico = construirPronostico(
+      [
+        { estacion: 'CIPOLLETTI', pronostico: [] },
+        { estacion: 'RIO_COLORADO', pronostico: [] },
+      ],
+      catalogo,
+    )
+    expect(pronostico[0]).toMatchObject({
+      slug: 'cipolletti',
+      provincia: 'Río Negro',
+      lat: -38.9333,
+      lon: -67.9833,
+    })
+    expect(pronostico[1]).toMatchObject({
+      slug: 'rio-colorado',
+      provincia: 'Río Negro',
+      lat: -38.9833,
+      lon: -64.0833,
+    })
+
+    const temperaturas = fusionarTemperaturas(
+      [],
+      [
+        {
+          fecha: '2026-12-22',
+          estacion: 'SANTA FE',
+          temperaturaMaxima: 32,
+          temperaturaMinima: 18,
+        },
+      ],
+      catalogo,
+    )
+    expect(temperaturas[0]).toMatchObject({
+      slug: 'santa-fe',
+      provincia: 'Santa Fe',
+      lat: -31.6333,
+      lon: -60.7,
+    })
+  })
+
   it('parses daily max/min including blank and negative values', () => {
     const filas = parsearRegtemp(leerBytes('registro_temperatura.txt'))
     const aero = filas.find(fila => fila.estacion === 'AEROPARQUE AERO')
