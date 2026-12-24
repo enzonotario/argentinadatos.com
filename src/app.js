@@ -27,6 +27,7 @@ import balanceCambiarioComando from '@/sector-externo/balance-cambiario/balanceC
 import mercadoCambiosComando from '@/sector-externo/mercado-cambios/mercadoCambios.comando.js'
 import energiaComando from '@/energia/energia.comando.js'
 import climaComando from '@/clima/clima.comando.js'
+import rigiComando from '@/rigi/rigi.comando.js'
 import bcraSeriesComando from '@/finanzas/bcra-series/bcraSeries.comando.js'
 import seguridadComando from '@/seguridad/seguridad.comando.js'
 import { cronFeriados } from '@/feriados/feriados.cron.js'
@@ -119,6 +120,7 @@ const predefinidos = {
   ],
   energia: ['/v1/energia'],
   clima: ['/v1/clima'],
+  rigi: ['/v1/rigi'],
 }
 
 export async function iniciar(comando) {
@@ -146,6 +148,7 @@ export async function iniciar(comando) {
     case 'rem':
     case 'energia':
     case 'clima':
+    case 'rigi':
       for (const path of predefinidos[comando]) {
         console.log('- ' + path)
         await iniciar(path)
@@ -337,6 +340,12 @@ export async function iniciar(comando) {
     case '/v1/clima/estaciones':
     case '/v1/clima/temperaturas':
       await climaComando()
+      break
+
+    case '/v1/rigi':
+    case '/v1/rigi/proyectos':
+    case '/v1/rigi/evaluacion':
+      await rigiComando()
       break
 
     case '/v1/seguridad':

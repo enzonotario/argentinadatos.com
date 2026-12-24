@@ -541,6 +541,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'RIGI',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'RIGI',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Seguridad',
         items: [
           addDocsPrefix(

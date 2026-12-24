@@ -1,0 +1,22 @@
+name: Actualización de RIGI
+
+on:
+  schedule:
+    - cron: '25 11 * * *' # Diario 11:25 UTC (08:25 ART)
+  workflow_dispatch:
+
+concurrency:
+  group: data-update-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    uses: ./.github/workflows/reusable-data-update.yml
+    with:
+      run_command: pnpm run cron rigi
+      needs_build: true
+      env_preset: full
+    secrets: inherit

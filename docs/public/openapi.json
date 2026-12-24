@@ -29059,6 +29059,232 @@
           "[AIC — Caudales programados](https://www.aic.gob.ar/sitio/caudales)"
         ]
       }
+    },
+    "/v1/rigi/proyectos": {
+      "get": {
+        "summary": "Proyectos RIGI",
+        "tags": [
+          "RIGI"
+        ],
+        "description": "Proyectos aprobados del Régimen de Incentivo para Grandes Inversiones (RIGI), publicados por el Ministerio de Economía. La planilla oficial lista una fila por provincia; ArgentinaDatos deduplica por la resolución del Boletín Oficial y agrupa las provincias. inversion está en millones de USD. empleos e impactoBalanzaComercial son null cuando la fuente no los informa. El listado se ordena por inversion descendente.",
+        "responses": {
+          "200": {
+            "description": "Proyectos RIGI",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "example": "432602",
+                        "description": "Número de norma del Boletín Oficial, o slug del nombre si no hay enlace."
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "example": "YPF LNG"
+                      },
+                      "empresa": {
+                        "type": "string",
+                        "example": "YPF"
+                      },
+                      "provincias": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "example": [
+                          "Neuquén",
+                          "Río Negro"
+                        ]
+                      },
+                      "sector": {
+                        "type": "string",
+                        "example": "Petróleo y gas"
+                      },
+                      "inversion": {
+                        "type": "number",
+                        "example": 50750,
+                        "description": "Inversión comprometida en millones de USD."
+                      },
+                      "empleos": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "example": 28200
+                      },
+                      "descripcion": {
+                        "type": "string"
+                      },
+                      "resolucion": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "example": "https://www.argentina.gob.ar/normativa/nacional/norma-432602"
+                      },
+                      "impactoBalanzaComercial": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-rigi-proyectos",
+        "x-sidebar-title": "Proyectos aprobados",
+        "x-data-source": [
+          "[Ministerio de Economía — RIGI](https://www.argentina.gob.ar/economia/rigi)"
+        ]
+      }
+    },
+    "/v1/rigi/evaluacion": {
+      "get": {
+        "summary": "RIGI en evaluación",
+        "tags": [
+          "RIGI"
+        ],
+        "description": "Totales oficiales de proyectos RIGI en evaluación: cantidad, inversión en millones de USD, empleos y conteo por sector. Estos números los publica el Ministerio de Economía en la hoja de evaluación y pueden diferir del recuento de proyectos aprobados.",
+        "responses": {
+          "200": {
+            "description": "RIGI en evaluación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cantidad": {
+                      "type": "number",
+                      "example": 25
+                    },
+                    "inversion": {
+                      "type": "number",
+                      "example": 135250,
+                      "description": "Inversión total en millones de USD."
+                    },
+                    "empleos": {
+                      "type": "number",
+                      "example": 124189
+                    },
+                    "sectores": {
+                      "type": "object",
+                      "properties": {
+                        "petroleoYGas": {
+                          "type": "number",
+                          "example": 12
+                        },
+                        "mineria": {
+                          "type": "number",
+                          "example": 10
+                        },
+                        "energiaElectrica": {
+                          "type": "number",
+                          "example": 2
+                        },
+                        "infraestructura": {
+                          "type": "number",
+                          "example": 1
+                        },
+                        "tecnologia": {
+                          "type": "number",
+                          "example": 0
+                        },
+                        "siderurgia": {
+                          "type": "number",
+                          "example": 0
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-rigi-evaluacion",
+        "x-sidebar-title": "En evaluación",
+        "x-data-source": [
+          "[Ministerio de Economía — RIGI](https://www.argentina.gob.ar/economia/rigi)"
+        ]
+      }
     }
   },
   "components": {
