@@ -21,6 +21,8 @@ on:
           - pnpm run cron criptopesos
           - pnpm run cron rem
           - pnpm run cron energia
+          - pnpm run cron clima
+          - pnpm run cron rigi
           # --- Paths individuales ---
           - pnpm run cron /v1/feriados
           - pnpm run cron /v1/feriados-bancarios
@@ -68,8 +70,27 @@ on:
           - pnpm run cron /v1/finanzas/indices/icc
           - pnpm run cron /v1/finanzas/indices/canastas
           - pnpm run cron /v1/seguridad/delitos
+          - pnpm run cron /v1/geo/barrios-populares
+          - pnpm run cron /v1/censo/2022/educacion
+          - pnpm run cron /v1/censo/2022/hogares/servicios
+          - pnpm run cron /v1/censo/2022/poblacion
+          - pnpm run cron /v1/censo/2022/trabajo
+          - pnpm run cron /v1/finanzas/indices/ipc
+          - pnpm run cron /v1/finanzas/indices/ipc/precios-promedio
+          - pnpm run cron /v1/finanzas/indices/cer
+          - pnpm run cron /v1/consumo/supermercados
+          - pnpm run cron /v1/clima
+          - pnpm run cron /v1/rigi
+          - pnpm run cron /v1/finanzas/provincias/ejecucion
+          - pnpm run cron /v1/finanzas/presupuesto
+          - pnpm run cron /v1/finanzas/presupuesto/ejecucion
+          - pnpm run cron /v1/finanzas/presupuesto/proyecto
+          - pnpm run cron /v1/finanzas/fal
+          - pnpm run cron /v1/finanzas/mcp
           # --- Utilidades ---
           - pnpm run cron actualizar-openapi-year
+          - pnpm run cron cafci-fresh
+          - pnpm run cron deploy:comparatasas
       needs_build:
         description: 'Ejecutar build antes del comando'
         required: false
