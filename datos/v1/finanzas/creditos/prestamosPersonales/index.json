@@ -1,5 +1,189 @@
 [
   {
+    "entidad": "BNA",
+    "nombreComercial": "Banco Nación",
+    "producto": "Nación Sueldos",
+    "tna": 0.54,
+    "tea": 0.6959,
+    "cftTna": 0.6534,
+    "cftTea": 0.8894,
+    "tipoTasa": "fija",
+    "moneda": "ARS",
+    "requiereCliente": true,
+    "condiciones": "Haberes en BNA · Convenios generales",
+    "enlace": "https://bna.com.ar/Personas/NacionSueldos-ConveniosGenerales",
+    "vigenciaDesde": null,
+    "vigenciaHasta": null,
+    "metadata": {
+      "plazoMesesEjemplo": 72,
+      "plazoMinMeses": 1,
+      "plazoMaxMeses": 72,
+      "tasasPorPlazo": [
+        {
+          "plazoMinMeses": 1,
+          "plazoMaxMeses": 72,
+          "tna": 0.54,
+          "tea": 0.6959,
+          "cftTea": 0.8894
+        }
+      ],
+      "afectacionIngresos": "35%"
+    }
+  },
+  {
+    "entidad": "BNA",
+    "nombreComercial": "Banco Nación",
+    "producto": "Nación Sueldos",
+    "tna": 0.54,
+    "tea": 0.6959,
+    "cftTna": 0.6534,
+    "cftTea": 0.8894,
+    "tipoTasa": "fija",
+    "moneda": "ARS",
+    "requiereCliente": true,
+    "condiciones": "Empleados públicos nacionales con haberes en BNA",
+    "enlace": "https://bna.com.ar/Personas/NacionSueldos-ConveniosGenerales",
+    "vigenciaDesde": null,
+    "vigenciaHasta": null,
+    "metadata": {
+      "plazoMesesEjemplo": 72,
+      "plazoMinMeses": 1,
+      "plazoMaxMeses": 72,
+      "tasasPorPlazo": [
+        {
+          "plazoMinMeses": 1,
+          "plazoMaxMeses": 72,
+          "tna": 0.54,
+          "tea": 0.6959,
+          "cftTea": 0.8894
+        }
+      ],
+      "afectacionIngresos": "35%"
+    }
+  },
+  {
+    "entidad": "BNA",
+    "nombreComercial": "Banco Nación",
+    "producto": "Nación Sueldos",
+    "tna": 0.71,
+    "tea": 0.9933,
+    "cftTna": 0.8591,
+    "cftTea": 1.2927,
+    "tipoTasa": "fija",
+    "moneda": "ARS",
+    "requiereCliente": false,
+    "condiciones": "Empleados públicos nacionales sin haberes en BNA",
+    "enlace": "https://bna.com.ar/Personas/NacionSueldos-ConveniosGenerales",
+    "vigenciaDesde": null,
+    "vigenciaHasta": null,
+    "metadata": {
+      "plazoMesesEjemplo": 72,
+      "plazoMinMeses": 1,
+      "plazoMaxMeses": 72,
+      "tasasPorPlazo": [
+        {
+          "plazoMinMeses": 1,
+          "plazoMaxMeses": 72,
+          "tna": 0.71,
+          "tea": 0.9933,
+          "cftTea": 1.2927
+        }
+      ],
+      "afectacionIngresos": "35%"
+    }
+  },
+  {
+    "entidad": "BNA",
+    "nombreComercial": "Banco Nación",
+    "producto": "Nación Destino Libre",
+    "tna": 0.71,
+    "tea": 0.9933,
+    "cftTna": 0.8591,
+    "cftTea": 1.2927,
+    "tipoTasa": "fija",
+    "moneda": "ARS",
+    "requiereCliente": true,
+    "condiciones": "Con paquete Cuenta Nación",
+    "enlace": "https://bna.com.ar/Personas/NacionDestinoLibre",
+    "vigenciaDesde": null,
+    "vigenciaHasta": null,
+    "metadata": {
+      "plazoMesesEjemplo": 72,
+      "plazoMinMeses": 1,
+      "plazoMaxMeses": 72,
+      "tasasPorPlazo": [
+        {
+          "plazoMinMeses": 1,
+          "plazoMaxMeses": 72,
+          "tna": 0.71,
+          "tea": 0.9933,
+          "cftTea": 1.2927
+        }
+      ],
+      "afectacionIngresos": "30%"
+    }
+  },
+  {
+    "entidad": "BNA",
+    "nombreComercial": "Banco Nación",
+    "producto": "Nación Previsional BNA",
+    "tna": 0.54,
+    "tea": 0.6965,
+    "cftTna": 0.6535,
+    "cftTea": 0.8894,
+    "tipoTasa": "fija",
+    "moneda": "ARS",
+    "requiereCliente": true,
+    "condiciones": "Jubilados con e@descuento obligatorio",
+    "enlace": "https://bna.com.ar/Personas/NacionPrevisionalBNA",
+    "vigenciaDesde": null,
+    "vigenciaHasta": null,
+    "metadata": {
+      "plazoMesesEjemplo": 36,
+      "plazoMinMeses": 1,
+      "plazoMaxMeses": 36,
+      "tasasPorPlazo": [
+        {
+          "plazoMinMeses": 1,
+          "plazoMaxMeses": 36,
+          "tna": 0.54,
+          "tea": 0.6965,
+          "cftTea": 0.8894
+        }
+      ]
+    }
+  },
+  {
+    "entidad": "BNA",
+    "nombreComercial": "Banco Nación",
+    "producto": "Nación Previsional BNA",
+    "tna": 0.54,
+    "tea": 0.6965,
+    "cftTna": 0.6535,
+    "cftTea": 0.8894,
+    "tipoTasa": "fija",
+    "moneda": "ARS",
+    "requiereCliente": true,
+    "condiciones": "Jubilados con débito en cuenta",
+    "enlace": "https://bna.com.ar/Personas/NacionPrevisionalBNA",
+    "vigenciaDesde": null,
+    "vigenciaHasta": null,
+    "metadata": {
+      "plazoMesesEjemplo": 72,
+      "plazoMinMeses": 1,
+      "plazoMaxMeses": 72,
+      "tasasPorPlazo": [
+        {
+          "plazoMinMeses": 1,
+          "plazoMaxMeses": 72,
+          "tna": 0.54,
+          "tea": 0.6965,
+          "cftTea": 0.8894
+        }
+      ]
+    }
+  },
+  {
     "entidad": "CHUBUT",
     "nombreComercial": "Banco del Chubut",
     "producto": "Préstamos Personales con Descuento de Haberes",
@@ -625,36 +809,6 @@
       ],
       "plazoMinMeses": 1,
       "plazoMaxMeses": 12
-    }
-  },
-  {
-    "entidad": "PATAGONIA",
-    "nombreComercial": "Banco Patagonia",
-    "producto": "Préstamo personal online",
-    "tna": 0.87,
-    "tea": 1.3171,
-    "cftTna": null,
-    "cftTea": 1.743,
-    "tipoTasa": "fija",
-    "moneda": "ARS",
-    "requiereCliente": true,
-    "condiciones": "Cartera de consumo",
-    "enlace": "https://www.bancopatagonia.com.ar/landings/prestamos-online.php",
-    "vigenciaDesde": "2026-10-07",
-    "vigenciaHasta": "2026-12-31",
-    "metadata": {
-      "plazoMesesEjemplo": 60,
-      "plazoMinMeses": 1,
-      "plazoMaxMeses": 60,
-      "tasasPorPlazo": [
-        {
-          "plazoMinMeses": 1,
-          "plazoMaxMeses": 60,
-          "tna": 0.87,
-          "tea": 1.3171,
-          "cftTea": 1.743
-        }
-      ]
     }
   },
   {
