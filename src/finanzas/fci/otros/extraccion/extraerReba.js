@@ -1,18 +1,16 @@
 import { format } from 'date-fns'
-import { logGrupo, logError, logMensaje } from '@/log.js'
-import { extractWithAI } from '@/shared/extraction/ai/extractWithAI.js'
+import { logGrupo, logMensaje } from '@/log.js'
 import {
   calcularTeaDesdeTna,
   redondearTasa,
 } from '@/finanzas/compartido/utils/tasas.js'
 
-const URL_REBA_BLOG_CUENTA_REMUNERADA =
-  'https://blog.reba.com.ar/cuenta-remunerada-reba-tasa-minimo-y-tope/'
-
-const schemaReba = {
-  tna: { type: 'number' },
-  tope: { anyOf: [{ type: 'number' }, { type: 'null' }] },
-}
+// Temporal: el blog de Reba está caído. Restaurar la extracción cuando
+// vuelvan a publicar la TNA de la cuenta remunerada.
+const TNA_REBA = 0.21
+const TOPE_REBA = 1000000
+const CONDICIONES_REBA = 'Remunera saldos entre $30.000 y $1.000.000.'
+const CONDICIONES_CORTO_REBA = 'Entre $30.000 y $1.000.000'
 
 export async function extraerRebaCuentaRemunerada() {
   const log = logGrupo({
@@ -20,37 +18,20 @@ export async function extraerRebaCuentaRemunerada() {
     tipo: 'cuentaRemunerada',
   })
 
-  try {
-    const datos = await extractWithAI(log, {
-      url: URL_REBA_BLOG_CUENTA_REMUNERADA,
-      effort: 'min',
-      prompt:
-        'El markdown es el artículo del blog de Reba sobre su cuenta remunerada. Extraé la TNA nominal anual vigente de la cuenta remunerada en pesos y el tope máximo de saldo remunerado si figura (monto en pesos, sin puntos de miles en el número). TNA en decimal (ej. 0.19 para 19%). tope null si no se indica límite claro.',
-      schema: schemaReba,
-      required: ['tna', 'tope'],
-    })
+  const tna = redondearTasa(TNA_REBA)
 
-    if (!datos || typeof datos.tna !== 'number' || datos.tna <= 0) {
-      logMensaje(log, 'Reba: TNA inválida', { datos })
-      throw new Error('Reba: falta TNA')
-    }
+  logMensaje(log, 'Reba: usando TNA hardcodeada', {
+    tna,
+    tope: TOPE_REBA,
+  })
 
-    const tna = redondearTasa(datos.tna)
-
-    return {
-      fondo: 'REBA',
-      tna,
-      tea: calcularTeaDesdeTna(tna),
-      tope: datos.tope === undefined ? null : datos.tope,
-      condiciones: null,
-      condicionesCorto: null,
-      fecha: format(new Date(), 'yyyy-MM-dd'),
-    }
-  } catch (error) {
-    logError(log, error)
-    logMensaje(log, 'Error al extraer Reba', {
-      errorMessage: error.message,
-    })
-    return {}
+  return {
+    fondo: 'REBA',
+    tna,
+    tea: calcularTeaDesdeTna(tna),
+    tope: TOPE_REBA,
+    condiciones: CONDICIONES_REBA,
+    condicionesCorto: CONDICIONES_CORTO_REBA,
+    fecha: format(new Date(), 'yyyy-MM-dd'),
   }
 }
