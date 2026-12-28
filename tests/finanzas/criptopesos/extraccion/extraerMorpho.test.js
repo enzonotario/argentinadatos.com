@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest'
+import axios from 'axios'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   MORPHO_VAULTS,
   extraerMorpho,
@@ -6,6 +7,8 @@ import {
 } from '@/finanzas/criptopesos/extraccion/extraerMorpho.js'
 
 describe('extraerMorpho', () => {
+  afterEach(() => vi.restoreAllMocks())
+
   it('define los 3 vaults de Fermín (KPK ETH/Arc + ARGt Prime Arb)', () => {
     expect(MORPHO_VAULTS).toHaveLength(3)
     expect(MORPHO_VAULTS.map(v => v.entidad)).toEqual([
@@ -18,15 +21,14 @@ describe('extraerMorpho', () => {
   })
 
   it(
-    'lee netApy de Morpho GraphQL para el vault KPK Ethereum',
+    'lee el rendimiento de Morpho para el vault KPK Ethereum',
     async () => {
       const vault = MORPHO_VAULTS[0]
-      const { tna, name } = await fetchMorphoVaultNetApy(
+      const { tna } = await fetchMorphoVaultNetApy(
         vault.address,
         vault.chainId,
       )
 
-      expect(name).toMatch(/wARS|KPK/i)
       expect(tna).toBeTypeOf('number')
       expect(tna).toBeGreaterThan(0)
       expect(tna).toBeLessThanOrEqual(1)
@@ -58,4 +60,29 @@ describe('extraerMorpho', () => {
     },
     30000,
   )
+
+  it('suma el rendimiento de Morpho y las recompensas activas de Merkl', async () => {
+    vi.spyOn(axios, 'get').mockImplementation(async url =>
+      url.includes('merkl')
+        ? {
+            data: [
+              { status: 'LIVE', apr: 24.4 },
+              { status: 'PAST', apr: 10 },
+            ],
+          }
+        : { data: { data: { apy: 0.001 } } },
+    )
+
+    const { tna } = await fetchMorphoVaultNetApy('0x1', 1)
+    expect(tna).toBe(0.245)
+  })
+
+  it('no publica solo el rendimiento base si falla Merkl', async () => {
+    vi.spyOn(axios, 'get').mockImplementation(async url => {
+      if (url.includes('merkl')) throw new Error('503')
+      return { data: { data: { apy: 0.001 } } }
+    })
+
+    expect(await extraerMorpho()).toEqual([])
+  })
 })
