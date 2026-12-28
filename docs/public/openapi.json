@@ -18722,6 +18722,1132 @@
         ]
       }
     },
+    "/v1/eph/mercado-trabajo/perfil": {
+      "get": {
+        "summary": "Perfil del mercado de trabajo EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Metadatos del perfil de ocupados y desocupados de la EPH para el total de 31 aglomerados urbanos: cobertura de cada recurso, catálogo de grupos, dimensiones y categorías, y notas de los cuadros de INDEC.",
+        "responses": {
+          "200": {
+            "description": "Perfil del mercado de trabajo EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "fuenteUrl": {
+                      "type": "string",
+                      "description": "URL del libro de INDEC usado en la última actualización."
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "description": "Fecha de publicación en esta API, formato YYYY-MM-DD."
+                    },
+                    "ultimoPeriodo": {
+                      "type": "string",
+                      "description": "Último trimestre publicado."
+                    },
+                    "periodosProvisorios": {
+                      "type": "array",
+                      "description": "Trimestres marcados con asterisco por INDEC.",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "cobertura": {
+                      "type": "object",
+                      "properties": {
+                        "poblacion": {
+                          "type": "object",
+                          "properties": {
+                            "desde": {
+                              "type": "string"
+                            },
+                            "hasta": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "grupos": {
+                          "type": "object",
+                          "properties": {
+                            "desde": {
+                              "type": "string"
+                            },
+                            "hasta": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "ocupados": {
+                          "type": "object",
+                          "properties": {
+                            "desde": {
+                              "type": "string"
+                            },
+                            "hasta": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "desocupados": {
+                          "type": "object",
+                          "properties": {
+                            "desde": {
+                              "type": "string"
+                            },
+                            "hasta": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "informalidad": {
+                          "type": "object",
+                          "properties": {
+                            "desde": {
+                              "type": "string"
+                            },
+                            "hasta": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "recursos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "ruta": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "cuadros": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "grupos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "dimensiones": {
+                      "type": "object",
+                      "properties": {
+                        "ocupados": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "sexo-edad"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              },
+                              "base": {
+                                "type": "string",
+                                "description": "Población sobre la que se calcula participacion."
+                              },
+                              "categorias": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "nombre": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "desocupados": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "example": "sexo-edad"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              },
+                              "base": {
+                                "type": "string",
+                                "description": "Población sobre la que se calcula participacion."
+                              },
+                              "categorias": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "nombre": {
+                                      "type": "string"
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "informalidad": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              },
+                              "categorias": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string"
+                                    },
+                                    "nombre": {
+                                      "type": "string"
+                                    },
+                                    "campo": {
+                                      "type": "string",
+                                      "description": "Nombre del campo en /v1/eph/mercado-trabajo/informalidad."
+                                    },
+                                    "padre": {
+                                      "type": "string",
+                                      "nullable": true
+                                    }
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "notas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "texto": {
+                            "type": "string"
+                          },
+                          "cuadros": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "referencias": {
+                            "type": "array",
+                            "description": "Filas del cuadro a las que se refiere la nota.",
+                            "items": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-mercado-trabajo-perfil",
+        "x-sidebar-title": "Perfil del mercado de trabajo",
+        "x-data-source": [
+          "[INDEC — Mercado de trabajo. Tasas e indicadores socioeconómicos (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/58)"
+        ]
+      }
+    },
+    "/v1/eph/mercado-trabajo/poblacion": {
+      "get": {
+        "summary": "Población del mercado de trabajo EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Serie trimestral desde 2017-T1 de la población del total de 31 aglomerados urbanos, en miles de personas, junto con las tasas principales (cuadro 1.1) y la presión sobre el mercado de trabajo (cuadro 1.2). ocupadaInformal está disponible desde 2023-T4.",
+        "responses": {
+          "200": {
+            "description": "Población del mercado de trabajo EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "description": "Trimestre YYYY-T1 a YYYY-T4.",
+                        "example": "2026-T3"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "trimestre": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4
+                      },
+                      "poblacionTotal": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Población total, en miles."
+                      },
+                      "economicamenteActiva": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Población económicamente activa, en miles."
+                      },
+                      "ocupada": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Población ocupada, en miles."
+                      },
+                      "ocupadaInformal": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Población con empleo informal, en miles."
+                      },
+                      "desocupada": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Población desocupada, en miles."
+                      },
+                      "ocupadaDemandante": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Población ocupada demandante de empleo, en miles."
+                      },
+                      "subocupada": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Población subocupada, en miles."
+                      },
+                      "tasas": {
+                        "type": "object",
+                        "description": "Tasas principales en porcentaje.",
+                        "properties": {
+                          "actividad": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "empleo": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "empleoFormal": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "empleoInformal": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "desocupacion": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "ocupadosDemandantes": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "subocupacion": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "subocupacionDemandante": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "subocupacionNoDemandante": {
+                            "type": "number",
+                            "nullable": true
+                          }
+                        }
+                      },
+                      "presion": {
+                        "type": "object",
+                        "description": "Porcentaje de la población económicamente activa.",
+                        "properties": {
+                          "desocupados": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "ocupadosDemandantes": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "subocupadosDemandantes": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "otrosOcupadosDemandantes": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "ocupadosNoDemandantesDisponibles": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "subocupadosNoDemandantes": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "otrosOcupadosNoDemandantesDisponibles": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "ocupadosNoDemandantesNiDisponibles": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "total": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Presión sobre el mercado de trabajo: desocupados + ocupadosDemandantes + ocupadosNoDemandantesDisponibles."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-mercado-trabajo-poblacion",
+        "x-sidebar-title": "Población del mercado de trabajo",
+        "x-data-source": [
+          "[INDEC — Mercado de trabajo. Tasas e indicadores socioeconómicos (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/58)"
+        ]
+      }
+    },
+    "/v1/eph/mercado-trabajo/grupos": {
+      "get": {
+        "summary": "Tasas del mercado de trabajo por grupo EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Serie trimestral desde 2017-T1 de las tasas de actividad, empleo y desocupación por grupo de población. Salvo total, los grupos corresponden a la población de 14 años y más.",
+        "responses": {
+          "200": {
+            "description": "Tasas del mercado de trabajo por grupo EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "description": "Trimestre YYYY-T1 a YYYY-T4.",
+                        "example": "2026-T3"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "trimestre": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4
+                      },
+                      "grupo": {
+                        "type": "string",
+                        "enum": [
+                          "total",
+                          "14-y-mas",
+                          "mujeres",
+                          "varones",
+                          "jefes-de-hogar",
+                          "mujeres-14-29",
+                          "mujeres-30-64",
+                          "varones-14-29",
+                          "varones-30-64"
+                        ]
+                      },
+                      "actividad": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Tasa de actividad."
+                      },
+                      "empleo": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Tasa de empleo."
+                      },
+                      "desocupacion": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Tasa de desocupación."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-mercado-trabajo-grupos",
+        "x-sidebar-title": "Tasas por grupo",
+        "x-data-source": [
+          "[INDEC — Mercado de trabajo. Tasas e indicadores socioeconómicos (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/58)"
+        ]
+      }
+    },
+    "/v1/eph/mercado-trabajo/ocupados": {
+      "get": {
+        "summary": "Perfil de la población ocupada EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Serie trimestral desde 2017-T1 de la composición de la población ocupada por dimensión y categoría. participacion sale del cuadro 1.5 y tasa del cuadro 1.4. descuento-jubilatorio se calcula sobre la población asalariada y aportes-propios sobre la asalariada sin descuento jubilatorio; ambas tienen tasa en null. El signo \"-\" de INDEC se publica como 0.",
+        "responses": {
+          "200": {
+            "description": "Perfil de la población ocupada EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "description": "Trimestre YYYY-T1 a YYYY-T4.",
+                        "example": "2026-T3"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "trimestre": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4
+                      },
+                      "dimension": {
+                        "type": "string",
+                        "description": "Id de la dimensión del catálogo de /v1/eph/mercado-trabajo/perfil.",
+                        "example": "sexo-edad"
+                      },
+                      "categoria": {
+                        "type": "string",
+                        "description": "Id de la categoría dentro de la dimensión."
+                      },
+                      "participacion": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Porcentaje de la población de referencia de la dimensión."
+                      },
+                      "tasa": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Puntos porcentuales de la tasa de empleo aportados por la categoría."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-mercado-trabajo-ocupados",
+        "x-sidebar-title": "Perfil de ocupados",
+        "x-data-source": [
+          "[INDEC — Mercado de trabajo. Tasas e indicadores socioeconómicos (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/58)"
+        ]
+      }
+    },
+    "/v1/eph/mercado-trabajo/desocupados": {
+      "get": {
+        "summary": "Perfil de la población desocupada EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Serie trimestral desde 2017-T1 de la composición de la población desocupada por dimensión y categoría. participacion sale del cuadro 1.7 y tasa del cuadro 1.6. En las dimensiones de la última ocupación, participacion se calcula sobre los desocupados con ocupación anterior y la categoría sin-ocupacion-anterior solo tiene tasa. El signo \"-\" de INDEC se publica como 0.",
+        "responses": {
+          "200": {
+            "description": "Perfil de la población desocupada EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "description": "Trimestre YYYY-T1 a YYYY-T4.",
+                        "example": "2026-T3"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "trimestre": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4
+                      },
+                      "dimension": {
+                        "type": "string",
+                        "description": "Id de la dimensión del catálogo de /v1/eph/mercado-trabajo/perfil.",
+                        "example": "sexo-edad"
+                      },
+                      "categoria": {
+                        "type": "string",
+                        "description": "Id de la categoría dentro de la dimensión."
+                      },
+                      "participacion": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Porcentaje de la población de referencia de la dimensión."
+                      },
+                      "tasa": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Puntos porcentuales de la tasa de desocupación aportados por la categoría."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-mercado-trabajo-desocupados",
+        "x-sidebar-title": "Perfil de desocupados",
+        "x-data-source": [
+          "[INDEC — Mercado de trabajo. Tasas e indicadores socioeconómicos (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/58)"
+        ]
+      }
+    },
+    "/v1/eph/mercado-trabajo/informalidad": {
+      "get": {
+        "summary": "Informalidad laboral EPH",
+        "tags": [
+          "EPH"
+        ],
+        "description": "Serie trimestral desde 2023-T4 de la informalidad laboral: tasa general y por categoría ocupacional (cuadro 2.4), distribución de los informales (2.5), composición de la tasa de empleo (2.1) y cruce entre formalidad del empleo y sector de la unidad productiva (2.2 y 2.3).",
+        "responses": {
+          "200": {
+            "description": "Informalidad laboral EPH",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "description": "Trimestre YYYY-T1 a YYYY-T4.",
+                        "example": "2026-T3"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "trimestre": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4
+                      },
+                      "tasaInformalidad": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Porcentaje de la población ocupada con empleo informal."
+                      },
+                      "tasasPorCategoria": {
+                        "type": "object",
+                        "description": "Tasa de informalidad dentro de cada categoría ocupacional.",
+                        "properties": {
+                          "dependientes": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "asalariado": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "trabajadorFamiliarSinRemuneracion": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "independientes": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "patron": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "cuentaPropia": {
+                            "type": "number",
+                            "nullable": true
+                          }
+                        }
+                      },
+                      "distribucion": {
+                        "type": "object",
+                        "description": "Distribución porcentual de la población con empleo informal.",
+                        "properties": {
+                          "dependientes": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "asalariado": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "trabajadorFamiliarSinRemuneracion": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "independientes": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "patron": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "cuentaPropia": {
+                            "type": "number",
+                            "nullable": true
+                          }
+                        }
+                      },
+                      "composicionEmpleo": {
+                        "type": "object",
+                        "description": "Composición de la tasa de empleo, en puntos porcentuales.",
+                        "properties": {
+                          "tasaEmpleo": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "formal": {
+                            "type": "object",
+                            "properties": {
+                              "total": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "dependientes": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "asalariado": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "trabajadorFamiliarSinRemuneracion": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "independientes": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "patron": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "cuentaPropia": {
+                                "type": "number",
+                                "nullable": true
+                              }
+                            }
+                          },
+                          "informal": {
+                            "type": "object",
+                            "properties": {
+                              "total": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "dependientes": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "asalariado": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "trabajadorFamiliarSinRemuneracion": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "independientes": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "patron": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "cuentaPropia": {
+                                "type": "number",
+                                "nullable": true
+                              }
+                            }
+                          },
+                          "nsNr": {
+                            "type": "number",
+                            "nullable": true
+                          }
+                        }
+                      },
+                      "empleoPorSector": {
+                        "type": "object",
+                        "description": "Porcentaje de la población ocupada según formalidad del empleo y sector.",
+                        "properties": {
+                          "formal": {
+                            "type": "object",
+                            "properties": {
+                              "total": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "sectorFormal": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "sectorHogares": {
+                                "type": "number",
+                                "nullable": true
+                              }
+                            }
+                          },
+                          "informal": {
+                            "type": "object",
+                            "properties": {
+                              "total": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "sectorFormal": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "sectorInformal": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "sectorHogares": {
+                                "type": "number",
+                                "nullable": true
+                              },
+                              "nsNrSector": {
+                                "type": "number",
+                                "nullable": true
+                              }
+                            }
+                          },
+                          "nsNr": {
+                            "type": "number",
+                            "nullable": true
+                          }
+                        }
+                      },
+                      "sectorPorEmpleo": {
+                        "type": "object",
+                        "description": "Peso de cada sector y formalidad del empleo dentro de él.",
+                        "properties": {
+                          "sectorFormal": {
+                            "type": "object",
+                            "properties": {
+                              "participacion": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de la población ocupada que trabaja en este sector."
+                              },
+                              "empleoFormal": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de empleo formal dentro del sector."
+                              },
+                              "empleoInformal": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de empleo informal dentro del sector."
+                              }
+                            }
+                          },
+                          "sectorInformal": {
+                            "type": "object",
+                            "properties": {
+                              "participacion": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de la población ocupada que trabaja en este sector."
+                              },
+                              "empleoInformal": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de empleo informal dentro del sector."
+                              }
+                            }
+                          },
+                          "sectorHogares": {
+                            "type": "object",
+                            "properties": {
+                              "participacion": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de la población ocupada que trabaja en este sector."
+                              },
+                              "empleoFormal": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de empleo formal dentro del sector."
+                              },
+                              "empleoInformal": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Porcentaje de empleo informal dentro del sector."
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-eph-mercado-trabajo-informalidad",
+        "x-sidebar-title": "Informalidad laboral",
+        "x-data-source": [
+          "[INDEC — Mercado de trabajo. Tasas e indicadores socioeconómicos (EPH)](https://www.indec.gob.ar/Nivel4/Tema/4/31/58)"
+        ]
+      }
+    },
     "/v1/eph/ingresos": {
       "get": {
         "summary": "Distribución del ingreso EPH",
@@ -20580,6 +21706,576 @@
           "[INDEC — Actividad de la construcción (ISAC)](https://www.indec.gob.ar/Nivel4/Tema/3/3/42)",
           "[INDEC — Cuadros ISAC](https://www.indec.gob.ar/ftp/cuadros/economia/sh_isac_2026.xls)",
           "[INDEC — Metodología n.º 28, ISAC](https://www.indec.gob.ar/ftp/cuadros/economia/metodologia_isac_2018.pdf)"
+        ]
+      }
+    },
+    "/v1/actividad/generacion-ingreso": {
+      "get": {
+        "summary": "Cuenta de generación del ingreso",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Metadatos de la cuenta de generación del ingreso e insumo de mano de obra de INDEC: cobertura nacional, unidades, estado de los datos por año, totales del último trimestre y catálogo de sectores.",
+        "responses": {
+          "200": {
+            "description": "Cuenta de generación del ingreso",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "fuenteUrl": {
+                      "type": "string",
+                      "description": "URL del libro de INDEC usado en la última actualización."
+                    },
+                    "metodologia": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "description": "Fecha de publicación en esta API, formato YYYY-MM-DD."
+                    },
+                    "ultimoPeriodo": {
+                      "type": "string",
+                      "description": "Último trimestre publicado."
+                    },
+                    "cobertura": {
+                      "type": "object",
+                      "properties": {
+                        "desde": {
+                          "type": "string"
+                        },
+                        "hasta": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "unidades": {
+                      "type": "object",
+                      "properties": {
+                        "puestos": {
+                          "type": "string"
+                        },
+                        "horas": {
+                          "type": "string"
+                        },
+                        "ingresos": {
+                          "type": "string"
+                        },
+                        "participacion": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "estados": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "estado": {
+                            "type": "string",
+                            "enum": [
+                              "definitivo",
+                              "provisorio",
+                              "preliminar"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "ultimo": {
+                      "type": "object",
+                      "properties": {
+                        "puestos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "periodo": {
+                                "type": "string",
+                                "description": "Trimestre YYYY-T1 a YYYY-T4.",
+                                "example": "2026-T2"
+                              },
+                              "anio": {
+                                "type": "integer"
+                              },
+                              "trimestre": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 4
+                              },
+                              "sectorId": {
+                                "type": "string",
+                                "description": "Id del catálogo de sectores.",
+                                "example": "total"
+                              },
+                              "puestos": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Puestos de trabajo, en miles."
+                              },
+                              "asalariadosRegistrados": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Puestos asalariados registrados, en miles."
+                              },
+                              "asalariadosNoRegistrados": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Puestos asalariados no registrados, en miles."
+                              },
+                              "noAsalariados": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Puestos no asalariados, en miles."
+                              },
+                              "horas": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Horas trabajadas, en miles anualizadas."
+                              },
+                              "horasAsalariadosRegistrados": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Horas de asalariados registrados, en miles anualizadas."
+                              },
+                              "horasAsalariadosNoRegistrados": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Horas de asalariados no registrados, en miles anualizadas."
+                              },
+                              "horasNoAsalariados": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Horas de no asalariados, en miles anualizadas."
+                              }
+                            }
+                          }
+                        },
+                        "ingresos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "periodo": {
+                                "type": "string",
+                                "description": "Trimestre YYYY-T1 a YYYY-T4.",
+                                "example": "2026-T2"
+                              },
+                              "anio": {
+                                "type": "integer"
+                              },
+                              "trimestre": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "maximum": 4
+                              },
+                              "sectorId": {
+                                "type": "string",
+                                "description": "Id del catálogo de sectores.",
+                                "example": "total"
+                              },
+                              "vab": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Valor agregado bruto a precios básicos, en millones de pesos corrientes."
+                              },
+                              "remuneracionAsalariados": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Remuneración al trabajo asalariado, en millones de pesos corrientes."
+                              },
+                              "ingresoMixtoBruto": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Ingreso mixto bruto, en millones de pesos corrientes."
+                              },
+                              "otrosImpuestosNetos": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Otros impuestos netos de subsidios a la producción, en millones de pesos corrientes."
+                              },
+                              "excedenteExplotacionBruto": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Excedente de explotación bruto, en millones de pesos corrientes."
+                              },
+                              "participacion": {
+                                "type": "object",
+                                "properties": {
+                                  "remuneracionAsalariados": {
+                                    "type": "number",
+                                    "nullable": true,
+                                    "description": "Remuneración al trabajo asalariado como porcentaje del vab."
+                                  },
+                                  "ingresoMixtoBruto": {
+                                    "type": "number",
+                                    "nullable": true,
+                                    "description": "Ingreso mixto bruto como porcentaje del vab."
+                                  },
+                                  "otrosImpuestosNetos": {
+                                    "type": "number",
+                                    "nullable": true,
+                                    "description": "Otros impuestos netos de subsidios a la producción como porcentaje del vab."
+                                  },
+                                  "excedenteExplotacionBruto": {
+                                    "type": "number",
+                                    "nullable": true,
+                                    "description": "Excedente de explotación bruto como porcentaje del vab."
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "sectores": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "A"
+                          },
+                          "nombre": {
+                            "type": "string"
+                          },
+                          "nombreCorto": {
+                            "type": "string"
+                          },
+                          "tipo": {
+                            "type": "string",
+                            "enum": [
+                              "total",
+                              "sector",
+                              "subsector",
+                              "residual"
+                            ]
+                          },
+                          "padre": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        }
+                      }
+                    },
+                    "notas": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-generacion-ingreso",
+        "x-sidebar-title": "Generación del ingreso",
+        "x-data-source": [
+          "[INDEC — Cuenta de generación del ingreso e insumo de mano de obra](https://www.indec.gob.ar/Nivel4/Tema/3/9/49)"
+        ]
+      }
+    },
+    "/v1/actividad/generacion-ingreso/puestos": {
+      "get": {
+        "summary": "Puestos de trabajo y horas por sector",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Serie trimestral nacional desde 2016-T1 de puestos de trabajo (miles) y horas trabajadas (miles de horas anualizadas) por sector de actividad económica y categoría ocupacional. Un valor null indica que INDEC marca la celda como no aplicable.",
+        "responses": {
+          "200": {
+            "description": "Puestos de trabajo y horas por sector",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "description": "Trimestre YYYY-T1 a YYYY-T4.",
+                        "example": "2026-T2"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "trimestre": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4
+                      },
+                      "sectorId": {
+                        "type": "string",
+                        "description": "Id del catálogo de sectores.",
+                        "example": "total"
+                      },
+                      "puestos": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Puestos de trabajo, en miles."
+                      },
+                      "asalariadosRegistrados": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Puestos asalariados registrados, en miles."
+                      },
+                      "asalariadosNoRegistrados": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Puestos asalariados no registrados, en miles."
+                      },
+                      "noAsalariados": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Puestos no asalariados, en miles."
+                      },
+                      "horas": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Horas trabajadas, en miles anualizadas."
+                      },
+                      "horasAsalariadosRegistrados": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Horas de asalariados registrados, en miles anualizadas."
+                      },
+                      "horasAsalariadosNoRegistrados": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Horas de asalariados no registrados, en miles anualizadas."
+                      },
+                      "horasNoAsalariados": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Horas de no asalariados, en miles anualizadas."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-generacion-ingreso-puestos",
+        "x-sidebar-title": "Puestos de trabajo por sector",
+        "x-data-source": [
+          "[INDEC — Cuenta de generación del ingreso e insumo de mano de obra](https://www.indec.gob.ar/Nivel4/Tema/3/9/49)"
+        ]
+      }
+    },
+    "/v1/actividad/generacion-ingreso/ingresos": {
+      "get": {
+        "summary": "Valor agregado y componentes del ingreso por sector",
+        "tags": [
+          "Actividad"
+        ],
+        "description": "Serie trimestral nacional desde 2016-T1 del valor agregado bruto y sus componentes por sector de actividad económica, en millones de pesos corrientes, con la participación de cada componente en el vab. Un valor null indica que INDEC marca la celda como no aplicable.",
+        "responses": {
+          "200": {
+            "description": "Valor agregado y componentes del ingreso por sector",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "periodo": {
+                        "type": "string",
+                        "description": "Trimestre YYYY-T1 a YYYY-T4.",
+                        "example": "2026-T2"
+                      },
+                      "anio": {
+                        "type": "integer"
+                      },
+                      "trimestre": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 4
+                      },
+                      "sectorId": {
+                        "type": "string",
+                        "description": "Id del catálogo de sectores.",
+                        "example": "total"
+                      },
+                      "vab": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Valor agregado bruto a precios básicos, en millones de pesos corrientes."
+                      },
+                      "remuneracionAsalariados": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Remuneración al trabajo asalariado, en millones de pesos corrientes."
+                      },
+                      "ingresoMixtoBruto": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Ingreso mixto bruto, en millones de pesos corrientes."
+                      },
+                      "otrosImpuestosNetos": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Otros impuestos netos de subsidios a la producción, en millones de pesos corrientes."
+                      },
+                      "excedenteExplotacionBruto": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Excedente de explotación bruto, en millones de pesos corrientes."
+                      },
+                      "participacion": {
+                        "type": "object",
+                        "properties": {
+                          "remuneracionAsalariados": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Remuneración al trabajo asalariado como porcentaje del vab."
+                          },
+                          "ingresoMixtoBruto": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Ingreso mixto bruto como porcentaje del vab."
+                          },
+                          "otrosImpuestosNetos": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Otros impuestos netos de subsidios a la producción como porcentaje del vab."
+                          },
+                          "excedenteExplotacionBruto": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Excedente de explotación bruto como porcentaje del vab."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-actividad-generacion-ingreso-ingresos",
+        "x-sidebar-title": "Ingreso por sector",
+        "x-data-source": [
+          "[INDEC — Cuenta de generación del ingreso e insumo de mano de obra](https://www.indec.gob.ar/Nivel4/Tema/3/9/49)"
         ]
       }
     },

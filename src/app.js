@@ -7,6 +7,7 @@ import trabajoCensoComando from '@/censo/2022/trabajo/trabajo.comando.js'
 import ephComando, {
   ingresosEphComando,
   mercadoEphComando,
+  perfilEphComando,
   pobrezaEphComando,
 } from '@/eph/eph.comando.js'
 import ipcComando from '@/finanzas/indices/ipc/ipc.comando.js'
@@ -20,6 +21,7 @@ import provinciasVabComando from '@/actividad/provincias/provincias.comando.js'
 import emaeComando from '@/actividad/emae/emae.comando.js'
 import ipiComando from '@/actividad/ipi/ipi.comando.js'
 import isacComando from '@/actividad/isac/isac.comando.js'
+import generacionIngresoComando from '@/actividad/generacion-ingreso/generacionIngreso.comando.js'
 import consumoComando from '@/consumo/consumo.comando.js'
 import turismoComando from '@/turismo/turismo.comando.js'
 import sectorExternoComando from '@/sector-externo/sectorExterno.comando.js'
@@ -103,6 +105,7 @@ const predefinidos = {
     '/v1/seguridad/delitos',
     '/v1/eph',
     '/v1/eph/ingresos',
+    '/v1/eph/mercado-trabajo/perfil',
     '/v1/finanzas/indices/ipc',
     '/v1/finanzas/indices/ipc/precios-promedio',
     '/v1/finanzas/indices/sipm',
@@ -114,6 +117,7 @@ const predefinidos = {
     '/v1/actividad/emae',
     '/v1/actividad/ipi',
     '/v1/actividad/isac',
+    '/v1/actividad/generacion-ingreso',
     '/v1/consumo/supermercados',
     '/v1/turismo',
     '/v1/sector-externo',
@@ -206,6 +210,15 @@ export async function iniciar(comando) {
       await mercadoEphComando()
       break
 
+    case '/v1/eph/mercado-trabajo/perfil':
+    case '/v1/eph/mercado-trabajo/poblacion':
+    case '/v1/eph/mercado-trabajo/grupos':
+    case '/v1/eph/mercado-trabajo/ocupados':
+    case '/v1/eph/mercado-trabajo/desocupados':
+    case '/v1/eph/mercado-trabajo/informalidad':
+      await perfilEphComando()
+      break
+
     case '/v1/eph/ingresos':
     case '/v1/eph/ingresos/meta':
     case '/v1/eph/ingresos/deciles':
@@ -285,6 +298,12 @@ export async function iniciar(comando) {
     case '/v1/actividad/isac/insumos':
     case '/v1/actividad/isac/meta':
       await isacComando()
+      break
+
+    case '/v1/actividad/generacion-ingreso':
+    case '/v1/actividad/generacion-ingreso/puestos':
+    case '/v1/actividad/generacion-ingreso/ingresos':
+      await generacionIngresoComando()
       break
 
     case '/v1/consumo/supermercados':

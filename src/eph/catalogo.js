@@ -31,6 +31,9 @@ export const PATRON_CUADRO_POBREZA =
 
 export const PATRON_CUADRO_MERCADO = /cuadros_eph_informe_(\d{2})_(\d{2})\.xls/i
 
+export const PATRON_CUADRO_PERFIL =
+  /cuadros_tasas_indicadores_eph_(\d{2})_(\d{2})\.xls/i
+
 export const PAGINA_INGRESOS_EPH =
   'https://www.indec.gob.ar/Nivel4/Tema/4/31/60'
 

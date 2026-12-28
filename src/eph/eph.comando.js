@@ -1,6 +1,7 @@
 import { extraerLibrosIngresos } from '@/eph/extraccion/extraerIngresosEph.js'
 import {
   extraerCuadroMercado,
+  extraerCuadroPerfil,
   extraerCuadroPobreza,
 } from '@/eph/extraccion/extraerCuadrosEph.js'
 import { AREAS_EPH } from '@/eph/catalogo.js'
@@ -18,6 +19,10 @@ import {
   construirMercado,
   construirPobreza,
 } from '@/eph/normalizacion/construirEph.js'
+import {
+  compararConSeries,
+  construirPerfil,
+} from '@/eph/normalizacion/construirPerfil.js'
 import { construirIngresos } from '@/eph/normalizacion/construirIngresos.js'
 import {
   parsearInformeIngresos,
@@ -26,7 +31,13 @@ import {
   parsearZipIngresosAglo,
 } from '@/eph/parseo/parsearIngresos.js'
 import { parsearLibroMercado } from '@/eph/parseo/parsearMercado.js'
+import { parsearLibroPerfil } from '@/eph/parseo/parsearPerfil.js'
 import { parsearLibroPobreza } from '@/eph/parseo/parsearPobreza.js'
+import {
+  exigirSinRetroceso,
+  leerRutaSiExiste,
+  publicarAislado,
+} from '@/utils/publicarAislado.js'
 import { escribirRuta } from '@/utils/rutas.js'
 
 async function filasApiSiHayClave(extractor, { env, fetchImpl }) {
@@ -190,6 +201,59 @@ export async function ingresosEphComando({
   )
 
   return publicado
+}
+
+export async function perfilEphComando({
+  fetchImpl = fetch,
+  ahora = new Date(),
+  cacheDir,
+  extraer = extraerCuadroPerfil,
+} = {}) {
+  const nombre = 'EPH perfil de mercado de trabajo'
+  const base = '/eph/mercado-trabajo'
+  return publicarAislado(nombre, async () => {
+    const cuadro = await extraer({
+      fetchImpl,
+      ahora,
+      ...(cacheDir ? { cacheDir } : {}),
+    })
+    const publicado = construirPerfil(parsearLibroPerfil(cuadro.buffer), {
+      actualizado: ahora.toISOString().slice(0, 10),
+      fuenteUrl: cuadro.url,
+    })
+    exigirSinRetroceso(
+      nombre,
+      leerRutaSiExiste(`${base}/perfil`)?.ultimoPeriodo,
+      publicado.meta.ultimoPeriodo,
+    )
+
+    const diferencias = compararConSeries(
+      publicado.grupos,
+      leerRutaSiExiste(`${base}/series`),
+    )
+    for (const item of diferencias) {
+      console.warn(
+        `${nombre}: ${item.periodo} ${item.campo} ${item.perfil} difiere de series ${item.series}`,
+      )
+    }
+    console.log(
+      `${nombre}: último ${publicado.meta.ultimoPeriodo}, cuadro ${cuadro.archivo}`,
+    )
+
+    return {
+      resultado: publicado,
+      rutas: [
+        ...[
+          'poblacion',
+          'grupos',
+          'ocupados',
+          'desocupados',
+          'informalidad',
+        ].map(id => [`${base}/${id}`, publicado[id]]),
+        [`${base}/perfil`, publicado.meta],
+      ],
+    }
+  })
 }
 
 export default async function ephComando(opciones = {}) {

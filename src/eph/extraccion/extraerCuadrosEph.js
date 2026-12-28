@@ -4,6 +4,7 @@ import {
   PAGINA_MERCADO_EPH,
   PAGINA_POBREZA_EPH,
   PATRON_CUADRO_MERCADO,
+  PATRON_CUADRO_PERFIL,
   PATRON_CUADRO_POBREZA,
   URL_BASE_CUADROS_EPH,
 } from '@/eph/catalogo.js'
@@ -54,15 +55,22 @@ async function existeCuadro(url, fetchImpl) {
   return !tipo.includes('text/html')
 }
 
-async function descubrirPorSondeo(prefijo, fetchImpl, ahora = new Date()) {
-  const meses = [12, 9, 6, 4, 3, 2]
+const MESES_SONDEO = [12, 9, 6, 4, 3, 2]
+
+async function descubrirPorSondeo(
+  prefijo,
+  fetchImpl,
+  ahora = new Date(),
+  urlBase = URL_BASE_CUADROS_EPH,
+  meses = MESES_SONDEO,
+) {
   const anioActual = ahora.getUTCFullYear()
   for (let anio = anioActual; anio >= anioActual - 2; anio--) {
     const yy = String(anio).slice(-2)
     for (const mes of meses) {
       const mm = String(mes).padStart(2, '0')
       const archivo = `${prefijo}_${mm}_${yy}.xls`
-      const url = `${URL_BASE_CUADROS_EPH}/${archivo}`
+      const url = `${urlBase}/${archivo}`
       if (await existeCuadro(url, fetchImpl)) {
         return { archivo, url }
       }
@@ -77,6 +85,8 @@ export async function descubrirCuadroEph({
   prefijo,
   fetchImpl = fetch,
   ahora = new Date(),
+  urlBase = URL_BASE_CUADROS_EPH,
+  meses = MESES_SONDEO,
 } = {}) {
   try {
     const html = await leerHtml(pagina, fetchImpl)
@@ -84,13 +94,13 @@ export async function descubrirCuadroEph({
     if (elegido) {
       return {
         archivo: elegido.archivo,
-        url: `${URL_BASE_CUADROS_EPH}/${elegido.archivo}`,
+        url: `${urlBase}/${elegido.archivo}`,
       }
     }
   } catch {
     // Fall through to filename probing when the theme page is unavailable.
   }
-  return descubrirPorSondeo(prefijo, fetchImpl, ahora)
+  return descubrirPorSondeo(prefijo, fetchImpl, ahora, urlBase, meses)
 }
 
 async function cacheValido(destino) {
@@ -138,13 +148,15 @@ async function descargarConReintento(url, destino, intentos = 4) {
   throw ultimoError
 }
 
-async function extraerCuadro({
+export async function extraerCuadro({
   pagina,
   patron,
   prefijo,
   fetchImpl,
   ahora,
   cacheDir = CACHE_DIR,
+  urlBase,
+  meses,
 }) {
   await mkdir(cacheDir, { recursive: true })
   const descubierto = await descubrirCuadroEph({
@@ -153,6 +165,8 @@ async function extraerCuadro({
     prefijo,
     fetchImpl,
     ahora,
+    urlBase,
+    meses,
   })
   const destino = join(cacheDir, descubierto.archivo)
   await descargarConReintento(descubierto.url, destino)
@@ -186,6 +200,21 @@ export async function extraerCuadroMercado({
     pagina: PAGINA_MERCADO_EPH,
     patron: PATRON_CUADRO_MERCADO,
     prefijo: 'cuadros_eph_informe',
+    fetchImpl,
+    ahora,
+    cacheDir,
+  })
+}
+
+export async function extraerCuadroPerfil({
+  fetchImpl = fetch,
+  ahora = new Date(),
+  cacheDir = CACHE_DIR,
+} = {}) {
+  return extraerCuadro({
+    pagina: PAGINA_MERCADO_EPH,
+    patron: PATRON_CUADRO_PERFIL,
+    prefijo: 'cuadros_tasas_indicadores_eph',
     fetchImpl,
     ahora,
     cacheDir,

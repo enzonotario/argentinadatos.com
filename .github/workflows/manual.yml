@@ -54,6 +54,7 @@ on:
           - pnpm run cron /v1/eph
           - pnpm run cron /v1/eph/pobreza
           - pnpm run cron /v1/eph/mercado-trabajo
+          - pnpm run cron /v1/eph/mercado-trabajo/perfil
           - pnpm run cron /v1/eph/ingresos
           - pnpm run cron /v1/comercio-exterior
           - pnpm run cron /v1/comercio-exterior/provincias
@@ -61,6 +62,7 @@ on:
           - pnpm run cron /v1/actividad/emae
           - pnpm run cron /v1/actividad/ipi
           - pnpm run cron /v1/actividad/isac
+          - pnpm run cron /v1/actividad/generacion-ingreso
           - pnpm run cron /v1/turismo
           - pnpm run cron /v1/sector-externo
           - pnpm run cron /v1/sector-externo/balance-cambiario
