@@ -152,6 +152,26 @@ describe('parsear alternativas FAL', () => {
     })
   })
 
+  it('arma los dos fondos actuales de IEB', () => {
+    const filas = parsearIebFal(`
+      IEB FAL Conservador. IEB FAL Moderado.
+      Rige desde el 1° de diciembre. Tope de honorarios y gastos del 1% anual.
+      Escribinos por WhatsApp.
+    `)
+
+    expect(filas.map(fila => [fila.plan, fila.horizonte])).toEqual([
+      ['conservador', 'corto_plazo'],
+      ['moderado', 'mediano_plazo'],
+    ])
+    expect(filas[0]).toMatchObject({
+      entidad: 'ieb',
+      comisionAnual: null,
+      vigenciaDeclarada: '2026-12-01',
+      canal: 'formulario',
+    })
+    expect(filas[0].metadata.topeLegalAnual).toBe(0.01)
+  })
+
   it('lee el vehículo de IEB cuando el texto está en JSON-LD', () => {
     const html =
       '<script type="application/ld+json">{"description":"Fondo Común de Inversión. Fondo de Asistencia Laboral. noviembre de 2026."}</script> IEB'
@@ -186,6 +206,15 @@ describe('parsear alternativas FAL', () => {
     expect(fila.comisionAnual).toBeNull()
     expect(fila.vigenciaDeclarada).toBe('2026-12-01')
     expect(fila.sociedadGerente).toBe('Max Capital Asset Management')
+  })
+
+  it('reconoce Max Capital aunque falte el pie de página', () => {
+    const [fila] = parsearMaxFal(`
+      Fondo de Asistencia Laboral (FAL). Con el respaldo de Max Capital.
+      Ofrecemos una familia integral de Fondos Comunes de Inversión.
+    `)
+
+    expect(fila.entidad).toBe('max-capital')
   })
 
   it('no convierte Comisión Nacional de Cocos en un arancel', () => {

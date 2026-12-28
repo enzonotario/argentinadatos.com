@@ -54,7 +54,9 @@ import proyectoPresupuestoComando from '@/finanzas/presupuesto/proyectoPresupues
 import ejecutarRemesas from '@/finanzas/remesas/remesas.comando.js'
 import ejecutarComisionesCobro from '@/finanzas/cobros/comisiones/comisiones-cobro.comando.js'
 import ejecutarComisionesBrokers from '@/finanzas/brokers/comisiones/comisiones-brokers.comando.js'
-import ejecutarAlternativasFal from '@/finanzas/fal/fal.comando.js'
+import ejecutarAlternativasFal, {
+  ejecutarRegistroCnvFal,
+} from '@/finanzas/fal/fal.comando.js'
 import ejecutarProveedoresMcp from '@/finanzas/mcp/mcp.comando.js'
 import cuentasRemuneradasUsdComando from '@/finanzas/cuentas-remuneradas-usd/cuentas-remuneradas-usd.comando.js'
 import prestamosPersonalesComando from '@/finanzas/creditos/prestamos-personales/prestamos-personales.comando.js'
@@ -117,6 +119,7 @@ const predefinidos = {
     '/v1/sector-externo',
     '/v1/sector-externo/balance-cambiario',
     '/v1/sector-externo/mercado-cambios',
+    'fal-cnv',
   ],
   energia: ['/v1/energia'],
   clima: ['/v1/clima'],
@@ -486,6 +489,10 @@ export async function iniciar(comando) {
 
     case '/v1/finanzas/fal':
       await ejecutarAlternativasFal()
+      break
+
+    case 'fal-cnv':
+      await ejecutarRegistroCnvFal()
       break
 
     case '/v1/finanzas/mcp':

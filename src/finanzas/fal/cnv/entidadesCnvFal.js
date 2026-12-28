@@ -1,0 +1,112 @@
+/**
+ * Marca comercial de cada entidad habilitada por la CNV, por su id en la AIF.
+ * `entidad` coincide con el slug de `alternativas` cuando la marca ya está ahí.
+ */
+export const ENTIDADES_CNV_FAL = {
+  70380: { entidad: 'adcap', nombreComercial: 'Adcap' },
+  70123: { entidad: 'allaria', nombreComercial: 'Allaria' },
+  31418: { entidad: 'argenfunds', nombreComercial: 'Argenfunds' },
+  70138: { entidad: 'axis', nombreComercial: 'Axis' },
+  30386: { entidad: 'bacs', nombreComercial: 'BACS' },
+  70372: { entidad: 'balanz', nombreComercial: 'Balanz' },
+  32133: { entidad: 'comafi', nombreComercial: 'Banco Comafi' },
+  106709: { entidad: 'comafi', nombreComercial: 'Banco Comafi' },
+  100086: { entidad: 'bancor', nombreComercial: 'Bancor' },
+  104444: { entidad: 'bavsa', nombreComercial: 'BAVSA' },
+  31349: { entidad: 'bbva', nombreComercial: 'BBVA' },
+  70045: { entidad: 'blacktoro', nombreComercial: 'Blacktoro' },
+  70337: { entidad: 'bull-market', nombreComercial: 'Bull Market' },
+  70379: { entidad: 'cma', nombreComercial: 'Capital Markets Argentina' },
+  70356: {
+    entidad: 'cfa',
+    nombreComercial: 'CFA Compañía Fiduciaria Americana',
+  },
+  31001: { entidad: 'chimpay', nombreComercial: 'Chimpay' },
+  70378: { entidad: 'ieb', nombreComercial: 'IEB' },
+  105211: { entidad: 'banco-ciudad', nombreComercial: 'Banco Ciudad' },
+  70272: { entidad: 'banco-cmf', nombreComercial: 'Banco CMF' },
+  70329: { entidad: 'cocos', nombreComercial: 'Cocos' },
+  105215: { entidad: 'cono-sur', nombreComercial: 'Cono Sur' },
+  31297: { entidad: 'consultatio', nombreComercial: 'Consultatio' },
+  70326: { entidad: 'cyc', nombreComercial: 'CYC' },
+  70181: { entidad: 'delta', nombreComercial: 'Delta' },
+  106107: { entidad: 'dracma', nombreComercial: 'Dracma' },
+  85124: {
+    entidad: 'fiduciaria-del-norte',
+    nombreComercial: 'Fiduciaria del Norte',
+  },
+  31207: {
+    entidad: 'first-capital-markets',
+    nombreComercial: 'First Capital Markets',
+  },
+  31348: { entidad: 'galicia', nombreComercial: 'Galicia' },
+  70295: { entidad: 'gmc', nombreComercial: 'GMC' },
+  70108: { entidad: 'grupo-ss', nombreComercial: 'Grupo SS' },
+  70144: { entidad: 'icbc', nombreComercial: 'ICBC' },
+  70147: { entidad: 'iam', nombreComercial: 'IAM' },
+  70087: { entidad: 'vinci-compass', nombreComercial: 'Vinci Compass' },
+  70112: { entidad: 'macro', nombreComercial: 'Banco Macro' },
+  85070: { entidad: 'macro', nombreComercial: 'Banco Macro' },
+  30919: { entidad: 'mariva', nombreComercial: 'Mariva' },
+  103996: { entidad: 'max-capital', nombreComercial: 'Max Capital' },
+  70335: { entidad: 'gst', nombreComercial: 'Grupo ST' },
+  85082: {
+    entidad: 'mendoza-fiduciaria',
+    nombreComercial: 'Mendoza Fiduciaria',
+  },
+  105303: { entidad: 'mercado-pago', nombreComercial: 'Mercado Pago' },
+  106108: { entidad: 'mills', nombreComercial: 'Mills' },
+  100328: { entidad: 'novus', nombreComercial: 'Novus' },
+  70141: {
+    entidad: 'nuevo-banco-del-chaco',
+    nombreComercial: 'Nuevo Banco del Chaco',
+  },
+  104946: { entidad: 'parakeet', nombreComercial: 'Parakeet' },
+  70070: { entidad: 'banco-patagonia', nombreComercial: 'Banco Patagonia' },
+  70064: { entidad: 'bna', nombreComercial: 'BNA' },
+  70065: { entidad: 'banco-credicoop', nombreComercial: 'Banco Credicoop' },
+  70066: { entidad: 'banco-provincia', nombreComercial: 'Banco Provincia' },
+  30493: { entidad: 'puente', nombreComercial: 'Puente' },
+  70180: { entidad: 'quiron', nombreComercial: 'Quirón' },
+  85058: {
+    entidad: 'rosario-fiduciaria',
+    nombreComercial: 'Rosario Fiduciaria',
+  },
+  31347: { entidad: 'santander', nombreComercial: 'Santander' },
+  70121: { entidad: 'sbs', nombreComercial: 'SBS' },
+  70175: { entidad: 'stonex', nombreComercial: 'StoneX' },
+  70371: { entidad: 'supervielle', nombreComercial: 'Supervielle' },
+  104683: { entidad: 'tandem-capital', nombreComercial: 'Tandem Capital' },
+  106016: { entidad: 'tango', nombreComercial: 'Tango' },
+  85079: { entidad: 'tmf-trust', nombreComercial: 'TMF Trust Company' },
+  70325: { entidad: 'banco-julio', nombreComercial: 'Banco Julio' },
+  102528: { entidad: 'uala-fondos', nombreComercial: 'Ualá Fondos' },
+  70396: { entidad: 'valiant', nombreComercial: 'Valiant' },
+  104772: { entidad: 'wise-capital', nombreComercial: 'Wise Capital' },
+  70349: { entidad: 'zofingen', nombreComercial: 'Zofingen' },
+}
+
+/**
+ * Vehículos CNV de cada plan comercial. La expresión se aplica sobre la
+ * denominación normalizada. `null` deja el plan sin vehículo puntual.
+ * Un plan sin entrada toma todos los vehículos de la entidad.
+ */
+export const PLANES_CNV_FAL = {
+  'bbva:fal-i': /asistencia laboral i\b/,
+  'bbva:fal-ii': /asistencia laboral ii\b/,
+  'santander:superfondo-reserva-fal': /^superfondo reserva fcia fal$/,
+  'santander:superfondo-reserva-plus-fal': /^superfondo reserva plus fcia fal$/,
+  'bna:ahorro': /pellegrini fcia fal ahorro/,
+  'bna:crecimiento': /pellegrini fcia fal crecimiento/,
+  'bna:exclusivo': null,
+  'gst:asistencia-tamar': /^megaqm asistencia\b/,
+  'gst:cobertura-cer': /^megaqm cobertura\b/,
+  'gst:dedicado': null,
+  'uala-fondos:ualintec-fal': /^ualintec fal$/,
+  'wise-capital:honorario-0': /^wise capital fal$/,
+  'wise-capital:honorario-0-8': /^wise capital fal$/,
+  'wise-capital:honorario-1': /^wise capital fal$/,
+  // IEB no publica qué serie de Ciclo Nova corresponde a cada fondo.
+  'ieb:conservador': null,
+  'ieb:moderado': null,
+}

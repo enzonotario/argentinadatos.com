@@ -35,5 +35,6 @@ export function crearAlternativaFal(input) {
     enlace: input.enlace ?? null,
     condiciones: input.condiciones ?? null,
     metadata: input.metadata ?? null,
+    vehiculosCnv: input.vehiculosCnv ?? [],
   }
 }

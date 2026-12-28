@@ -15,7 +15,8 @@ const log = logGrupo({
 export function parsearMaxFal(texto) {
   const t = String(texto)
   const esMax =
-    /Max Capital Asset Management/i.test(t) &&
+    // Firecrawl omite el pie de página, donde figura la razón social.
+    /Max Capital/i.test(t) &&
     /Fondos Comunes de Inversi[oó]n/i.test(t) &&
     /Fondo de Asistencia Laboral|\bFAL\b/i.test(t)
 

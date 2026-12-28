@@ -1,5 +1,5 @@
 {
-  "fechaActualizacion": "2026-12-01T21:00:00.000Z",
+  "fechaActualizacion": "2026-12-28T19:35:15.983Z",
   "alternativas": [
     {
       "entidad": "bbva",
@@ -26,7 +26,10 @@
       "condiciones": "Comisión de administración 0% hasta el 31/12/2027. El reintegro del aporte es de campaña y aplica a nóminas netas nuevas acreditadas en BBVA.",
       "metadata": {
         "fuenteUrl": "https://www.bbva.com.ar/empresas/productos/inversiones/fondo-asistencia-laboral.html"
-      }
+      },
+      "vehiculosCnv": [
+        6
+      ]
     },
     {
       "entidad": "bbva",
@@ -53,15 +56,18 @@
       "condiciones": "Comisión de administración 0% hasta el 31/12/2027. El reintegro del aporte es de campaña y aplica a nóminas netas nuevas acreditadas en BBVA.",
       "metadata": {
         "fuenteUrl": "https://www.bbva.com.ar/empresas/productos/inversiones/fondo-asistencia-laboral.html"
-      }
+      },
+      "vehiculosCnv": [
+        7
+      ]
     },
     {
       "entidad": "wise-capital",
       "nombreComercial": "Wise Capital",
       "plan": "honorario-0",
       "nombrePlan": "Honorario 0%",
-      "vehiculo": null,
-      "sociedadGerente": null,
+      "vehiculo": "fci_abierto",
+      "sociedadGerente": "WISE CAPITAL ASSET MANAGEMENT SA",
       "sociedadDepositaria": null,
       "comisionAnual": 0,
       "comisionEsTope": false,
@@ -81,15 +87,18 @@
       "metadata": {
         "fuenteUrl": "https://wise.com.ar/fondo-de-asistencia-laboral/",
         "costoTotal": true
-      }
+      },
+      "vehiculosCnv": [
+        75
+      ]
     },
     {
       "entidad": "wise-capital",
       "nombreComercial": "Wise Capital",
       "plan": "honorario-0-8",
       "nombrePlan": "Honorario 0,80%",
-      "vehiculo": null,
-      "sociedadGerente": null,
+      "vehiculo": "fci_abierto",
+      "sociedadGerente": "WISE CAPITAL ASSET MANAGEMENT SA",
       "sociedadDepositaria": null,
       "comisionAnual": 0,
       "comisionEsTope": false,
@@ -109,15 +118,18 @@
       "metadata": {
         "fuenteUrl": "https://wise.com.ar/fondo-de-asistencia-laboral/",
         "costoTotal": true
-      }
+      },
+      "vehiculosCnv": [
+        75
+      ]
     },
     {
       "entidad": "wise-capital",
       "nombreComercial": "Wise Capital",
       "plan": "honorario-1",
       "nombrePlan": "Honorario 1%",
-      "vehiculo": null,
-      "sociedadGerente": null,
+      "vehiculo": "fci_abierto",
+      "sociedadGerente": "WISE CAPITAL ASSET MANAGEMENT SA",
       "sociedadDepositaria": null,
       "comisionAnual": 0,
       "comisionEsTope": false,
@@ -137,7 +149,10 @@
       "metadata": {
         "fuenteUrl": "https://wise.com.ar/fondo-de-asistencia-laboral/",
         "costoTotal": true
-      }
+      },
+      "vehiculosCnv": [
+        75
+      ]
     },
     {
       "entidad": "santander",
@@ -145,7 +160,7 @@
       "plan": "superfondo-reserva-fal",
       "nombrePlan": "Superfondo Reserva FAL",
       "vehiculo": "fci_abierto",
-      "sociedadGerente": null,
+      "sociedadGerente": "SANTANDER ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSIÓN S.A.",
       "sociedadDepositaria": null,
       "comisionAnual": null,
       "comisionEsTope": false,
@@ -165,7 +180,10 @@
       "metadata": {
         "fuenteUrl": "https://www.santander.com.ar/empresas/fondo-de-asistencia-laboral",
         "calificacion": "AAAf.ar (Moody’s Local Argentina)"
-      }
+      },
+      "vehiculosCnv": [
+        42
+      ]
     },
     {
       "entidad": "santander",
@@ -173,7 +191,7 @@
       "plan": "superfondo-reserva-plus-fal",
       "nombrePlan": "Superfondo Reserva Plus FAL",
       "vehiculo": "fci_abierto",
-      "sociedadGerente": null,
+      "sociedadGerente": "SANTANDER ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSIÓN S.A.",
       "sociedadDepositaria": null,
       "comisionAnual": null,
       "comisionEsTope": false,
@@ -193,7 +211,10 @@
       "metadata": {
         "fuenteUrl": "https://www.santander.com.ar/empresas/fondo-de-asistencia-laboral",
         "calificacion": "AAAf.ar (Moody’s Local Argentina)"
-      }
+      },
+      "vehiculosCnv": [
+        43
+      ]
     },
     {
       "entidad": "balanz",
@@ -221,14 +242,26 @@
       "metadata": {
         "fuenteUrl": "https://balanz.com/inversiones/fondos/fondo-de-asistencia-laboral/",
         "topeLegalAnual": 0.01
-      }
+      },
+      "vehiculosCnv": [
+        35,
+        55,
+        56,
+        57,
+        58,
+        63,
+        64,
+        86,
+        87,
+        88
+      ]
     },
     {
       "entidad": "bna",
       "nombreComercial": "BNA",
       "plan": "ahorro",
       "nombrePlan": "FAL Ahorro",
-      "vehiculo": null,
+      "vehiculo": "fci_abierto",
       "sociedadGerente": "Pellegrini FCI S.A.",
       "sociedadDepositaria": null,
       "comisionAnual": null,
@@ -249,14 +282,17 @@
       "metadata": {
         "fuenteUrl": "https://www.bna.com.ar/home/fal",
         "reintegroComisionHasta": "2027-12-31"
-      }
+      },
+      "vehiculosCnv": [
+        73
+      ]
     },
     {
       "entidad": "bna",
       "nombreComercial": "BNA",
       "plan": "crecimiento",
       "nombrePlan": "FAL Crecimiento",
-      "vehiculo": null,
+      "vehiculo": "fci_abierto",
       "sociedadGerente": "Pellegrini FCI S.A.",
       "sociedadDepositaria": null,
       "comisionAnual": null,
@@ -277,14 +313,17 @@
       "metadata": {
         "fuenteUrl": "https://www.bna.com.ar/home/fal",
         "reintegroComisionHasta": "2027-12-31"
-      }
+      },
+      "vehiculosCnv": [
+        74
+      ]
     },
     {
       "entidad": "bna",
       "nombreComercial": "BNA",
       "plan": "exclusivo",
       "nombrePlan": "Fondo exclusivo",
-      "vehiculo": null,
+      "vehiculo": "fci_abierto",
       "sociedadGerente": "Pellegrini FCI S.A.",
       "sociedadDepositaria": null,
       "comisionAnual": null,
@@ -305,14 +344,15 @@
       "metadata": {
         "fuenteUrl": "https://www.bna.com.ar/home/fal",
         "reintegroComisionHasta": "2027-12-31"
-      }
+      },
+      "vehiculosCnv": []
     },
     {
       "entidad": "macro",
       "nombreComercial": "Banco Macro",
       "plan": null,
       "nombrePlan": null,
-      "vehiculo": null,
+      "vehiculo": "fci_abierto",
       "sociedadGerente": "Macro Fondos",
       "sociedadDepositaria": null,
       "comisionAnual": null,
@@ -334,7 +374,16 @@
         "fuenteUrl": "https://www.macro.com.ar/empresas/inversiones/fondo-asistencia-laboral",
         "aperturaSinCosto": true,
         "topeLegalAnual": 0.01
-      }
+      },
+      "vehiculosCnv": [
+        33,
+        34,
+        140,
+        153,
+        154,
+        155,
+        169
+      ]
     },
     {
       "entidad": "mariva",
@@ -361,7 +410,70 @@
       "condiciones": "La página no publica la comisión. Dice que gastos, comisiones y honorarios se informan en las oficinas y en los sitios de Mariva.",
       "metadata": {
         "fuenteUrl": "https://www.marivafondos.com.ar/fal/"
-      }
+      },
+      "vehiculosCnv": [
+        78,
+        79,
+        134
+      ]
+    },
+    {
+      "entidad": "ieb",
+      "nombreComercial": "IEB",
+      "plan": "conservador",
+      "nombrePlan": "IEB FAL Conservador",
+      "vehiculo": "fci_abierto",
+      "sociedadGerente": "CICLO NOVA ASSET MANAGEMENT S.A.",
+      "sociedadDepositaria": null,
+      "comisionAnual": null,
+      "comisionEsTope": false,
+      "incluyeIva": null,
+      "ivaAdicional": null,
+      "comisionVigenciaHasta": null,
+      "comisionPosteriorAnual": null,
+      "horizonte": "corto_plazo",
+      "vidaPromedioMesesMin": null,
+      "vidaPromedioMesesMax": null,
+      "moneda": "ARS",
+      "reintegroAportes": null,
+      "canal": "formulario",
+      "vigenciaDeclarada": "2026-12-01",
+      "enlace": "https://fondofal.com.ar/",
+      "condiciones": "Prioriza la estabilidad y la disponibilidad del capital. La página cita el tope legal del 1% anual y no publica la comisión propia.",
+      "metadata": {
+        "fuenteUrl": "https://fondofal.com.ar/",
+        "topeLegalAnual": 0.01
+      },
+      "vehiculosCnv": []
+    },
+    {
+      "entidad": "ieb",
+      "nombreComercial": "IEB",
+      "plan": "moderado",
+      "nombrePlan": "IEB FAL Moderado",
+      "vehiculo": "fci_abierto",
+      "sociedadGerente": "CICLO NOVA ASSET MANAGEMENT S.A.",
+      "sociedadDepositaria": null,
+      "comisionAnual": null,
+      "comisionEsTope": false,
+      "incluyeIva": null,
+      "ivaAdicional": null,
+      "comisionVigenciaHasta": null,
+      "comisionPosteriorAnual": null,
+      "horizonte": "mediano_plazo",
+      "vidaPromedioMesesMin": null,
+      "vidaPromedioMesesMax": null,
+      "moneda": "ARS",
+      "reintegroAportes": null,
+      "canal": "formulario",
+      "vigenciaDeclarada": "2026-12-01",
+      "enlace": "https://fondofal.com.ar/",
+      "condiciones": "Equilibra rendimiento y estabilidad con bonos en pesos. La página cita el tope legal del 1% anual y no publica la comisión propia.",
+      "metadata": {
+        "fuenteUrl": "https://fondofal.com.ar/",
+        "topeLegalAnual": 0.01
+      },
+      "vehiculosCnv": []
     },
     {
       "entidad": "max-capital",
@@ -388,14 +500,17 @@
       "condiciones": "La página no publica la comisión ni el nombre del fondo FAL.",
       "metadata": {
         "fuenteUrl": "https://www.max.capital/FAL"
-      }
+      },
+      "vehiculosCnv": [
+        96
+      ]
     },
     {
       "entidad": "cocos",
       "nombreComercial": "Cocos",
       "plan": null,
       "nombrePlan": null,
-      "vehiculo": null,
+      "vehiculo": "fci_abierto",
       "sociedadGerente": "Cocos Asset Management",
       "sociedadDepositaria": null,
       "comisionAnual": null,
@@ -416,7 +531,11 @@
       "metadata": {
         "fuenteUrl": "https://cocos.capital/fondos-de-asistencia-laboral",
         "preliminar": true
-      }
+      },
+      "vehiculosCnv": [
+        76,
+        77
+      ]
     },
     {
       "entidad": "galicia",
@@ -445,7 +564,11 @@
         "fuenteUrl": "https://www.fondosfima.com.ar/content/dam/galicia/fima/arbol-pdf/footer/FAL%20-%20Banco%20Galicia.pdf",
         "comisionEnDefinicion": true,
         "topeLegalAnual": 0.01
-      }
+      },
+      "vehiculosCnv": [
+        80,
+        81
+      ]
     },
     {
       "entidad": "gst",
@@ -472,7 +595,10 @@
       "condiciones": "Cartera teórica de liquidez y tasa, con baja duration. La página no publica la comisión de administración.",
       "metadata": {
         "fuenteUrl": "https://www.grupost.com.ar/fondo-de-asistencia-laboral/"
-      }
+      },
+      "vehiculosCnv": [
+        46
+      ]
     },
     {
       "entidad": "gst",
@@ -499,7 +625,10 @@
       "condiciones": "Cartera teórica con ajuste por inflación y horizonte medio. La página no publica la comisión de administración.",
       "metadata": {
         "fuenteUrl": "https://www.grupost.com.ar/fondo-de-asistencia-laboral/"
-      }
+      },
+      "vehiculosCnv": [
+        47
+      ]
     },
     {
       "entidad": "gst",
@@ -526,7 +655,8 @@
       "condiciones": "Política de inversión a medida para grandes empresas. TEA, duration y TIR quedan ad hoc. La página no publica la comisión de administración.",
       "metadata": {
         "fuenteUrl": "https://www.grupost.com.ar/fondo-de-asistencia-laboral/"
-      }
+      },
+      "vehiculosCnv": []
     },
     {
       "entidad": "adcap",
@@ -548,12 +678,17 @@
       "moneda": "ARS",
       "reintegroAportes": null,
       "canal": "web",
-      "vigenciaDeclarada": "2026-12-01",
+      "vigenciaDeclarada": null,
       "enlace": "https://asset.ad-cap.com.ar/fal",
       "condiciones": "Estructura vehículos FAL a medida. La página no publica la comisión ni el nombre de un fondo FAL concreto.",
       "metadata": {
         "fuenteUrl": "https://asset.ad-cap.com.ar/fal"
-      }
+      },
+      "vehiculosCnv": [
+        60,
+        61,
+        62
+      ]
     },
     {
       "entidad": "uala-fondos",
@@ -581,13 +716,2434 @@
       "metadata": {
         "fuenteUrl": "https://ualafondos.com.ar/ualintec-fal",
         "topeLegalAnual": 0.01
-      }
+      },
+      "vehiculosCnv": [
+        29
+      ]
     }
   ],
-  "erroresExtraccion": [
-    {
-      "fuente": "ieb",
-      "error": "La página no publicó una alternativa reconocible"
-    }
-  ]
+  "registroCnv": {
+    "fechaActualizacion": "2026-12-28T19:41:00.689Z",
+    "fuenteUrl": "https://site.cnv.gov.ar/fondos-asistencia-laboral",
+    "entidadesHabilitadas": [
+      {
+        "id": 70380,
+        "denominacion": "ADCAP ASSET MANAGEMENT SOC. GTE FCI S.A.",
+        "entidad": "adcap",
+        "nombreComercial": "Adcap",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 3,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70380"
+      },
+      {
+        "id": 70123,
+        "denominacion": "ALLARIA FONDOS ADMINISTRADOS SGFCI S.A.",
+        "entidad": "allaria",
+        "nombreComercial": "Allaria",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 6,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70123"
+      },
+      {
+        "id": 31418,
+        "denominacion": "Argenfunds S.A.",
+        "entidad": "argenfunds",
+        "nombreComercial": "Argenfunds",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 3,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=31418"
+      },
+      {
+        "id": 70138,
+        "denominacion": "Axis Sociedad Gerente de Fondos Comunes de inversión S.A.",
+        "entidad": "axis",
+        "nombreComercial": "Axis",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 3,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70138"
+      },
+      {
+        "id": 30386,
+        "denominacion": "BACS Banco de Crédito y Securitización S.A.",
+        "entidad": "bacs",
+        "nombreComercial": "BACS",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 0,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=30386"
+      },
+      {
+        "id": 70372,
+        "denominacion": "BALANZ SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION S.A.U.",
+        "entidad": "balanz",
+        "nombreComercial": "Balanz",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 10,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70372"
+      },
+      {
+        "id": 32133,
+        "denominacion": "Banco Comafi S.A.",
+        "entidad": "comafi",
+        "nombreComercial": "Banco Comafi",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=32133"
+      },
+      {
+        "id": 100086,
+        "denominacion": "BANCOR FONDOS SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION",
+        "entidad": "bancor",
+        "nombreComercial": "Bancor",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=100086"
+      },
+      {
+        "id": 104444,
+        "denominacion": "BAVSA FONDOS SA",
+        "entidad": "bavsa",
+        "nombreComercial": "BAVSA",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=104444"
+      },
+      {
+        "id": 31349,
+        "denominacion": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "entidad": "bbva",
+        "nombreComercial": "BBVA",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 19,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=31349"
+      },
+      {
+        "id": 70045,
+        "denominacion": "BLACKTORO ASSET MANAGEMENT S.A.",
+        "entidad": "blacktoro",
+        "nombreComercial": "Blacktoro",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 0,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70045"
+      },
+      {
+        "id": 70337,
+        "denominacion": "BULL MARKET ASSET MANAGEMENT S.A.",
+        "entidad": "bull-market",
+        "nombreComercial": "Bull Market",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 4,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70337"
+      },
+      {
+        "id": 70379,
+        "denominacion": "CAPITAL MARKETS ARGENTINA ASSET MANAGEMENT S.A.",
+        "entidad": "cma",
+        "nombreComercial": "Capital Markets Argentina",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70379"
+      },
+      {
+        "id": 70356,
+        "denominacion": "CFA COMPAÑÍA FIDUCIARIA AMERICANA S.A",
+        "entidad": "cfa",
+        "nombreComercial": "CFA Compañía Fiduciaria Americana",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 3,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70356"
+      },
+      {
+        "id": 31001,
+        "denominacion": "Chimpay S.A.",
+        "entidad": "chimpay",
+        "nombreComercial": "Chimpay",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=31001"
+      },
+      {
+        "id": 70378,
+        "denominacion": "CICLO NOVA ASSET MANAGEMENT S.A.",
+        "entidad": "ieb",
+        "nombreComercial": "IEB",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 4,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70378"
+      },
+      {
+        "id": 105211,
+        "denominacion": "CIUDAD ADMINISTRADORA DE ACTIVOS SAU",
+        "entidad": "banco-ciudad",
+        "nombreComercial": "Banco Ciudad",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=105211"
+      },
+      {
+        "id": 70272,
+        "denominacion": "CMF Asset Management S.A.U.",
+        "entidad": "banco-cmf",
+        "nombreComercial": "Banco CMF",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 5,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70272"
+      },
+      {
+        "id": 70329,
+        "denominacion": "COCOS ASSET MANAGEMENT S.A.",
+        "entidad": "cocos",
+        "nombreComercial": "Cocos",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70329"
+      },
+      {
+        "id": 106709,
+        "denominacion": "COMAFI ADMINISTRADORA DE INVERSIONES S.G.F.C.I. S.A.U.",
+        "entidad": "comafi",
+        "nombreComercial": "Banco Comafi",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 3,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=106709"
+      },
+      {
+        "id": 105215,
+        "denominacion": "CONO SUR SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSIÓN",
+        "entidad": "cono-sur",
+        "nombreComercial": "Cono Sur",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=105215"
+      },
+      {
+        "id": 31297,
+        "denominacion": "CONSULTATIO ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSION S.A.",
+        "entidad": "consultatio",
+        "nombreComercial": "Consultatio",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 4,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=31297"
+      },
+      {
+        "id": 70326,
+        "denominacion": "CYC ADMINISTRADORA DE FONDOS S.A.",
+        "entidad": "cyc",
+        "nombreComercial": "CYC",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 4,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70326"
+      },
+      {
+        "id": 70181,
+        "denominacion": "Delta Asset Management S.A.U.",
+        "entidad": "delta",
+        "nombreComercial": "Delta",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70181"
+      },
+      {
+        "id": 106107,
+        "denominacion": "DRACMA ASSET MANAGEMENT SGFCI S.A.",
+        "entidad": "dracma",
+        "nombreComercial": "Dracma",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=106107"
+      },
+      {
+        "id": 85124,
+        "denominacion": "Fiduciaria del Norte S.A.",
+        "entidad": "fiduciaria-del-norte",
+        "nombreComercial": "Fiduciaria del Norte",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=85124"
+      },
+      {
+        "id": 31207,
+        "denominacion": "First Capital Markets Sociedad Anonima",
+        "entidad": "first-capital-markets",
+        "nombreComercial": "First Capital Markets",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=31207"
+      },
+      {
+        "id": 31348,
+        "denominacion": "GALICIA ASSET MANAGEMENT S.A.U.",
+        "entidad": "galicia",
+        "nombreComercial": "Galicia",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=31348"
+      },
+      {
+        "id": 70295,
+        "denominacion": "GMC ASSET MANAGEMENT S.A.U",
+        "entidad": "gmc",
+        "nombreComercial": "GMC",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70295"
+      },
+      {
+        "id": 70108,
+        "denominacion": "Grupo SS Sociedad Anónima Sociedad Gerente de Fondos Comunes de Inversión",
+        "entidad": "grupo-ss",
+        "nombreComercial": "Grupo SS",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70108"
+      },
+      {
+        "id": 70144,
+        "denominacion": "ICBC INVESTMENTS ARGENTINA S.A.U. SGFCI",
+        "entidad": "icbc",
+        "nombreComercial": "ICBC",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 5,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70144"
+      },
+      {
+        "id": 70147,
+        "denominacion": "INDUSTRIAL ASSET MANAGEMENT SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSIÓN S.A.",
+        "entidad": "iam",
+        "nombreComercial": "IAM",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70147"
+      },
+      {
+        "id": 70087,
+        "denominacion": "INVESTIS ASSET MANAGEMENT S.A. SOC.GTE. de FCI",
+        "entidad": "vinci-compass",
+        "nombreComercial": "Vinci Compass",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 8,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70087"
+      },
+      {
+        "id": 85070,
+        "denominacion": "MACRO FIDUCIA S.A.U.",
+        "entidad": "macro",
+        "nombreComercial": "Banco Macro",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 0,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=85070"
+      },
+      {
+        "id": 70112,
+        "denominacion": "Macro Fondos Sociedad Gerente de Fondos Comunes de Inversión S.A.",
+        "entidad": "macro",
+        "nombreComercial": "Banco Macro",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 7,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70112"
+      },
+      {
+        "id": 30919,
+        "denominacion": "Mariva Asset Management SAU SGFCI",
+        "entidad": "mariva",
+        "nombreComercial": "Mariva",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 3,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=30919"
+      },
+      {
+        "id": 103996,
+        "denominacion": "MAX CAPITAL ASSET MANAGEMENT S.A",
+        "entidad": "max-capital",
+        "nombreComercial": "Max Capital",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=103996"
+      },
+      {
+        "id": 70335,
+        "denominacion": "MEGA QM S.A.",
+        "entidad": "gst",
+        "nombreComercial": "Grupo ST",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 4,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70335"
+      },
+      {
+        "id": 85082,
+        "denominacion": "Mendoza Fiduciaria S.A.",
+        "entidad": "mendoza-fiduciaria",
+        "nombreComercial": "Mendoza Fiduciaria",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=85082"
+      },
+      {
+        "id": 105303,
+        "denominacion": "MERCADO PAGO ASSET MANAGEMENT SA",
+        "entidad": "mercado-pago",
+        "nombreComercial": "Mercado Pago",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=105303"
+      },
+      {
+        "id": 106108,
+        "denominacion": "MILLS ASSET MANAGEMENT S. A.",
+        "entidad": "mills",
+        "nombreComercial": "Mills",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=106108"
+      },
+      {
+        "id": 100328,
+        "denominacion": "NOVUS ASSET MANAGEMENT S.A.",
+        "entidad": "novus",
+        "nombreComercial": "Novus",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=100328"
+      },
+      {
+        "id": 70141,
+        "denominacion": "Nuevo Chaco Fondos S.A. Sociedad Gerente de Fondos Comunes de Inversion",
+        "entidad": "nuevo-banco-del-chaco",
+        "nombreComercial": "Nuevo Banco del Chaco",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70141"
+      },
+      {
+        "id": 104946,
+        "denominacion": "PARAKEET SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSIÓN SA",
+        "entidad": "parakeet",
+        "nombreComercial": "Parakeet",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=104946"
+      },
+      {
+        "id": 70070,
+        "denominacion": "PATAGONIA INVERSORA S.A. SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION",
+        "entidad": "banco-patagonia",
+        "nombreComercial": "Banco Patagonia",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70070"
+      },
+      {
+        "id": 70064,
+        "denominacion": "PELLEGRINI S.A. GERENTE DE FONDOS COMUNES DE INVERSION",
+        "entidad": "bna",
+        "nombreComercial": "BNA",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70064"
+      },
+      {
+        "id": 70065,
+        "denominacion": "Proahorro Administradora de Activos S.A.",
+        "entidad": "banco-credicoop",
+        "nombreComercial": "Banco Credicoop",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70065"
+      },
+      {
+        "id": 70066,
+        "denominacion": "PROVINFONDOS S.A. SGFCI",
+        "entidad": "banco-provincia",
+        "nombreComercial": "Banco Provincia",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70066"
+      },
+      {
+        "id": 30493,
+        "denominacion": "Puente Asset Management S.A.",
+        "entidad": "puente",
+        "nombreComercial": "Puente",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 3,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=30493"
+      },
+      {
+        "id": 70180,
+        "denominacion": "QUIRON ASSET MANAGEMENT S.A.",
+        "entidad": "quiron",
+        "nombreComercial": "Quirón",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70180"
+      },
+      {
+        "id": 85058,
+        "denominacion": "Rosario Administradora Sociedad Fiduciaria S.A.",
+        "entidad": "rosario-fiduciaria",
+        "nombreComercial": "Rosario Fiduciaria",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=85058"
+      },
+      {
+        "id": 31347,
+        "denominacion": "SANTANDER ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSIÓN S.A.",
+        "entidad": "santander",
+        "nombreComercial": "Santander",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 5,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=31347"
+      },
+      {
+        "id": 70121,
+        "denominacion": "SBS Asset Management S.A. SG FCI",
+        "entidad": "sbs",
+        "nombreComercial": "SBS",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70121"
+      },
+      {
+        "id": 70175,
+        "denominacion": "STONEX ASSET MANAGEMENT S.A.",
+        "entidad": "stonex",
+        "nombreComercial": "StoneX",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70175"
+      },
+      {
+        "id": 70371,
+        "denominacion": "SUPERVIELLE ASSET MANAGEMENT S.A.",
+        "entidad": "supervielle",
+        "nombreComercial": "Supervielle",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 2,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70371"
+      },
+      {
+        "id": 104683,
+        "denominacion": "TANDEM CAPITAL SA",
+        "entidad": "tandem-capital",
+        "nombreComercial": "Tandem Capital",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=104683"
+      },
+      {
+        "id": 106016,
+        "denominacion": "TANGO ASSET MANAGEMENT SOCIEDAD GERENTE DE F.C.I. S.A.",
+        "entidad": "tango",
+        "nombreComercial": "Tango",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=106016"
+      },
+      {
+        "id": 85079,
+        "denominacion": "TMF Trust Company (Argentina) S.A. (ex-Equity)",
+        "entidad": "tmf-trust",
+        "nombreComercial": "TMF Trust Company",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 3,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=85079"
+      },
+      {
+        "id": 70325,
+        "denominacion": "TUTELAR INVERSORA S.A.",
+        "entidad": "banco-julio",
+        "nombreComercial": "Banco Julio",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70325"
+      },
+      {
+        "id": 102528,
+        "denominacion": "UALÁ FONDOS S.A.U.",
+        "entidad": "uala-fondos",
+        "nombreComercial": "Ualá Fondos",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=102528"
+      },
+      {
+        "id": 70396,
+        "denominacion": "VALIANT SOCIEDAD GERENTE DE FCI S.A.U",
+        "entidad": "valiant",
+        "nombreComercial": "Valiant",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70396"
+      },
+      {
+        "id": 104772,
+        "denominacion": "WISE CAPITAL ASSET MANAGEMENT SA",
+        "entidad": "wise-capital",
+        "nombreComercial": "Wise Capital",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 1,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=104772"
+      },
+      {
+        "id": 70349,
+        "denominacion": "ZOFINGEN INVESTMENT S.A",
+        "entidad": "zofingen",
+        "nombreComercial": "Zofingen",
+        "estado": "En Oferta Pública",
+        "cantidadVehiculos": 4,
+        "enlace": "https://site.cnv.gov.ar/fondos-asistencia-laboral?fiduciarioId=70349"
+      }
+    ],
+    "vehiculos": [
+      {
+        "numeroRegistro": 1,
+        "serieId": 88942,
+        "denominacion": "CHIMPAY FAL FCIA",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31001,
+        "entidadHabilitada": "Chimpay S.A.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88942",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 2,
+        "serieId": 88944,
+        "denominacion": "VINCI COMPASS MULTIEMPLEADOR I FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70087,
+        "entidadHabilitada": "INVESTIS ASSET MANAGEMENT S.A. SOC.GTE. de FCI",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88944",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 3,
+        "serieId": 88945,
+        "denominacion": "VINCI COMPASS MULTIEMPLEADOR II FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70087,
+        "entidadHabilitada": "INVESTIS ASSET MANAGEMENT S.A. SOC.GTE. de FCI",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88945",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 4,
+        "serieId": 88946,
+        "denominacion": "1810 FAL DINÁMICO - FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70065,
+        "entidadHabilitada": "Proahorro Administradora de Activos S.A.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88946",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 5,
+        "serieId": 88947,
+        "denominacion": "1810 FAL CRECIMIENTO - FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70065,
+        "entidadHabilitada": "Proahorro Administradora de Activos S.A.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88947",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 6,
+        "serieId": 88948,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral I FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88948",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 7,
+        "serieId": 88949,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral II FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88949",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 8,
+        "serieId": 88950,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral III FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88950",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 9,
+        "serieId": 88951,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral IV FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88951",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 10,
+        "serieId": 88952,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral V FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88952",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 11,
+        "serieId": 88953,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral VI FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88953",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 12,
+        "serieId": 88954,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral VII FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88954",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 13,
+        "serieId": 88955,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral VIII FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88955",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 14,
+        "serieId": 88956,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral IX FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88956",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 15,
+        "serieId": 88957,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral X FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88957",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 16,
+        "serieId": 88958,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral XI FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88958",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 17,
+        "serieId": 88959,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral XII FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88959",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 18,
+        "serieId": 88960,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral XIII FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88960",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 19,
+        "serieId": 88961,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral XIV FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-09-30",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88961",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 20,
+        "serieId": 88962,
+        "denominacion": "ALLARIA ACUMULACION FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70123,
+        "entidadHabilitada": "ALLARIA FONDOS ADMINISTRADOS SGFCI S.A.",
+        "fechaAutorizacion": "2026-10-01",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88962",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 21,
+        "serieId": 88963,
+        "denominacion": "ALLARIA DISPONIBILIDAD FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70123,
+        "entidadHabilitada": "ALLARIA FONDOS ADMINISTRADOS SGFCI S.A.",
+        "fechaAutorizacion": "2026-10-01",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88963",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 22,
+        "serieId": 88964,
+        "denominacion": "ALLARIA UNICRED FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70123,
+        "entidadHabilitada": "ALLARIA FONDOS ADMINISTRADOS SGFCI S.A.",
+        "fechaAutorizacion": "2026-10-01",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88964",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 23,
+        "serieId": 88965,
+        "denominacion": "WINVEST FAL FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70087,
+        "entidadHabilitada": "INVESTIS ASSET MANAGEMENT S.A. SOC.GTE. de FCI",
+        "fechaAutorizacion": "2026-10-01",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88965",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 24,
+        "serieId": 88966,
+        "denominacion": "NOVUS FCI FONDO DE ASISTENCIA LABORAL – LEY 27.802",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 100328,
+        "entidadHabilitada": "NOVUS ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-01",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88966",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 25,
+        "serieId": 88967,
+        "denominacion": "RAÍCES AHORRO – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70066,
+        "entidadHabilitada": "PROVINFONDOS S.A. SGFCI",
+        "fechaAutorizacion": "2026-10-01",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88967",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 26,
+        "serieId": 88968,
+        "denominacion": "RAÍCES CRECIMIENTO – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70066,
+        "entidadHabilitada": "PROVINFONDOS S.A. SGFCI",
+        "fechaAutorizacion": "2026-10-01",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88968",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 27,
+        "serieId": 88969,
+        "denominacion": "SBS FONDO DE ASISTENCIA LABORAL FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70121,
+        "entidadHabilitada": "SBS Asset Management S.A. SG FCI",
+        "fechaAutorizacion": "2026-10-02",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88969",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 28,
+        "serieId": 88970,
+        "denominacion": "CHACO FONDO DE ASISTENCIA LABORAL CORTO PLAZO",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70141,
+        "entidadHabilitada": "Nuevo Chaco Fondos S.A. Sociedad Gerente de Fondos Comunes de Inversion",
+        "fechaAutorizacion": "2026-10-02",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88970",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 29,
+        "serieId": 88971,
+        "denominacion": "Ualintec FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 102528,
+        "entidadHabilitada": "UALÁ FONDOS S.A.U.",
+        "fechaAutorizacion": "2026-10-02",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88971",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 30,
+        "serieId": 88972,
+        "denominacion": "CHACO FONDO DE ASISTENCIA LABORAL LARGO PLAZO",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70141,
+        "entidadHabilitada": "Nuevo Chaco Fondos S.A. Sociedad Gerente de Fondos Comunes de Inversion",
+        "fechaAutorizacion": "2026-10-02",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88972",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 31,
+        "serieId": 88973,
+        "denominacion": "ÚNICO FAL ULTRA CONSERVADOR",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 106709,
+        "entidadHabilitada": "COMAFI ADMINISTRADORA DE INVERSIONES S.G.F.C.I. S.A.U.",
+        "fechaAutorizacion": "2026-10-02",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88973",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 32,
+        "serieId": 88974,
+        "denominacion": "ÚNICO FAL PERFORMANCE",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 106709,
+        "entidadHabilitada": "COMAFI ADMINISTRADORA DE INVERSIONES S.G.F.C.I. S.A.U.",
+        "fechaAutorizacion": "2026-10-02",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88974",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 33,
+        "serieId": 88976,
+        "denominacion": "PIONERO FAL LIQUIDEZ",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70112,
+        "entidadHabilitada": "Macro Fondos Sociedad Gerente de Fondos Comunes de Inversión S.A.",
+        "fechaAutorizacion": "2026-10-02",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88976",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 34,
+        "serieId": 88978,
+        "denominacion": "PIONERO FAL COBERTURA",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70112,
+        "entidadHabilitada": "Macro Fondos Sociedad Gerente de Fondos Comunes de Inversión S.A.",
+        "fechaAutorizacion": "2026-10-02",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88978",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 35,
+        "serieId": 88981,
+        "denominacion": "Balanz FAL FCIA UltraShort",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70372,
+        "entidadHabilitada": "BALANZ SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION S.A.U.",
+        "fechaAutorizacion": "2026-10-05",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88981",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 36,
+        "serieId": 88982,
+        "denominacion": "ZOFINGEN I – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70349,
+        "entidadHabilitada": "ZOFINGEN INVESTMENT S.A",
+        "fechaAutorizacion": "2026-10-05",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88982",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 37,
+        "serieId": 88983,
+        "denominacion": "VINCI COMPASS FAL CORPORATIVO IV FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70087,
+        "entidadHabilitada": "INVESTIS ASSET MANAGEMENT S.A. SOC.GTE. de FCI",
+        "fechaAutorizacion": "2026-10-05",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88983",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 38,
+        "serieId": 88984,
+        "denominacion": "ZOFINGEN II – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70349,
+        "entidadHabilitada": "ZOFINGEN INVESTMENT S.A",
+        "fechaAutorizacion": "2026-10-05",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88984",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 39,
+        "serieId": 88985,
+        "denominacion": "ZOFINGEN III – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70349,
+        "entidadHabilitada": "ZOFINGEN INVESTMENT S.A",
+        "fechaAutorizacion": "2026-10-05",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88985",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 40,
+        "serieId": 88986,
+        "denominacion": "MANUEL BELGRANO – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70349,
+        "entidadHabilitada": "ZOFINGEN INVESTMENT S.A",
+        "fechaAutorizacion": "2026-10-05",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88986",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 41,
+        "serieId": 88987,
+        "denominacion": "VINCI COMPASS BANCO HIPOTECARIO FAL FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70087,
+        "entidadHabilitada": "INVESTIS ASSET MANAGEMENT S.A. SOC.GTE. de FCI",
+        "fechaAutorizacion": "2026-10-05",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88987",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 42,
+        "serieId": 88991,
+        "denominacion": "Superfondo Reserva FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31347,
+        "entidadHabilitada": "SANTANDER ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSIÓN S.A.",
+        "fechaAutorizacion": "2026-10-05",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88991",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 43,
+        "serieId": 88992,
+        "denominacion": "Superfondo Reserva Plus FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31347,
+        "entidadHabilitada": "SANTANDER ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSIÓN S.A.",
+        "fechaAutorizacion": "2026-10-05",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88992",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 44,
+        "serieId": 88993,
+        "denominacion": "CYC FCIA FAL CORTO PLAZO",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70326,
+        "entidadHabilitada": "CYC ADMINISTRADORA DE FONDOS S.A.",
+        "fechaAutorizacion": "2026-10-06",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88993",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 45,
+        "serieId": 88994,
+        "denominacion": "CYC FCIA FAL ESTRATEGICO",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70326,
+        "entidadHabilitada": "CYC ADMINISTRADORA DE FONDOS S.A.",
+        "fechaAutorizacion": "2026-10-06",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88994",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 46,
+        "serieId": 88995,
+        "denominacion": "MEGAQM ASISTENCIA – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70335,
+        "entidadHabilitada": "MEGA QM S.A.",
+        "fechaAutorizacion": "2026-10-06",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88995",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 47,
+        "serieId": 88996,
+        "denominacion": "MEGAQM COBERTURA – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70335,
+        "entidadHabilitada": "MEGA QM S.A.",
+        "fechaAutorizacion": "2026-10-06",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88996",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 48,
+        "serieId": 88997,
+        "denominacion": "Fundcorp FCIA FAL Liquidez",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70272,
+        "entidadHabilitada": "CMF Asset Management S.A.U.",
+        "fechaAutorizacion": "2026-10-06",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88997",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 49,
+        "serieId": 88998,
+        "denominacion": "Fundcorp FCIA FAL Renta Fija",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70272,
+        "entidadHabilitada": "CMF Asset Management S.A.U.",
+        "fechaAutorizacion": "2026-10-06",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88998",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 50,
+        "serieId": 88999,
+        "denominacion": "Fundcorp FCIA FAL Inflación",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70272,
+        "entidadHabilitada": "CMF Asset Management S.A.U.",
+        "fechaAutorizacion": "2026-10-06",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/88999",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 51,
+        "serieId": 89000,
+        "denominacion": "Lombard Liquidez FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70070,
+        "entidadHabilitada": "PATAGONIA INVERSORA S.A. SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION",
+        "fechaAutorizacion": "2026-10-06",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89000",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 52,
+        "serieId": 89001,
+        "denominacion": "Lombard Cobertura FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70070,
+        "entidadHabilitada": "PATAGONIA INVERSORA S.A. SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION",
+        "fechaAutorizacion": "2026-10-06",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89001",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 53,
+        "serieId": 89002,
+        "denominacion": "VINCI COMPASS EMPRESAS FAL FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70087,
+        "entidadHabilitada": "INVESTIS ASSET MANAGEMENT S.A. SOC.GTE. de FCI",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89002",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 54,
+        "serieId": 89003,
+        "denominacion": "FCIA CONOSUR FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 105215,
+        "entidadHabilitada": "CONO SUR SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSIÓN",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89003",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 55,
+        "serieId": 89004,
+        "denominacion": "Balanz FAL FCIA Short",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70372,
+        "entidadHabilitada": "BALANZ SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION S.A.U.",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89004",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 56,
+        "serieId": 89005,
+        "denominacion": "Balanz FAL FCIA Mediano Plazo",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70372,
+        "entidadHabilitada": "BALANZ SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION S.A.U.",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89005",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 57,
+        "serieId": 89006,
+        "denominacion": "Balanz FAL FCIA Performance I",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70372,
+        "entidadHabilitada": "BALANZ SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION S.A.U.",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89006",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 58,
+        "serieId": 89007,
+        "denominacion": "Balanz FAL FCIA Performance II",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70372,
+        "entidadHabilitada": "BALANZ SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION S.A.U.",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89007",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 60,
+        "serieId": 89009,
+        "denominacion": "ADCAP LARGO PLAZO – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70380,
+        "entidadHabilitada": "ADCAP ASSET MANAGEMENT SOC. GTE FCI S.A.",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89009",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 61,
+        "serieId": 89010,
+        "denominacion": "ADCAP S&C – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70380,
+        "entidadHabilitada": "ADCAP ASSET MANAGEMENT SOC. GTE FCI S.A.",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89010",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 62,
+        "serieId": 89011,
+        "denominacion": "ADCAP CORTO PLAZO – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70380,
+        "entidadHabilitada": "ADCAP ASSET MANAGEMENT SOC. GTE FCI S.A.",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89011",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 63,
+        "serieId": 89012,
+        "denominacion": "Balanz FAL FCIA Performance III",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70372,
+        "entidadHabilitada": "BALANZ SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION S.A.U.",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89012",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 64,
+        "serieId": 89013,
+        "denominacion": "Balanz FAL FCIA Performance IV",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70372,
+        "entidadHabilitada": "BALANZ SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION S.A.U.",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89013",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 65,
+        "serieId": 89017,
+        "denominacion": "TANDEM – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 104683,
+        "entidadHabilitada": "TANDEM CAPITAL SA",
+        "fechaAutorizacion": "2026-10-07",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89017",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 66,
+        "serieId": 89019,
+        "denominacion": "GSS FAL LIQUIDEZ FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70108,
+        "entidadHabilitada": "Grupo SS Sociedad Anónima Sociedad Gerente de Fondos Comunes de Inversión",
+        "fechaAutorizacion": "2026-10-08",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89019",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 67,
+        "serieId": 89020,
+        "denominacion": "GSS FAL AHORRO FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70108,
+        "entidadHabilitada": "Grupo SS Sociedad Anónima Sociedad Gerente de Fondos Comunes de Inversión",
+        "fechaAutorizacion": "2026-10-08",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89020",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 68,
+        "serieId": 89021,
+        "denominacion": "Ciclo Nova FAL Fondo de Asistencia Laboral FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70378,
+        "entidadHabilitada": "CICLO NOVA ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-08",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89021",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 69,
+        "serieId": 89022,
+        "denominacion": "Ciclo Nova FAL II Fondo de Asistencia Laboral FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70378,
+        "entidadHabilitada": "CICLO NOVA ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-08",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89022",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 70,
+        "serieId": 89025,
+        "denominacion": "FIRST FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31207,
+        "entidadHabilitada": "First Capital Markets Sociedad Anonima",
+        "fechaAutorizacion": "2026-10-08",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89025",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 71,
+        "serieId": 89035,
+        "denominacion": "FONDO DE ASISTENCIA LABORAL INVIU FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70087,
+        "entidadHabilitada": "INVESTIS ASSET MANAGEMENT S.A. SOC.GTE. de FCI",
+        "fechaAutorizacion": "2026-10-08",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89035",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 72,
+        "serieId": 89046,
+        "denominacion": "AXIS GRUPO MAV FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70138,
+        "entidadHabilitada": "Axis Sociedad Gerente de Fondos Comunes de inversión S.A.",
+        "fechaAutorizacion": "2026-10-08",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89046",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 73,
+        "serieId": 89048,
+        "denominacion": "PELLEGRINI FCIA FAL AHORRO",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70064,
+        "entidadHabilitada": "PELLEGRINI S.A. GERENTE DE FONDOS COMUNES DE INVERSION",
+        "fechaAutorizacion": "2026-10-09",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89048",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 74,
+        "serieId": 89049,
+        "denominacion": "PELLEGRINI FCIA FAL CRECIMIENTO",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70064,
+        "entidadHabilitada": "PELLEGRINI S.A. GERENTE DE FONDOS COMUNES DE INVERSION",
+        "fechaAutorizacion": "2026-10-09",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89049",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 75,
+        "serieId": 89050,
+        "denominacion": "Wise Capital FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 104772,
+        "entidadHabilitada": "WISE CAPITAL ASSET MANAGEMENT SA",
+        "fechaAutorizacion": "2026-10-09",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89050",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 76,
+        "serieId": 89051,
+        "denominacion": "COCOS – FONDO DE ASISTENCIA LABORAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70329,
+        "entidadHabilitada": "COCOS ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-09",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89051",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 77,
+        "serieId": 89052,
+        "denominacion": "COCOS ENERGÍA – FONDO DE ASISTENCIA LABORAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70329,
+        "entidadHabilitada": "COCOS ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-09",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89052",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 78,
+        "serieId": 89053,
+        "denominacion": "Mariva FCIA FAL I",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 30919,
+        "entidadHabilitada": "Mariva Asset Management SAU SGFCI",
+        "fechaAutorizacion": "2026-10-09",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89053",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 79,
+        "serieId": 89054,
+        "denominacion": "Mariva FCiA FAL II",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 30919,
+        "entidadHabilitada": "Mariva Asset Management SAU SGFCI",
+        "fechaAutorizacion": "2026-10-09",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89054",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 80,
+        "serieId": 89055,
+        "denominacion": "FIMA CORTO PLAZO – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31348,
+        "entidadHabilitada": "GALICIA ASSET MANAGEMENT S.A.U.",
+        "fechaAutorizacion": "2026-10-09",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89055",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 81,
+        "serieId": 89056,
+        "denominacion": "FIMA MEDIANO PLAZO – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31348,
+        "entidadHabilitada": "GALICIA ASSET MANAGEMENT S.A.U.",
+        "fechaAutorizacion": "2026-10-09",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89056",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 82,
+        "serieId": 89060,
+        "denominacion": "Mills FAL Flex FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 106108,
+        "entidadHabilitada": "MILLS ASSET MANAGEMENT S. A.",
+        "fechaAutorizacion": "2026-10-13",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89060",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 83,
+        "serieId": 89061,
+        "denominacion": "Mills FAL Dinámico FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 106108,
+        "entidadHabilitada": "MILLS ASSET MANAGEMENT S. A.",
+        "fechaAutorizacion": "2026-10-13",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89061",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 84,
+        "serieId": 89062,
+        "denominacion": "Consultatio Cobertura FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31297,
+        "entidadHabilitada": "CONSULTATIO ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSION S.A.",
+        "fechaAutorizacion": "2026-10-13",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89062",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 85,
+        "serieId": 89063,
+        "denominacion": "Consultatio Plus FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31297,
+        "entidadHabilitada": "CONSULTATIO ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSION S.A.",
+        "fechaAutorizacion": "2026-10-13",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89063",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 86,
+        "serieId": 89064,
+        "denominacion": "Balanz FAL FCIA Performance V",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70372,
+        "entidadHabilitada": "BALANZ SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION S.A.U.",
+        "fechaAutorizacion": "2026-10-13",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89064",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 87,
+        "serieId": 89065,
+        "denominacion": "Balanz FAL FCIA Performance VI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70372,
+        "entidadHabilitada": "BALANZ SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION S.A.U.",
+        "fechaAutorizacion": "2026-10-13",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89065",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 88,
+        "serieId": 89066,
+        "denominacion": "Balanz FAL FCIA Performance VII",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70372,
+        "entidadHabilitada": "BALANZ SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION S.A.U.",
+        "fechaAutorizacion": "2026-10-13",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89066",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 89,
+        "serieId": 89069,
+        "denominacion": "Ciclo Nova FAL III Fondo de Asistencia Laboral FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70378,
+        "entidadHabilitada": "CICLO NOVA ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89069",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 90,
+        "serieId": 89070,
+        "denominacion": "Ciclo Nova FAL IV Fondo de Asistencia Laboral FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70378,
+        "entidadHabilitada": "CICLO NOVA ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89070",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 91,
+        "serieId": 89071,
+        "denominacion": "PARAKEET FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 104946,
+        "entidadHabilitada": "PARAKEET SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSIÓN SA",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89071",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 92,
+        "serieId": 89073,
+        "denominacion": "BULL MARKET – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70337,
+        "entidadHabilitada": "BULL MARKET ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89073",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 93,
+        "serieId": 89074,
+        "denominacion": "BULL MARKET 2 – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70337,
+        "entidadHabilitada": "BULL MARKET ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89074",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 94,
+        "serieId": 89075,
+        "denominacion": "BULL MARKET 3 – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70337,
+        "entidadHabilitada": "BULL MARKET ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89075",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 95,
+        "serieId": 89076,
+        "denominacion": "BULL MARKET 4 – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70337,
+        "entidadHabilitada": "BULL MARKET ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89076",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 96,
+        "serieId": 89077,
+        "denominacion": "MAX FAL RESERVA FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 103996,
+        "entidadHabilitada": "MAX CAPITAL ASSET MANAGEMENT S.A",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89077",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 97,
+        "serieId": 89078,
+        "denominacion": "Fundcorp FCIA FAL Estrategia",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70272,
+        "entidadHabilitada": "CMF Asset Management S.A.U.",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89078",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 98,
+        "serieId": 89079,
+        "denominacion": "GMC Fondo de Asistencia Laboral FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70295,
+        "entidadHabilitada": "GMC ASSET MANAGEMENT S.A.U",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89079",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 99,
+        "serieId": 89080,
+        "denominacion": "DELTA FCIA FAL AHORRO",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70181,
+        "entidadHabilitada": "Delta Asset Management S.A.U.",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89080",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 100,
+        "serieId": 89081,
+        "denominacion": "DELTA FCIA FAL AHORRO PLUS",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70181,
+        "entidadHabilitada": "Delta Asset Management S.A.U.",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89081",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 101,
+        "serieId": 89082,
+        "denominacion": "CRECER FAL I - FONDO DE ASISTENCIA LABORAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 105211,
+        "entidadHabilitada": "CIUDAD ADMINISTRADORA DE ACTIVOS SAU",
+        "fechaAutorizacion": "2026-10-14",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89082",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 102,
+        "serieId": 89088,
+        "denominacion": "BAVSA FCIA FAL RENTA CORTO PLAZO",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 104444,
+        "entidadHabilitada": "BAVSA FONDOS SA",
+        "fechaAutorizacion": "2026-10-15",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89088",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 103,
+        "serieId": 89089,
+        "denominacion": "BAVSA GESTIÓN FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 104444,
+        "entidadHabilitada": "BAVSA FONDOS SA",
+        "fechaAutorizacion": "2026-10-15",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89089",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 104,
+        "serieId": 89091,
+        "denominacion": "GIO FCIA FAL CASH",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70326,
+        "entidadHabilitada": "CYC ADMINISTRADORA DE FONDOS S.A.",
+        "fechaAutorizacion": "2026-10-15",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89091",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 105,
+        "serieId": 89092,
+        "denominacion": "GIO FCIA FAL AHORRO",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70326,
+        "entidadHabilitada": "CYC ADMINISTRADORA DE FONDOS S.A.",
+        "fechaAutorizacion": "2026-10-15",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89092",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 106,
+        "serieId": 89095,
+        "denominacion": "AXIS IMSA FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70138,
+        "entidadHabilitada": "Axis Sociedad Gerente de Fondos Comunes de inversión S.A.",
+        "fechaAutorizacion": "2026-10-15",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89095",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 107,
+        "serieId": 89096,
+        "denominacion": "AXIS MULTIPLO BURSATIL FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70138,
+        "entidadHabilitada": "Axis Sociedad Gerente de Fondos Comunes de inversión S.A.",
+        "fechaAutorizacion": "2026-10-15",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89096",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 108,
+        "serieId": 89099,
+        "denominacion": "IAM – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70147,
+        "entidadHabilitada": "INDUSTRIAL ASSET MANAGEMENT SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSIÓN S.A.",
+        "fechaAutorizacion": "2026-10-16",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89099",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 109,
+        "serieId": 89100,
+        "denominacion": "FAL LA SEGUNDA – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70147,
+        "entidadHabilitada": "INDUSTRIAL ASSET MANAGEMENT SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSIÓN S.A.",
+        "fechaAutorizacion": "2026-10-16",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89100",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 110,
+        "serieId": 89103,
+        "denominacion": "Alpha FCIA FAL Conservador",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70144,
+        "entidadHabilitada": "ICBC INVESTMENTS ARGENTINA S.A.U. SGFCI",
+        "fechaAutorizacion": "2026-10-16",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89103",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 111,
+        "serieId": 89104,
+        "denominacion": "Alpha FCIA FAL Equilibrado",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70144,
+        "entidadHabilitada": "ICBC INVESTMENTS ARGENTINA S.A.U. SGFCI",
+        "fechaAutorizacion": "2026-10-16",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89104",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 112,
+        "serieId": 89105,
+        "denominacion": "Alpha FCIA FAL Dinámico",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70144,
+        "entidadHabilitada": "ICBC INVESTMENTS ARGENTINA S.A.U. SGFCI",
+        "fechaAutorizacion": "2026-10-16",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89105",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 113,
+        "serieId": 89107,
+        "denominacion": "Fideicomiso Financiero Multifiduciante FAL Corporativo",
+        "vehiculo": "fideicomiso",
+        "entidadHabilitadaId": 85079,
+        "entidadHabilitada": "TMF Trust Company (Argentina) S.A. (ex-Equity)",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fideicomisos-financieros/fondo-asistencia-laboral/detalles/89107",
+        "contratoUrl": "https://aif2.cnv.gov.ar/Presentations/publicview/4A5B42B1-937F-49EA-A0A9-841C43E2738D"
+      },
+      {
+        "numeroRegistro": 114,
+        "serieId": 89108,
+        "denominacion": "Fideicomiso Financiero Criteria FAL",
+        "vehiculo": "fideicomiso",
+        "entidadHabilitadaId": 85079,
+        "entidadHabilitada": "TMF Trust Company (Argentina) S.A. (ex-Equity)",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fideicomisos-financieros/fondo-asistencia-laboral/detalles/89108",
+        "contratoUrl": "https://aif2.cnv.gov.ar/Presentations/publicview/CE716DFB-1333-474B-AB10-9A5E29D39326"
+      },
+      {
+        "numeroRegistro": 115,
+        "serieId": 89109,
+        "denominacion": "PUENTE FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 30493,
+        "entidadHabilitada": "Puente Asset Management S.A.",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89109",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 116,
+        "serieId": 89111,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral XV FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89111",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 117,
+        "serieId": 89112,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral XVI FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89112",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 118,
+        "serieId": 89113,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral XVII FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89113",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 119,
+        "serieId": 89114,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral XVIII FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89114",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 120,
+        "serieId": 89116,
+        "denominacion": "FBA Fondo Común de Inversión Abierto de Asistencia Laboral XIX FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31349,
+        "entidadHabilitada": "BBVA ASSET MANAGEMENT ARGENTINA S.A.U.",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89116",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 121,
+        "serieId": 89117,
+        "denominacion": "QUIRÓN – FONDO DE ASISTENCIA LABORAL FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70180,
+        "entidadHabilitada": "QUIRON ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89117",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 122,
+        "serieId": 89118,
+        "denominacion": "BPN FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70335,
+        "entidadHabilitada": "MEGA QM S.A.",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89118",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 123,
+        "serieId": 89119,
+        "denominacion": "DRACMA COBERTURA DINÁMICA FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 106107,
+        "entidadHabilitada": "DRACMA ASSET MANAGEMENT SGFCI S.A.",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89119",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 124,
+        "serieId": 89120,
+        "denominacion": "DRACMA LIQUIDEZ ACTIVA FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 106107,
+        "entidadHabilitada": "DRACMA ASSET MANAGEMENT SGFCI S.A.",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89120",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 125,
+        "serieId": 89121,
+        "denominacion": "MEGAQM GESTION 1 - FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70335,
+        "entidadHabilitada": "MEGA QM S.A.",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89121",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 126,
+        "serieId": 89122,
+        "denominacion": "Fideicomiso Financiero Fondo de Asistencia Laboral CFALaboral",
+        "vehiculo": "fideicomiso",
+        "entidadHabilitadaId": 70356,
+        "entidadHabilitada": "CFA COMPAÑÍA FIDUCIARIA AMERICANA S.A",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fideicomisos-financieros/fondo-asistencia-laboral/detalles/89122",
+        "contratoUrl": "https://aif2.cnv.gov.ar/Presentations/publicview/DC332998-E443-4D33-BCE6-B00CA72E24E2"
+      },
+      {
+        "numeroRegistro": 127,
+        "serieId": 89123,
+        "denominacion": "Fideicomiso Financiero Eco Valores FAL Fondo Laboral",
+        "vehiculo": "fideicomiso",
+        "entidadHabilitadaId": 70356,
+        "entidadHabilitada": "CFA COMPAÑÍA FIDUCIARIA AMERICANA S.A",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fideicomisos-financieros/fondo-asistencia-laboral/detalles/89123",
+        "contratoUrl": "https://aif2.cnv.gov.ar/Presentations/publicview/34B1570C-951B-4D92-8411-AA822756D195"
+      },
+      {
+        "numeroRegistro": 128,
+        "serieId": 89124,
+        "denominacion": "Fideicomiso Financiero Momentum FAL",
+        "vehiculo": "fideicomiso",
+        "entidadHabilitadaId": 70356,
+        "entidadHabilitada": "CFA COMPAÑÍA FIDUCIARIA AMERICANA S.A",
+        "fechaAutorizacion": "2026-10-19",
+        "enlace": "https://site.cnv.gov.ar/fideicomisos-financieros/fondo-asistencia-laboral/detalles/89124",
+        "contratoUrl": "https://aif2.cnv.gov.ar/Presentations/publicview/67323CC2-9030-44E8-8E55-3BE7B3D1AF21"
+      },
+      {
+        "numeroRegistro": 129,
+        "serieId": 89128,
+        "denominacion": "VINCI COMPASS EMPRESAS II FAL FCI",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70087,
+        "entidadHabilitada": "INVESTIS ASSET MANAGEMENT S.A. SOC.GTE. de FCI",
+        "fechaAutorizacion": "2026-10-20",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89128",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 130,
+        "serieId": 89129,
+        "denominacion": "Consultatio Ahorro FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31297,
+        "entidadHabilitada": "CONSULTATIO ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSION S.A.",
+        "fechaAutorizacion": "2026-10-20",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89129",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 131,
+        "serieId": 89130,
+        "denominacion": "Consultatio Estrategia FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31297,
+        "entidadHabilitada": "CONSULTATIO ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSION S.A.",
+        "fechaAutorizacion": "2026-10-20",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89130",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 132,
+        "serieId": 89132,
+        "denominacion": "ALLARIA FCIA FAL GESTIÓN 1",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70123,
+        "entidadHabilitada": "ALLARIA FONDOS ADMINISTRADOS SGFCI S.A.",
+        "fechaAutorizacion": "2026-10-20",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89132",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 133,
+        "serieId": 89134,
+        "denominacion": "JULIO A. ROCA FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70325,
+        "entidadHabilitada": "TUTELAR INVERSORA S.A.",
+        "fechaAutorizacion": "2026-10-21",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89134",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 134,
+        "serieId": 89135,
+        "denominacion": "FCIA FAL Lenogal",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 30919,
+        "entidadHabilitada": "Mariva Asset Management SAU SGFCI",
+        "fechaAutorizacion": "2026-10-21",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89135",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 135,
+        "serieId": 89136,
+        "denominacion": "Tango Cobertura - Fondo de Asistencia Laboral FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 106016,
+        "entidadHabilitada": "TANGO ASSET MANAGEMENT SOCIEDAD GERENTE DE F.C.I. S.A.",
+        "fechaAutorizacion": "2026-10-21",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89136",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 136,
+        "serieId": 89137,
+        "denominacion": "VALIANT FCI FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70396,
+        "entidadHabilitada": "VALIANT SOCIEDAD GERENTE DE FCI S.A.U",
+        "fechaAutorizacion": "2026-10-21",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89137",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 137,
+        "serieId": 89139,
+        "denominacion": "Premier FCIA FAL Corto Plazo",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70371,
+        "entidadHabilitada": "SUPERVIELLE ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-22",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89139",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 138,
+        "serieId": 89140,
+        "denominacion": "Premier FCIA FAL Renta",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70371,
+        "entidadHabilitada": "SUPERVIELLE ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-10-22",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89140",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 139,
+        "serieId": 89143,
+        "denominacion": "MP FAL – FONDO DE ASISTENCIA LABORAL (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 105303,
+        "entidadHabilitada": "MERCADO PAGO ASSET MANAGEMENT SA",
+        "fechaAutorizacion": "2026-10-22",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89143",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 140,
+        "serieId": 89144,
+        "denominacion": "Pionero FAL Estrategia Privada",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70112,
+        "entidadHabilitada": "Macro Fondos Sociedad Gerente de Fondos Comunes de Inversión S.A.",
+        "fechaAutorizacion": "2026-10-22",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89144",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 141,
+        "serieId": 89146,
+        "denominacion": "BANCO DE CORRIENTES FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 30493,
+        "entidadHabilitada": "Puente Asset Management S.A.",
+        "fechaAutorizacion": "2026-10-22",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89146",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 142,
+        "serieId": 89153,
+        "denominacion": "Argenfunds Serie I Fondo de Asistencia Laboral FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31418,
+        "entidadHabilitada": "Argenfunds S.A.",
+        "fechaAutorizacion": "2026-10-26",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89153",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 143,
+        "serieId": 89154,
+        "denominacion": "Argenfunds Serie II Fondo de Asistencia Laboral FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31418,
+        "entidadHabilitada": "Argenfunds S.A.",
+        "fechaAutorizacion": "2026-10-26",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89154",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 144,
+        "serieId": 89156,
+        "denominacion": "CHAMPAQUÍ RENTA PLUS FCIA FONDO DE ASISTENCIA LABORAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 100086,
+        "entidadHabilitada": "BANCOR FONDOS SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION",
+        "fechaAutorizacion": "2026-10-27",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89156",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 145,
+        "serieId": 89157,
+        "denominacion": "CHAMPAQUÍ AHORRO FCIA FONDO DE ASISTENCIA LABORAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 100086,
+        "entidadHabilitada": "BANCOR FONDOS SOCIEDAD GERENTE DE FONDOS COMUNES DE INVERSION",
+        "fechaAutorizacion": "2026-10-27",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89157",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 146,
+        "serieId": 89165,
+        "denominacion": "Argenfunds Gestion I Fondo de Asistencia Laboral FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31418,
+        "entidadHabilitada": "Argenfunds S.A.",
+        "fechaAutorizacion": "2026-10-29",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89165",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 147,
+        "serieId": 89176,
+        "denominacion": "STONEX I – FONDO DE ASISTENCIA LABORAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70175,
+        "entidadHabilitada": "STONEX ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-11-03",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89176",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 148,
+        "serieId": 89177,
+        "denominacion": "STONEX II – FONDO DE ASISTENCIA LABORAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70175,
+        "entidadHabilitada": "STONEX ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-11-03",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89177",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 149,
+        "serieId": 89180,
+        "denominacion": "ALLARIA FCIA FAL GESTIÓN 2",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70123,
+        "entidadHabilitada": "ALLARIA FONDOS ADMINISTRADOS SGFCI S.A.",
+        "fechaAutorizacion": "2026-11-05",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89180",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 150,
+        "serieId": 89193,
+        "denominacion": "Fideicomiso Financiero MF FAL",
+        "vehiculo": "fideicomiso",
+        "entidadHabilitadaId": 85082,
+        "entidadHabilitada": "Mendoza Fiduciaria S.A.",
+        "fechaAutorizacion": "2026-11-13",
+        "enlace": "https://site.cnv.gov.ar/fideicomisos-financieros/fondo-asistencia-laboral/detalles/89193",
+        "contratoUrl": "https://aif2.cnv.gov.ar/Presentations/publicview/44AD317A-50B5-45B5-9DC9-53400A41C4B5"
+      },
+      {
+        "numeroRegistro": 151,
+        "serieId": 89194,
+        "denominacion": "CMA - Fondo de Asistencia Laboral (FCIA FAL)",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70379,
+        "entidadHabilitada": "CAPITAL MARKETS ARGENTINA ASSET MANAGEMENT S.A.",
+        "fechaAutorizacion": "2026-11-13",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89194",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 152,
+        "serieId": 89200,
+        "denominacion": "GMC Fondo de Asistencia Laboral Largo FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70295,
+        "entidadHabilitada": "GMC ASSET MANAGEMENT S.A.U",
+        "fechaAutorizacion": "2026-11-17",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89200",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 153,
+        "serieId": 89204,
+        "denominacion": "PIONERO FAL SERIE III",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70112,
+        "entidadHabilitada": "Macro Fondos Sociedad Gerente de Fondos Comunes de Inversión S.A.",
+        "fechaAutorizacion": "2026-11-18",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89204",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 154,
+        "serieId": 89205,
+        "denominacion": "PIONERO FAL SERIE IV",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70112,
+        "entidadHabilitada": "Macro Fondos Sociedad Gerente de Fondos Comunes de Inversión S.A.",
+        "fechaAutorizacion": "2026-11-18",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89205",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 155,
+        "serieId": 89206,
+        "denominacion": "PIONERO FAL SERIE V",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70112,
+        "entidadHabilitada": "Macro Fondos Sociedad Gerente de Fondos Comunes de Inversión S.A.",
+        "fechaAutorizacion": "2026-11-18",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89206",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 156,
+        "serieId": 89209,
+        "denominacion": "SUPERFONDO GESTIÓN I FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31347,
+        "entidadHabilitada": "SANTANDER ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSIÓN S.A.",
+        "fechaAutorizacion": "2026-11-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89209",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 157,
+        "serieId": 89210,
+        "denominacion": "Superfondo Gestión II FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31347,
+        "entidadHabilitada": "SANTANDER ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSIÓN S.A.",
+        "fechaAutorizacion": "2026-11-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89210",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 158,
+        "serieId": 89211,
+        "denominacion": "Superfondo Gestión III FCI FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 31347,
+        "entidadHabilitada": "SANTANDER ASSET MANAGEMENT GERENTE DE FONDOS COMUNES DE INVERSIÓN S.A.",
+        "fechaAutorizacion": "2026-11-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89211",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 159,
+        "serieId": 89212,
+        "denominacion": "ALLARIA FCIA FAL GESTIÓN 3",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70123,
+        "entidadHabilitada": "ALLARIA FONDOS ADMINISTRADOS SGFCI S.A.",
+        "fechaAutorizacion": "2026-11-19",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89212",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 160,
+        "serieId": 89214,
+        "denominacion": "Fideicomiso Financiero FAL Liquidez Laboral",
+        "vehiculo": "fideicomiso",
+        "entidadHabilitadaId": 85079,
+        "entidadHabilitada": "TMF Trust Company (Argentina) S.A. (ex-Equity)",
+        "fechaAutorizacion": "2026-11-19",
+        "enlace": "https://site.cnv.gov.ar/fideicomisos-financieros/fondo-asistencia-laboral/detalles/89214",
+        "contratoUrl": "https://aif2.cnv.gov.ar/Presentations/publicview/9A874EEA-AA10-443E-AEAC-64DE48810479"
+      },
+      {
+        "numeroRegistro": 161,
+        "serieId": 89222,
+        "denominacion": "FCIA SMSV FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 106709,
+        "entidadHabilitada": "COMAFI ADMINISTRADORA DE INVERSIONES S.G.F.C.I. S.A.U.",
+        "fechaAutorizacion": "2026-11-20",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89222",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 162,
+        "serieId": 89225,
+        "denominacion": "FAL Omega Protección",
+        "vehiculo": "fideicomiso",
+        "entidadHabilitadaId": 85058,
+        "entidadHabilitada": "Rosario Administradora Sociedad Fiduciaria S.A.",
+        "fechaAutorizacion": "2026-11-24",
+        "enlace": "https://site.cnv.gov.ar/fideicomisos-financieros/fondo-asistencia-laboral/detalles/89225",
+        "contratoUrl": "https://aif2.cnv.gov.ar/Presentations/publicview/5788D585-7725-4BF1-BBDD-5450FF1E503D"
+      },
+      {
+        "numeroRegistro": 163,
+        "serieId": 89227,
+        "denominacion": "FIDEICOMISO FINACIERO FAL DEL NORTE",
+        "vehiculo": "fideicomiso",
+        "entidadHabilitadaId": 85124,
+        "entidadHabilitada": "Fiduciaria del Norte S.A.",
+        "fechaAutorizacion": "2026-11-25",
+        "enlace": "https://site.cnv.gov.ar/fideicomisos-financieros/fondo-asistencia-laboral/detalles/89227",
+        "contratoUrl": "https://aif2.cnv.gov.ar/Presentations/publicview/AC411D1E-A5CC-416C-B497-B724EA10E9ED"
+      },
+      {
+        "numeroRegistro": 164,
+        "serieId": 89228,
+        "denominacion": "Fundcorp FCIA FAL Estraregia I",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70272,
+        "entidadHabilitada": "CMF Asset Management S.A.U.",
+        "fechaAutorizacion": "2026-11-25",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89228",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 165,
+        "serieId": 89235,
+        "denominacion": "Fideicomiso COMAFI FAL I",
+        "vehiculo": "fideicomiso",
+        "entidadHabilitadaId": 32133,
+        "entidadHabilitada": "Banco Comafi S.A.",
+        "fechaAutorizacion": "2026-11-26",
+        "enlace": "https://site.cnv.gov.ar/fideicomisos-financieros/fondo-asistencia-laboral/detalles/89235",
+        "contratoUrl": "https://aif2.cnv.gov.ar/Presentations/publicview/2F4D933B-BB0B-44FF-B559-DF36D01D0223"
+      },
+      {
+        "numeroRegistro": 166,
+        "serieId": 89236,
+        "denominacion": "PUENTE OFICIO FCIA FAL",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 30493,
+        "entidadHabilitada": "Puente Asset Management S.A.",
+        "fechaAutorizacion": "2026-11-26",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89236",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 167,
+        "serieId": 89240,
+        "denominacion": "Alpha FCIA FAL Plus",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70144,
+        "entidadHabilitada": "ICBC INVESTMENTS ARGENTINA S.A.U. SGFCI",
+        "fechaAutorizacion": "2026-11-26",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89240",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 168,
+        "serieId": 89241,
+        "denominacion": "Alpha FCIA FAL Premium",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70144,
+        "entidadHabilitada": "ICBC INVESTMENTS ARGENTINA S.A.U. SGFCI",
+        "fechaAutorizacion": "2026-11-26",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89241",
+        "contratoUrl": null
+      },
+      {
+        "numeroRegistro": 169,
+        "serieId": 89264,
+        "denominacion": "PIONERO FAL SERIE I",
+        "vehiculo": "fci_abierto",
+        "entidadHabilitadaId": 70112,
+        "entidadHabilitada": "Macro Fondos Sociedad Gerente de Fondos Comunes de Inversión S.A.",
+        "fechaAutorizacion": "2026-12-02",
+        "enlace": "https://site.cnv.gov.ar/fondos-comunes/fondo-asistencia-laboral/detalles/89264",
+        "contratoUrl": null
+      }
+    ],
+    "cuotapartes": []
+  }
 }

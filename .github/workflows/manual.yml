@@ -86,6 +86,7 @@ on:
           - pnpm run cron /v1/finanzas/presupuesto/ejecucion
           - pnpm run cron /v1/finanzas/presupuesto/proyecto
           - pnpm run cron /v1/finanzas/fal
+          - pnpm run cron fal-cnv
           - pnpm run cron /v1/finanzas/mcp
           # --- Utilidades ---
           - pnpm run cron actualizar-openapi-year

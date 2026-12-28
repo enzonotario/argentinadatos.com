@@ -2883,7 +2883,7 @@
           "Finanzas",
           "FAL"
         ],
-        "description": "Alternativas comerciales del FAL (Ley 27.802), una fila por entidad y plan. `comisionAnual` va en decimal (0.008 = 0,8% anual) y es null cuando la página oficial no publica la comisión propia. El tope legal del 1% anual no se copia como precio de la entidad. `metadata` admite campos extra (`fuenteUrl`, `topeLegalAnual`, `calificacion`, `preliminar`, `comisionEnDefinicion`).",
+        "description": "Alternativas comerciales del FAL (Ley 27.802), una fila por entidad y plan. `comisionAnual` va en decimal (0.008 = 0,8% anual) y es null cuando la página oficial no publica la comisión propia. El tope legal del 1% anual no se copia como precio de la entidad. `metadata` admite campos extra (`fuenteUrl`, `topeLegalAnual`, `calificacion`, `preliminar`, `comisionEnDefinicion`). `registroCnv` reúne las entidades habilitadas y los vehículos FAL autorizados por la CNV; `vehiculosCnv` vincula cada alternativa con sus números de registro.",
         "responses": {
           "200": {
             "description": "Alternativas FAL con metadata de corrida",
@@ -2928,7 +2928,8 @@
                           "vigenciaDeclarada",
                           "enlace",
                           "condiciones",
-                          "metadata"
+                          "metadata",
+                          "vehiculosCnv"
                         ],
                         "properties": {
                           "entidad": {
@@ -3053,10 +3054,197 @@
                             "nullable": true,
                             "additionalProperties": true,
                             "description": "Campos extra de la fuente. fuenteUrl es el habitual."
+                          },
+                          "vehiculosCnv": {
+                            "type": "array",
+                            "items": {
+                              "type": "integer"
+                            },
+                            "description": "Números de registro CNV (`registroCnv.vehiculos[].numeroRegistro`) de esta alternativa. Vacío si no hay una correspondencia clara.",
+                            "example": [
+                              6
+                            ]
                           }
                         },
                         "title": "AlternativaFal"
                       }
+                    },
+                    "registroCnv": {
+                      "type": "object",
+                      "required": [
+                        "fechaActualizacion",
+                        "fuenteUrl",
+                        "entidadesHabilitadas",
+                        "vehiculos",
+                        "cuotapartes"
+                      ],
+                      "properties": {
+                        "fechaActualizacion": {
+                          "type": "string",
+                          "description": "Instante en que se leyó el registro de la CNV",
+                          "format": "date-time"
+                        },
+                        "fuenteUrl": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "entidadesHabilitadas": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "denominacion",
+                              "entidad",
+                              "nombreComercial",
+                              "estado",
+                              "cantidadVehiculos",
+                              "enlace"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "description": "Id de la entidad en la CNV",
+                                "example": 31349
+                              },
+                              "denominacion": {
+                                "type": "string",
+                                "description": "Razón social publicada por la CNV"
+                              },
+                              "entidad": {
+                                "type": "string",
+                                "description": "Slug de la marca. Coincide con `alternativas[].entidad` cuando existe.",
+                                "example": "bbva"
+                              },
+                              "nombreComercial": {
+                                "type": "string",
+                                "description": "Marca comercial, o la razón social si no se conoce"
+                              },
+                              "estado": {
+                                "type": "string",
+                                "nullable": true,
+                                "example": "En Oferta Pública"
+                              },
+                              "cantidadVehiculos": {
+                                "type": "integer",
+                                "description": "Cantidad de vehículos FAL autorizados"
+                              },
+                              "enlace": {
+                                "type": "string",
+                                "description": "Vehículos de la entidad en el sitio de la CNV",
+                                "format": "uri"
+                              }
+                            },
+                            "title": "EntidadHabilitadaFal"
+                          }
+                        },
+                        "vehiculos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "numeroRegistro",
+                              "serieId",
+                              "denominacion",
+                              "vehiculo",
+                              "entidadHabilitadaId",
+                              "entidadHabilitada",
+                              "fechaAutorizacion",
+                              "enlace",
+                              "contratoUrl"
+                            ],
+                            "properties": {
+                              "numeroRegistro": {
+                                "type": "integer",
+                                "description": "Número de registro FAL del vehículo",
+                                "example": 6
+                              },
+                              "serieId": {
+                                "type": "integer",
+                                "description": "Id de la serie en la CNV",
+                                "example": 88948
+                              },
+                              "denominacion": {
+                                "type": "string",
+                                "description": "Nombre oficial del vehículo"
+                              },
+                              "vehiculo": {
+                                "type": "string",
+                                "description": "fci_abierto o fideicomiso",
+                                "enum": [
+                                  "fci_abierto",
+                                  "fideicomiso"
+                                ]
+                              },
+                              "entidadHabilitadaId": {
+                                "type": "integer",
+                                "description": "Id de la sociedad gerente o del fiduciario"
+                              },
+                              "entidadHabilitada": {
+                                "type": "string",
+                                "description": "Razón social de la sociedad gerente o del fiduciario"
+                              },
+                              "fechaAutorizacion": {
+                                "type": "string",
+                                "description": "Fecha de autorización en la CNV",
+                                "nullable": true,
+                                "format": "date"
+                              },
+                              "enlace": {
+                                "type": "string",
+                                "description": "Ficha del vehículo y sus documentos en la CNV",
+                                "format": "uri"
+                              },
+                              "contratoUrl": {
+                                "type": "string",
+                                "description": "Contrato del fideicomiso. Null en los FCI.",
+                                "nullable": true,
+                                "format": "uri"
+                              }
+                            },
+                            "title": "VehiculoFal"
+                          }
+                        },
+                        "cuotapartes": {
+                          "type": "array",
+                          "description": "Últimas publicaciones de valores diarios de cuotaparte de FCI FAL. Vacío mientras la CNV no publique ninguna.",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "id",
+                              "fecha",
+                              "fechaRecepcion",
+                              "enlace"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "integer",
+                                "description": "Id del documento"
+                              },
+                              "fecha": {
+                                "type": "string",
+                                "description": "Fecha de los valores de cuotaparte",
+                                "nullable": true,
+                                "format": "date"
+                              },
+                              "fechaRecepcion": {
+                                "type": "string",
+                                "description": "Fecha de recepción en la CNV",
+                                "nullable": true,
+                                "format": "date"
+                              },
+                              "enlace": {
+                                "type": "string",
+                                "description": "Documento en la CNV",
+                                "nullable": true,
+                                "format": "uri"
+                              }
+                            },
+                            "title": "PublicacionCuotaparteFal"
+                          }
+                        }
+                      },
+                      "title": "RegistroCnvFal"
                     },
                     "erroresExtraccion": {
                       "type": "array",
@@ -3121,6 +3309,7 @@
         },
         "operationId": "get-finanzas-fal",
         "x-data-source": [
+          "[CNV - Fondos de Asistencia Laboral](https://site.cnv.gov.ar/fondos-asistencia-laboral)",
           "[BBVA](https://www.bbva.com.ar/empresas/productos/inversiones/fondo-asistencia-laboral.html)",
           "[Wise Capital](https://wise.com.ar/fondo-de-asistencia-laboral/)",
           "[Santander](https://www.santander.com.ar/empresas/fondo-de-asistencia-laboral)",

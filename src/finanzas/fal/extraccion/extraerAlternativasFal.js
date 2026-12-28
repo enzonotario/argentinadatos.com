@@ -1,4 +1,8 @@
 import { logGrupo, logError, logMensaje } from '@/log.js'
+import {
+  extraerRegistroCnvFal,
+  vincularAlternativasCnvFal,
+} from '@/finanzas/fal/cnv/extraerRegistroCnvFal.js'
 import { extraerAdcapFal } from './extraerAdcapFal.js'
 import { extraerBalanzFal } from './extraerBalanzFal.js'
 import { extraerBnaFal } from './extraerBnaFal.js'
@@ -37,7 +41,37 @@ const FUENTES = [
   { nombre: 'uala-fondos', extraer: extraerUalaFal },
 ]
 
-export async function extraerAlternativasFal() {
+/**
+ * Suma el registro de la CNV al payload. Si la CNV falla, conserva el anterior.
+ */
+export async function agregarRegistroCnvFal(payload, registroAnterior = null) {
+  const erroresExtraccion = (payload.erroresExtraccion ?? []).filter(
+    error => error.fuente !== 'cnv',
+  )
+  let registroCnv = registroAnterior
+
+  try {
+    registroCnv = await extraerRegistroCnvFal()
+  } catch (error) {
+    logError(log, error)
+    erroresExtraccion.push({
+      fuente: 'cnv',
+      error: error?.message || String(error),
+    })
+  }
+
+  const resultado = {
+    fechaActualizacion: payload.fechaActualizacion,
+    alternativas: vincularAlternativasCnvFal(payload.alternativas, registroCnv),
+  }
+
+  if (registroCnv) resultado.registroCnv = registroCnv
+  if (erroresExtraccion.length) resultado.erroresExtraccion = erroresExtraccion
+
+  return resultado
+}
+
+export async function extraerAlternativasFal({ registroCnvAnterior } = {}) {
   const resultados = await Promise.allSettled(
     FUENTES.map(async fuente => {
       const filas = await fuente.extraer()
@@ -90,5 +124,5 @@ export async function extraerAlternativasFal() {
     payload.erroresExtraccion = erroresExtraccion
   }
 
-  return payload
+  return agregarRegistroCnvFal(payload, registroCnvAnterior ?? null)
 }
