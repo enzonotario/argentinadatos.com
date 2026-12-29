@@ -10,7 +10,7 @@
     "build": "nuxt generate",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "gen": "node ./scripts/generate-md.js"
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
     "@nuxt/ui": "^4.13.3",
@@ -27,17 +27,12 @@
   },
   "devDependencies": {
     "@antfu/eslint-config": "^7.7.3",
-    "@egoist/tailwindcss-icons": "^1.9.2",
     "@iconify-json/lucide": "^1.2.170",
     "@iconify-json/mdi": "^1.2.3",
-    "@pureadmin/utils": "^2.6.4",
-    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.18.0",
-    "axios": "^1.19.0",
     "cheerio": "1.0.0-rc.12",
     "eslint": "8.22.0",
     "typescript": "~5.9.3",
-    "vitepress": "^1.6.4",
     "vitepress-openapi": "0.2.24",
     "vue-tsc": "^3.3.14"
   }

@@ -65,12 +65,6 @@ export default defineNuxtConfig({
     },
   },
 
-  vite: {
-    server: {
-      watch: { ignored: ['**/.vitepress/**', '**/docs/docs/**'] },
-    },
-  },
-
   runtimeConfig: {
     docsRootDir: '',
     public: {

@@ -42,7 +42,7 @@ export async function onRequest(context) {
   const response = await next()
 
   if (markdown && response.status === 200 && isDocumentPath(pathname)) {
-    // Prefer sibling .md when VitePress / plugin emitted one; else leave HTML
+    // Prefer sibling .md when the docs build emitted one; else leave HTML
     // only for paths we don't specially handle above.
     const mdUrl = pathname.endsWith('.html')
       ? pathname.replace(/\.html$/, '.md')

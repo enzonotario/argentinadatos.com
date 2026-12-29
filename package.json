@@ -25,6 +25,7 @@
     "docs:dev": "cd docs && pnpm run dev",
     "docs:build": "cd docs && pnpm run build",
     "docs:preview": "cd docs && pnpm run preview",
+    "docs:typecheck": "cd docs && pnpm run typecheck",
     "openapi:enrich": "node scripts/agentic/enrich-openapi.js",
     "test:agentic": "vitest run tests/agentic/",
     "static-api:serve": "node apps/static-api/index.js",
