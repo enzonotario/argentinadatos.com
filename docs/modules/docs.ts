@@ -19,6 +19,7 @@ import {
   operationRoute,
   SEARCH_DATA_URL,
 } from '../shared/site'
+import { writeStaticArtifacts } from './static-artifacts/write'
 
 export default defineNuxtModule({
   meta: { name: 'argentinadatos-docs' },
@@ -140,6 +141,18 @@ declare module '#build/docs-navigation.mjs' {
         if (route.route === '/docs') route.fileName = '/docs/index.html'
         if (route.route === '/docs/') route.skip = true
       })
+    })
+
+    nuxt.hook('nitro:build:public-assets', async nitro => {
+      if (!nitro.options.static) return
+      await writeStaticArtifacts({
+        rootDir,
+        outDir: nitro.options.output.publicDir,
+        spec,
+        routes: pageRoutes,
+        operationIds,
+      })
+      logger.success('Wrote llms, sitemap and hosting artifacts')
     })
   },
 })
