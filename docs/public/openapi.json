@@ -1281,6 +1281,41 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
         },
         "operationId": "get-finanzas-indices-riesgo-pais-actual",
@@ -17646,7 +17681,81 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DelitoSerieUnidad"
+                  "title": "DelitoSerieUnidad",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "licencia": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "tasaBase": {
+                      "type": "integer",
+                      "example": 100000
+                    },
+                    "serie": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "poblacionAnio": {
+                            "type": "integer",
+                            "description": "Año de población usado para la tasa, si aplica."
+                          },
+                          "total": {
+                            "title": "DelitoTotal",
+                            "type": "object",
+                            "description": "Totales con códigos hoja.",
+                            "properties": {
+                              "hechos": {
+                                "type": "integer"
+                              },
+                              "victimas": {
+                                "type": "integer"
+                              },
+                              "tasa": {
+                                "type": "number",
+                                "description": "Tasa cada 100.000 habitantes. null si no hay población.",
+                                "nullable": true
+                              }
+                            }
+                          },
+                          "tipos": {
+                            "type": "object",
+                            "description": "Valores por código SNIC.",
+                            "additionalProperties": {
+                              "title": "DelitoTipo",
+                              "type": "object",
+                              "description": "Hechos, víctimas y tasa cada 100.000 habitantes para un código SNIC.",
+                              "properties": {
+                                "hechos": {
+                                  "type": "integer"
+                                },
+                                "victimas": {
+                                  "type": "integer"
+                                },
+                                "tasa": {
+                                  "type": "number",
+                                  "description": "Tasa cada 100.000 habitantes. null si no hay población.",
+                                  "nullable": true
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -17719,7 +17828,81 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/DelitoSerieUnidad"
+                  "title": "DelitoSerieUnidad",
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "fuente": {
+                      "type": "string"
+                    },
+                    "licencia": {
+                      "type": "string"
+                    },
+                    "actualizado": {
+                      "type": "string"
+                    },
+                    "tasaBase": {
+                      "type": "integer",
+                      "example": 100000
+                    },
+                    "serie": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "anio": {
+                            "type": "integer"
+                          },
+                          "poblacionAnio": {
+                            "type": "integer",
+                            "description": "Año de población usado para la tasa, si aplica."
+                          },
+                          "total": {
+                            "title": "DelitoTotal",
+                            "type": "object",
+                            "description": "Totales con códigos hoja.",
+                            "properties": {
+                              "hechos": {
+                                "type": "integer"
+                              },
+                              "victimas": {
+                                "type": "integer"
+                              },
+                              "tasa": {
+                                "type": "number",
+                                "description": "Tasa cada 100.000 habitantes. null si no hay población.",
+                                "nullable": true
+                              }
+                            }
+                          },
+                          "tipos": {
+                            "type": "object",
+                            "description": "Valores por código SNIC.",
+                            "additionalProperties": {
+                              "title": "DelitoTipo",
+                              "type": "object",
+                              "description": "Hechos, víctimas y tasa cada 100.000 habitantes para un código SNIC.",
+                              "properties": {
+                                "hechos": {
+                                  "type": "integer"
+                                },
+                                "victimas": {
+                                  "type": "integer"
+                                },
+                                "tasa": {
+                                  "type": "number",
+                                  "description": "Tasa cada 100.000 habitantes. null si no hay población.",
+                                  "nullable": true
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 }
               }
             }
