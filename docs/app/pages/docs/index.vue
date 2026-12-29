@@ -50,7 +50,7 @@ useDocsSeo({
   <div @click.capture="onDownloadClick">
     <OAInfo :openapi="openapi" />
 
-    <div class="flex justify-center items-center gap-3">
+    <div class="mt-12 flex justify-center items-center gap-3">
       <a
         :href="GITHUB_URL"
         target="_blank"
