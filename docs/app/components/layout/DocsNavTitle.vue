@@ -7,7 +7,7 @@ defineProps<{ hasSidebar: boolean }>()
 <template>
   <div class="VPNavBarTitle" :class="{ 'has-sidebar': hasSidebar }">
     <NuxtLink class="title" to="/">
-      <img class="VPImage logo" src="/assets/logo.webp" alt="" />
+      <img class="VPImage logo" src="/assets/logo-mark.webp" alt="" />
       <span>{{ SITE_NAME }}</span>
     </NuxtLink>
   </div>
