@@ -6,7 +6,7 @@ API pública, **no oficial**, desarrollada en [EsJS](https://es.js.org/) que bri
 
 ## Documentación
 
-La documentación de la API se encuentra en [ArgentinaDatos.com](https://argentinadatos.com/).
+La documentación de la API se encuentra en [ArgentinaDatos.com](https://argentinadatos.com/). Para ejecutarla localmente, consulta [docs/README.md](docs/README.md).
 
 ## Aplicaciones que consumen ArgentinaDatos API
 
