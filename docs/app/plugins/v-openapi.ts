@@ -20,6 +20,10 @@ export default defineNuxtPlugin(nuxtApp => {
       i18n: {
         locale: 'es',
       },
+      theme: {
+        // An empty grammar keeps the unhighlighted fallback without a warning.
+        shikiLanguages: { plain: [] },
+      },
       linksPrefixes: {
         operations: OPERATIONS_PREFIX,
       },
