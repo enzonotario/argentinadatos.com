@@ -4,6 +4,9 @@ import educacionCensoComando from '@/censo/2022/educacion/educacion.comando.js'
 import hogaresCensoComando from '@/censo/2022/hogares/hogares.comando.js'
 import poblacionCensoComando from '@/censo/2022/poblacion/poblacion.comando.js'
 import trabajoCensoComando from '@/censo/2022/trabajo/trabajo.comando.js'
+import eleccionesComando, {
+  registroEleccionesComando,
+} from '@/elecciones/elecciones.comando.js'
 import ephComando, {
   ingresosEphComando,
   mercadoEphComando,
@@ -194,6 +197,22 @@ export async function iniciar(comando) {
     case '/v1/censo/2022/trabajo':
     case '/v1/censo/2022/trabajo/departamentos':
       await trabajoCensoComando()
+      break
+
+    case '/v1/elecciones': {
+      const opcion = nombre =>
+        process.argv
+          .find(argumento => argumento.startsWith(`--${nombre}=`))
+          ?.slice(nombre.length + 3)
+      await eleccionesComando({
+        directorio: opcion('directorio'),
+        solo: opcion('solo'),
+      })
+      break
+    }
+
+    case '/v1/elecciones/calendario':
+      await registroEleccionesComando()
       break
 
     case '/v1/eph':

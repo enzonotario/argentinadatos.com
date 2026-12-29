@@ -320,6 +320,17 @@ export default defineConfig({
         ],
       },
       {
+        text: 'Elecciones',
+        items: [
+          addDocsPrefix(
+            sidebar.generateSidebarGroup({
+              tag: 'Elecciones',
+              text: '',
+            }),
+          ),
+        ],
+      },
+      {
         text: 'Congreso',
         items: [
           congresoGroup('Senado', 'Senado', [

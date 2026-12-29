@@ -1460,6 +1460,1038 @@
         ]
       }
     },
+    "/v1/elecciones": {
+      "get": {
+        "summary": "Elecciones",
+        "tags": [
+          "Elecciones"
+        ],
+        "description": "Registro de elecciones nacionales y provinciales, pasadas y futuras. Incluye las elecciones nacionales de 2011 a 2025, las elecciones de gobernador simultáneas presentes en esos archivos y el calendario 2027. El identificador tiene el formato `{anio}-{ambito}-{tipo}`, por ejemplo `2023-nacional-general` o `2027-neuquen-general`. El campo `estado` se guarda en el archivo y no se calcula al consultar la API. Se actualiza cuando se revisa el registro de elecciones o cuando se importan resultados, que marcan la elección como `realizada`.",
+        "responses": {
+          "200": {
+            "description": "Elecciones",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EleccionResumen"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-elecciones",
+        "x-data-source": [
+          "[Dirección Nacional Electoral — Resultados electorales](https://www.argentina.gob.ar/dine/resultados-electorales)",
+          "[Ministerio del Interior — Datos abiertos](https://datos.mininterior.gob.ar/)"
+        ]
+      }
+    },
+    "/v1/elecciones/calendario/{anio}": {
+      "get": {
+        "summary": "Calendario electoral",
+        "tags": [
+          "Elecciones"
+        ],
+        "description": "Días de votación e hitos del proceso electoral de un año. Cada fecha tiene su fuente. `fechaConfirmada` indica si la fecha está confirmada; las fechas tentativas llevan `false` y las provincias sin fecha definida llevan `fecha` en null. Los hitos nacionales de 2027 son tentativos hasta que la Cámara Nacional Electoral publique el cronograma oficial. `sinEleccionProvincial` lista las provincias que no eligen autoridades provinciales ese año.",
+        "responses": {
+          "200": {
+            "description": "Calendario electoral",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "anio": {
+                      "type": "integer"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "nota": {
+                      "type": "string"
+                    },
+                    "jornadas": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "eleccionId": {
+                            "type": "string"
+                          },
+                          "ambito": {
+                            "type": "string",
+                            "enum": [
+                              "nacional",
+                              "provincial"
+                            ]
+                          },
+                          "provincia": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "description": "Provincia de la elección. Es null en las elecciones nacionales.",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Código INDEC de la provincia, igual al de /v1/geo/provincias.",
+                                "example": "06"
+                              },
+                              "slug": {
+                                "type": "string",
+                                "description": "Identificador usado en el id de la elección.",
+                                "example": "buenos-aires"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "tipo": {
+                            "type": "string",
+                            "enum": [
+                              "paso",
+                              "general",
+                              "balotaje"
+                            ]
+                          },
+                          "fecha": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Día de la votación. Es null si todavía no está definido.",
+                            "format": "date"
+                          },
+                          "fechaConfirmada": {
+                            "type": "boolean",
+                            "description": "Indica si la fecha está confirmada por una convocatoria o fijada por ley."
+                          },
+                          "estado": {
+                            "type": "string",
+                            "description": "Estado registrado de la elección.",
+                            "enum": [
+                              "prevista",
+                              "convocada",
+                              "realizada",
+                              "suspendida"
+                            ]
+                          },
+                          "cargos": {
+                            "type": "array",
+                            "description": "Cargos en disputa.",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "simultaneaConNacional": {
+                            "type": [
+                              "boolean",
+                              "null"
+                            ],
+                            "description": "Indica si la elección provincial se vota junto con la nacional. Es null si no se conoce o si la elección es nacional."
+                          },
+                          "nota": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "fuente": {
+                            "$ref": "#/components/schemas/EleccionFuente"
+                          }
+                        }
+                      }
+                    },
+                    "hitos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "eleccionId": {
+                            "type": "string"
+                          },
+                          "fecha": {
+                            "type": "string",
+                            "format": "date"
+                          },
+                          "fechaConfirmada": {
+                            "type": "boolean"
+                          },
+                          "descripcion": {
+                            "type": "string"
+                          },
+                          "fuente": {
+                            "$ref": "#/components/schemas/EleccionFuente"
+                          }
+                        }
+                      }
+                    },
+                    "sinEleccionProvincial": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "provincia": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Código INDEC de la provincia, igual al de /v1/geo/provincias.",
+                                "example": "06"
+                              },
+                              "slug": {
+                                "type": "string",
+                                "description": "Identificador usado en el id de la elección.",
+                                "example": "buenos-aires"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "motivo": {
+                            "type": "string"
+                          },
+                          "fuente": {
+                            "$ref": "#/components/schemas/EleccionFuente"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-elecciones-calendario-anio",
+        "x-data-source": [
+          "[Código Electoral Nacional](https://servicios.infoleg.gob.ar/infolegInternet/anexos/15000-19999/19442/texact.htm)",
+          "[Cámara Nacional Electoral](https://www.electoral.gob.ar/)"
+        ],
+        "parameters": [
+          {
+            "name": "anio",
+            "in": "path",
+            "required": true,
+            "description": "Año del calendario",
+            "schema": {
+              "type": "integer",
+              "enum": [
+                2027
+              ]
+            },
+            "example": 2027
+          }
+        ]
+      }
+    },
+    "/v1/elecciones/{id}": {
+      "get": {
+        "summary": "Elección",
+        "tags": [
+          "Elecciones"
+        ],
+        "description": "Ficha de una elección con sus fuentes y los resultados disponibles. Hay rutas de resultados para los cargos `presidente`, `senador-nacional`, `diputado-nacional` y `gobernador`. El campo `estado` se guarda en el archivo y no se calcula al consultar la API. Se actualiza cuando se revisa el registro de elecciones o cuando se importan resultados, que marcan la elección como `realizada`.",
+        "responses": {
+          "200": {
+            "description": "Elección",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Identificador estable con formato `{anio}-{ambito}-{tipo}`.",
+                      "example": "2023-nacional-general"
+                    },
+                    "anio": {
+                      "type": "integer"
+                    },
+                    "ambito": {
+                      "type": "string",
+                      "enum": [
+                        "nacional",
+                        "provincial"
+                      ]
+                    },
+                    "provincia": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "description": "Provincia de la elección. Es null en las elecciones nacionales.",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "Código INDEC de la provincia, igual al de /v1/geo/provincias.",
+                          "example": "06"
+                        },
+                        "slug": {
+                          "type": "string",
+                          "description": "Identificador usado en el id de la elección.",
+                          "example": "buenos-aires"
+                        },
+                        "nombre": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "tipo": {
+                      "type": "string",
+                      "enum": [
+                        "paso",
+                        "general",
+                        "balotaje"
+                      ]
+                    },
+                    "fecha": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Día de la votación. Es null si todavía no está definido.",
+                      "format": "date"
+                    },
+                    "fechaConfirmada": {
+                      "type": "boolean",
+                      "description": "Indica si la fecha está confirmada por una convocatoria o fijada por ley."
+                    },
+                    "estado": {
+                      "type": "string",
+                      "description": "Estado registrado de la elección.",
+                      "enum": [
+                        "prevista",
+                        "convocada",
+                        "realizada",
+                        "suspendida"
+                      ]
+                    },
+                    "cargos": {
+                      "type": "array",
+                      "description": "Cargos en disputa.",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "simultaneaConNacional": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ],
+                      "description": "Indica si la elección provincial se vota junto con la nacional. Es null si no se conoce o si la elección es nacional."
+                    },
+                    "nota": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Aclaraciones sobre la elección."
+                    },
+                    "fuentes": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EleccionFuente"
+                      }
+                    },
+                    "resultados": {
+                      "type": "array",
+                      "description": "Resultados disponibles.",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "cargo": {
+                            "type": "string",
+                            "enum": [
+                              "presidente",
+                              "senador-nacional",
+                              "diputado-nacional",
+                              "gobernador"
+                            ]
+                          },
+                          "recuento": {
+                            "type": "string",
+                            "enum": [
+                              "provisorio",
+                              "definitivo"
+                            ]
+                          },
+                          "ruta": {
+                            "type": "string",
+                            "description": "Ruta del resultado publicado."
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-elecciones-id",
+        "x-data-source": [
+          "[Dirección Nacional Electoral — Resultados electorales](https://www.argentina.gob.ar/dine/resultados-electorales)",
+          "[Ministerio del Interior — Datos abiertos](https://datos.mininterior.gob.ar/)"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identificador de la elección",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2023-nacional-general"
+          }
+        ]
+      }
+    },
+    "/v1/elecciones/{id}/resultados/{cargo}": {
+      "get": {
+        "summary": "Resultados electorales por provincia",
+        "tags": [
+          "Elecciones"
+        ],
+        "description": "Resultados de un cargo por provincia. Para `presidente`, `nacional` contiene el total del país; en los demás cargos es null. Los porcentajes siguen el criterio de la Dirección Nacional Electoral publicado en [resultados.gob.ar](https://resultados.gob.ar/): en las PASO se calculan sobre los votos válidos (positivos más en blanco), según el artículo 45 de la Ley 26.571, y en las elecciones generales y el balotaje sobre los votos afirmativos o positivos. `basePorcentaje` indica la base usada. `recuento` indica si el recuento es `provisorio` o `definitivo`. Esta ruta contiene el recuento provisorio; un recuento definitivo se publica por separado en `/v1/elecciones/{id}/resultados/{cargo}/definitivo`, de modo que uno no reemplaza al otro. Si la elección todavía no tiene resultados, la respuesta conserva la misma estructura con `recuento` en null y `resultados` vacío. `electores` suma los electores de las mesas escrutadas y `participacion` es el porcentaje de votantes sobre esos electores. Las mesas de electores extranjeros solo se incluyen en `gobernador`. Las agrupaciones conservan su identificador y nombre oficiales de cada elección, sin agrupamientos entre años. En las PASO los votos de las listas internas se suman en la agrupación y se detallan en `listas`.",
+        "responses": {
+          "200": {
+            "description": "Resultados electorales por provincia",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "eleccionId": {
+                      "type": "string"
+                    },
+                    "cargo": {
+                      "type": "string",
+                      "enum": [
+                        "presidente",
+                        "senador-nacional",
+                        "diputado-nacional",
+                        "gobernador"
+                      ]
+                    },
+                    "cargoNombre": {
+                      "type": "string"
+                    },
+                    "recuento": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Tipo de recuento. Es null cuando todavía no hay resultados.",
+                      "enum": [
+                        "provisorio",
+                        "definitivo",
+                        null
+                      ]
+                    },
+                    "basePorcentaje": {
+                      "type": "string",
+                      "description": "Base de los porcentajes: votos válidos (positivos y en blanco) en las PASO y votos positivos en las demás elecciones.",
+                      "enum": [
+                        "votos-validos",
+                        "votos-positivos"
+                      ]
+                    },
+                    "fuente": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "description": "Archivo de origen. Es null cuando todavía no hay resultados.",
+                      "properties": {
+                        "nombre": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "consultado": {
+                          "type": "string",
+                          "description": "Fecha de consulta de la fuente.",
+                          "format": "date"
+                        }
+                      }
+                    },
+                    "licencia": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "actualizado": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Fecha de importación.",
+                      "format": "date"
+                    },
+                    "nacional": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "description": "Total nacional para presidente. Es null en los demás cargos o si no hay resultados.",
+                      "properties": {
+                        "electores": {
+                          "type": "integer",
+                          "description": "Electores habilitados en las mesas escrutadas."
+                        },
+                        "mesas": {
+                          "type": "integer",
+                          "description": "Mesas incluidas en el archivo de origen."
+                        },
+                        "mesasEscrutadas": {
+                          "type": "integer",
+                          "description": "Mesas con votos contados."
+                        },
+                        "votantes": {
+                          "type": "integer",
+                          "description": "Suma de todos los tipos de voto."
+                        },
+                        "participacion": {
+                          "type": "number",
+                          "description": "Porcentaje de votantes sobre electores."
+                        },
+                        "votosPositivos": {
+                          "type": "integer"
+                        },
+                        "votosEnBlanco": {
+                          "type": "integer"
+                        },
+                        "votosNulos": {
+                          "type": "integer"
+                        },
+                        "votosRecurridos": {
+                          "type": "integer"
+                        },
+                        "votosImpugnados": {
+                          "type": "integer"
+                        },
+                        "votosComando": {
+                          "type": "integer",
+                          "description": "Votos del comando electoral. Es 0 cuando la fuente no los informa."
+                        },
+                        "porcentajeEnBlanco": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "description": "Porcentaje de votos en blanco sobre votos válidos en las PASO. Es null en los demás tipos de elección."
+                        },
+                        "agrupaciones": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/EleccionAgrupacion"
+                          }
+                        }
+                      }
+                    },
+                    "resultados": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "provinciaId": {
+                            "type": "string",
+                            "description": "Código INDEC de la provincia."
+                          },
+                          "provinciaNombre": {
+                            "type": "string"
+                          },
+                          "electores": {
+                            "type": "integer",
+                            "description": "Electores habilitados en las mesas escrutadas."
+                          },
+                          "mesas": {
+                            "type": "integer",
+                            "description": "Mesas incluidas en el archivo de origen."
+                          },
+                          "mesasEscrutadas": {
+                            "type": "integer",
+                            "description": "Mesas con votos contados."
+                          },
+                          "votantes": {
+                            "type": "integer",
+                            "description": "Suma de todos los tipos de voto."
+                          },
+                          "participacion": {
+                            "type": "number",
+                            "description": "Porcentaje de votantes sobre electores."
+                          },
+                          "votosPositivos": {
+                            "type": "integer"
+                          },
+                          "votosEnBlanco": {
+                            "type": "integer"
+                          },
+                          "votosNulos": {
+                            "type": "integer"
+                          },
+                          "votosRecurridos": {
+                            "type": "integer"
+                          },
+                          "votosImpugnados": {
+                            "type": "integer"
+                          },
+                          "votosComando": {
+                            "type": "integer",
+                            "description": "Votos del comando electoral. Es 0 cuando la fuente no los informa."
+                          },
+                          "porcentajeEnBlanco": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Porcentaje de votos en blanco sobre votos válidos en las PASO. Es null en los demás tipos de elección."
+                          },
+                          "agrupaciones": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/components/schemas/EleccionAgrupacion"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-elecciones-id-resultados-cargo",
+        "x-data-source": [
+          "[Dirección Nacional Electoral — Resultados electorales](https://www.argentina.gob.ar/dine/resultados-electorales)",
+          "[Ministerio del Interior — Datos abiertos](https://datos.mininterior.gob.ar/)"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identificador de la elección",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2023-nacional-general"
+          },
+          {
+            "name": "cargo",
+            "in": "path",
+            "required": true,
+            "description": "Cargo con resultados",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "presidente",
+                "senador-nacional",
+                "diputado-nacional",
+                "gobernador"
+              ]
+            },
+            "example": "presidente"
+          }
+        ]
+      }
+    },
+    "/v1/elecciones/{id}/resultados/{cargo}/departamentos": {
+      "get": {
+        "summary": "Resultados electorales por departamento",
+        "tags": [
+          "Elecciones"
+        ],
+        "description": "Resultados de un cargo por departamento. `departamentoId` coincide con los identificadores de /v1/geo/departamentos. Las secciones electorales de la Dirección Nacional Electoral se traducen con una tabla de equivalencias; cuando varias secciones corresponden a un mismo departamento se suman. Una sección sin equivalencia se conserva con `departamentoId` en null, de modo que la suma de los departamentos coincide con el total de la provincia. Los porcentajes siguen el criterio de la Dirección Nacional Electoral publicado en [resultados.gob.ar](https://resultados.gob.ar/): en las PASO se calculan sobre los votos válidos (positivos más en blanco), según el artículo 45 de la Ley 26.571, y en las elecciones generales y el balotaje sobre los votos afirmativos o positivos. `basePorcentaje` indica la base usada. `recuento` indica si el recuento es `provisorio` o `definitivo`. Esta ruta contiene el recuento provisorio; un recuento definitivo se publica por separado en `/v1/elecciones/{id}/resultados/{cargo}/definitivo`, de modo que uno no reemplaza al otro. Si la elección todavía no tiene resultados, la respuesta conserva la misma estructura con `recuento` en null y `resultados` vacío. `electores` suma los electores de las mesas escrutadas y `participacion` es el porcentaje de votantes sobre esos electores. Las mesas de electores extranjeros solo se incluyen en `gobernador`. Las agrupaciones conservan su identificador y nombre oficiales de cada elección, sin agrupamientos entre años. En las PASO los votos de las listas internas se suman en la agrupación y se detallan en `listas`.",
+        "responses": {
+          "200": {
+            "description": "Resultados electorales por departamento",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "eleccionId": {
+                      "type": "string"
+                    },
+                    "cargo": {
+                      "type": "string",
+                      "enum": [
+                        "presidente",
+                        "senador-nacional",
+                        "diputado-nacional",
+                        "gobernador"
+                      ]
+                    },
+                    "cargoNombre": {
+                      "type": "string"
+                    },
+                    "recuento": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Tipo de recuento. Es null cuando todavía no hay resultados.",
+                      "enum": [
+                        "provisorio",
+                        "definitivo",
+                        null
+                      ]
+                    },
+                    "basePorcentaje": {
+                      "type": "string",
+                      "description": "Base de los porcentajes: votos válidos (positivos y en blanco) en las PASO y votos positivos en las demás elecciones.",
+                      "enum": [
+                        "votos-validos",
+                        "votos-positivos"
+                      ]
+                    },
+                    "fuente": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "description": "Archivo de origen. Es null cuando todavía no hay resultados.",
+                      "properties": {
+                        "nombre": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "consultado": {
+                          "type": "string",
+                          "description": "Fecha de consulta de la fuente.",
+                          "format": "date"
+                        }
+                      }
+                    },
+                    "licencia": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "actualizado": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Fecha de importación.",
+                      "format": "date"
+                    },
+                    "resultados": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "departamentoId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Código INDEC del departamento."
+                          },
+                          "departamentoNombre": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "provinciaId": {
+                            "type": "string"
+                          },
+                          "secciones": {
+                            "type": "array",
+                            "description": "Secciones electorales de origen.",
+                            "items": {
+                              "type": "integer"
+                            }
+                          },
+                          "electores": {
+                            "type": "integer",
+                            "description": "Electores habilitados en las mesas escrutadas."
+                          },
+                          "mesas": {
+                            "type": "integer",
+                            "description": "Mesas incluidas en el archivo de origen."
+                          },
+                          "mesasEscrutadas": {
+                            "type": "integer",
+                            "description": "Mesas con votos contados."
+                          },
+                          "votantes": {
+                            "type": "integer",
+                            "description": "Suma de todos los tipos de voto."
+                          },
+                          "participacion": {
+                            "type": "number",
+                            "description": "Porcentaje de votantes sobre electores."
+                          },
+                          "votosPositivos": {
+                            "type": "integer"
+                          },
+                          "votosEnBlanco": {
+                            "type": "integer"
+                          },
+                          "votosNulos": {
+                            "type": "integer"
+                          },
+                          "votosRecurridos": {
+                            "type": "integer"
+                          },
+                          "votosImpugnados": {
+                            "type": "integer"
+                          },
+                          "votosComando": {
+                            "type": "integer",
+                            "description": "Votos del comando electoral. Es 0 cuando la fuente no los informa."
+                          },
+                          "porcentajeEnBlanco": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "description": "Porcentaje de votos en blanco sobre votos válidos en las PASO. Es null en los demás tipos de elección."
+                          },
+                          "agrupaciones": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/components/schemas/EleccionAgrupacion"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-elecciones-id-resultados-cargo-departamentos",
+        "x-data-source": [
+          "[Dirección Nacional Electoral — Resultados electorales](https://www.argentina.gob.ar/dine/resultados-electorales)",
+          "[Ministerio del Interior — Datos abiertos](https://datos.mininterior.gob.ar/)"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identificador de la elección",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2023-nacional-general"
+          },
+          {
+            "name": "cargo",
+            "in": "path",
+            "required": true,
+            "description": "Cargo con resultados",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "presidente",
+                "senador-nacional",
+                "diputado-nacional",
+                "gobernador"
+              ]
+            },
+            "example": "presidente"
+          }
+        ]
+      }
+    },
     "/v1/finanzas/tasas/plazoFijo": {
       "get": {
         "summary": "Plazo fijo",
@@ -35872,6 +36904,187 @@
           "vacum": {
             "type": "number",
             "nullable": true
+          }
+        }
+      },
+      "EleccionFuente": {
+        "type": "object",
+        "properties": {
+          "nombre": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "consultado": {
+            "type": "string",
+            "description": "Fecha de consulta de la fuente.",
+            "format": "date"
+          }
+        }
+      },
+      "EleccionResumen": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identificador estable con formato `{anio}-{ambito}-{tipo}`.",
+            "example": "2023-nacional-general"
+          },
+          "anio": {
+            "type": "integer"
+          },
+          "ambito": {
+            "type": "string",
+            "enum": [
+              "nacional",
+              "provincial"
+            ]
+          },
+          "provincia": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "Provincia de la elección. Es null en las elecciones nacionales.",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Código INDEC de la provincia, igual al de /v1/geo/provincias.",
+                "example": "06"
+              },
+              "slug": {
+                "type": "string",
+                "description": "Identificador usado en el id de la elección.",
+                "example": "buenos-aires"
+              },
+              "nombre": {
+                "type": "string"
+              }
+            }
+          },
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "paso",
+              "general",
+              "balotaje"
+            ]
+          },
+          "fecha": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Día de la votación. Es null si todavía no está definido.",
+            "format": "date"
+          },
+          "fechaConfirmada": {
+            "type": "boolean",
+            "description": "Indica si la fecha está confirmada por una convocatoria o fijada por ley."
+          },
+          "estado": {
+            "type": "string",
+            "description": "Estado registrado de la elección.",
+            "enum": [
+              "prevista",
+              "convocada",
+              "realizada",
+              "suspendida"
+            ]
+          },
+          "cargos": {
+            "type": "array",
+            "description": "Cargos en disputa.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "simultaneaConNacional": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Indica si la elección provincial se vota junto con la nacional. Es null si no se conoce o si la elección es nacional."
+          },
+          "resultados": {
+            "type": "array",
+            "description": "Resultados disponibles.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "cargo": {
+                  "type": "string",
+                  "enum": [
+                    "presidente",
+                    "senador-nacional",
+                    "diputado-nacional",
+                    "gobernador"
+                  ]
+                },
+                "recuento": {
+                  "type": "string",
+                  "enum": [
+                    "provisorio",
+                    "definitivo"
+                  ]
+                },
+                "ruta": {
+                  "type": "string",
+                  "description": "Ruta del resultado publicado."
+                }
+              }
+            }
+          }
+        }
+      },
+      "EleccionAgrupacion": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identificador oficial de la agrupación en esa elección y distrito."
+          },
+          "nombre": {
+            "type": "string",
+            "description": "Nombre oficial de la agrupación."
+          },
+          "color": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Color hexadecimal informado por la fuente, si se conoce."
+          },
+          "votos": {
+            "type": "integer"
+          },
+          "porcentaje": {
+            "type": "number",
+            "description": "Porcentaje sobre la base indicada en basePorcentaje."
+          },
+          "listas": {
+            "type": "array",
+            "description": "Listas internas de la agrupación. Es una lista vacía cuando la fuente no las informa.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "numero": {
+                  "type": "string"
+                },
+                "nombre": {
+                  "type": "string"
+                },
+                "votos": {
+                  "type": "integer"
+                },
+                "porcentaje": {
+                  "type": "number",
+                  "description": "Porcentaje sobre la misma base que la agrupación."
+                }
+              }
+            }
           }
         }
       }
