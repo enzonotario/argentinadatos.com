@@ -83,6 +83,8 @@ describe('extraerRendimientos', () => {
     const items = await extraerVesseo()
 
     testItems(items)
+    expect(items[0].moneda).toBe('USDC')
+    expect(items[0].apy).toBeGreaterThan(0)
   })
 
   it('guarda lunefi', async () => {

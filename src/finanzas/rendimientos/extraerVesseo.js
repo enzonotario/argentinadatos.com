@@ -7,24 +7,28 @@ const log = logGrupo({
   tipo: 'rendimientos',
 })
 
+export const VESSEO_URL = 'https://api.vesseoapp.com/yield/apy'
+
 export async function extraerVesseo() {
   try {
-    const respuesta = await axios.get(
-      import.meta.env.VITE_FINANZAS_RENDIMIENTOS_VESSEO_URL,
-    )
+    const respuesta = await axios.get(VESSEO_URL)
+    const datos = respuesta.data
 
-    if (!respuesta.data || respuesta.data.apy === undefined) {
+    if (datos?.apy === undefined || datos?.apy === null) {
       return []
     }
 
-    const fecha = format(new Date(), 'yyyy-MM-dd')
-    const apy = Number(respuesta.data.apy) * 100
+    const apy = Number(datos.apy) * 100
+
+    if (!Number.isFinite(apy)) {
+      return []
+    }
 
     return [
       {
-        moneda: 'USDC',
+        moneda: datos.asset || 'USDC',
         apy,
-        fecha,
+        fecha: format(new Date(), 'yyyy-MM-dd'),
       },
     ]
   } catch (error) {
