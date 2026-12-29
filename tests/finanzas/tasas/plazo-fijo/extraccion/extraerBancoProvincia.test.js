@@ -127,4 +127,18 @@ describe('enriquecerPlazoFijoConBancoProvincia', () => {
     expect(items[0].tnaClientes).toBe(0.21)
     expect(items[0].tasas[0].plazoMinDias).toBe(30)
   })
+
+  it('no pisa las tasas de Banco Provincia de Tierra del Fuego', () => {
+    const detalle = parsearProvinciaPlazoFijoPdf(textoPdf)
+    const tierraDelFuego = {
+      entidad: 'BANCO PROVINCIA DE TIERRA DEL FUEGO',
+      tnaClientes: 0.19,
+      tnaNoClientes: 0.15,
+      enlace: 'https://www.btf.com.ar/contacto/solicitud_pf_web/',
+    }
+
+    expect(
+      enriquecerPlazoFijoConBancoProvincia([tierraDelFuego], detalle),
+    ).toEqual([tierraDelFuego])
+  })
 })

@@ -38,6 +38,71 @@ describe('entidadUsaExtraccionPropiaPlazoFijo', () => {
 })
 
 describe('enriquecerPlazoFijoConTuPlazoFijo', () => {
+  it.each([
+    ['BANCO DE COMERCIO S.A.', 'Banco de Comercio'],
+    ['BANCO BICA S.A.', 'Banco Bica'],
+    ['BANCO CMF S.A.', 'Banco CMF'],
+    ['BANCO COMAFI SOCIEDAD ANONIMA', 'Banco Comafi'],
+    ['BANCO DEL CHUBUT S.A.', 'Banco del Chubut'],
+    ['BANCO DINO S.A.', 'Banco Dino'],
+    ['BANCO JULIO SOCIEDAD ANONIMA', 'Banco Julio'],
+    ['BANCO MARIVA S.A.', 'Banco Mariva'],
+    ['BANCO PATAGONIA S.A.', 'Banco Patagonia'],
+    ['BANCO PROVINCIA DE TIERRA DEL FUEGO', 'Banco Tierra del Fuego'],
+    ['BIBANK S.A.', 'Bibank'],
+    ['CRÉDITO REGIONAL COMPAÑÍA FINANCIERA S.A.U.', 'Crédito Regional'],
+    ['BANCO DE GALICIA Y BUENOS AIRES S.A.U.', 'Banco Galicia'],
+    ['BANCO SANTANDER ARGENTINA SOCIEDAD ANONIMA', 'Santander'],
+  ])('une %s con %s sin duplicar la entidad', (entidadBcra, nombre) => {
+    const item = {
+      entidad: entidadBcra,
+      logo: 'https://www.bcra.gob.ar/logo.png',
+      tnaClientes: 0.24,
+      tnaNoClientes: 0.24,
+      enlace: 'https://banco.example/',
+    }
+    const tramo = plazo => ({
+      montoMinimo: null,
+      montoMaximo: null,
+      plazoMinDias: plazo,
+      plazoMaxDias: plazo,
+      tna: 0.24,
+    })
+
+    const resultado = enriquecerPlazoFijoConTuPlazoFijo(
+      [item],
+      [
+        {
+          entidad: nombre,
+          logo: 'https://www.tuplazofijo.com.ar/logo.png',
+          enlace: 'https://www.tuplazofijo.com.ar/',
+          tasas: [tramo(30), tramo(60)],
+        },
+      ],
+    )
+
+    expect(resultado).toEqual([{ ...item, tasas: [tramo(60)] }])
+  })
+
+  it('agrega entidades de TuPlazoFijo que el BCRA no informa', () => {
+    const resultado = enriquecerPlazoFijoConTuPlazoFijo(
+      [{ entidad: 'BANCO DE COMERCIO S.A.', tnaClientes: 0.24 }],
+      [
+        {
+          entidad: 'Banco Piano',
+          logo: null,
+          enlace: null,
+          tasas: [{ plazoMinDias: 30, plazoMaxDias: 30, tna: 0.175 }],
+        },
+      ],
+    )
+
+    expect(resultado.map(item => item.entidad)).toEqual([
+      'BANCO DE COMERCIO S.A.',
+      'Banco Piano',
+    ])
+  })
+
   it('no agrega Cocos desde TuPlazoFijo si ya hay extracción propia', () => {
     const items = [
       {

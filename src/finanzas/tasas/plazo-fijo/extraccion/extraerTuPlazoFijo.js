@@ -25,6 +25,7 @@ const MAPEO_ENTIDAD_BCRA_A_TU_PLAZO_FIJO = {
   'BANCO DE LA PROVINCIA DE CORDOBA S.A.': 'Bancor',
   'BANCO MERIDIAN S.A.': 'Banco Meridian',
   'REBA COMPAÑIA FINANCIERA S.A.': 'Reba',
+  'BANCO PROVINCIA DE TIERRA DEL FUEGO': 'Banco Tierra del Fuego',
 }
 
 function normalizarNombreEntidad(nombre) {
@@ -34,6 +35,29 @@ function normalizarNombreEntidad(nombre) {
     .toUpperCase()
     .replace(/[^A-Z0-9]/g, '')
 }
+
+// Quita la forma societaria de la razón social del BCRA:
+// "BANCO DE COMERCIO S.A." y "Banco de Comercio" comparten clave.
+function claveEntidad(nombre) {
+  const palabras = (nombre ?? '')
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toUpperCase()
+    .replace(/\./g, '')
+    .replace(/[^A-Z0-9]+/g, ' ')
+    .trim()
+    .replace(/ (SA|SAU|SOCIEDAD ANONIMA( UNIPERSONAL)?)$/, '')
+    .replace(/ COMPANIA FINANCIERA$/, '')
+
+  return palabras.replace(/ /g, '')
+}
+
+const ALIAS_POR_CLAVE_BCRA = new Map(
+  Object.entries(MAPEO_ENTIDAD_BCRA_A_TU_PLAZO_FIJO).map(([bcra, alias]) => [
+    claveEntidad(bcra),
+    alias,
+  ]),
+)
 
 function resolverUrlRelativa(url) {
   if (!url) {
@@ -214,16 +238,15 @@ export function buscarRegistroTuPlazoFijo(entidad, registrosPorNombre) {
     return null
   }
 
-  const alias = MAPEO_ENTIDAD_BCRA_A_TU_PLAZO_FIJO[entidadNormalizada]
+  const objetivo = claveEntidad(entidadNormalizada)
+  const alias = ALIAS_POR_CLAVE_BCRA.get(objetivo)
 
   if (alias && registrosPorNombre.has(alias)) {
     return registrosPorNombre.get(alias)
   }
 
-  const objetivo = normalizarNombreEntidad(entidadNormalizada)
-
   for (const [nombre, registro] of registrosPorNombre) {
-    if (normalizarNombreEntidad(nombre) === objetivo) {
+    if (claveEntidad(nombre) === objetivo) {
       return registro
     }
   }

@@ -330,7 +330,7 @@ export function enriquecerPlazoFijoConBancoProvincia(items, detalle) {
     const entidad = item.entidad?.toUpperCase() ?? ''
     if (
       !entidad.includes('PROVINCIA DE BUENOS AIRES') &&
-      !entidad.includes('BANCO PROVINCIA')
+      entidad.trim() !== 'BANCO PROVINCIA'
     ) {
       return item
     }
