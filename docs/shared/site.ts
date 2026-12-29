@@ -21,6 +21,7 @@ export function contentDataUrl(slug: string): string {
 }
 
 export const INTRO_DATA_URL = `${DATA_PREFIX}/intro.json`
+export const SEARCH_DATA_URL = `${DATA_PREFIX}/search.json`
 
 export function decodePath(path: string): string {
   try {

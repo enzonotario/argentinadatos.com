@@ -15,6 +15,7 @@ import {
   INTRO_DATA_URL,
   operationDataUrl,
   operationRoute,
+  SEARCH_DATA_URL,
 } from '../shared/site'
 
 export default defineNuxtModule({
@@ -110,6 +111,7 @@ declare module '#build/docs-navigation.mjs' {
     ]
     const dataRoutes = [
       INTRO_DATA_URL,
+      SEARCH_DATA_URL,
       ...contentSlugs.map(contentDataUrl),
       ...operationIds.map(operationDataUrl),
     ]

@@ -14,6 +14,9 @@ export default defineEventHandler(async event => {
     return normalizeLinksDeep(sliceIntroSpec(spec))
   }
 
+  if (segments.length === 1 && segments[0] === 'search')
+    return loadSearchIndex()
+
   const [kind, id] = segments
   if (segments.length === 2 && id) {
     if (kind === 'operations') {
