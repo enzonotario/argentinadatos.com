@@ -119,6 +119,23 @@ describe('docs search relevance', () => {
     expect(top('plazo fijo', 1)).toEqual(['get-finanzas-tasas-plazo-fijo'])
   })
 
+  it.each(['tasas', 'tasa'])(
+    '"%s" ranks the Tasas endpoints before camelCase compounds',
+    query => {
+      const results = top(query, 30)
+      expect(results[0]).toMatch(/^get-finanzas-tasas-plazo-fijo/)
+      const tasas = documentedOperations.filter(id =>
+        id.startsWith('get-finanzas-tasas-'),
+      )
+      expect(new Set(results.slice(0, tasas.length))).toEqual(new Set(tasas))
+      expect(results).toContain('get-finanzas-fci-comparatasas')
+    },
+  )
+
+  it('keeps a fully typed camelCase compound as a whole match', () => {
+    expect(top('ComparaTasas', 1)).toEqual(['get-finanzas-fci-comparatasas'])
+  })
+
   it('requires every term and falls back to any term', () => {
     expect(top('senado actas', 1)).toEqual(['get-senado-actas'])
     expect(top('feriados zzqxwv')).toContain('get-feriados')

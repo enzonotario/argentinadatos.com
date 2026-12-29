@@ -20,6 +20,8 @@ const FIELDS = Object.keys(FIELD_WEIGHTS) as FieldName[]
 const PREFIX_WEIGHT = 0.75
 const FUZZY_WEIGHT = 0.2
 const SYNONYM_WEIGHT = 0.85
+// A part of a camelCase compound weighs less than a whole word.
+const COMPOUND_PART_WEIGHT = 0.5
 const EXACT_TITLE_BONUS = 1000
 const EXACT_PATH_BONUS = 500
 
@@ -87,6 +89,25 @@ function fieldTexts(document: SearchDocument): Record<FieldName, string> {
     description: document.description ?? '',
     sources: (document.sources ?? []).join(' '),
   }
+}
+
+/** Terms that only occur as parts of camelCase compounds in a text. */
+function compoundParts(text: string): Map<string, string[][]> | undefined {
+  const spans = tokenSpans(text)
+  if (!spans.some(span => span.compound)) return undefined
+  const whole = new Set<string>()
+  const parts = new Map<string, string[][]>()
+  for (const span of spans) {
+    if (!span.compound) {
+      whole.add(span.term)
+      continue
+    }
+    const compounds = parts.get(span.term)
+    if (compounds) compounds.push(span.compound)
+    else parts.set(span.term, [span.compound])
+  }
+  for (const term of whole) parts.delete(term)
+  return parts.size ? parts : undefined
 }
 
 interface QueryToken {
@@ -344,9 +365,34 @@ export function createSearchEngine(index: SearchIndex): SearchEngine {
   })
   mini.addAll(documents.map((_, id) => id))
 
+  const compounds = texts.map(fields => {
+    const byField: Partial<Record<FieldName, Map<string, string[][]>>> = {}
+    for (const field of FIELDS) {
+      const parts = compoundParts(fields[field])
+      if (parts) byField[field] = parts
+    }
+    return byField
+  })
+
+  function termWeight(
+    id: number,
+    field: FieldName,
+    term: string,
+    queryTerms: readonly string[],
+  ): number {
+    const sources = compounds[id]![field]?.get(term)
+    if (!sources) return 1
+    // Typing the whole compound still counts as a whole-word match.
+    const covered = sources.some(compound =>
+      compound.every(part => queryTerms.some(query => part.startsWith(query))),
+    )
+    return covered ? 1 : COMPOUND_PART_WEIGHT
+  }
+
   function searchTerm(
     token: QueryToken,
     exactOnly: boolean,
+    queryTerms: readonly string[],
   ): Map<number, TermMatch> {
     const results: SearchResult[] = mini.search(token.term, {
       prefix: !exactOnly,
@@ -362,7 +408,8 @@ export function createSearchEngine(index: SearchIndex): SearchEngine {
         terms.push(matched)
         for (const name of names as FieldName[]) {
           fields.add(name)
-          score = Math.max(score, FIELD_WEIGHTS[name] * quality)
+          const weight = termWeight(result.id, name, matched, queryTerms)
+          score = Math.max(score, FIELD_WEIGHTS[name] * quality * weight)
         }
       }
       const fuzzy = !terms.some(term => term.startsWith(token.term))
@@ -377,10 +424,17 @@ export function createSearchEngine(index: SearchIndex): SearchEngine {
     return matches
   }
 
-  function searchAlternative(alternative: Alternative): Map<number, TermMatch> {
+  function searchAlternative(
+    alternative: Alternative,
+    queryTerms: readonly string[],
+  ): Map<number, TermMatch> {
     const exactOnly = alternative.weight < 1
+    const terms = [
+      ...queryTerms,
+      ...alternative.tokens.map(token => token.term),
+    ]
     const perTerm = alternative.tokens.map(token =>
-      searchTerm(token, exactOnly),
+      searchTerm(token, exactOnly, terms),
     )
     const [first, ...rest] = perTerm
     const combined = new Map<number, TermMatch>()
@@ -402,10 +456,13 @@ export function createSearchEngine(index: SearchIndex): SearchEngine {
     return combined
   }
 
-  function searchClause(clause: Clause): Map<number, TermMatch> {
+  function searchClause(
+    clause: Clause,
+    queryTerms: readonly string[],
+  ): Map<number, TermMatch> {
     const best = new Map<number, TermMatch>()
     for (const alternative of clause.alternatives) {
-      for (const [id, match] of searchAlternative(alternative)) {
+      for (const [id, match] of searchAlternative(alternative, queryTerms)) {
         const current = best.get(id)
         if (!current) {
           best.set(id, match)
@@ -425,7 +482,10 @@ export function createSearchEngine(index: SearchIndex): SearchEngine {
   function search(query: string, limit = 30): SearchHit[] {
     const tokens = queryTokens(query)
     if (!tokens.length) return []
-    const clauses = parseQuery(tokens).map(searchClause)
+    const queryTerms = tokens.map(token => token.term)
+    const clauses = parseQuery(tokens).map(clause =>
+      searchClause(clause, queryTerms),
+    )
 
     let ids = [...clauses[0]!.keys()].filter(id =>
       clauses.every(clause => clause.has(id)),

@@ -34,6 +34,8 @@ export interface TokenSpan {
   raw: string
   start: number
   end: number
+  /** Terms of the camelCase compound this span was split from. */
+  compound?: string[]
 }
 
 export function processTerm(raw: string): string | null {
@@ -47,11 +49,19 @@ export function tokenSpans(text: string): TokenSpan[] {
   const spans: TokenSpan[] = []
   for (const match of text.matchAll(WORD)) {
     let offset = match.index!
-    for (const part of match[0].split(CAMEL_BOUNDARY)) {
+    const parts = match[0].split(CAMEL_BOUNDARY)
+    const compound =
+      parts.length > 1
+        ? parts.flatMap(part => processTerm(part) ?? [])
+        : undefined
+    for (const part of parts) {
       const start = offset
       offset += part.length
       const term = processTerm(part)
-      if (term) spans.push({ term, raw: part, start, end: offset })
+      if (!term) continue
+      const span: TokenSpan = { term, raw: part, start, end: offset }
+      if (compound && compound.length > 1) span.compound = compound
+      spans.push(span)
     }
   }
   return spans
