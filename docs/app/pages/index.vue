@@ -1,36 +1,84 @@
 <script setup lang="ts">
-// Temporary home page; replaced when the home page is ported.
-useDocsSeo({
-  title: 'ArgentinaDatos',
-  description:
-    'API pública de datos de Argentina: cotizaciones, finanzas, congreso y más. JSON sin autenticación.',
-  path: '/',
+import { homeSeo } from '#shared/homeSeo'
+
+useHead({
+  title: homeSeo.title,
+  link: [{ rel: 'canonical', href: homeSeo.canonical }],
+  meta: homeSeo.meta,
+  script: homeSeo.jsonLd.map(block => ({
+    key: `json-ld-${block['@type']}`,
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify(block),
+  })),
 })
+
+const isVisible = ref(false)
+let timer: ReturnType<typeof setTimeout> | undefined
+
+onMounted(() => {
+  timer = setTimeout(() => (isVisible.value = true), 100)
+})
+
+onBeforeUnmount(() => clearTimeout(timer))
 </script>
 
 <template>
-  <section
-    class="relative mx-auto max-w-2xl px-6 py-16 text-center"
-    data-placeholder="home"
-  >
-    <img
-      src="/assets/logo.webp"
-      alt="ArgentinaDatos"
-      width="96"
-      height="96"
-      class="mx-auto mb-6 size-24"
-    />
-    <h1 class="text-4xl font-bold tracking-tight text-[var(--vp-c-text-1)]">
-      ArgentinaDatos
-    </h1>
-    <p class="mt-4 text-lg text-[var(--vp-c-text-2)]">
-      API pública de datos de Argentina: cotizaciones, finanzas, congreso y más.
-      JSON sin autenticación.
-    </p>
-    <div class="mt-8 flex justify-center gap-3">
-      <NuxtLink to="/docs" class="button button-primary rounded-full px-5"
-        >Ver documentación</NuxtLink
-      >
+  <div class="VPHome">
+    <div class="vp-doc container">
+      <div style="position: relative">
+        <div>
+          <div class="home-container">
+            <HomeHero :visible="isVisible" />
+            <HomeBento :visible="isVisible" />
+            <HomeFooterSection />
+          </div>
+          <HomeOverview />
+        </div>
+      </div>
     </div>
-  </section>
+  </div>
 </template>
+
+<style scoped>
+.VPHome {
+  margin-bottom: 96px;
+}
+
+@media (min-width: 768px) {
+  .VPHome {
+    margin-bottom: 128px;
+  }
+}
+
+.container {
+  margin: auto;
+  width: 100%;
+  max-width: 1280px;
+  padding: 0 24px;
+}
+
+@media (min-width: 640px) {
+  .container {
+    padding: 0 48px;
+  }
+}
+
+@media (min-width: 960px) {
+  .container {
+    width: 100%;
+    padding: 0 64px;
+  }
+}
+
+.home-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 40rem) {
+  .home-container {
+    padding-inline: 1.5rem;
+  }
+}
+</style>
