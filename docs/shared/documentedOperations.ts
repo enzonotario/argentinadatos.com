@@ -75,6 +75,8 @@ export const documentedOperations: readonly string[] = [
   'get-elecciones-id-encuestas',
   'get-elecciones-id-resultados-cargo',
   'get-elecciones-id-resultados-cargo-departamentos',
+  'get-elecciones-id-resultados-cargo-definitivo',
+  'get-elecciones-id-resultados-cargo-definitivo-departamentos',
   'get-energia',
   'get-energia-demanda',
   'get-energia-embalses',
