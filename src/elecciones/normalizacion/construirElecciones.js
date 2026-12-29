@@ -10,6 +10,7 @@ import {
 } from '@/elecciones/catalogo.js'
 import { FUENTES_ENCUESTAS, rutaEncuestas } from '@/elecciones/encuestas.js'
 import { NO_DISPONIBLE, eleccionesHistoricas } from '@/elecciones/historicas.js'
+import { eleccionesProvinciales2023 } from '@/elecciones/provinciales2023.js'
 
 export const CALENDARIOS = [CALENDARIO_2027]
 
@@ -42,6 +43,7 @@ function comparar(a, b) {
 export function registroElecciones() {
   const elecciones = [
     ...eleccionesHistoricas(),
+    ...eleccionesProvinciales2023(),
     ...CALENDARIOS.flatMap(calendario => calendario.elecciones),
   ]
   const ids = new Set()

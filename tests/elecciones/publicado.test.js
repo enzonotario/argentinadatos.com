@@ -1,7 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { rutaResultados } from '@/elecciones/guardado/guardarElecciones.js'
 import { verificarResultados } from '@/elecciones/normalizacion/construirResultados.js'
+import { PROVINCIALES_2023 } from '@/elecciones/provinciales2023.js'
 
 const base = path.resolve('datos/v1/elecciones')
 const leer = ruta =>
@@ -18,9 +20,77 @@ function votos(ruta, provinciaId, id) {
 describe.skipIf(!fs.existsSync(path.join(base, 'index.json')))(
   'published elections',
   () => {
+    it('links every registry result to an existing file', () => {
+      const registro = leer('')
+      const ids = registro.map(item => item.id)
+      expect(new Set(ids).size).toBe(ids.length)
+      for (const eleccion of registro) {
+        for (const { recuento, ruta } of eleccion.resultados) {
+          const contenido = leer(ruta.replace('/v1/elecciones/', ''))
+          expect(contenido.eleccionId).toBe(eleccion.id)
+          expect(contenido.recuento).toBe(recuento)
+        }
+      }
+    })
+
+    it.skipIf(!fs.existsSync(path.join(base, PROVINCIALES_2023[0].id)))(
+      'publishes the 2023 governor elections',
+      () => {
+        const registro = new Map(leer('').map(item => [item.id, item]))
+        for (const item of PROVINCIALES_2023) {
+          const eleccion = registro.get(item.id)
+          expect(eleccion?.estado, item.id).toBe('realizada')
+          expect(eleccion.resultados).toEqual(
+            item.agrupaciones
+              ? [
+                  {
+                    cargo: 'gobernador',
+                    recuento: item.recuento,
+                    ruta: `/v1${rutaResultados(item.id, 'gobernador', item.recuento)}`,
+                  },
+                ]
+              : [],
+          )
+        }
+      },
+    )
+
+    it('keeps 2023 agrupaciones within their totals', () => {
+      let areas = 0
+      for (const eleccion of leer('').filter(item => item.anio === 2023)) {
+        for (const { ruta } of eleccion.resultados) {
+          const relativa = ruta.replace('/v1/elecciones/', '')
+          const provincias = leer(relativa)
+          const departamentos = leer(`${relativa}/departamentos`)
+          for (const area of [
+            provincias.nacional,
+            ...provincias.resultados,
+            ...departamentos.resultados,
+          ].filter(Boolean)) {
+            areas++
+            const etiqueta = `${ruta} ${area.provinciaId ?? 'nacional'}`
+            for (const agrupacion of area.agrupaciones) {
+              expect(agrupacion.porcentaje, etiqueta).toBeLessThanOrEqual(100)
+            }
+            if (area.votosPositivos != null) {
+              const suma = area.agrupaciones.reduce(
+                (total, item) => total + item.votos,
+                0,
+              )
+              expect(suma, etiqueta).toBeLessThanOrEqual(area.votosPositivos)
+            }
+          }
+        }
+      }
+      expect(areas).toBeGreaterThan(0)
+    })
+
     it('has consistent totals in every results file', () => {
       let archivos = 0
+      const provinciales = new Set(PROVINCIALES_2023.map(item => item.id))
       for (const eleccion of leer('')) {
+        // Covered by provinciales2023.test.js.
+        if (provinciales.has(eleccion.id)) continue
         for (const { cargo, recuento } of eleccion.resultados) {
           const ruta = `${eleccion.id}/resultados/${cargo}`
           const provincias = leer(ruta)

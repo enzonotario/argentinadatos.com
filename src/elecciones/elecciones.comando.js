@@ -21,6 +21,7 @@ import {
   resultadosVacios,
   verificarResultados,
 } from '@/elecciones/normalizacion/construirResultados.js'
+import { resultadosProvinciales2023 } from '@/elecciones/normalizacion/construirProvinciales.js'
 import { idEleccion } from '@/elecciones/catalogo.js'
 import { leerRutaSiExiste, publicarAislado } from '@/utils/publicarAislado.js'
 
@@ -94,7 +95,17 @@ export async function resultadosEleccionComando(
   })
 }
 
+export async function resultadosProvincialesComando() {
+  return publicarAislado('Elecciones provinciales 2023', async () => {
+    const resultados = resultadosProvinciales2023()
+    console.log(`Elecciones provinciales 2023: ${resultados.length} resultados`)
+    return { resultado: resultados, rutas: resultados.flatMap(rutasResultados) }
+  })
+}
+
 export async function registroEleccionesComando() {
+  const provinciales = await resultadosProvincialesComando()
+  if (provinciales.error) return provinciales
   return publicarAislado('Elecciones registro', async () => {
     const rutas = []
     const registros = registroElecciones().map(eleccion => {
