@@ -38,7 +38,7 @@ const emit = defineEmits<{ toggleScreen: [] }>()
             </div>
             <DocsSocialLink class="VPNavBarSocialLinks social-links" />
             <DocsNavExtra class="extra" />
-            <!-- GitHubStars goes here once ported. -->
+            <GitHubStars class="hidden sm:block" />
             <DocsHamburger
               class="hamburger"
               :active="screenOpen"

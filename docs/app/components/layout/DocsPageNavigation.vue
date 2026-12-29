@@ -6,7 +6,7 @@ const next = computed(() => surround.value[1])
 
 <template>
   <footer v-if="prev || next" class="VPDocFooter">
-    <!-- Ads go here once ported. -->
+    <Ads />
     <nav class="prev-next" aria-label="Navegación entre páginas">
       <div class="pager">
         <DocsLink v-if="prev" class="pager-link prev" :to="prev.to">

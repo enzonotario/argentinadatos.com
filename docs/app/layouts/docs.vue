@@ -71,7 +71,7 @@ onBeforeUnmount(() => {
     </DocsContent>
 
     <DocsFooter :has-sidebar="hasSidebar" />
-    <!-- DonateBanner goes here once ported. -->
+    <DonateBanner />
   </div>
 </template>
 
