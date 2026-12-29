@@ -1,7 +1,10 @@
-import axios from 'axios'
 import * as XLSX from 'xlsx'
 import { parse } from 'date-fns'
 import { logGrupo, logError } from '@/log.js'
+import {
+  fetchFileWithScrapiar,
+  fetchHtmlWithScrapiar,
+} from '@/shared/extraction/scrapiar.js'
 
 const log = logGrupo({
   fuente: 'extraerConfianzaGobierno',
@@ -41,15 +44,10 @@ export async function extraerConfianzaGobierno() {
 
 export async function obtenerUrlExcelIcg(html) {
   if (!html) {
-    const respuesta = await axios.get(UTDT_ICG_DATOS_URL, {
-      headers: {
-        'User-Agent':
-          'Mozilla/5.0 (compatible; ArgentinaDatos/1.0; +https://argentinadatos.com)',
-        Accept: 'text/html,application/xhtml+xml',
-      },
-      timeout: 30000,
+    // UTDT (Cloudflare) responde 403 a IPs de datacenter como GitHub Actions.
+    html = await fetchHtmlWithScrapiar(log, UTDT_ICG_DATOS_URL, {
+      effort: 'min',
     })
-    html = respuesta.data
   }
 
   const coincidencias = [
@@ -83,19 +81,8 @@ export async function obtenerUrlExcelIcg(html) {
 }
 
 async function descargarExcel(url) {
-  const respuesta = await axios.get(url, {
-    responseType: 'arraybuffer',
-    headers: {
-      'User-Agent':
-        'Mozilla/5.0 (compatible; ArgentinaDatos/1.0; +https://argentinadatos.com)',
-      Accept:
-        'application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,*/*',
-      Referer: UTDT_ICG_DATOS_URL,
-    },
-    timeout: 60000,
-  })
-
-  return Buffer.from(respuesta.data)
+  const { buffer } = await fetchFileWithScrapiar(log, url)
+  return buffer
 }
 
 export function parsearWorkbookIcg(buffer) {
