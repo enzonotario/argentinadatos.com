@@ -2,7 +2,7 @@
   "fondoId": "1946",
   "claseId": "6652",
   "nombre": "Puente Retorno Pesos - Clase A",
-  "fechaActualizacion": "2026-12-28T18:25:59.000Z",
+  "fechaActualizacion": "2026-12-29T00:03:04.000Z",
   "historico": [
     {
       "slug": "puente-retorno-pesos-clase-a",
@@ -1282,6 +1282,22 @@
       "retornoDiario": 0.236369,
       "retornoAcumulado": 8.2643,
       "flujoEstimado": 101.605184,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "puente-retorno-pesos-clase-a",
+      "fondoId": "1946",
+      "claseId": "6652",
+      "nombre": "Puente Retorno Pesos - Clase A",
+      "fecha": "2026-12-28",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 1081.562,
+      "patrimonio": 122821960.76,
+      "retornoDiario": -0.099848,
+      "retornoAcumulado": 8.1562,
+      "flujoEstimado": -67.190214,
       "origen": "cnv-excel"
     }
   ]
