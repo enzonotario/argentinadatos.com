@@ -19,6 +19,14 @@ export const PATRON_ID_ELECCION =
 
 export const ESTADOS = ['prevista', 'convocada', 'realizada', 'suspendida']
 
+export const ESTADOS_PASO = [
+  'convocada',
+  'vigente',
+  'suspendida',
+  'sin-paso',
+  'sin-datos',
+]
+
 export const RECUENTOS = ['provisorio', 'definitivo']
 
 // DINE district ids 1..24 mapped to the INDEC province ids used by /v1/geo.

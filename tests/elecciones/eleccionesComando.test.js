@@ -1,13 +1,18 @@
 import fs from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { CALENDARIO_2027 } from '@/elecciones/calendario2027.js'
-import { PROVINCIAS, RUTAS_RESERVADAS } from '@/elecciones/catalogo.js'
+import {
+  ESTADOS_PASO,
+  PROVINCIAS,
+  RUTAS_RESERVADAS,
+} from '@/elecciones/catalogo.js'
 import eleccionesComando from '@/elecciones/elecciones.comando.js'
 import {
   rutaResultados,
   rutasResultados,
 } from '@/elecciones/guardado/guardarElecciones.js'
 import {
+  construirCalendario,
   construirEleccion,
   registroElecciones,
   validarEleccion,
@@ -89,6 +94,57 @@ describe('election registry', () => {
     })
   })
 
+  it('states the PASO status of the nation and every province', () => {
+    const registros = registroElecciones().map(item => construirEleccion(item))
+    const porId = new Map(registros.map(item => [item.id, item]))
+    const { paso } = construirCalendario(CALENDARIO_2027, registros)
+
+    expect(paso).toHaveLength(25)
+    const distritos = paso.map(item => item.provincia?.slug ?? 'nacional')
+    expect(new Set(distritos).size).toBe(25)
+    expect(distritos).toEqual(
+      expect.arrayContaining(['nacional', ...PROVINCIAS.map(p => p.slug)]),
+    )
+
+    for (const item of paso) {
+      expect(ESTADOS_PASO).toContain(item.estado)
+      expect(item.ambito).toBe(item.provincia ? 'provincial' : 'nacional')
+      if (item.provincia) {
+        expect(Object.keys(item.provincia)).toEqual(['id', 'slug', 'nombre'])
+      }
+      expect(item.nota).toBeTruthy()
+      expect(item.fuente.nombre).toBeTruthy()
+      expect(item.fuente.url).toMatch(/^https:\/\//)
+      expect(item.fuente.url).not.toMatch(/wikipedia/)
+      expect(item.fuente.consultado).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+
+      if (['sin-paso', 'sin-datos'].includes(item.estado)) {
+        expect(item.eleccionId).toBeNull()
+        continue
+      }
+      const registro = porId.get(item.eleccionId)
+      expect(registro?.tipo).toBe('paso')
+      if (item.estado === 'convocada') {
+        expect(registro.estado).toBe('convocada')
+        expect(registro.fecha).toBeTruthy()
+      } else {
+        expect(registro.fecha).toBeNull()
+        expect(registro.estado).toBe(
+          item.estado === 'suspendida' ? 'suspendida' : 'prevista',
+        )
+      }
+    }
+
+    expect(porId.has('2027-entre-rios-paso')).toBe(true)
+    expect(porId.has('2027-santa-cruz-paso')).toBe(false)
+    expect(() =>
+      construirCalendario(
+        { ...CALENDARIO_2027, paso: CALENDARIO_2027.paso.slice(1) },
+        registros,
+      ),
+    ).toThrow(/every district/)
+  })
+
   it('only marks an election as held when results are imported', () => {
     const eleccion = CALENDARIO_2027.elecciones.find(
       item => item.id === '2027-neuquen-general',
@@ -140,6 +196,7 @@ describe('elecciones command', () => {
     expect(
       almacen.get('/elecciones/calendario/2027').jornadas.length,
     ).toBeGreaterThan(24)
+    expect(almacen.get('/elecciones/calendario/2027').paso).toHaveLength(25)
     expect(almacen.get('/elecciones')[0]).not.toHaveProperty('fuentes')
   })
 

@@ -1530,7 +1530,7 @@
         "tags": [
           "Elecciones"
         ],
-        "description": "Días de votación e hitos del proceso electoral de un año. Cada fecha tiene su fuente. `fechaConfirmada` indica si la fecha está confirmada; las fechas tentativas llevan `false` y las provincias sin fecha definida llevan `fecha` en null. Los hitos nacionales de 2027 son tentativos hasta que la Cámara Nacional Electoral publique el cronograma oficial. `sinEleccionProvincial` lista las provincias que no eligen autoridades provinciales ese año.",
+        "description": "Días de votación e hitos del proceso electoral de un año. Cada fecha tiene su fuente. `fechaConfirmada` indica si la fecha está confirmada; las fechas tentativas llevan `false` y las provincias sin fecha definida llevan `fecha` en null. Los hitos nacionales de 2027 son tentativos hasta que la Cámara Nacional Electoral publique el cronograma oficial. `sinEleccionProvincial` lista las provincias que no eligen autoridades provinciales ese año. `paso` informa el estado de las elecciones primarias en el orden nacional y en cada una de las 24 jurisdicciones provinciales.",
         "responses": {
           "200": {
             "description": "Calendario electoral",
@@ -1697,8 +1697,222 @@
                           }
                         }
                       }
+                    },
+                    "paso": {
+                      "type": "array",
+                      "description": "Estado de las elecciones primarias (PASO) en cada distrito: el orden nacional y las 24 jurisdicciones provinciales.",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "ambito",
+                          "provincia",
+                          "estado",
+                          "eleccionId",
+                          "nota",
+                          "fuente"
+                        ],
+                        "properties": {
+                          "ambito": {
+                            "type": "string",
+                            "enum": [
+                              "nacional",
+                              "provincial"
+                            ]
+                          },
+                          "provincia": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "description": "Provincia del distrito. Es null en el orden nacional.",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "description": "Código INDEC de la provincia, igual al de /v1/geo/provincias.",
+                                "example": "06"
+                              },
+                              "slug": {
+                                "type": "string",
+                                "description": "Identificador usado en el id de la elección.",
+                                "example": "buenos-aires"
+                              },
+                              "nombre": {
+                                "type": "string"
+                              }
+                            }
+                          },
+                          "estado": {
+                            "type": "string",
+                            "enum": [
+                              "convocada",
+                              "vigente",
+                              "suspendida",
+                              "sin-paso",
+                              "sin-datos"
+                            ],
+                            "description": "`convocada`: primarias con fecha oficial. `vigente`: la ley las prevé y todavía no tienen fecha. `suspendida`: suspendidas por ley solo para ese año. `sin-paso`: el distrito no tiene un régimen de PASO, porque nunca lo tuvo o porque fue derogado. `sin-datos`: no se pudo confirmar el estado."
+                          },
+                          "eleccionId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "Identificador de la elección primaria en /v1/elecciones/{id}. Es null cuando el estado es `sin-paso` o `sin-datos`.",
+                            "example": "2027-santa-fe-paso"
+                          },
+                          "nota": {
+                            "type": "string",
+                            "description": "Explicación del estado informado."
+                          },
+                          "fuente": {
+                            "$ref": "#/components/schemas/EleccionFuente"
+                          }
+                        }
+                      }
                     }
                   }
+                },
+                "example": {
+                  "anio": 2027,
+                  "actualizado": "2026-12-29",
+                  "nota": "Los hitos nacionales son tentativos hasta que la Cámara Nacional Electoral publique el cronograma oficial.",
+                  "jornadas": [
+                    {
+                      "eleccionId": "2027-santa-fe-paso",
+                      "ambito": "provincial",
+                      "provincia": {
+                        "id": "82",
+                        "slug": "santa-fe",
+                        "nombre": "Santa Fe"
+                      },
+                      "tipo": "paso",
+                      "fecha": "2027-04-18",
+                      "fechaConfirmada": true,
+                      "estado": "convocada",
+                      "cargos": [
+                        "gobernador",
+                        "legisladores-provinciales"
+                      ],
+                      "simultaneaConNacional": false,
+                      "nota": "Cronograma del Decreto 2759/2026.",
+                      "fuente": {
+                        "nombre": "Tribunal Electoral de Santa Fe",
+                        "url": "https://www.santafe.gob.ar/ms/tribunalelectoral/se-publico-el-cronograma-electoral-2027/",
+                        "consultado": "2026-12-29"
+                      }
+                    },
+                    {
+                      "eleccionId": "2027-nacional-general",
+                      "ambito": "nacional",
+                      "provincia": null,
+                      "tipo": "general",
+                      "fecha": "2027-10-24",
+                      "fechaConfirmada": true,
+                      "estado": "prevista",
+                      "cargos": [
+                        "presidente",
+                        "senador-nacional",
+                        "diputado-nacional"
+                      ],
+                      "simultaneaConNacional": null,
+                      "nota": "Fecha fijada por el Código Electoral Nacional (cuarto domingo de octubre). La convocatoria formal todavía no fue publicada.",
+                      "fuente": {
+                        "nombre": "Código Electoral Nacional, artículo 53",
+                        "url": "https://servicios.infoleg.gob.ar/infolegInternet/anexos/15000-19999/19442/texact.htm",
+                        "consultado": "2026-12-29"
+                      }
+                    }
+                  ],
+                  "hitos": [
+                    {
+                      "eleccionId": "2027-santa-fe-paso",
+                      "fecha": "2026-12-15",
+                      "fechaConfirmada": true,
+                      "descripcion": "Cierre de padrones provisorios",
+                      "fuente": {
+                        "nombre": "Tribunal Electoral de Santa Fe",
+                        "url": "https://www.santafe.gob.ar/ms/wp-content/uploads/sites/84/2026/12/cronograma-electoral-2027-3.pdf",
+                        "consultado": "2026-12-29"
+                      }
+                    }
+                  ],
+                  "sinEleccionProvincial": [
+                    {
+                      "provincia": {
+                        "id": "86",
+                        "slug": "santiago-del-estero",
+                        "nombre": "Santiago del Estero"
+                      },
+                      "motivo": "No tiene elección provincial en 2027: eligió gobernador y diputados provinciales en 2025.",
+                      "fuente": {
+                        "nombre": "Observatorio Electoral Argentino (CIPPEC)",
+                        "url": "https://oear.cippec.org/provincias/santiago-del-estero/",
+                        "consultado": "2026-12-29"
+                      }
+                    }
+                  ],
+                  "paso": [
+                    {
+                      "ambito": "nacional",
+                      "provincia": null,
+                      "estado": "suspendida",
+                      "eleccionId": "2027-nacional-paso",
+                      "nota": "Suspensión de las PASO solo para 2027, sancionada por el Congreso el 16 de diciembre de 2026. Al consultar las fuentes no se pudo confirmar su promulgación ni su número de ley en el Boletín Oficial.",
+                      "fuente": {
+                        "nombre": "Cámara de Diputados de la Nación",
+                        "url": "https://www.hcdn.gob.ar/prensa/noticia/DIPUTADOS-CONVIRTIO-EN-LEY-LA-REFORMA-ELECTORAL-INTEGRAL-Y-APROBO-LA-LEY-DE-DEFENSA-DE-LA-SOBERANIA-NACIONAL/",
+                        "consultado": "2026-12-29"
+                      }
+                    },
+                    {
+                      "ambito": "provincial",
+                      "provincia": {
+                        "id": "06",
+                        "slug": "buenos-aires",
+                        "nombre": "Buenos Aires"
+                      },
+                      "estado": "vigente",
+                      "eleccionId": "2027-buenos-aires-paso",
+                      "nota": "La Ley 14.086 prevé PASO provinciales. La Ley 15.522 las suspendió solo para 2025. Todavía no tienen fecha: el Poder Ejecutivo debe convocarlas entre 120 y 150 días antes de su realización.",
+                      "fuente": {
+                        "nombre": "Sistema de Información Normativa de Buenos Aires",
+                        "url": "https://normas.gba.gob.ar/documentos/xkDZgUAB.html",
+                        "consultado": "2026-12-29"
+                      }
+                    },
+                    {
+                      "ambito": "provincial",
+                      "provincia": {
+                        "id": "78",
+                        "slug": "santa-cruz",
+                        "nombre": "Santa Cruz"
+                      },
+                      "estado": "sin-paso",
+                      "eleccionId": null,
+                      "nota": "El Decreto 1.309/2026 vetó los artículos sobre PASO del nuevo Código Electoral (Ley 4.044), publicado el 22 de diciembre de 2026. Según ese decreto, el nuevo código desplaza la adhesión genérica a la ley nacional de primarias prevista en la Ley 3.858. Las candidaturas se definen en internas partidarias. La Cámara de Diputados conserva la facultad de insistir en los artículos vetados.",
+                      "fuente": {
+                        "nombre": "Boletín Oficial de Santa Cruz",
+                        "url": "https://boletinoficial.santacruz.gob.ar/legislacion/leyes/63792",
+                        "consultado": "2026-12-29"
+                      }
+                    },
+                    {
+                      "ambito": "provincial",
+                      "provincia": {
+                        "id": "82",
+                        "slug": "santa-fe",
+                        "nombre": "Santa Fe"
+                      },
+                      "estado": "convocada",
+                      "eleccionId": "2027-santa-fe-paso",
+                      "nota": "Las PASO provinciales se realizan el 18 de abril de 2027, según el cronograma del Decreto 2759/2026.",
+                      "fuente": {
+                        "nombre": "Tribunal Electoral de Santa Fe",
+                        "url": "https://www.santafe.gob.ar/ms/tribunalelectoral/se-publico-el-cronograma-electoral-2027/",
+                        "consultado": "2026-12-29"
+                      }
+                    }
+                  ]
                 }
               }
             }

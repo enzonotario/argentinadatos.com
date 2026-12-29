@@ -5,6 +5,7 @@ import {
   provinciaPorSlug,
 } from '@/elecciones/catalogo.js'
 import { fuente } from '@/elecciones/historicas.js'
+import { LEY_ENTRE_RIOS, PASO_2027 } from '@/elecciones/paso2027.js'
 
 const ANIO = 2027
 
@@ -227,8 +228,8 @@ const DEFINIDAS = [
     }),
   ),
   eleccion('entre-rios', 'general', {
-    nota: 'La provincia puede optar por votar el primer domingo de junio de 2027 o junto con la Nación.',
-    fuentes: [F.elDia],
+    nota: 'La Ley 11.364 dispone que la elección general se celebre el primer domingo de junio de 2027 o en simultáneo con la nacional. La convocatoria debe hacerse al menos 130 días antes y todavía no fue publicada.',
+    fuentes: [LEY_ENTRE_RIOS],
   }),
   eleccion('la-rioja', 'general', {
     nota: 'El gobierno provincial expresó su intención de votar en octubre junto con la Nación, sin una definición oficial.',
@@ -256,6 +257,26 @@ const SIN_FECHA = PROVINCIAS.filter(item => !cubiertas.has(item.id)).map(item =>
     fuentes: [F.diarioFederal],
   }),
 )
+
+const ELECCIONES_BASE = [...DEFINIDAS, ...SIN_FECHA]
+
+// Adds the missing records for suspended or in-force primaries.
+const PASO_PENDIENTES = PASO_2027.filter(
+  item =>
+    ['suspendida', 'vigente'].includes(item.estado) &&
+    !ELECCIONES_BASE.some(registro => registro.id === item.eleccionId),
+).map(item => {
+  const slug = item.provincia?.slug ?? 'nacional'
+  const general = ELECCIONES_BASE.find(
+    registro => registro.id === idEleccion(ANIO, slug, 'general'),
+  )
+  return eleccion(slug, 'paso', {
+    estado: item.estado === 'suspendida' ? 'suspendida' : 'prevista',
+    cargos: general.cargos,
+    nota: item.nota,
+    fuentes: [item.fuente],
+  })
+})
 
 function hitos(eleccionId, origen, fechaConfirmada, filas) {
   return filas.map(([fecha, descripcion]) => ({
@@ -329,7 +350,8 @@ export const CALENDARIO_2027 = {
   anio: ANIO,
   actualizado: CONSULTADO,
   nota: 'Los hitos nacionales son tentativos hasta que la Cámara Nacional Electoral publique el cronograma oficial.',
-  elecciones: [...DEFINIDAS, ...SIN_FECHA],
+  elecciones: [...ELECCIONES_BASE, ...PASO_PENDIENTES],
   hitos: HITOS,
   sinEleccionProvincial: SIN_ELECCION,
+  paso: PASO_2027,
 }

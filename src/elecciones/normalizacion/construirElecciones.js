@@ -2,7 +2,9 @@ import { CALENDARIO_2027 } from '@/elecciones/calendario2027.js'
 import {
   CARGOS_CON_RESULTADOS,
   ESTADOS,
+  ESTADOS_PASO,
   PATRON_ID_ELECCION,
+  PROVINCIAS,
   RUTAS_RESERVADAS,
   provinciaPublica,
 } from '@/elecciones/catalogo.js'
@@ -83,6 +85,30 @@ export function resumirEleccion(registro) {
   return resumen
 }
 
+function construirPaso(paso, porId) {
+  const distritos = new Set(paso.map(item => item.provincia?.id ?? 'nacional'))
+  if (
+    distritos.size !== paso.length ||
+    distritos.size !== PROVINCIAS.length + 1
+  ) {
+    throw new Error('PASO status must list every district once')
+  }
+  return paso.map(item => {
+    const distrito = item.provincia?.slug ?? 'nacional'
+    if (!ESTADOS_PASO.includes(item.estado)) {
+      throw new Error(`${distrito}: invalid PASO estado ${item.estado}`)
+    }
+    if (!item.fuente?.url || !item.fuente.consultado) {
+      throw new Error(`${distrito}: missing PASO source`)
+    }
+    const conEleccion = !['sin-paso', 'sin-datos'].includes(item.estado)
+    if (conEleccion ? !porId.has(item.eleccionId) : item.eleccionId !== null) {
+      throw new Error(`${distrito}: invalid PASO election ${item.eleccionId}`)
+    }
+    return { ...item, provincia: provinciaPublica(item.provincia) }
+  })
+}
+
 export function construirCalendario(calendario, registros) {
   const porId = new Map(registros.map(item => [item.id, item]))
   const jornadas = calendario.elecciones
@@ -130,5 +156,6 @@ export function construirCalendario(calendario, registros) {
       ...item,
       provincia: provinciaPublica(item.provincia),
     })),
+    paso: construirPaso(calendario.paso, porId),
   }
 }
