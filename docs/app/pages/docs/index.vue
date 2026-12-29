@@ -93,10 +93,6 @@ useDocsSeo({
         >&#8203;</a
       >
     </h2>
-    <!-- Placeholder for the sponsors avatars. -->
-    <p>
-      Conocé a quienes apoyan el proyecto en la página de
-      <NuxtLink to="/docs/sponsors">Sponsors</NuxtLink>.
-    </p>
+    <SponsorsAvatars />
   </div>
 </template>
