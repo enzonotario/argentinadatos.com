@@ -7,6 +7,7 @@ import trabajoCensoComando from '@/censo/2022/trabajo/trabajo.comando.js'
 import eleccionesComando, {
   registroEleccionesComando,
 } from '@/elecciones/elecciones.comando.js'
+import encuestasComando from '@/elecciones/encuestas.comando.js'
 import ephComando, {
   ingresosEphComando,
   mercadoEphComando,
@@ -82,6 +83,7 @@ const predefinidos = {
     '/v1/finanzas',
     '/v1/finanzas/bcra/series',
     '/v1/politica/indices/confianza-gobierno',
+    '/v1/elecciones/encuestas',
   ],
   mensual: [
     '/v1/feriados',
@@ -213,6 +215,10 @@ export async function iniciar(comando) {
 
     case '/v1/elecciones/calendario':
       await registroEleccionesComando()
+      break
+
+    case '/v1/elecciones/encuestas':
+      await encuestasComando()
       break
 
     case '/v1/eph':

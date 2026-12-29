@@ -8,6 +8,7 @@ import {
   RUTAS_RESERVADAS,
   provinciaPublica,
 } from '@/elecciones/catalogo.js'
+import { FUENTES_ENCUESTAS, rutaEncuestas } from '@/elecciones/encuestas.js'
 import { NO_DISPONIBLE, eleccionesHistoricas } from '@/elecciones/historicas.js'
 
 export const CALENDARIOS = [CALENDARIO_2027]
@@ -77,6 +78,9 @@ export function construirEleccion(eleccion, resultados = []) {
         : eleccion.nota,
     fuentes: eleccion.fuentes,
     resultados,
+    ...(FUENTES_ENCUESTAS.some(item => item.eleccionId === eleccion.id)
+      ? { encuestas: `/v1${rutaEncuestas(eleccion.id)}` }
+      : {}),
   }
 }
 

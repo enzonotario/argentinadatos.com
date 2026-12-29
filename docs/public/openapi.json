@@ -2112,6 +2112,11 @@
                           }
                         }
                       }
+                    },
+                    "encuestas": {
+                      "type": "string",
+                      "description": "Ruta de las encuestas de opinión de la elección. Solo está presente en las elecciones que tienen encuestas publicadas.",
+                      "example": "/v1/elecciones/2027-nacional-general/encuestas"
                     }
                   }
                 }
@@ -2169,6 +2174,122 @@
               "type": "string"
             },
             "example": "2023-nacional-general"
+          }
+        ]
+      }
+    },
+    "/v1/elecciones/{id}/encuestas": {
+      "get": {
+        "summary": "Encuestas de opinión",
+        "tags": [
+          "Elecciones"
+        ],
+        "description": "Encuestas de intención de voto para una elección, de la más reciente a la más antigua. Las cifras son publicadas por cada encuestadora y recopiladas por Wikipedia. ArgentinaDatos no las produce, no las pondera ni calcula promedios o rankings. Se omiten las filas de la fuente con datos inválidos o inconsistentes. Se actualiza una vez por día. Disponible para `2027-nacional-general`.",
+        "responses": {
+          "200": {
+            "description": "Encuestas de opinión",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "eleccionId": {
+                      "type": "string",
+                      "example": "2027-nacional-general"
+                    },
+                    "fuente": {
+                      "type": "object",
+                      "description": "Artículo de Wikipedia del que se tomaron las encuestas.",
+                      "properties": {
+                        "nombre": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "description": "Enlace permanente a la revisión consultada.",
+                          "format": "uri"
+                        },
+                        "revision": {
+                          "type": "integer",
+                          "description": "Identificador de la revisión de Wikipedia."
+                        },
+                        "consultado": {
+                          "type": "string",
+                          "description": "Fecha de consulta de la fuente.",
+                          "format": "date"
+                        }
+                      }
+                    },
+                    "licencia": {
+                      "type": "string",
+                      "example": "CC-BY-SA-4.0"
+                    },
+                    "actualizado": {
+                      "type": "string",
+                      "description": "Fecha de la última actualización.",
+                      "format": "date"
+                    },
+                    "encuestas": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EleccionEncuesta"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-elecciones-id-encuestas",
+        "x-data-source": [
+          "[Wikipedia — 2027 Argentine general election](https://en.wikipedia.org/wiki/2027_Argentine_general_election)"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identificador de la elección",
+            "schema": {
+              "type": "string"
+            },
+            "example": "2027-nacional-general"
           }
         ]
       }
@@ -37250,6 +37371,11 @@
                 }
               }
             }
+          },
+          "encuestas": {
+            "type": "string",
+            "description": "Ruta de las encuestas de opinión de la elección. Solo está presente en las elecciones que tienen encuestas publicadas.",
+            "example": "/v1/elecciones/2027-nacional-general/encuestas"
           }
         }
       },
@@ -37299,6 +37425,135 @@
                 }
               }
             }
+          }
+        }
+      },
+      "EleccionEncuesta": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Identificador estable formado por la encuestadora, la fecha de fin, la pregunta y el escenario.",
+            "example": "equipo-mide-2026-12-11-candidato-1"
+          },
+          "pregunta": {
+            "type": "string",
+            "description": "Tipo de pregunta: intención de voto por candidato o por espacio político.",
+            "enum": [
+              "candidato",
+              "espacio"
+            ]
+          },
+          "escenario": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Número de escenario cuando una misma encuesta midió más de una combinación de opciones."
+          },
+          "desde": {
+            "type": "string",
+            "description": "Inicio del trabajo de campo. Si la fuente solo informa el mes, es el primer día de ese mes.",
+            "format": "date"
+          },
+          "hasta": {
+            "type": "string",
+            "description": "Fin del trabajo de campo. Si la fuente solo informa el mes, es el último día de ese mes.",
+            "format": "date"
+          },
+          "encuestadora": {
+            "type": "string",
+            "description": "Nombre de la encuestadora tal como figura en la fuente."
+          },
+          "muestra": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Cantidad de casos relevados."
+          },
+          "modalidad": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Modalidad del relevamiento, si la fuente la informa."
+          },
+          "url": {
+            "type": "string",
+            "description": "Enlace a la publicación original de la encuesta.",
+            "format": "uri"
+          },
+          "resultados": {
+            "type": "array",
+            "description": "Opciones consultadas, en el orden de la fuente. Las opciones que la encuesta no incluyó no aparecen.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Identificador del candidato o del espacio político.",
+                  "example": "javier-milei"
+                },
+                "nombre": {
+                  "type": "string",
+                  "description": "Nombre del candidato o del espacio político."
+                },
+                "espacio": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Espacio político en español."
+                },
+                "porcentaje": {
+                  "type": "number",
+                  "description": "Porcentaje informado por la encuestadora.",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "inhabilitado": {
+                  "type": "boolean",
+                  "description": "Solo está presente, con valor true, cuando la fuente indica que el candidato está inhabilitado."
+                }
+              }
+            }
+          },
+          "otros": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Porcentaje agrupado como otras opciones."
+          },
+          "otrosDetalle": {
+            "type": "array",
+            "description": "Opciones incluidas dentro de `otros` que la fuente detalla.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nombre": {
+                  "type": "string"
+                },
+                "espacio": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "porcentaje": {
+                  "type": "number",
+                  "description": "Porcentaje informado por la encuestadora.",
+                  "minimum": 0,
+                  "maximum": 100
+                }
+              }
+            }
+          },
+          "blancoOIndeciso": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Porcentaje de voto en blanco, abstención o indecisión. Cuando la fuente los informa por separado, es la suma de ambos."
           }
         }
       }

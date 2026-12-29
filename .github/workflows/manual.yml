@@ -53,6 +53,7 @@ on:
           - pnpm run cron /v1/geo
           - pnpm run cron /v1/elecciones
           - pnpm run cron /v1/elecciones/calendario
+          - pnpm run cron /v1/elecciones/encuestas
           - pnpm run cron /v1/eph
           - pnpm run cron /v1/eph/pobreza
           - pnpm run cron /v1/eph/mercado-trabajo
