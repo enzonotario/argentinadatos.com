@@ -6,7 +6,9 @@ import {
   defineNuxtModule,
   useLogger,
 } from 'nuxt/kit'
+import { documentedOperations } from '../shared/documentedOperations'
 import { buildNavigation, flattenNavigation } from '../shared/navigation'
+import { findUndocumentedExamples } from '../shared/operationExamples'
 import type { OpenApiSpec } from '../shared/openapi/sliceSpec'
 import { listOperations } from '../shared/openapi/sliceSpec'
 import { parseFrontmatterLayout, staticPageLayouts } from '../shared/pageLayout'
@@ -69,6 +71,13 @@ export default defineNuxtModule({
     if (undocumented.length > 0) {
       logger.info(
         `Skipping ${undocumented.length} undocumented operation(s): ${undocumented.join(', ')}`,
+      )
+    }
+
+    const strayExamples = findUndocumentedExamples(documentedOperations)
+    if (strayExamples.length > 0) {
+      throw new Error(
+        `shared/operationExamples.ts lists undocumented operationId(s): ${strayExamples.join(', ')}`,
       )
     }
 
