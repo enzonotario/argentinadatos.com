@@ -4,7 +4,8 @@ import { SITE_URL } from '#shared/site'
 const title = 'Sponsors de ArgentinaDatos'
 const description =
   'Conocé a las personas y organizaciones que apoyan ArgentinaDatos y enterate cómo colaborar.'
-const image = `${SITE_URL}/docs/assets/og.png`
+const image = `${SITE_URL}/assets/og.png`
+const url = `${SITE_URL}/docs/sponsors`
 
 useDocsSeo({ title, description, path: '/docs/sponsors' })
 
@@ -18,7 +19,7 @@ useHead({
     { property: 'og:image', content: image },
     { property: 'og:title', content: title },
     { property: 'og:description', content: description },
-    { property: 'og:url', content: SITE_URL },
+    { property: 'og:url', content: url },
     { property: 'og:site_name', content: 'ArgentinaDatos.com' },
     { property: 'og:type', content: 'website' },
     { property: 'og:locale', content: 'es_AR' },
@@ -32,7 +33,7 @@ useHead({
     { property: 'twitter:site', content: '@argentinadatos' },
     { property: 'twitter:creator', content: '@enzonotario_' },
     { property: 'twitter:image', content: image },
-    { property: 'twitter:url', content: SITE_URL },
+    { property: 'twitter:url', content: url },
   ],
 })
 </script>
