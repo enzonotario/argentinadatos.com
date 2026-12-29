@@ -9,7 +9,8 @@
 @source '../../../content';
 @source '../../../shared';
 
-@custom-variant dark (&:where(.dark, .dark *));
+/* Same specificity as the previous site's class-based dark mode. */
+@custom-variant dark (&:is(.dark *));
 
 /* Keep v-openapi's meaning for utilities that Nuxt UI also defines. */
 @theme inline {
