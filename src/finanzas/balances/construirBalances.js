@@ -20,12 +20,55 @@ const CODIGOS = {
 }
 const PASIVO_MAS_PATRIMONIO = '2999999'
 
+// Bancos y aseguradoras usan los mismos códigos para otros conceptos.
+const INGRESOS =
+  /^(INGRESOS DE ACTIVIDADES ORDINARIAS|VENTAS NETAS|INGRESOS OPERATIVOS)$/
+const RESULTADO_OPERATIVO =
+  /^(GANANCIA \(PERDIDA\) DE ACTIVIDADES OPERATIVAS|RESULTADO OPERATIVO)$/
+const ESCALA_INCOHERENTE = 50
+
 const redondear = valor => Math.round(valor * 10000) / 10000
 
 function finDeMes(fecha) {
   const siguiente = new Date(`${fecha}T00:00:00Z`)
   siguiente.setUTCDate(siguiente.getUTCDate() + 1)
   return siguiente.getUTCDate() === 1
+}
+
+/**
+ * El EBIT es el resultado operativo del estado de resultados. La CNV no publica
+ * las amortizaciones del flujo de efectivo: se deducen de la diferencia entre el
+ * EBITDA y el EBIT que informa la entidad, y se descartan si no son coherentes.
+ */
+function resultadosOperativos(cuentas, activo) {
+  const cuenta = codigo => cuentas.find(c => c.codigo === codigo)
+  const segunRubro = (codigo, rubro) => {
+    const encontrada = cuenta(codigo)
+    return rubro.test(encontrada?.rubro ?? '') ? encontrada.monto : null
+  }
+  const ingresos = segunRubro('3000100', INGRESOS)
+  const ebit = segunRubro('3019999', RESULTADO_OPERATIVO)
+
+  const ebitInformado = cuenta('8000003')?.monto || ebit
+  const ebitdaInformado = cuenta('8000004')?.monto
+  if (!ebit || !ebitdaInformado) return { ingresos, ebit, ebitda: null }
+
+  const escala = Math.abs(ebitInformado / ebit)
+  const amortizaciones = ebitdaInformado - ebitInformado
+  // Las incluidas en el costo de ventas no figuran aparte: esta cuenta es un piso.
+  // Se tolera la mitad porque algunas entidades excluyen parte de ellas del EBITDA.
+  const minimo = Math.abs(cuenta('3011600')?.monto ?? 0) / 2
+  const coherente =
+    escala < ESCALA_INCOHERENTE &&
+    escala > 1 / ESCALA_INCOHERENTE &&
+    Math.abs(ebitdaInformado / ebit) > 1 / ESCALA_INCOHERENTE &&
+    amortizaciones >= minimo &&
+    amortizaciones <= activo
+  return {
+    ingresos,
+    ebit,
+    ebitda: coherente ? Math.round((ebit + amortizaciones) * 100) / 100 : null,
+  }
 }
 
 function interpretar(presentacion) {
@@ -61,6 +104,12 @@ function interpretar(presentacion) {
     ]),
   )
   const { activo, pasivo, patrimonioNeto, resultado } = resumen
+  Object.assign(
+    resumen,
+    informada
+      ? resultadosOperativos(cuentas, activo)
+      : { ingresos: null, ebit: null, ebitda: null },
+  )
   resumen.roe =
     resultado !== null && patrimonioNeto > 0
       ? redondear(resultado / patrimonioNeto)

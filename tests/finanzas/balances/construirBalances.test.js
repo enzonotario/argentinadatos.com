@@ -48,6 +48,80 @@ describe('construirEntidad', () => {
     })
   })
 
+  describe('EBIT y EBITDA', () => {
+    const operativos = ({ operativo, ebit, ebitda, amortizaciones = 0 }) => {
+      const cuentas = comoObjetos([
+        ...CUENTAS.filter(([codigo]) => codigo !== '8000003'),
+        ['3000100', 'INGRESOS DE ACTIVIDADES ORDINARIAS', '500'],
+        [
+          '3019999',
+          'GANANCIA (PERDIDA) DE ACTIVIDADES OPERATIVAS',
+          String(operativo),
+        ],
+        ['3011600', 'DEPRECIACIONES Y AMORTIZACIONES', String(-amortizaciones)],
+        ['8000003', 'EBIT', String(ebit)],
+        ['8000004', 'EBITDA', String(ebitda)],
+      ])
+      const { ingresos, ...resto } = construir(presentacion({ cuentas }))
+        .historial.presentaciones[0]
+      expect(ingresos).toBe(500000)
+      return [resto.ebit, resto.ebitda]
+    }
+
+    it('usa el resultado operativo y le suma las amortizaciones', () => {
+      expect(
+        operativos({
+          operativo: 100,
+          ebit: 100,
+          ebitda: 140,
+          amortizaciones: 5,
+        }),
+      ).toEqual([100000, 140000])
+    })
+
+    it('mantiene la definición si la entidad informa otro EBIT', () => {
+      expect(operativos({ operativo: 100, ebit: 120, ebitda: 160 })).toEqual([
+        100000, 140000,
+      ])
+    })
+
+    it('admite que falte el EBIT informado', () => {
+      expect(operativos({ operativo: 100, ebit: 0, ebitda: 160 })).toEqual([
+        100000, 160000,
+      ])
+    })
+
+    it.each([
+      ['no informado', { operativo: 100, ebit: 0, ebitda: 0 }],
+      ['cruzado con el EBIT', { operativo: 100, ebit: 160, ebitda: 100 }],
+      [
+        'sin sumar las amortizaciones',
+        { operativo: 100, ebit: 100, ebitda: 100, amortizaciones: 20 },
+      ],
+      ['mayor que el activo', { operativo: 100, ebit: 100, ebitda: 99000 }],
+      ['en otra unidad', { operativo: -100, ebit: 0, ebitda: -0.1 }],
+      [
+        'con un EBIT en otra unidad',
+        { operativo: 100, ebit: 0.1, ebitda: 0.2 },
+      ],
+    ])('no publica un EBITDA %s', (_, datos) => {
+      expect(operativos(datos)).toEqual([datos.operativo * 1000, null])
+    })
+
+    it('no los calcula para bancos', () => {
+      const cuentas = comoObjetos([
+        ...CUENTAS,
+        ['3000100', 'INGRESOS FINANCIEROS', '500'],
+        ['3009999', 'INGRESO OPERATIVO NETO', '100'],
+        ['8000004', 'EBITDA', '140'],
+      ])
+      expect(
+        construir(presentacion({ formulario: 'bancos', cuentas })).historial
+          .presentaciones[0],
+      ).toMatchObject({ ingresos: null, ebit: null, ebitda: null })
+    })
+  })
+
   it('reconoce los miles cuando la CNV pierde la coma decimal', () => {
     const { historial } = construir(
       conActivo('569.70700', { unidad: 'Millones de $' }),

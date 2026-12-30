@@ -5554,6 +5554,9 @@
                       "patrimonioNeto",
                       "resultado",
                       "resultadoIntegral",
+                      "ingresos",
+                      "ebit",
+                      "ebitda",
                       "roe",
                       "roa",
                       "enlace"
@@ -5708,6 +5711,24 @@
                         "description": "Resultado integral. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
                         "example": 440380221000
                       },
+                      "ingresos": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Ingresos por ventas o servicios. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación. null en bancos y aseguradoras.",
+                        "example": 26117379000000
+                      },
+                      "ebit": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Resultado operativo del estado de resultados. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación. null en bancos, aseguradoras y formularios que no lo discriminan.",
+                        "example": 6664008000000
+                      },
+                      "ebitda": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "EBIT más depreciaciones y amortizaciones, deducidas de la diferencia entre el EBITDA y el EBIT que declara la entidad. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación. null si la entidad no lo declara o si lo declarado no es coherente. Los valores declarados están en `cuentas`.",
+                        "example": 10214000000000
+                      },
                       "roe": {
                         "type": "number",
                         "nullable": true,
@@ -5858,6 +5879,9 @@
                           "patrimonioNeto",
                           "resultado",
                           "resultadoIntegral",
+                          "ingresos",
+                          "ebit",
+                          "ebitda",
                           "roe",
                           "roa",
                           "enlace"
@@ -6002,6 +6026,24 @@
                             "description": "Resultado integral. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
                             "example": 440380221000
                           },
+                          "ingresos": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Ingresos por ventas o servicios. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación. null en bancos y aseguradoras.",
+                            "example": 26117379000000
+                          },
+                          "ebit": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Resultado operativo del estado de resultados. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación. null en bancos, aseguradoras y formularios que no lo discriminan.",
+                            "example": 6664008000000
+                          },
+                          "ebitda": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "EBIT más depreciaciones y amortizaciones, deducidas de la diferencia entre el EBITDA y el EBIT que declara la entidad. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación. null si la entidad no lo declara o si lo declarado no es coherente. Los valores declarados están en `cuentas`.",
+                            "example": 10214000000000
+                          },
                           "roe": {
                             "type": "number",
                             "nullable": true,
@@ -6132,6 +6174,9 @@
                     "patrimonioNeto",
                     "resultado",
                     "resultadoIntegral",
+                    "ingresos",
+                    "ebit",
+                    "ebitda",
                     "roe",
                     "roa",
                     "enlace",
@@ -6290,6 +6335,24 @@
                       "nullable": true,
                       "description": "Resultado integral. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
                       "example": 440380221000
+                    },
+                    "ingresos": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Ingresos por ventas o servicios. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación. null en bancos y aseguradoras.",
+                      "example": 26117379000000
+                    },
+                    "ebit": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Resultado operativo del estado de resultados. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación. null en bancos, aseguradoras y formularios que no lo discriminan.",
+                      "example": 6664008000000
+                    },
+                    "ebitda": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "EBIT más depreciaciones y amortizaciones, deducidas de la diferencia entre el EBITDA y el EBIT que declara la entidad. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación. null si la entidad no lo declara o si lo declarado no es coherente. Los valores declarados están en `cuentas`.",
+                      "example": 10214000000000
                     },
                     "roe": {
                       "type": "number",
