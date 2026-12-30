@@ -2,7 +2,7 @@
   "fondoId": "1893",
   "claseId": "6540",
   "nombre": "GMC Renta Fija Dolares - Clase C",
-  "fechaActualizacion": "2026-12-29T17:17:53.000Z",
+  "fechaActualizacion": "2026-12-29T23:58:04.000Z",
   "historico": [
     {
       "slug": "gmc-renta-fija-dolares-clase-c",
@@ -1906,6 +1906,22 @@
       "retornoDiario": 0.026689,
       "retornoAcumulado": -1.437485,
       "flujoEstimado": -1780303.820997,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "gmc-renta-fija-dolares-clase-c",
+      "fondoId": "1893",
+      "claseId": "6540",
+      "nombre": "GMC Renta Fija Dolares - Clase C",
+      "fecha": "2026-12-29",
+      "categoria": "Renta Mixta",
+      "categoriaKey": "rentaMixta",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 985.677,
+      "patrimonio": 1826481.06,
+      "retornoDiario": -0.002739,
+      "retornoAcumulado": -1.440185,
+      "flujoEstimado": 1.218653,
       "origen": "cnv-excel"
     }
   ]

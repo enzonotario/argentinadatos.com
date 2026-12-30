@@ -2,7 +2,7 @@
   "fondoId": "1672",
   "claseId": "5601",
   "nombre": "ConoSur Financiamiento - Clase C",
-  "fechaActualizacion": "2026-12-29T17:17:53.000Z",
+  "fechaActualizacion": "2026-12-29T23:58:04.000Z",
   "historico": [
     {
       "slug": "conosur-financiamiento-clase-c",
@@ -4754,6 +4754,22 @@
       "retornoDiario": 0.275975,
       "retornoAcumulado": 47.0484,
       "flujoEstimado": 206.439821,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "conosur-financiamiento-clase-c",
+      "fondoId": "1672",
+      "claseId": "5601",
+      "nombre": "ConoSur Financiamiento - Clase C",
+      "fecha": "2026-12-29",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Corto Plazo",
+      "valorCuotaparte": 1470.959,
+      "patrimonio": 535166745.11,
+      "retornoDiario": 0.032302,
+      "retornoAcumulado": 47.0959,
+      "flujoEstimado": -149999854.496492,
       "origen": "cnv-excel"
     }
   ]

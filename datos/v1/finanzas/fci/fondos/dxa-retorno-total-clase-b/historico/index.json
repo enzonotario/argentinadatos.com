@@ -2,7 +2,7 @@
   "fondoId": "1899",
   "claseId": "6566",
   "nombre": "DXA Retorno Total - Clase B",
-  "fechaActualizacion": "2026-12-29T17:17:53.000Z",
+  "fechaActualizacion": "2026-12-29T23:58:04.000Z",
   "historico": [
     {
       "slug": "dxa-retorno-total-clase-b",
@@ -1922,6 +1922,22 @@
       "retornoDiario": -1.9951,
       "retornoAcumulado": -18.470348,
       "flujoEstimado": 58909.968773,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "dxa-retorno-total-clase-b",
+      "fondoId": "1899",
+      "claseId": "6566",
+      "nombre": "DXA Retorno Total - Clase B",
+      "fecha": "2026-12-29",
+      "categoria": "Retorno Total",
+      "categoriaKey": "retornoTotal",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 834,
+      "patrimonio": 5914832277.16,
+      "retornoDiario": -0.714286,
+      "retornoAcumulado": -19.052703,
+      "flujoEstimado": 350141.196521,
       "origen": "cnv-excel"
     }
   ]

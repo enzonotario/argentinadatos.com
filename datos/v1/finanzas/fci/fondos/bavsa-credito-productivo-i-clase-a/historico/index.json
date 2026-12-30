@@ -2,7 +2,7 @@
   "fondoId": "1982",
   "claseId": "6628",
   "nombre": "BAVSA Credito Productivo I - Clase A",
-  "fechaActualizacion": "2026-12-29T17:17:53.000Z",
+  "fechaActualizacion": "2026-12-29T23:58:04.000Z",
   "historico": [
     {
       "slug": "bavsa-credito-productivo-i-clase-a",
@@ -1442,6 +1442,22 @@
       "retornoDiario": -0.022708,
       "retornoAcumulado": -98.6792,
       "flujoEstimado": 0.095392,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "bavsa-credito-productivo-i-clase-a",
+      "fondoId": "1982",
+      "claseId": "6628",
+      "nombre": "BAVSA Credito Productivo I - Clase A",
+      "fecha": "2026-12-29",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": null,
+      "valorCuotaparte": 13.208,
+      "patrimonio": 2093.04,
+      "retornoDiario": 0,
+      "retornoAcumulado": -98.6792,
+      "flujoEstimado": -0.08,
       "origen": "cnv-excel"
     }
   ]

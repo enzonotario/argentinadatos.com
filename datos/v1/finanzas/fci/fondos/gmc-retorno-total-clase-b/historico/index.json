@@ -2,7 +2,7 @@
   "fondoId": "789",
   "claseId": "1800",
   "nombre": "GMC Retorno Total - Clase B",
-  "fechaActualizacion": "2026-12-29T17:17:53.000Z",
+  "fechaActualizacion": "2026-12-29T23:58:04.000Z",
   "historico": [
     {
       "slug": "gmc-retorno-total-clase-b",
@@ -26194,6 +26194,22 @@
       "retornoDiario": 0.564728,
       "retornoAcumulado": 709.437596,
       "flujoEstimado": 6170.912873,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "gmc-retorno-total-clase-b",
+      "fondoId": "789",
+      "claseId": "1800",
+      "nombre": "GMC Retorno Total - Clase B",
+      "fecha": "2026-12-29",
+      "categoria": "Retorno Total",
+      "categoriaKey": "retornoTotal",
+      "horizonte": "Largo Plazo",
+      "valorCuotaparte": 10502.1,
+      "patrimonio": 2500583649.35,
+      "retornoDiario": -0.041879,
+      "retornoAcumulado": 709.098613,
+      "flujoEstimado": -6914.587749,
       "origen": "cnv-excel"
     }
   ]
