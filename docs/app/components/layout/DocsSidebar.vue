@@ -1,11 +1,64 @@
 <script setup lang="ts">
-defineProps<{ open: boolean }>()
+const props = defineProps<{ open: boolean }>()
 const docsNavigation = useDocsNavigation()
 provide('docsNavigation', docsNavigation)
+
+const aside = useTemplateRef<HTMLElement>('aside')
+
+async function revealActiveItem(smooth = false) {
+  // Let ancestor groups expand before measuring.
+  await nextTick()
+  const container = aside.value
+  const item = container?.querySelector<HTMLElement>(
+    '.VPSidebarItem.is-active > .item',
+  )
+  if (!container || !item) return
+
+  const itemRect = item.getBoundingClientRect()
+  if (!itemRect.height) return
+
+  const asideRect = container.getBoundingClientRect()
+  // The fixed nav bar covers the top of the sidebar on desktop.
+  const navOffset = window.matchMedia('(min-width: 960px)').matches
+    ? parseFloat(
+        getComputedStyle(container).getPropertyValue('--vp-nav-height'),
+      ) || 0
+    : 0
+  const visibleTop = asideRect.top + navOffset
+  const visibleBottom = asideRect.top + container.clientHeight
+
+  if (itemRect.top >= visibleTop && itemRect.bottom <= visibleBottom) return
+
+  const offset =
+    itemRect.top + itemRect.height / 2 - (visibleTop + visibleBottom) / 2
+  const reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches
+
+  container.scrollTo({
+    top: container.scrollTop + offset,
+    left: container.scrollLeft,
+    behavior: smooth && !reduceMotion ? 'smooth' : 'instant',
+  })
+}
+
+onMounted(() => revealActiveItem())
+
+watch(docsNavigation.currentPath, () => revealActiveItem(true), {
+  flush: 'post',
+})
+
+watch(
+  () => props.open,
+  open => {
+    if (open) revealActiveItem()
+  },
+  { flush: 'post' },
+)
 </script>
 
 <template>
-  <aside class="VPSidebar" :class="{ open }" @click.stop>
+  <aside ref="aside" class="VPSidebar" :class="{ open }" @click.stop>
     <div class="curtain" />
     <nav
       id="VPSidebarNav"
