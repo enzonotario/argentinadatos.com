@@ -30,10 +30,6 @@ defineProps<{ hasSidebar: boolean }>()
   background-color: var(--vp-c-bg);
 }
 
-.VPFooter.has-sidebar {
-  display: none;
-}
-
 .VPFooter :deep(a) {
   text-decoration-line: underline;
   text-underline-offset: 2px;
@@ -47,6 +43,21 @@ defineProps<{ hasSidebar: boolean }>()
 @media (min-width: 768px) {
   .VPFooter {
     padding: 32px;
+  }
+}
+
+@media (min-width: 960px) {
+  .VPFooter.has-sidebar {
+    margin-left: var(--vp-sidebar-width);
+  }
+}
+
+@media (min-width: 1440px) {
+  .VPFooter.has-sidebar {
+    padding-right: calc((100vw - var(--vp-layout-max-width)) / 2 + 32px);
+    margin-left: calc(
+      (100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width)
+    );
   }
 }
 

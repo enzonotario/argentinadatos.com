@@ -18,13 +18,7 @@ async function revealActiveItem(smooth = false) {
   if (!itemRect.height) return
 
   const asideRect = container.getBoundingClientRect()
-  // The fixed nav bar covers the top of the sidebar on desktop.
-  const navOffset = window.matchMedia('(min-width: 960px)').matches
-    ? parseFloat(
-        getComputedStyle(container).getPropertyValue('--vp-nav-height'),
-      ) || 0
-    : 0
-  const visibleTop = asideRect.top + navOffset
+  const visibleTop = asideRect.top
   const visibleBottom = asideRect.top + container.clientHeight
 
   if (itemRect.top >= visibleTop && itemRect.bottom <= visibleBottom) return
@@ -59,7 +53,6 @@ watch(
 
 <template>
   <aside ref="aside" class="VPSidebar" :class="{ open }" @click.stop>
-    <div class="curtain" />
     <nav
       id="VPSidebarNav"
       class="nav"
@@ -114,7 +107,8 @@ watch(
 
 @media (min-width: 960px) {
   .VPSidebar {
-    padding-top: var(--vp-nav-height);
+    top: calc(var(--vp-layout-top-height, 0px) + var(--vp-nav-height));
+    padding-top: 0;
     width: var(--vp-sidebar-width);
     max-width: 100%;
     background-color: var(--vp-sidebar-bg-color);
@@ -135,20 +129,6 @@ watch(
       (100% - (var(--vp-layout-max-width) - 64px)) / 2 +
         var(--vp-sidebar-width) - 32px
     );
-  }
-}
-
-@media (min-width: 960px) {
-  .curtain {
-    position: sticky;
-    top: -64px;
-    left: 0;
-    z-index: 1;
-    margin-top: calc(var(--vp-nav-height) * -1);
-    margin-right: -32px;
-    margin-left: -32px;
-    height: var(--vp-nav-height);
-    background-color: var(--vp-sidebar-bg-color);
   }
 }
 
