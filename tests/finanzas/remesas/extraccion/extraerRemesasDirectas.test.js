@@ -1,12 +1,22 @@
-import { describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 import { logGrupo } from '@/log.js'
-import { mapearAstropayRemesas } from '@/finanzas/remesas/extraccion/extraerAstropayRemesas.js'
+import {
+  extraerAstropayRemesas,
+  mapearAstropayRemesas,
+} from '@/finanzas/remesas/extraccion/extraerAstropayRemesas.js'
 import {
   detectarCuentaPropiaGlobal66,
+  extraerGlobal66Remesas,
   mapearGlobal66Remesas,
 } from '@/finanzas/remesas/extraccion/extraerGlobal66Remesas.js'
-import { mapearLemonRemesas } from '@/finanzas/remesas/extraccion/extraerLemonRemesas.js'
-import { mapearArqRemesas } from '@/finanzas/remesas/extraccion/extraerArqRemesas.js'
+import {
+  extraerLemonRemesas,
+  mapearLemonRemesas,
+} from '@/finanzas/remesas/extraccion/extraerLemonRemesas.js'
+import {
+  extraerArqRemesas,
+  mapearArqRemesas,
+} from '@/finanzas/remesas/extraccion/extraerArqRemesas.js'
 import { mapearGrabrfiRemesas } from '@/finanzas/remesas/extraccion/extraerGrabrfiRemesas.js'
 import { mapearLbFinanzasRemesas } from '@/finanzas/remesas/extraccion/extraerLbFinanzasRemesas.js'
 import { mapearPayoneerRemesas } from '@/finanzas/remesas/extraccion/extraerPayoneerRemesas.js'
@@ -22,13 +32,15 @@ import {
 import { reemplazarRemesa } from '@/finanzas/remesas/extraccion/extraerRemesas.js'
 
 const WALLBIT = `
-Wallbit no cobra comisiones por depósitos en USD, EUR, USDC, USDT ni moneda local.
-Cuenta a tu nombre en Estados Unidos.
-Depósitos 100% gratuitos. Acceso a más de 12.000 activos de inversión.
-Tarjeta Visa Platinum. Cuenta remunerada con 2.75% APR.
-Depósitos (ACH, Wire, Moneda local, Cripto) Gratis Gratis Gratis
-Uso de tarjeta en USD Gratis. Uso de tarjeta en otra moneda Sin comisión (USD) o 2% FX
-Todos los países FX estándar. fee fijo adicional de 0.35 USD
+Cuenta a tu nombre en Estados Unidos Depósitos sin costo en USD, EUR, USDC, USDT, SWIFT y moneda local
+3.00% APY variable en tu saldo Más de 12.000 activos para invertir Tarjeta Visa Platinum para pagar en más de 150 países
+3.35% APY variable en tu saldo
+Classic 0 USD al mes Cuenta y tarjeta Abrir tu cuenta 0 USD Recibir dinero Por ACH, Wire, moneda local, USDC o USDT. 0 USD
+Emitir tu tarjeta virtual (pago único) 5 USD Pagar con tarjeta en dólares 0 USD
+En otra moneda se aplica un 2% por la conversión. 2%
+Retiro a moneda local Tipo de cambio, en todos los países Estándar
+En algunos países puede haber un cargo fijo adicional de 0.35 USD por transacción.
+El cargo por inactividad es de 2 USD al mes y solo se cobra desde el tercer mes seguido sin movimientos.
 `
 
 const TAKENOS = `
@@ -95,22 +107,24 @@ El límite mensual es de 2.500 USD. Vita no usa la red SWIFT.
 
 const ARQ = `
 This article refers to costs for customers with residence address in Argentina.
-3 USDc fee when depositing funds from US dollar accounts.
+3 USDs fee when depositing funds from US dollar accounts.
 Virtual ARQ: Get your virtual card without any charge.
 Deposits and transfers in local currencies without fees.
 International purchases in Argentine pesos: 5% commission.
 ATM withdrawals: 1% commission.
-Global card: $2.99 USDc. Local card: $2,000.00 ARS.
+Global card: $2.99 USDs. Local card: $2,000.00 ARS.
 It is a card issued outside Argentina.
 Local card: Card issued in Argentina.
 Beneficiary name: Your name. Bank name: Lead Bank. Type of account: Checking account.
-you get your own US account details. Transaction cost: $3 USD per transaction.
+you get your own US account details. Transaction cost: $3 USD to receive, $3 USD to send by ACH and $5 USD to send by Wire.
 Maintain your digital dollars and earn rewards at no additional cost.
 `
 
 describe('mapear remesas desde fuente oficial', () => {
   it('lee Wallbit desde la página de precios', () => {
-    expect(mapearWallbitRemesas(WALLBIT)).toMatchObject({
+    const remesa = mapearWallbitRemesas(WALLBIT)
+
+    expect(remesa).toMatchObject({
       compania: 'wallbit',
       cuentaPropia: true,
       moneda: 'FIAT',
@@ -119,8 +133,9 @@ describe('mapear remesas desde fuente oficial', () => {
       costoRecibirPagos: '0',
       costoTarjeta: '0%',
       retiroArs: 'FX',
-      metodosRecepcion: ['ACH', 'Wire'],
+      metodosRecepcion: ['ACH', 'Wire', 'SWIFT'],
     })
+    expect(remesa.detalles.inversiones).toContain('3,00% APY')
   })
 
   it('lee Takenos desde el blog de comisiones', () => {
@@ -235,14 +250,14 @@ describe('mapear remesas desde fuente oficial', () => {
     ).toThrow(fragmento)
   })
 
-  it('lee AstroPay desde tarjetas, anexo argentino y cuenta USD', () => {
+  it('lee AstroPay desde tarjetas, AstroRewards y cuenta USD', () => {
     const remesa = mapearAstropayRemesas(`
       Tu tarjeta virtual lista en minutos y sin costo.
       AstroCard Global. Emitida en el exterior.
-      Costo de emisión de la primera tarjeta AstroPay virtual 0 ARS.
-      Costo de mantenimiento, renovación y cierre de cuenta 0 ARS.
-      Costo por consumos con la tarjeta 0 ARS.
-      El dinero no devengan intereses.
+      Sin costo de procesamiento cuando comprás en pesos.
+      Conversión automática al mejor tipo de cambio disponible.
+      AstroRewards allows Users to gain Rewards over the amounts held in USD.
+      Be a resident of Brazil, Peru, Argentina, Mexico or Colombia.
       Esta cuenta no es una cuenta personal a nombre del usuario.
       Recibir fondos a través de ACH, SWIFT o Wire.
       Usted no recibirá intereses.
@@ -252,11 +267,11 @@ describe('mapear remesas desde fuente oficial', () => {
       compania: 'AstroPay',
       cuentaPropia: false,
       moneda: 'FIAT',
-      inversiones: false,
+      inversiones: true,
       tarjetaUsa: true,
       costoRecibirPagos: null,
-      costoMantenimientoTarjeta: '0 ARS',
-      costoTarjeta: '0 ARS',
+      costoMantenimientoTarjeta: null,
+      costoTarjeta: null,
       retiroArs: null,
     })
     expect(remesa.detalles.cuentaPropia).toContain('FBO')
@@ -308,18 +323,22 @@ describe('mapear remesas desde fuente oficial', () => {
     ).toBe(false)
   })
 
-  it('lee Lemon desde la tarjeta y el centro de ayuda', () => {
+  it('lee Lemon desde el centro de ayuda', () => {
     const remesa = mapearLemonRemesas(`
-      Pedí tu VISA Lemon Card desde la app sin costo de envío ni mantenimiento.
-      ACH domésticas e internacionales tienen una comisión de 1.5%.
-      Wires domésticas tienen una comisión de 1.5% + 12 USD fijos.
+      La tarjeta virtual no tiene costo de solicitud ni de mantenimiento. Es gratis.
+      La tarjeta física está incluida en tu suscripción a Fresh.
+      ACH domésticas e internacionales Comisión: 1% del monto depositado, con un mínimo de 2 USD.
+      Wires domésticos Comisión: 1% del monto depositado, con un mínimo de 2 USD, más 12 USD fijos.
+      No hay un monto mínimo de depósito, pero tené en cuenta la comisión.
       No serás el titular de una cuenta bancaria.
-      Bridge requiere que abones 4 USD para abrir la cuenta virtual.
+      Bridge requiere un costo de apertura de 3 USD para abrir la cuenta virtual.
+      Los pagos no están alcanzados por el impuesto de ganancias del 30%.
       Todo tu saldo en Dólar Digital genera rendimientos, sin tope.
       Retiros en pesos 0,00 ARS.
       Desde USDt los consumos se procesan 1 a 1 vs USD.
       Desde otra crypto se aplica una comisión de 0.3%.
       Desde ARS se aplica una comisión de 0.5%.
+      En este caso la compra de USDt será a un valor 3.5% superior.
     `)
 
     expect(remesa).toMatchObject({
@@ -328,7 +347,7 @@ describe('mapear remesas desde fuente oficial', () => {
       moneda: 'CRIPTO',
       inversiones: true,
       tarjetaUsa: false,
-      costoRecibirPagos: '1.5%',
+      costoRecibirPagos: '1%',
       costoMantenimientoTarjeta: '0',
       costoTarjeta: '0',
       retiroArs: '0',
@@ -374,50 +393,99 @@ describe('mapear remesas desde fuente oficial', () => {
   })
 })
 
+const tieneFirecrawl =
+  Boolean(import.meta.env.VITE_FIRECRAWL_API_KEY) &&
+  Boolean(import.meta.env.VITE_FIRECRAWL_BASE_URL)
+
 describe('fuentes oficiales vivas', () => {
-  it('parsea las páginas oficiales de una sola URL', async () => {
-    const log = logGrupo({ fuente: 'test', tipo: 'extraccion' })
-    const resultados = await extraerFuentesDirectasRemesas(log)
-    const fallos = resultados.filter(resultado => !resultado.ok)
-    // Wallbit pricing suele venir vacío al fetch (SPA / anti-bot); no bloquear el resto.
-    expect(
-      fallos
-        .filter(fallo => fallo.nombre !== 'wallbit')
-        .map(fallo => fallo.error?.message),
-    ).toEqual([])
+  const log = logGrupo({ fuente: 'test', tipo: 'extraccion' })
+  let resultados = []
 
-    const porNombre = Object.fromEntries(
-      resultados
-        .filter(resultado => resultado.ok)
-        .map(resultado => [resultado.remesa.compania, resultado.remesa]),
-    )
+  beforeAll(async () => {
+    resultados = await extraerFuentesDirectasRemesas(log)
+  }, 60000)
 
-    if (porNombre.wallbit) {
-      expect(porNombre.wallbit.costoRecibirPagos).toBe('0')
-    }
-    expect(porNombre.takenos.costoTarjeta).toBe('1%')
-    expect(porNombre.takenos.detalles.costoRecibirPagos).toContain('25 USD')
-    expect(porNombre.grabrfi.retiroArs).toBe('5 USD')
-    expect(porNombre.wise.costoRecibirPagos).toBe('0')
-    expect(porNombre.wise.detalles.costoRecibirPagos).toContain('6,11 USD')
-    expect(porNombre.payoneer.costoRecibirPagos).toBe('1%')
-    expect(porNombre.lbfinanzas.costoRecibirPagos).toBe('0.5% + 5 USD')
-    expect(porNombre.lbfinanzas.cuentaPropia).toBe(true)
-    expect(porNombre.lbfinanzas.detalles.costoRecibirPagos).toContain('35 USD')
-    expect(porNombre.lbfinanzas.metodosRecepcion).toEqual([
-      'ACH',
-      'Wire',
-      'SWIFT',
-    ])
-    expect(porNombre.wise.metodosRecepcion).toEqual(['ACH', 'Wire', 'SWIFT'])
-    expect(porNombre.takenos.metodosRecepcion).toEqual(['ACH', 'Wire'])
-    expect(porNombre.peanut.costoRecibirPagos).toBe('0')
-    expect(porNombre.peanut.moneda).toBe('CRIPTO')
-    expect(porNombre.peanut.metodosRecepcion).toEqual(['ACH', 'Wire'])
-    expect(porNombre.peanut.costoTarjeta).toBe('0% / Visa + 1%')
-    expect(porNombre.vitawallet.costoRecibirPagos).toBe('0')
-    expect(porNombre.vitawallet.moneda).toBe('FIAT')
-    expect(porNombre.vitawallet.metodosRecepcion).toEqual(['ACH', 'Wire'])
-    expect(porNombre.vitawallet.retiroArs).toBe('FX')
+  function remesaViva(nombre) {
+    const fallo = resultados.find(item => !item.ok && item.nombre === nombre)
+
+    if (fallo) throw fallo.error
+
+    return resultados.find(item => item.remesa?.compania === nombre)?.remesa
+  }
+
+  it('Wallbit', () => {
+    const remesa = remesaViva('wallbit')
+    expect(remesa.costoRecibirPagos).toBe('0')
+    expect(remesa.metodosRecepcion).toEqual(['ACH', 'Wire', 'SWIFT'])
+  })
+
+  it('Takenos', () => {
+    const remesa = remesaViva('takenos')
+    expect(remesa.costoTarjeta).toBe('1%')
+    expect(remesa.detalles.costoRecibirPagos).toContain('25 USD')
+    expect(remesa.metodosRecepcion).toEqual(['ACH', 'Wire'])
+  })
+
+  it('GrabrFi', () => {
+    expect(remesaViva('grabrfi').retiroArs).toBe('5 USD')
+  })
+
+  it('Wise', () => {
+    const remesa = remesaViva('wise')
+    expect(remesa.costoRecibirPagos).toBe('0')
+    expect(remesa.detalles.costoRecibirPagos).toContain('6,11 USD')
+    expect(remesa.metodosRecepcion).toEqual(['ACH', 'Wire', 'SWIFT'])
+  })
+
+  it.skipIf(!tieneFirecrawl)('Payoneer', () => {
+    expect(remesaViva('payoneer').costoRecibirPagos).toBe('1%')
+  })
+
+  it('LB Finanzas', () => {
+    const remesa = remesaViva('lbfinanzas')
+    expect(remesa.costoRecibirPagos).toBe('0.5% + 5 USD')
+    expect(remesa.cuentaPropia).toBe(true)
+    expect(remesa.detalles.costoRecibirPagos).toContain('35 USD')
+    expect(remesa.metodosRecepcion).toEqual(['ACH', 'Wire', 'SWIFT'])
+  })
+
+  it('Peanut', () => {
+    const remesa = remesaViva('peanut')
+    expect(remesa.costoRecibirPagos).toBe('0')
+    expect(remesa.moneda).toBe('CRIPTO')
+    expect(remesa.metodosRecepcion).toEqual(['ACH', 'Wire'])
+    expect(remesa.costoTarjeta).toBe('0% / Visa + 1%')
+  })
+
+  it('Vita Wallet', () => {
+    const remesa = remesaViva('vitawallet')
+    expect(remesa.costoRecibirPagos).toBe('0')
+    expect(remesa.moneda).toBe('FIAT')
+    expect(remesa.metodosRecepcion).toEqual(['ACH', 'Wire'])
+    expect(remesa.retiroArs).toBe('FX')
+  })
+
+  it('ARQ', async () => {
+    const remesa = await extraerArqRemesas(log)
+    expect(remesa.costoRecibirPagos).toBe('3 USD')
+    expect(remesa.metodosRecepcion).toEqual(['ACH', 'Wire'])
+  }, 60000)
+
+  it('AstroPay', async () => {
+    const remesa = await extraerAstropayRemesas(log)
+    expect(remesa.inversiones).toBe(true)
+    expect(remesa.metodosRecepcion).toEqual(['ACH', 'Wire', 'SWIFT'])
+  }, 60000)
+
+  it('Global66', async () => {
+    const remesa = await extraerGlobal66Remesas(log)
+    expect(remesa.cuentaPropia).toBe(true)
+    expect(remesa.costoRecibirPagos).toBe('0')
+  }, 60000)
+
+  it('Lemon', async () => {
+    const remesa = await extraerLemonRemesas(log)
+    expect(remesa.costoRecibirPagos).toBe('1%')
+    expect(remesa.detalles.costoRecibirPagos).toContain('12 USD')
   }, 60000)
 })

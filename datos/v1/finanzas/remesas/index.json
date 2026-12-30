@@ -1,5 +1,5 @@
 {
-  "fechaActualizacion": "2026-12-30T14:52:27.462Z",
+  "fechaActualizacion": "2026-12-30T15:10:48.783Z",
   "remesas": [
     {
       "compania": "vitawallet",
@@ -87,17 +87,18 @@
       "retiroArs": "FX",
       "metodosRecepcion": [
         "ACH",
-        "Wire"
+        "Wire",
+        "SWIFT"
       ],
       "detalles": {
-        "inversiones": "Cuenta remunerada desde 2,75% APR e inversiones en EE.UU.",
+        "inversiones": "Plan Classic: 3,00% APY variable sobre el saldo y más de 12.000 activos para invertir.",
         "tarjetaUsa": "Tarjeta Visa Platinum de la cuenta en Estados Unidos.",
-        "costoRecibirPagos": "Depósitos ACH, Wire, moneda local y cripto gratis en el plan Classic.",
-        "costoMantenimientoTarjeta": "Plan Classic: 0 USD/mes. Emisión de tarjeta virtual: 5 USD, pago único.",
-        "costoTarjeta": "Uso en USD gratis. En otra moneda, sin comisión en USD o 2% FX.",
-        "retiroArs": "Retiro a moneda local con FX estándar. En algunos países hay 0,35 USD fijos por transacción."
+        "costoRecibirPagos": "Depósitos ACH, Wire, SWIFT, moneda local, USDC y USDT sin costo en todos los planes.",
+        "costoMantenimientoTarjeta": "Plan Classic: 0 USD/mes. Emisión de tarjeta virtual: 5 USD, pago único. Cargo por inactividad: 2 USD/mes desde el tercer mes seguido sin movimientos, con saldo menor a 500 USD y sin inversiones.",
+        "costoTarjeta": "Uso en USD: 0 USD. En otra moneda: 2% por la conversión.",
+        "retiroArs": "Retiro a moneda local al tipo de cambio estándar en el plan Classic. En algunos países hay 0,35 USD fijos por transacción."
       },
-      "calificacionAndroid": 4.8,
+      "calificacionAndroid": 4.7,
       "calificacionIos": 4.79
     },
     {
@@ -148,7 +149,7 @@
         "costoTarjeta": "Sin recargo por moneda extranjera y sin cargos ocultos en compras internacionales.",
         "retiroArs": "No publican un costo fijo para convertir el saldo a pesos. La cuenta en USD no permite retiros en efectivo."
       },
-      "calificacionAndroid": 4.7,
+      "calificacionAndroid": 4.8,
       "calificacionIos": 4.85
     },
     {
@@ -201,11 +202,11 @@
       "compania": "AstroPay",
       "cuentaPropia": false,
       "moneda": "FIAT",
-      "inversiones": false,
+      "inversiones": true,
       "tarjetaUsa": true,
       "costoRecibirPagos": null,
-      "costoMantenimientoTarjeta": "0 ARS",
-      "costoTarjeta": "0 ARS",
+      "costoMantenimientoTarjeta": null,
+      "costoTarjeta": null,
       "retiroArs": null,
       "metodosRecepcion": [
         "ACH",
@@ -214,12 +215,12 @@
       ],
       "detalles": {
         "cuentaPropia": "AstroPay da instrucciones ACH, SWIFT o Wire a nombre del usuario. La cuenta en USD no es una cuenta personal: es una cuenta FBO agrupada.",
-        "inversiones": "Los términos dicen que el saldo no devenga intereses para el usuario. El rendimiento del programa de efectivo de la cuenta en custodia queda para AstroPay.",
+        "inversiones": "AstroRewards suma recompensas sobre el saldo en USD a residentes en Argentina que lo activan. La tasa la publica la app y puede cambiar. No son intereses.",
         "tarjetaUsa": "AstroCard Global, emitida en el exterior.",
         "costoRecibirPagos": "Las páginas oficiales no publican un porcentaje fijo por recibir ACH, SWIFT o Wire. Las comisiones de transferencia pueden variar y se muestran en la app.",
-        "costoMantenimientoTarjeta": "Anexo de la tarjeta en Argentina: emisión de la primera virtual, mantenimiento, renovación y cierre, 0 ARS.",
-        "costoTarjeta": "Anexo de la tarjeta en Argentina: consumos, 0 ARS. La página de tarjetas dice que la virtual sale sin costo.",
-        "retiroArs": "Retiro por cajero en Argentina: 0 ARS. Un retiro bancario en una moneda distinta de USD se convierte al tipo de cambio de la app, a costo del usuario. No publican un porcentaje fijo."
+        "costoMantenimientoTarjeta": "La tarjeta virtual se emite sin costo. Las páginas oficiales disponibles no publican el costo de mantenimiento.",
+        "costoTarjeta": "AstroCard: sin costo de procesamiento en compras en pesos. AstroCard Global: conversión automática al tipo de cambio de AstroPay. No publican un porcentaje fijo.",
+        "retiroArs": "Un retiro bancario en una moneda distinta de USD se convierte al tipo de cambio de la app, a costo del usuario. No publican un porcentaje fijo."
       },
       "calificacionAndroid": 4.7,
       "calificacionIos": 4.74
@@ -253,7 +254,7 @@
       "moneda": "CRIPTO",
       "inversiones": true,
       "tarjetaUsa": false,
-      "costoRecibirPagos": "1.5%",
+      "costoRecibirPagos": "1%",
       "costoMantenimientoTarjeta": "0",
       "costoTarjeta": "0",
       "retiroArs": "0",
@@ -262,16 +263,16 @@
         "Wire"
       ],
       "detalles": {
-        "cuentaPropia": "Bridge asigna una cuenta virtual en Lead Bank. Tenés el account number para depositar, pero no sos el titular de la cuenta bancaria. Abrirla cuesta 4 USD en USDt y se vuelve a debitar a los 12 meses si la usás.",
+        "cuentaPropia": "Bridge asigna una cuenta virtual en Lead Bank. Tenés el account number para depositar, pero no sos el titular de la cuenta bancaria. Abrirla cuesta 3 USD, en USDt o moneda local.",
         "inversiones": "El saldo en dólar digital (USDt) genera rendimientos, sin tope. La tasa la publica la app y puede cambiar.",
         "tarjetaUsa": "La VISA Lemon Card no está emitida en EE.UU. Las compras internacionales no pagan la percepción del 30%.",
-        "costoRecibirPagos": "ACH doméstica e internacional: 1,5%, acreditado en USDt. Wire doméstica: 1,5% más 12 USD, con mínimo de 100 USD.",
-        "costoMantenimientoTarjeta": "La VISA Lemon Card se pide sin costo de envío ni mantenimiento.",
-        "costoTarjeta": "Un consumo en moneda extranjera pagado con USDt se procesa 1 a 1 contra el USD. Desde otra crypto, 0,3%. Desde pesos, 0,5%.",
+        "costoRecibirPagos": "ACH doméstica e internacional: 1% (mín. 2 USD), acreditado en USDt. Wire doméstica: 1% (mín. 2 USD) más 12 USD fijos. No hay monto mínimo de depósito.",
+        "costoMantenimientoTarjeta": "La tarjeta virtual no tiene costo de solicitud ni de mantenimiento. La física requiere la suscripción mensual paga a Fresh.",
+        "costoTarjeta": "Un consumo en moneda extranjera pagado con USDt se procesa 1 a 1 contra el USD. Desde otra crypto, 0,3%. Desde pesos, 0,5%, con la compra de USDt a un valor 3,5% superior al de la app.",
         "retiroArs": "Los retiros en pesos son 0,00 ARS."
       },
-      "calificacionAndroid": 4,
-      "calificacionIos": 4.2
+      "calificacionAndroid": 3.9,
+      "calificacionIos": 4.19
     },
     {
       "compania": "arq",
@@ -288,16 +289,16 @@
         "Wire"
       ],
       "detalles": {
-        "cuentaPropia": "Para un wire, el beneficiario es tu nombre, en una cuenta checking de Lead Bank. Recibir o enviar con esos datos de EE.UU. cuesta 3 USD por operación y se acredita en dólares digitales.",
+        "cuentaPropia": "Para un wire, el beneficiario es tu nombre, en una cuenta checking de Lead Bank. Recibir con esos datos de EE.UU. cuesta 3 USD y se acredita en dólares digitales. Enviar cuesta 3 USD por ACH y 5 USD por Wire.",
         "inversiones": "Guardar dólares digitales y sumar rewards no tiene costo extra.",
         "tarjetaUsa": "La Global está emitida fuera de Argentina y gasta dólares digitales. Una tarjeta global cuenta como tarjeta de EE.UU. La Local está emitida en Argentina y gasta pesos.",
-        "costoRecibirPagos": "Depósito desde cuentas en dólares: 3 USDc. Lo mismo al usar los datos de cuenta de EE.UU. El plan Standard es el de estas cifras; Premium cambia algunas.",
-        "costoMantenimientoTarjeta": "La virtual no tiene cargo. En el plan Standard, la física global sale 2,99 USDc y la local 2.000 ARS.",
+        "costoRecibirPagos": "Depósito desde cuentas en dólares: 3 USDs. Lo mismo al usar los datos de cuenta de EE.UU. El plan Standard es el de estas cifras; Premium cambia algunas.",
+        "costoMantenimientoTarjeta": "La virtual no tiene cargo. En el plan Standard, la física global sale 2,99 USDs y la local 2.000 ARS.",
         "costoTarjeta": "Los pagos con ARQCard no tienen cargo. Si el comercio cobra en pesos argentinos: 5%.",
         "retiroArs": "Transferencias en moneda local sin cargo. La extracción en cajero es 1% y no es el retiro a un banco."
       },
       "calificacionAndroid": 4.4,
-      "calificacionIos": 4.55
+      "calificacionIos": 4.54
     },
     {
       "compania": "wise",
@@ -357,14 +358,12 @@
         "Wire"
       ],
       "detalles": {
-        "cuentaPropia": "Se puede abrir una cuenta en dólares (USD) sin costo",
-        "moneda": "Los fondos se acreditan como dólares digitales (USDC)",
+        "moneda": "Los fondos ingresan como dólares digitales (USDC)",
         "inversiones": "Rendimientos / yield disponibles en la app",
-        "tarjetaUsa": "Ofrece tarjeta emitida en el exterior (Visa Global)",
-        "costoRecibirPagos": "Comisión fija de 3 USD por ACH y 20 USD por Wire",
-        "costoMantenimientoTarjeta": "No hay costo de mantenimiento mensual",
-        "costoTarjeta": "Costo de uso de tarjeta internacional es 0%",
-        "retiroArs": "Costo de retirar o convertir a ARS no especificado"
+        "tarjetaUsa": "Tarjeta emitida en el exterior (Visa Global)",
+        "costoRecibirPagos": "Comisión fija por transacción: 3 USD por ACH o FedNow y 20 USD por Wire. Abrir la cuenta en USD no tiene costo.",
+        "costoMantenimientoTarjeta": "No tiene costo mensual",
+        "retiroArs": "Transferencia a CBU/CVU con conversión al tipo de cambio del momento; no confundir con extracción ATM"
       },
       "calificacionAndroid": 4.6,
       "calificacionIos": 4.83

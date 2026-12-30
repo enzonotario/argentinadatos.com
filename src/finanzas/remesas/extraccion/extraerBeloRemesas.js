@@ -1,5 +1,6 @@
 import { scrapeWithFirecrawl } from '@/shared/extraction/firecrawl/scrapeWithFirecrawl.js'
 import { logMensaje } from '@/log.js'
+import { obtenerTexto } from '@/finanzas/remesas/extraccion/extraerRemesasDirectas.js'
 import { normalizarRemesa } from '@/finanzas/remesas/extraccion/extraerRemesas.js'
 import { obtenerCalificacionesAppStores } from '@/finanzas/remesas/extraccion/stores/obtenerCalificacionesAppStores.js'
 import { CALIFICACIONES_APPS_REMESAS } from '@/finanzas/remesas/extraccion/stores/calificacionesAppsRemesas.js'
@@ -18,6 +19,10 @@ export const BELO_REMESAS_FUENTES = [
     url: 'https://www.belo.app/lux',
   },
 ]
+
+const URL_COMISIONES_BELO = BELO_REMESAS_FUENTES.find(
+  fuente => fuente.key === 'cuentaUsd',
+).url
 
 const schema = {
   compania: {
@@ -129,10 +134,57 @@ export function extraerPorcentajePrincipal(texto) {
   return `${match[1].replace(',', '.')}%`
 }
 
+/**
+ * Lee las comisiones por depósito ACH y Wire del artículo de ayuda de belo.
+ * @param {string} texto
+ */
+export function parsearComisionesBelo(texto) {
+  const [, ach, wire] =
+    String(texto || '').match(
+      /Transferencias ACH y FedNow.*?Comisión por depósito: (\d+(?:[.,]\d+)?) USD fijos por transacción.*?Transferencias Wire.*?Comisión por depósito: (\d+(?:[.,]\d+)?) USD fijos por transacción/is,
+    ) || []
+
+  if (!ach || !wire) {
+    throw new Error('Fuente oficial de belo sin comisiones ACH y Wire')
+  }
+
+  const apertura = /Abrir tu cuenta en USD no tiene costo/i.test(texto)
+    ? ' Abrir la cuenta en USD no tiene costo.'
+    : ''
+
+  return {
+    costoRecibirPagos: `${ach} USD (ACH) / ${wire} USD (Wire)`,
+    detalle: `Comisión fija por transacción: ${ach} USD por ACH o FedNow y ${wire} USD por Wire.${apertura}`,
+  }
+}
+
 function menciona(texto, patrones) {
   const fuente = String(texto || '').toLowerCase()
 
   return patrones.some(patron => fuente.includes(patron.toLowerCase()))
+}
+
+/**
+ * La extracción AI a veces devuelve la descripción del campo o "No especificado"
+ * en lugar de un dato de la página.
+ */
+function limpiarDetallesBelo(detalles) {
+  const instrucciones = `${prompt} ${JSON.stringify(schema)}`.toLowerCase()
+
+  return Object.fromEntries(
+    Object.entries(detalles || {}).filter(([, valor]) => {
+      const texto = String(valor ?? '')
+        .trim()
+        .replace(/\.$/, '')
+        .toLowerCase()
+
+      return (
+        texto &&
+        !/no (se )?(especifica|menciona)/.test(texto) &&
+        !instrucciones.includes(texto)
+      )
+    }),
+  )
 }
 
 function elegirPrimero(...valores) {
@@ -145,7 +197,13 @@ function elegirPrimero(...valores) {
 }
 
 export function fusionarExtraccionesBelo(extracciones) {
-  const items = (extracciones || []).filter(Boolean)
+  const items = (extracciones || []).filter(Boolean).map(item => ({
+    ...item,
+    datos: {
+      ...item.datos,
+      detalles: limpiarDetallesBelo(item.datos?.detalles),
+    },
+  }))
   const porFuente = Object.fromEntries(
     items.map(item => [item.fuente, item.datos]),
   )
@@ -266,11 +324,7 @@ export function fusionarExtraccionesBelo(extracciones) {
       tarjeta.detalles?.tarjetaUsa,
       'Tarjeta belo LUX (Visa Global) emitida en el exterior; también Mastercard local Argentina',
     ),
-    costoRecibirPagos:
-      detallesCostoRecibir ||
-      (costoRecibirPagos
-        ? 'ACH y Wire: 0.5% (mín. 0.5 USD ACH / 20 USD Wire). Apertura cuenta USD: 3 USD/año'
-        : null),
+    costoRecibirPagos: detallesCostoRecibir,
     costoMantenimientoTarjeta: elegirPrimero(
       lux.detalles?.costoMantenimientoTarjeta,
       tarjeta.detalles?.costoMantenimientoTarjeta,
@@ -353,12 +407,14 @@ async function scrapearFuenteBelo(log, fuente) {
 }
 
 export async function extraerBeloRemesas(log) {
-  const [resultadoFuentes, resultadoCalificaciones] = await Promise.all([
-    Promise.allSettled(
-      BELO_REMESAS_FUENTES.map(fuente => scrapearFuenteBelo(log, fuente)),
-    ),
-    obtenerCalificacionesAppStores(log, CALIFICACIONES_APPS_REMESAS.belo),
-  ])
+  const [resultadoFuentes, resultadoCalificaciones, comisiones] =
+    await Promise.all([
+      Promise.allSettled(
+        BELO_REMESAS_FUENTES.map(fuente => scrapearFuenteBelo(log, fuente)),
+      ),
+      obtenerCalificacionesAppStores(log, CALIFICACIONES_APPS_REMESAS.belo),
+      obtenerTexto(URL_COMISIONES_BELO).then(parsearComisionesBelo),
+    ])
 
   const extracciones = []
 
@@ -377,8 +433,11 @@ export async function extraerBeloRemesas(log) {
     throw new Error('Firecrawl Belo remesas: fallaron todas las fuentes')
   }
 
+  const base = mapearBeloDesdeExtracciones(extracciones)
   const remesa = {
-    ...mapearBeloDesdeExtracciones(extracciones),
+    ...base,
+    costoRecibirPagos: comisiones.costoRecibirPagos,
+    detalles: { ...base.detalles, costoRecibirPagos: comisiones.detalle },
     calificacionAndroid: resultadoCalificaciones.calificacionAndroid,
     calificacionIos: resultadoCalificaciones.calificacionIos,
   }

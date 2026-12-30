@@ -30,13 +30,13 @@ function exigir(texto, fragmento) {
 
 export function mapearArqRemesas(texto) {
   exigir(texto, 'residence address in Argentina')
-  exigir(texto, '3 USDc fee when depositing funds from US dollar accounts')
+  exigir(texto, '3 USDs fee when depositing funds from US dollar accounts')
   exigir(texto, 'Virtual ARQ')
   exigir(texto, 'without any charge')
   exigir(texto, 'without fees')
   exigir(texto, '5% commission')
   exigir(texto, 'ATM withdrawals')
-  exigir(texto, '2.99 USDc')
+  exigir(texto, '2.99 USDs')
   exigir(texto, '2,000.00 ARS')
   exigir(texto, 'issued outside Argentina')
   exigir(texto, 'Card issued in Argentina')
@@ -45,7 +45,10 @@ export function mapearArqRemesas(texto) {
   exigir(texto, 'Checking account')
   exigir(texto, 'Lead Bank')
   exigir(texto, 'your own US account details')
-  exigir(texto, '$3 USD per transaction')
+  exigir(
+    texto,
+    '$3 USD to receive, $3 USD to send by ACH and $5 USD to send by Wire',
+  )
   exigir(texto, 'earn rewards')
 
   return normalizarRemesa({
@@ -61,11 +64,11 @@ export function mapearArqRemesas(texto) {
     metodosRecepcion: ['ACH', 'Wire'],
     detalles: {
       cuentaPropia:
-        'Para un wire, el beneficiario es tu nombre, en una cuenta checking de Lead Bank. Recibir o enviar con esos datos de EE.UU. cuesta 3 USD por operación y se acredita en dólares digitales.',
+        'Para un wire, el beneficiario es tu nombre, en una cuenta checking de Lead Bank. Recibir con esos datos de EE.UU. cuesta 3 USD y se acredita en dólares digitales. Enviar cuesta 3 USD por ACH y 5 USD por Wire.',
       costoRecibirPagos:
-        'Depósito desde cuentas en dólares: 3 USDc. Lo mismo al usar los datos de cuenta de EE.UU. El plan Standard es el de estas cifras; Premium cambia algunas.',
+        'Depósito desde cuentas en dólares: 3 USDs. Lo mismo al usar los datos de cuenta de EE.UU. El plan Standard es el de estas cifras; Premium cambia algunas.',
       costoMantenimientoTarjeta:
-        'La virtual no tiene cargo. En el plan Standard, la física global sale 2,99 USDc y la local 2.000 ARS.',
+        'La virtual no tiene cargo. En el plan Standard, la física global sale 2,99 USDs y la local 2.000 ARS.',
       costoTarjeta:
         'Los pagos con ARQCard no tienen cargo. Si el comercio cobra en pesos argentinos: 5%.',
       retiroArs:
@@ -98,7 +101,7 @@ async function obtenerTexto(url) {
 
 export async function extraerArqRemesas(log) {
   const textos = await Promise.all(
-    FUENTES_ARQ_REMESAS.map(async (fuente) => {
+    FUENTES_ARQ_REMESAS.map(async fuente => {
       logMensaje(log, `Fuente oficial: arq ${fuente.nombre}`, {
         url: fuente.url,
       })

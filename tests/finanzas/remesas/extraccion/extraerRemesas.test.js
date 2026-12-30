@@ -6,6 +6,7 @@ import {
   extraerBeloRemesas,
   extraerPorcentajePrincipal,
   mapearBeloDesdeExtracciones,
+  parsearComisionesBelo,
 } from '@/finanzas/remesas/extraccion/extraerBeloRemesas.js'
 import {
   extraerRipioRemesas,
@@ -102,6 +103,42 @@ describe('mapearBeloDesdeExtracciones', () => {
     expect(remesa.detalles?.tarjetaUsa?.toLowerCase()).toMatch(
       /lux|exterior|extranjero/,
     )
+  })
+
+  it('descarta detalles que repiten las instrucciones de extracción', () => {
+    const remesa = mapearBeloDesdeExtracciones([
+      {
+        fuente: 'lux',
+        datos: {
+          detalles: {
+            costoMantenimientoTarjeta: 'Costo mensual/mantenimiento',
+            costoTarjeta: 'Costo de uso de tarjeta internacional',
+            retiroArs: 'No especificado',
+          },
+        },
+      },
+    ])
+
+    expect(remesa.detalles.costoMantenimientoTarjeta).toBeUndefined()
+    expect(remesa.detalles.costoTarjeta).toBeUndefined()
+    expect(remesa.detalles.retiroArs).not.toContain('especificado')
+  })
+
+  it('lee las comisiones fijas ACH y Wire del centro de ayuda', () => {
+    const texto = `
+      Transferencias ACH y FedNow Acreditación: entre 2 y 4 días hábiles.
+      Comisión por depósito: 3 USD fijos por transacción.
+      Transferencias Wire Acreditación: entre 2 y 4 días hábiles.
+      Comisión por depósito: 20 USD fijos por transacción.
+      Apertura de cuenta : Abrir tu cuenta en USD no tiene costo .
+    `
+
+    expect(parsearComisionesBelo(texto)).toEqual({
+      costoRecibirPagos: '3 USD (ACH) / 20 USD (Wire)',
+      detalle:
+        'Comisión fija por transacción: 3 USD por ACH o FedNow y 20 USD por Wire. Abrir la cuenta en USD no tiene costo.',
+    })
+    expect(() => parsearComisionesBelo('sin datos')).toThrow('belo')
   })
 
   it('extrae porcentaje principal desde texto', () => {
@@ -213,7 +250,7 @@ describe.skipIf(!tieneFirecrawl)('extraerRemesas', () => {
       expect(belo.cuentaPropia).toBe(true)
       expect(belo.moneda).toBe('CRIPTO')
       expect(belo.tarjetaUsa).toBe(true)
-      expect(belo.costoRecibirPagos).toMatch(/0\.?5%/)
+      expect(belo.costoRecibirPagos).toBe('3 USD (ACH) / 20 USD (Wire)')
     }
 
     const ripio = remesas.find(row => row.compania.toLowerCase() === 'ripio')
@@ -366,7 +403,8 @@ describe.skipIf(!tieneFirecrawl)('extraerBeloRemesas', () => {
       costoMantenimientoTarjeta: '0 USD',
     })
 
-    expect(remesa.costoRecibirPagos).toMatch(/0\.?5%/)
+    expect(remesa.costoRecibirPagos).toBe('3 USD (ACH) / 20 USD (Wire)')
+    expect(remesa.detalles.costoRecibirPagos).toContain('20 USD por Wire')
     expect(remesa.calificacionAndroid).toBeGreaterThan(3)
     expect(remesa.calificacionIos).toBeGreaterThan(3)
   }, 180000)

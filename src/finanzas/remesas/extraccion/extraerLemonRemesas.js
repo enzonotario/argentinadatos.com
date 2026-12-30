@@ -6,7 +6,7 @@ import { enriquecerRemesaConCalificaciones } from '@/finanzas/remesas/extraccion
 const FUENTES_LEMON_REMESAS = [
   {
     nombre: 'tarjeta',
-    url: 'https://lemon.me/lemon_card',
+    url: 'https://help.lemon.me/es/articles/5680366-existe-un-costo-de-solicitud-o-de-mantenimiento',
   },
   {
     nombre: 'comision',
@@ -41,17 +41,24 @@ function exigir(texto, fragmento) {
 }
 
 export function mapearLemonRemesas(texto) {
-  exigir(texto, 'sin costo de envío ni mantenimiento')
-  exigir(texto, '1.5%')
-  exigir(texto, '12 USD')
+  exigir(
+    texto,
+    'La tarjeta virtual no tiene costo de solicitud ni de mantenimiento',
+  )
+  exigir(texto, 'La tarjeta física está incluida en tu suscripción a Fresh')
+  exigir(texto, '1% del monto depositado, con un mínimo de 2 USD')
+  exigir(texto, 'más 12 USD fijos')
+  exigir(texto, 'No hay un monto mínimo de depósito')
   exigir(texto, 'no serás el titular de una cuenta bancaria')
-  exigir(texto, '4 USD')
+  exigir(texto, 'costo de apertura de 3 USD')
   exigir(texto, 'genera rendimientos')
   exigir(texto, 'Retiros en pesos')
   exigir(texto, '0,00 ARS')
   exigir(texto, '1 a 1')
   exigir(texto, '0.3%')
   exigir(texto, '0.5%')
+  exigir(texto, 'valor 3.5% superior')
+  exigir(texto, 'no están alcanzados por el impuesto de ganancias del 30%')
 
   return normalizarRemesa({
     compania: 'Lemon',
@@ -59,20 +66,20 @@ export function mapearLemonRemesas(texto) {
     moneda: 'CRIPTO',
     inversiones: true,
     tarjetaUsa: false,
-    costoRecibirPagos: '1.5%',
+    costoRecibirPagos: '1%',
     costoMantenimientoTarjeta: '0',
     costoTarjeta: '0',
     retiroArs: '0',
     metodosRecepcion: ['ACH', 'Wire'],
     detalles: {
       cuentaPropia:
-        'Bridge asigna una cuenta virtual en Lead Bank. Tenés el account number para depositar, pero no sos el titular de la cuenta bancaria. Abrirla cuesta 4 USD en USDt y se vuelve a debitar a los 12 meses si la usás.',
+        'Bridge asigna una cuenta virtual en Lead Bank. Tenés el account number para depositar, pero no sos el titular de la cuenta bancaria. Abrirla cuesta 3 USD, en USDt o moneda local.',
       costoRecibirPagos:
-        'ACH doméstica e internacional: 1,5%, acreditado en USDt. Wire doméstica: 1,5% más 12 USD, con mínimo de 100 USD.',
+        'ACH doméstica e internacional: 1% (mín. 2 USD), acreditado en USDt. Wire doméstica: 1% (mín. 2 USD) más 12 USD fijos. No hay monto mínimo de depósito.',
       costoMantenimientoTarjeta:
-        'La VISA Lemon Card se pide sin costo de envío ni mantenimiento.',
+        'La tarjeta virtual no tiene costo de solicitud ni de mantenimiento. La física requiere la suscripción mensual paga a Fresh.',
       costoTarjeta:
-        'Un consumo en moneda extranjera pagado con USDt se procesa 1 a 1 contra el USD. Desde otra crypto, 0,3%. Desde pesos, 0,5%.',
+        'Un consumo en moneda extranjera pagado con USDt se procesa 1 a 1 contra el USD. Desde otra crypto, 0,3%. Desde pesos, 0,5%, con la compra de USDt a un valor 3,5% superior al de la app.',
       retiroArs: 'Los retiros en pesos son 0,00 ARS.',
       tarjetaUsa:
         'La VISA Lemon Card no está emitida en EE.UU. Las compras internacionales no pagan la percepción del 30%.',
@@ -102,7 +109,7 @@ async function obtenerTexto(url) {
 
 export async function extraerLemonRemesas(log) {
   const textos = await Promise.all(
-    FUENTES_LEMON_REMESAS.map(async (fuente) => {
+    FUENTES_LEMON_REMESAS.map(async fuente => {
       logMensaje(log, `Fuente oficial: lemon ${fuente.nombre}`, {
         url: fuente.url,
       })

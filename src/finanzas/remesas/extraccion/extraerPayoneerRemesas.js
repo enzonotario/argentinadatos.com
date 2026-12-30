@@ -43,5 +43,7 @@ export function mapearPayoneerRemesas(texto) {
 export const fuentePayoneerRemesas = {
   nombre: 'payoneer',
   url: 'https://www.payoneer.com/about/pricing/',
+  // El fetch directo responde 403.
+  firecrawl: true,
   mapear: mapearPayoneerRemesas,
 }

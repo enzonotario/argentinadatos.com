@@ -1,5 +1,5 @@
 import { logMensaje } from '@/log.js'
-import { scrapeHtmlWithFirecrawl } from '@/shared/extraction/firecrawl/scrapeHtmlWithFirecrawl.js'
+import { obtenerTexto } from '@/finanzas/remesas/extraccion/extraerRemesasDirectas.js'
 import { normalizarRemesa } from '@/finanzas/remesas/extraccion/extraerRemesas.js'
 import { enriquecerRemesaConCalificaciones } from '@/finanzas/remesas/extraccion/stores/obtenerCalificacionesAppStores.js'
 
@@ -109,18 +109,18 @@ export function mapearGlobal66Remesas(texto) {
 
 export async function extraerGlobal66Remesas(log) {
   const textos = await Promise.all(
-    FUENTES_GLOBAL66_REMESAS.map(async (fuente) => {
+    FUENTES_GLOBAL66_REMESAS.map(async fuente => {
       logMensaje(log, `Fuente oficial: global66 ${fuente.nombre}`, {
         url: fuente.url,
       })
 
-      const { markdown } = await scrapeHtmlWithFirecrawl(log, fuente.url)
+      const texto = await obtenerTexto(fuente.url)
 
-      if (!markdown.trim()) {
+      if (!texto) {
         throw new Error(`Fuente oficial vacía: ${fuente.url}`)
       }
 
-      return markdown
+      return texto
     }),
   )
 

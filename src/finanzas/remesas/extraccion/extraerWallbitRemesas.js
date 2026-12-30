@@ -7,36 +7,49 @@ function exigir(texto, fragmento) {
 }
 
 export function mapearWallbitRemesas(texto) {
-  exigir(texto, 'Depósitos (ACH, Wire, Moneda local, Cripto) Gratis')
   exigir(texto, 'Cuenta a tu nombre en Estados Unidos')
-  exigir(texto, 'Tarjeta Visa')
+  exigir(texto, 'Depósitos sin costo en USD, EUR, USDC, USDT, SWIFT')
+  exigir(
+    texto,
+    'Recibir dinero Por ACH, Wire, moneda local, USDC o USDT. 0 USD',
+  )
+  exigir(texto, 'Tarjeta Visa Platinum')
   exigir(texto, '12.000 activos')
-  exigir(texto, 'FX estándar')
+  exigir(texto, 'Classic 0 USD al mes')
+  exigir(texto, 'Emitir tu tarjeta virtual (pago único) 5 USD')
+  exigir(texto, 'Pagar con tarjeta en dólares 0 USD')
+  exigir(texto, 'se aplica un 2% por la conversión')
+  exigir(texto, 'Retiro a moneda local Tipo de cambio')
+  exigir(texto, 'cargo fijo adicional de 0.35 USD por transacción')
+  exigir(texto, 'cargo por inactividad es de 2 USD al mes')
+
+  const apy = texto.match(/(\d+\.\d+)% APY variable en tu saldo/i)?.[1]
+
+  if (!apy) {
+    throw new Error('Fuente oficial sin el APY del plan Classic')
+  }
 
   return normalizarRemesa({
     compania: 'wallbit',
     cuentaPropia: true,
     moneda: 'FIAT',
-    inversiones: /12\.000 activos|cuenta remunerada/i.test(texto),
+    inversiones: true,
     tarjetaUsa: true,
     costoRecibirPagos: '0',
     costoMantenimientoTarjeta: '0 USD',
     costoTarjeta: '0%',
     retiroArs: 'FX',
-    metodosRecepcion: ['ACH', 'Wire'],
+    metodosRecepcion: ['ACH', 'Wire', 'SWIFT'],
     detalles: {
       costoRecibirPagos:
-        'Depósitos ACH, Wire, moneda local y cripto gratis en el plan Classic.',
+        'Depósitos ACH, Wire, SWIFT, moneda local, USDC y USDT sin costo en todos los planes.',
       costoMantenimientoTarjeta:
-        'Plan Classic: 0 USD/mes. Emisión de tarjeta virtual: 5 USD, pago único.',
-      costoTarjeta:
-        'Uso en USD gratis. En otra moneda, sin comisión en USD o 2% FX.',
+        'Plan Classic: 0 USD/mes. Emisión de tarjeta virtual: 5 USD, pago único. Cargo por inactividad: 2 USD/mes desde el tercer mes seguido sin movimientos, con saldo menor a 500 USD y sin inversiones.',
+      costoTarjeta: 'Uso en USD: 0 USD. En otra moneda: 2% por la conversión.',
       retiroArs:
-        'Retiro a moneda local con FX estándar. En algunos países hay 0,35 USD fijos por transacción.',
+        'Retiro a moneda local al tipo de cambio estándar en el plan Classic. En algunos países hay 0,35 USD fijos por transacción.',
       tarjetaUsa: 'Tarjeta Visa Platinum de la cuenta en Estados Unidos.',
-      inversiones: /2\.75%/i.test(texto)
-        ? 'Cuenta remunerada desde 2,75% APR e inversiones en EE.UU.'
-        : null,
+      inversiones: `Plan Classic: ${apy.replace('.', ',')}% APY variable sobre el saldo y más de 12.000 activos para invertir.`,
     },
   })
 }

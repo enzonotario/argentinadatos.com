@@ -1,4 +1,5 @@
 import { logMensaje } from '@/log.js'
+import { scrapeHtmlWithFirecrawl } from '@/shared/extraction/firecrawl/scrapeHtmlWithFirecrawl.js'
 import { fuenteGrabrfiRemesas } from '@/finanzas/remesas/extraccion/extraerGrabrfiRemesas.js'
 import { fuenteLbFinanzasRemesas } from '@/finanzas/remesas/extraccion/extraerLbFinanzasRemesas.js'
 import { fuentePayoneerRemesas } from '@/finanzas/remesas/extraccion/extraerPayoneerRemesas.js'
@@ -35,7 +36,7 @@ export function htmlATexto(html) {
     .trim()
 }
 
-async function obtenerTexto(url) {
+export async function obtenerTexto(url) {
   const respuesta = await fetch(url, {
     redirect: 'follow',
     headers: {
@@ -53,10 +54,18 @@ async function obtenerTexto(url) {
   return htmlATexto(await respuesta.text())
 }
 
+async function obtenerTextoConFirecrawl(log, url) {
+  const { html } = await scrapeHtmlWithFirecrawl(log, url)
+
+  return htmlATexto(html)
+}
+
 async function extraerFuente(log, fuente) {
   logMensaje(log, `Fuente oficial: ${fuente.nombre}`, { url: fuente.url })
 
-  const texto = await obtenerTexto(fuente.url)
+  const texto = fuente.firecrawl
+    ? await obtenerTextoConFirecrawl(log, fuente.url)
+    : await obtenerTexto(fuente.url)
   const remesa = fuente.mapear(texto)
 
   if (remesa.compania?.toLowerCase() !== fuente.nombre) {
