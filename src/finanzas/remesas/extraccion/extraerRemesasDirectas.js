@@ -4,6 +4,7 @@ import { fuenteLbFinanzasRemesas } from '@/finanzas/remesas/extraccion/extraerLb
 import { fuentePayoneerRemesas } from '@/finanzas/remesas/extraccion/extraerPayoneerRemesas.js'
 import { fuentePeanutRemesas } from '@/finanzas/remesas/extraccion/extraerPeanutRemesas.js'
 import { fuenteTakenosRemesas } from '@/finanzas/remesas/extraccion/extraerTakenosRemesas.js'
+import { fuenteVitaWalletRemesas } from '@/finanzas/remesas/extraccion/extraerVitaWalletRemesas.js'
 import { fuenteWallbitRemesas } from '@/finanzas/remesas/extraccion/extraerWallbitRemesas.js'
 import { fuenteWiseRemesas } from '@/finanzas/remesas/extraccion/extraerWiseRemesas.js'
 import { enriquecerRemesaConCalificaciones } from '@/finanzas/remesas/extraccion/stores/obtenerCalificacionesAppStores.js'
@@ -19,6 +20,7 @@ export const FUENTES_REMESAS_DIRECTAS = [
   fuentePayoneerRemesas,
   fuenteLbFinanzasRemesas,
   fuentePeanutRemesas,
+  fuenteVitaWalletRemesas,
 ]
 
 export function htmlATexto(html) {

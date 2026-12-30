@@ -12,6 +12,7 @@ import { mapearLbFinanzasRemesas } from '@/finanzas/remesas/extraccion/extraerLb
 import { mapearPayoneerRemesas } from '@/finanzas/remesas/extraccion/extraerPayoneerRemesas.js'
 import { mapearPeanutRemesas } from '@/finanzas/remesas/extraccion/extraerPeanutRemesas.js'
 import { mapearTakenosRemesas } from '@/finanzas/remesas/extraccion/extraerTakenosRemesas.js'
+import { mapearVitaWalletRemesas } from '@/finanzas/remesas/extraccion/extraerVitaWalletRemesas.js'
 import { mapearWallbitRemesas } from '@/finanzas/remesas/extraccion/extraerWallbitRemesas.js'
 import { mapearWiseRemesas } from '@/finanzas/remesas/extraccion/extraerWiseRemesas.js'
 import {
@@ -82,6 +83,14 @@ USDC or USDT deposit Peanut covers deposit processing ($0).
 Issuance and top-ups are free, with no monthly or annual fee.
 Same-currency purchases have no added fee.
 Cross-currency purchases use the Visa exchange rate plus the 1% Visa International Service Assessment.
+`
+
+const VITA_WALLET = `
+Recibís datos bancarios a tu nombre en Estados Unidos.
+Te pagan por ACH o Wire, sin que Vita te cobre comisiones por recibirlos.
+La cuenta es sin mantenimiento, cuota de manejo ni cargos por retiro.
+La comisión por cambio de moneda va del 0,4% al 4%.
+El límite mensual es de 2.500 USD. Vita no usa la red SWIFT.
 `
 
 const ARQ = `
@@ -197,6 +206,33 @@ describe('mapear remesas desde fuente oficial', () => {
     })
     expect(remesa.detalles.moneda).toContain('USDC')
     expect(remesa.detalles.costoTarjeta).toContain('Visa')
+  })
+
+  it('lee Vita Wallet desde el blog de transferencias a Argentina', () => {
+    const remesa = mapearVitaWalletRemesas(VITA_WALLET)
+
+    expect(remesa).toMatchObject({
+      compania: 'vitawallet',
+      cuentaPropia: true,
+      moneda: 'FIAT',
+      inversiones: false,
+      tarjetaUsa: false,
+      costoRecibirPagos: '0',
+      costoMantenimientoTarjeta: null,
+      costoTarjeta: null,
+      retiroArs: 'FX',
+      metodosRecepcion: ['ACH', 'Wire'],
+    })
+    expect(remesa.detalles.costoRecibirPagos).toContain('2.500 USD')
+    expect(remesa.detalles.retiroArs).toContain('0,4% al 4%')
+  })
+
+  it('falla si Vita Wallet deja de publicar que recibir es sin comisión', () => {
+    const fragmento = 'sin que Vita te cobre comisiones por recibirlos'
+
+    expect(() =>
+      mapearVitaWalletRemesas(VITA_WALLET.replace(fragmento, '')),
+    ).toThrow(fragmento)
   })
 
   it('lee AstroPay desde tarjetas, anexo argentino y cuenta USD', () => {
@@ -379,5 +415,9 @@ describe('fuentes oficiales vivas', () => {
     expect(porNombre.peanut.moneda).toBe('CRIPTO')
     expect(porNombre.peanut.metodosRecepcion).toEqual(['ACH', 'Wire'])
     expect(porNombre.peanut.costoTarjeta).toBe('0% / Visa + 1%')
+    expect(porNombre.vitawallet.costoRecibirPagos).toBe('0')
+    expect(porNombre.vitawallet.moneda).toBe('FIAT')
+    expect(porNombre.vitawallet.metodosRecepcion).toEqual(['ACH', 'Wire'])
+    expect(porNombre.vitawallet.retiroArs).toBe('FX')
   }, 60000)
 })

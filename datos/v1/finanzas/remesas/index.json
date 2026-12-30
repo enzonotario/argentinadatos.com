@@ -1,6 +1,29 @@
 {
-  "fechaActualizacion": "2026-12-12T12:22:01.000Z",
+  "fechaActualizacion": "2026-12-30T14:52:27.462Z",
   "remesas": [
+    {
+      "compania": "vitawallet",
+      "cuentaPropia": true,
+      "moneda": "FIAT",
+      "inversiones": false,
+      "tarjetaUsa": false,
+      "costoRecibirPagos": "0",
+      "costoMantenimientoTarjeta": null,
+      "costoTarjeta": null,
+      "retiroArs": "FX",
+      "metodosRecepcion": [
+        "ACH",
+        "Wire"
+      ],
+      "detalles": {
+        "cuentaPropia": "Datos bancarios en Estados Unidos (número de cuenta y de ruta) a tu nombre.",
+        "tarjetaUsa": "Vita Card en Argentina es una Visa virtual que procesa las compras en pesos argentinos; no es una tarjeta emitida en Estados Unidos.",
+        "costoRecibirPagos": "ACH o wire sin comisión de Vita. La plataforma que paga puede aplicar sus propios cargos. Límite de 2.500 USD por mes para personas en Argentina.",
+        "retiroArs": "Sin cargo por retiro. La comisión por cambio de moneda, del 0,4% al 4%, está incluida en la cotización."
+      },
+      "calificacionAndroid": 4.5,
+      "calificacionIos": 4.57
+    },
     {
       "compania": "peanut",
       "cuentaPropia": true,

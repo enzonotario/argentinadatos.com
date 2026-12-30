@@ -94,4 +94,12 @@ export const CALIFICACIONES_APPS_REMESAS = {
     appStoreId: '6786373552',
     appStoreUrl: 'https://apps.apple.com/app/id6786373552',
   },
+  vitawallet: {
+    nombre: 'Vita Wallet',
+    playStorePackageId: 'com.vita_wallet',
+    playStoreUrl:
+      'https://play.google.com/store/apps/details?id=com.vita_wallet&hl=es_AR&gl=AR',
+    appStoreId: '1486999955',
+    appStoreUrl: 'https://apps.apple.com/ar/app/vita-wallet/id1486999955',
+  },
 }
