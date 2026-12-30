@@ -15,9 +15,9 @@ const CODIGOS = {
   activo: '1999999',
   pasivo: '2399999',
   patrimonioNeto: '2299999',
-  resultado: '3049999',
-  resultadoIntegral: '3099999',
 }
+const RESULTADO = '3049999'
+const RESULTADO_FINAL = '3099999'
 const PASIVO_MAS_PATRIMONIO = '2999999'
 
 // Bancos y aseguradoras usan los mismos códigos para otros conceptos.
@@ -26,6 +26,10 @@ const INGRESOS =
 const RESULTADO_OPERATIVO =
   /^(GANANCIA \(PERDIDA\) DE ACTIVIDADES OPERATIVAS|RESULTADO OPERATIVO)$/
 const ESCALA_INCOHERENTE = 50
+const RESULTADO_NETO = /^(GANANCIA \(PERDIDA\) DEL PERIODO|RESULTADO NETO$)/
+const RESULTADO_DEL_EJERCICIO = /^GANANCIA \(PERDIDA\) DEL EJERCICIO$/
+const RESULTADO_INTEGRAL =
+  /^(RESULTADO INTEGRAL|RESULTADO NETO FINAL$|GANANCIA \(PERDIDA\) DEL EJERCICIO$)/
 
 const redondear = valor => Math.round(valor * 10000) / 10000
 
@@ -33,6 +37,22 @@ function finDeMes(fecha) {
   const siguiente = new Date(`${fecha}T00:00:00Z`)
   siguiente.setUTCDate(siguiente.getUTCDate() + 1)
   return siguiente.getUTCDate() === 1
+}
+
+/**
+ * En los formularios sin resultado integral (comerciales, pymes y seguros) la
+ * cuenta final es la ganancia del ejercicio y la anterior, la ganancia ordinaria.
+ */
+function resultados(cuentas) {
+  const segunRubro = (codigo, rubro) =>
+    cuentas.find(c => c.codigo === codigo && rubro.test(c.rubro ?? ''))
+      ?.monto ?? null
+  return {
+    resultado:
+      segunRubro(RESULTADO_FINAL, RESULTADO_DEL_EJERCICIO) ??
+      segunRubro(RESULTADO, RESULTADO_NETO),
+    resultadoIntegral: segunRubro(RESULTADO_FINAL, RESULTADO_INTEGRAL),
+  }
 }
 
 /**
@@ -102,6 +122,12 @@ function interpretar(presentacion) {
       campo,
       informada ? monto(codigo) : null,
     ]),
+  )
+  Object.assign(
+    resumen,
+    informada
+      ? resultados(cuentas)
+      : { resultado: null, resultadoIntegral: null },
   )
   const { activo, pasivo, patrimonioNeto, resultado } = resumen
   Object.assign(

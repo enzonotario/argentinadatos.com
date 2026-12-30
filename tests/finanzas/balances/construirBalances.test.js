@@ -48,6 +48,35 @@ describe('construirEntidad', () => {
     })
   })
 
+  it('usa el resultado final en los formularios con ganancia ordinaria', () => {
+    const conResultados = (...filas) =>
+      construir(
+        presentacion({
+          cuentas: comoObjetos([
+            ...CUENTAS.filter(([codigo]) => !/^30[49]/.test(codigo)),
+            ...filas,
+          ]),
+        }),
+      ).historial.presentaciones[0]
+
+    expect(
+      conResultados(
+        ['3049999', 'GANANCIA (PERDIDA) ORDINARIA', '-38'],
+        ['3061900', 'RESULTADOS EXTRAORDINARIOS', '78'],
+        ['3099999', 'GANANCIA (PERDIDA) DEL EJERCICIO', '40'],
+      ),
+    ).toMatchObject({ resultado: 40000, roe: 0.1 })
+    expect(
+      conResultados(['3099999', 'GANANCIA (PERDIDA) DEL EJERCICIO', '40']),
+    ).toMatchObject({ resultado: 40000 })
+    expect(
+      conResultados(
+        ['3049999', 'BENEFICIOS AL PERSONAL', '-5'],
+        ['3099999', 'DEPRECIACIONES Y AMORTIZACIONES', '-6'],
+      ),
+    ).toMatchObject({ resultado: null, resultadoIntegral: null })
+  })
+
   describe('EBIT y EBITDA', () => {
     const operativos = ({ operativo, ebit, ebitda, amortizaciones = 0 }) => {
       const cuentas = comoObjetos([
