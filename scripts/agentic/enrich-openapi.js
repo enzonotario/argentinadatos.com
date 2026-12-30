@@ -245,13 +245,8 @@ function enrichSpec(spec) {
     termsOfService: 'https://argentinadatos.com/docs/uso.html',
   }
 
-  const versioningNote = '\n\n## Versionado y errores\n'
-    + 'La API pública usa versionado en la URL (`/v1/...`). Los errores siguen RFC 9457 (`application/problem+json`) con `code`, `title`, `detail` y `hint`. '
-    + 'Política de deprecación: [https://argentinadatos.com/docs/deprecation.html](https://argentinadatos.com/docs/deprecation.html)'
-
   if (typeof next.info.description === 'string') {
-    const base = next.info.description.replace(/\n\n## Versionado y errores[\s\S]*$/, '').trimEnd()
-    next.info.description = `${base}${versioningNote}`
+    next.info.description = next.info.description.replace(/\n\n## Versionado y errores[\s\S]*$/, '').trimEnd()
   }
 
   for (const [path, item] of Object.entries(next.paths || {})) {
