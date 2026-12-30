@@ -8,6 +8,8 @@
     "start": "node src/main.js --watch",
     "r2:backup": "node src/scripts/uploadBackupToR2.js",
     "r2:download": "node src/scripts/downloadBackupFromR2.js",
+    "balances:r2:download": "node src/scripts/balancesR2.js descargar",
+    "balances:r2:upload": "node src/scripts/balancesR2.js subir",
     "db:rebuild-from-static": "node src/scripts/rebuildDatabaseFromStaticFunds.js",
     "db:backfill-cnv": "node src/scripts/backfillFromCnv.js",
     "db:fresh-cnv": "node src/scripts/freshFromCnv.js"

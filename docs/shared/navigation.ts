@@ -128,6 +128,7 @@ export const navigationGroups: GroupDefinition[] = [
       finanzasGroup('Cobros'),
       finanzasGroup('Brokers'),
       finanzasGroup('FAL'),
+      finanzasGroup('Balances'),
       finanzasGroup('MCP'),
       finanzasGroup('REM'),
       finanzasGroup('Presupuesto nacional'),

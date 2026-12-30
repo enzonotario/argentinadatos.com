@@ -50,6 +50,8 @@
     "cafci-worker:db:rebuild-from-static": "pnpm --filter @argentinadatos/cafci-worker db:rebuild-from-static",
     "cafci-worker:db:backfill-cnv": "pnpm --filter @argentinadatos/cafci-worker db:backfill-cnv",
     "cafci-worker:fresh": "pnpm --filter @argentinadatos/cafci-worker db:fresh-cnv",
+    "balances:r2:download": "pnpm --filter @argentinadatos/cafci-worker balances:r2:download",
+    "balances:r2:upload": "pnpm --filter @argentinadatos/cafci-worker balances:r2:upload",
     "pb:migrate": "node packages/pocketbase/src/migrate.js",
     "pb:migrate:fresh": "node packages/pocketbase/src/migrate.js --fresh",
     "pb:import-turso": "node scripts/pb-import-turso.js",

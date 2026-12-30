@@ -1,0 +1,22 @@
+name: Actualizar balances CNV
+
+on:
+  schedule:
+    - cron: '0 9 * * *' # 06:00 ART
+  workflow_dispatch:
+
+concurrency:
+  group: data-update-${{ github.ref_name }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    uses: ./.github/workflows/reusable-data-update.yml
+    with:
+      run_command: pnpm run cron /v1/finanzas/balances
+      needs_build: true
+      env_preset: full
+    secrets: inherit

@@ -103,6 +103,17 @@ jobs:
           CAFCI_WORKER_DB_PATH: ${{ github.workspace }}/storage/cafci-worker/db.sqlite
         run: pnpm run cafci-worker:r2:download
 
+      # Si falla, la base se reconstruye desde los JSON publicados.
+      - name: Download CNV balances SQLite from R2
+        if: contains(inputs.run_command, '/v1/finanzas/balances')
+        continue-on-error: true
+        env:
+          CAFCI_WORKER_R2_ACCOUNT_ID: ${{ secrets.CAFCI_WORKER_R2_ACCOUNT_ID }}
+          CAFCI_WORKER_R2_ACCESS_KEY_ID: ${{ secrets.CAFCI_WORKER_R2_ACCESS_KEY_ID }}
+          CAFCI_WORKER_R2_SECRET_ACCESS_KEY: ${{ secrets.CAFCI_WORKER_R2_SECRET_ACCESS_KEY }}
+          CAFCI_WORKER_R2_BUCKET: ${{ secrets.CAFCI_WORKER_R2_BUCKET }}
+        run: pnpm run balances:r2:download
+
       - name: Build
         if: inputs.needs_build
         run: pnpm run build
@@ -115,6 +126,16 @@ jobs:
       - name: Procesar dólares
         if: contains(inputs.run_command, 'diario') || contains(inputs.run_command, '/v1/cotizaciones')
         run: pnpm run procesar-dolares
+
+      - name: Upload CNV balances SQLite to R2
+        if: contains(inputs.run_command, '/v1/finanzas/balances')
+        continue-on-error: true
+        env:
+          CAFCI_WORKER_R2_ACCOUNT_ID: ${{ secrets.CAFCI_WORKER_R2_ACCOUNT_ID }}
+          CAFCI_WORKER_R2_ACCESS_KEY_ID: ${{ secrets.CAFCI_WORKER_R2_ACCESS_KEY_ID }}
+          CAFCI_WORKER_R2_SECRET_ACCESS_KEY: ${{ secrets.CAFCI_WORKER_R2_SECRET_ACCESS_KEY }}
+          CAFCI_WORKER_R2_BUCKET: ${{ secrets.CAFCI_WORKER_R2_BUCKET }}
+        run: pnpm run balances:r2:upload
 
       - name: Commit and push if changes
         run: bash .github/scripts/commit-and-push-data.sh

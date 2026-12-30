@@ -5395,6 +5395,1041 @@
         ]
       }
     },
+    "/v1/finanzas/balances/entidades": {
+      "get": {
+        "summary": "Entidades con balances",
+        "tags": [
+          "Finanzas",
+          "Balances"
+        ],
+        "description": "Entidades con estados contables disponibles. Fuente: Comisión Nacional de Valores (CNV), presentaciones desde 2018, con los datos tal como los informó cada entidad.",
+        "responses": {
+          "200": {
+            "description": "Lista de entidades",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "cuit",
+                      "nombre",
+                      "categoria",
+                      "estado",
+                      "cantidadPresentaciones",
+                      "tipos",
+                      "ultimoCierre"
+                    ],
+                    "properties": {
+                      "cuit": {
+                        "type": "string",
+                        "description": "CUIT de la entidad, sin guiones",
+                        "example": "30500010084"
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "description": "Razón social",
+                        "example": "Banco Macro SA"
+                      },
+                      "categoria": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Categoría de la entidad en la CNV",
+                        "example": "Régimen General"
+                      },
+                      "estado": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Estado de la entidad en la CNV",
+                        "example": "En Oferta Pública"
+                      },
+                      "cantidadPresentaciones": {
+                        "type": "integer",
+                        "description": "Cantidad de presentaciones disponibles",
+                        "example": 61
+                      },
+                      "tipos": {
+                        "type": "array",
+                        "description": "Tipos de balance presentados",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "consolidado",
+                            "individual"
+                          ]
+                        }
+                      },
+                      "ultimoCierre": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true,
+                        "description": "Fecha de cierre del último balance válido",
+                        "example": "2026-09-30"
+                      }
+                    },
+                    "title": "EntidadBalances"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-balances-entidades",
+        "x-data-source": [
+          "[CNV - Comisión Nacional de Valores](https://www.cnv.gov.ar/SitioWeb)"
+        ]
+      }
+    },
+    "/v1/finanzas/balances/ultimos": {
+      "get": {
+        "summary": "Último balance de cada entidad",
+        "tags": [
+          "Finanzas",
+          "Balances"
+        ],
+        "description": "Último balance válido de cada entidad; se prefiere el consolidado sobre el individual. Fuente: Comisión Nacional de Valores (CNV), presentaciones desde 2018, con los datos tal como los informó cada entidad. Los montos están en la moneda del balance (ARS), en unidades completas (ya convertidos desde `unidadOriginal`). Son históricos, sin ajuste por inflación, por lo que distintos cierres no son directamente comparables. `resultado` y `resultadoIntegral` se acumulan desde el inicio del ejercicio hasta `fechaCierre`. `roe` y `roa` son decimales calculados por la API, sin anualizar.",
+        "responses": {
+          "200": {
+            "description": "Lista con el último balance de cada entidad",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "cuit",
+                      "nombre",
+                      "id",
+                      "tipo",
+                      "fechaCierre",
+                      "fechaDesde",
+                      "fechaHasta",
+                      "periodicidad",
+                      "fechaPublicacion",
+                      "formulario",
+                      "norma",
+                      "moneda",
+                      "unidadOriginal",
+                      "vigente",
+                      "advertencias",
+                      "activo",
+                      "pasivo",
+                      "patrimonioNeto",
+                      "resultado",
+                      "resultadoIntegral",
+                      "roe",
+                      "roa",
+                      "enlace"
+                    ],
+                    "properties": {
+                      "cuit": {
+                        "type": "string",
+                        "description": "CUIT de la entidad, sin guiones",
+                        "example": "30500010084"
+                      },
+                      "nombre": {
+                        "type": "string",
+                        "description": "Razón social",
+                        "example": "Banco Macro SA"
+                      },
+                      "id": {
+                        "type": "integer",
+                        "description": "Identificador de la presentación en la CNV",
+                        "example": 3596746
+                      },
+                      "tipo": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          "consolidado",
+                          "individual",
+                          null
+                        ],
+                        "description": "Tipo de balance",
+                        "example": "consolidado"
+                      },
+                      "fechaCierre": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true,
+                        "description": "Fecha de cierre del período",
+                        "example": "2026-09-30"
+                      },
+                      "fechaDesde": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true,
+                        "description": "Inicio del período informado"
+                      },
+                      "fechaHasta": {
+                        "type": "string",
+                        "format": "date",
+                        "nullable": true,
+                        "description": "Fin del período informado"
+                      },
+                      "periodicidad": {
+                        "type": "string",
+                        "nullable": true,
+                        "enum": [
+                          "anual",
+                          "semestral",
+                          "trimestral",
+                          "especial",
+                          null
+                        ],
+                        "description": "Periodicidad de la presentación",
+                        "example": "trimestral"
+                      },
+                      "fechaPublicacion": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true,
+                        "description": "Fecha y hora de publicación en la CNV (hora argentina, -03:00)",
+                        "example": "2026-11-26T18:46:00-03:00"
+                      },
+                      "formulario": {
+                        "type": "string",
+                        "enum": [
+                          "niif",
+                          "bancos",
+                          "pymes",
+                          "seguros",
+                          "comerciales",
+                          "otro"
+                        ],
+                        "description": "Formulario de la CNV. El plan de cuentas de los bancos difiere del de las demás empresas.",
+                        "example": "bancos"
+                      },
+                      "norma": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Norma contable informada",
+                        "example": "NIIF"
+                      },
+                      "moneda": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Moneda declarada por la entidad (ARS, USD, EUR o código de la CNV)",
+                        "example": "ARS"
+                      },
+                      "unidadOriginal": {
+                        "type": "string",
+                        "nullable": true,
+                        "description": "Unidad en la que informó la entidad ($, Miles de $ o Millones de $). Los montos ya están convertidos a unidades completas.",
+                        "example": "Miles de $"
+                      },
+                      "vigente": {
+                        "type": "boolean",
+                        "description": "True en la presentación que prevalece cuando la entidad presentó varias veces para el mismo tipo y fechaCierre (la más reciente con montos).",
+                        "example": true
+                      },
+                      "advertencias": {
+                        "type": "array",
+                        "description": "Alertas sobre los datos; los valores de la fuente no se modifican. sin_cuentas: no se informaron montos. unidad_desconocida: no se reconoce la unidad. moneda_sospechosa: se declaró una moneda extranjera, aunque los montos suelen estar en pesos. unidad_sospechosa: el activo difiere más de 100 veces del de cierres cercanos. monto_ilegible: algún monto no se pudo interpretar. no_cuadra: el activo difiere de pasivo más patrimonio neto. sin_fecha_cierre: falta la fecha de cierre. cierre_no_es_fin_de_mes: el cierre no es fin de mes. cierre_posterior_a_publicacion: el cierre es posterior a la publicación.",
+                        "items": {
+                          "type": "string",
+                          "enum": [
+                            "sin_cuentas",
+                            "unidad_desconocida",
+                            "moneda_sospechosa",
+                            "unidad_sospechosa",
+                            "monto_ilegible",
+                            "no_cuadra",
+                            "sin_fecha_cierre",
+                            "cierre_no_es_fin_de_mes",
+                            "cierre_posterior_a_publicacion"
+                          ]
+                        }
+                      },
+                      "activo": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Total del activo. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                        "example": 26475398786000
+                      },
+                      "pasivo": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Total del pasivo. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                        "example": 19739640847000
+                      },
+                      "patrimonioNeto": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Patrimonio neto. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                        "example": 6735757939000
+                      },
+                      "resultado": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Resultado. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                        "example": 455088057000
+                      },
+                      "resultadoIntegral": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "Resultado integral. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                        "example": 440380221000
+                      },
+                      "roe": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "resultado / patrimonioNeto, en decimal (0.0676 = 6,76%). Calculado por la API, sin anualizar. Los ratios declarados por la entidad están en `cuentas`.",
+                        "example": 0.0676
+                      },
+                      "roa": {
+                        "type": "number",
+                        "nullable": true,
+                        "description": "resultado / activo, en decimal. Calculado por la API, sin anualizar. Los ratios declarados por la entidad están en `cuentas`.",
+                        "example": 0.0172
+                      },
+                      "enlace": {
+                        "type": "string",
+                        "format": "uri",
+                        "nullable": true,
+                        "description": "Presentación original en la CNV",
+                        "example": "https://aif2.cnv.gov.ar/presentations/publicview/03b0aa06-0da8-4487-b4d5-aed6d429c37c"
+                      }
+                    },
+                    "title": "UltimoBalance"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-balances-ultimos",
+        "x-data-source": [
+          "[CNV - Comisión Nacional de Valores](https://www.cnv.gov.ar/SitioWeb)"
+        ]
+      }
+    },
+    "/v1/finanzas/balances/{cuit}": {
+      "get": {
+        "summary": "Balances de una entidad",
+        "tags": [
+          "Finanzas",
+          "Balances"
+        ],
+        "description": "Datos de la entidad y sus presentaciones, del cierre más reciente al más antiguo. Fuente: Comisión Nacional de Valores (CNV), presentaciones desde 2018, con los datos tal como los informó cada entidad. Los montos están en la moneda del balance (ARS), en unidades completas (ya convertidos desde `unidadOriginal`). Son históricos, sin ajuste por inflación, por lo que distintos cierres no son directamente comparables. `resultado` y `resultadoIntegral` se acumulan desde el inicio del ejercicio hasta `fechaCierre`. `roe` y `roa` son decimales calculados por la API, sin anualizar.",
+        "parameters": [
+          {
+            "name": "cuit",
+            "in": "path",
+            "description": "CUIT de la entidad, sin guiones",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{11}$"
+            },
+            "example": "30500010084"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Entidad con sus presentaciones",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "cuit",
+                    "nombre",
+                    "categoria",
+                    "estado",
+                    "presentaciones"
+                  ],
+                  "properties": {
+                    "cuit": {
+                      "type": "string",
+                      "description": "CUIT de la entidad, sin guiones",
+                      "example": "30500010084"
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "description": "Razón social",
+                      "example": "Banco Macro SA"
+                    },
+                    "categoria": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Categoría de la entidad en la CNV",
+                      "example": "Régimen General"
+                    },
+                    "estado": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Estado de la entidad en la CNV",
+                      "example": "En Oferta Pública"
+                    },
+                    "presentaciones": {
+                      "type": "array",
+                      "description": "Presentaciones ordenadas por fecha de cierre, de la más reciente a la más antigua",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "tipo",
+                          "fechaCierre",
+                          "fechaDesde",
+                          "fechaHasta",
+                          "periodicidad",
+                          "fechaPublicacion",
+                          "formulario",
+                          "norma",
+                          "moneda",
+                          "unidadOriginal",
+                          "vigente",
+                          "advertencias",
+                          "activo",
+                          "pasivo",
+                          "patrimonioNeto",
+                          "resultado",
+                          "resultadoIntegral",
+                          "roe",
+                          "roa",
+                          "enlace"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "integer",
+                            "description": "Identificador de la presentación en la CNV",
+                            "example": 3596746
+                          },
+                          "tipo": {
+                            "type": "string",
+                            "nullable": true,
+                            "enum": [
+                              "consolidado",
+                              "individual",
+                              null
+                            ],
+                            "description": "Tipo de balance",
+                            "example": "consolidado"
+                          },
+                          "fechaCierre": {
+                            "type": "string",
+                            "format": "date",
+                            "nullable": true,
+                            "description": "Fecha de cierre del período",
+                            "example": "2026-09-30"
+                          },
+                          "fechaDesde": {
+                            "type": "string",
+                            "format": "date",
+                            "nullable": true,
+                            "description": "Inicio del período informado"
+                          },
+                          "fechaHasta": {
+                            "type": "string",
+                            "format": "date",
+                            "nullable": true,
+                            "description": "Fin del período informado"
+                          },
+                          "periodicidad": {
+                            "type": "string",
+                            "nullable": true,
+                            "enum": [
+                              "anual",
+                              "semestral",
+                              "trimestral",
+                              "especial",
+                              null
+                            ],
+                            "description": "Periodicidad de la presentación",
+                            "example": "trimestral"
+                          },
+                          "fechaPublicacion": {
+                            "type": "string",
+                            "format": "date-time",
+                            "nullable": true,
+                            "description": "Fecha y hora de publicación en la CNV (hora argentina, -03:00)",
+                            "example": "2026-11-26T18:46:00-03:00"
+                          },
+                          "formulario": {
+                            "type": "string",
+                            "enum": [
+                              "niif",
+                              "bancos",
+                              "pymes",
+                              "seguros",
+                              "comerciales",
+                              "otro"
+                            ],
+                            "description": "Formulario de la CNV. El plan de cuentas de los bancos difiere del de las demás empresas.",
+                            "example": "bancos"
+                          },
+                          "norma": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Norma contable informada",
+                            "example": "NIIF"
+                          },
+                          "moneda": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Moneda declarada por la entidad (ARS, USD, EUR o código de la CNV)",
+                            "example": "ARS"
+                          },
+                          "unidadOriginal": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Unidad en la que informó la entidad ($, Miles de $ o Millones de $). Los montos ya están convertidos a unidades completas.",
+                            "example": "Miles de $"
+                          },
+                          "vigente": {
+                            "type": "boolean",
+                            "description": "True en la presentación que prevalece cuando la entidad presentó varias veces para el mismo tipo y fechaCierre (la más reciente con montos).",
+                            "example": true
+                          },
+                          "advertencias": {
+                            "type": "array",
+                            "description": "Alertas sobre los datos; los valores de la fuente no se modifican. sin_cuentas: no se informaron montos. unidad_desconocida: no se reconoce la unidad. moneda_sospechosa: se declaró una moneda extranjera, aunque los montos suelen estar en pesos. unidad_sospechosa: el activo difiere más de 100 veces del de cierres cercanos. monto_ilegible: algún monto no se pudo interpretar. no_cuadra: el activo difiere de pasivo más patrimonio neto. sin_fecha_cierre: falta la fecha de cierre. cierre_no_es_fin_de_mes: el cierre no es fin de mes. cierre_posterior_a_publicacion: el cierre es posterior a la publicación.",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "sin_cuentas",
+                                "unidad_desconocida",
+                                "moneda_sospechosa",
+                                "unidad_sospechosa",
+                                "monto_ilegible",
+                                "no_cuadra",
+                                "sin_fecha_cierre",
+                                "cierre_no_es_fin_de_mes",
+                                "cierre_posterior_a_publicacion"
+                              ]
+                            }
+                          },
+                          "activo": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Total del activo. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                            "example": 26475398786000
+                          },
+                          "pasivo": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Total del pasivo. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                            "example": 19739640847000
+                          },
+                          "patrimonioNeto": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Patrimonio neto. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                            "example": 6735757939000
+                          },
+                          "resultado": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Resultado. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                            "example": 455088057000
+                          },
+                          "resultadoIntegral": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Resultado integral. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                            "example": 440380221000
+                          },
+                          "roe": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "resultado / patrimonioNeto, en decimal (0.0676 = 6,76%). Calculado por la API, sin anualizar. Los ratios declarados por la entidad están en `cuentas`.",
+                            "example": 0.0676
+                          },
+                          "roa": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "resultado / activo, en decimal. Calculado por la API, sin anualizar. Los ratios declarados por la entidad están en `cuentas`.",
+                            "example": 0.0172
+                          },
+                          "enlace": {
+                            "type": "string",
+                            "format": "uri",
+                            "nullable": true,
+                            "description": "Presentación original en la CNV",
+                            "example": "https://aif2.cnv.gov.ar/presentations/publicview/03b0aa06-0da8-4487-b4d5-aed6d429c37c"
+                          }
+                        },
+                        "title": "PresentacionBalance"
+                      }
+                    }
+                  },
+                  "title": "BalancesEntidad"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-balances-cuit",
+        "x-data-source": [
+          "[CNV - Comisión Nacional de Valores](https://www.cnv.gov.ar/SitioWeb)"
+        ]
+      }
+    },
+    "/v1/finanzas/balances/{cuit}/{presentacionId}": {
+      "get": {
+        "summary": "Detalle de un balance",
+        "tags": [
+          "Finanzas",
+          "Balances"
+        ],
+        "description": "Detalle completo de una presentación, con sus cuentas. Fuente: Comisión Nacional de Valores (CNV), presentaciones desde 2018, con los datos tal como los informó cada entidad. Los montos están en la moneda del balance (ARS), en unidades completas (ya convertidos desde `unidadOriginal`). Son históricos, sin ajuste por inflación, por lo que distintos cierres no son directamente comparables. `resultado` y `resultadoIntegral` se acumulan desde el inicio del ejercicio hasta `fechaCierre`. `roe` y `roa` son decimales calculados por la API, sin anualizar.",
+        "parameters": [
+          {
+            "name": "cuit",
+            "in": "path",
+            "description": "CUIT de la entidad, sin guiones",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{11}$"
+            },
+            "example": "30500010084"
+          },
+          {
+            "name": "presentacionId",
+            "in": "path",
+            "description": "Identificador de la presentación (campo `id`)",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 3596746
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalle de la presentación",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "cuit",
+                    "nombre",
+                    "id",
+                    "tipo",
+                    "fechaCierre",
+                    "fechaDesde",
+                    "fechaHasta",
+                    "periodicidad",
+                    "fechaPublicacion",
+                    "formulario",
+                    "norma",
+                    "moneda",
+                    "unidadOriginal",
+                    "vigente",
+                    "advertencias",
+                    "activo",
+                    "pasivo",
+                    "patrimonioNeto",
+                    "resultado",
+                    "resultadoIntegral",
+                    "roe",
+                    "roa",
+                    "enlace",
+                    "empleados",
+                    "cantidadAcciones",
+                    "auditor",
+                    "estudioAuditor",
+                    "cuentas"
+                  ],
+                  "properties": {
+                    "cuit": {
+                      "type": "string",
+                      "description": "CUIT de la entidad, sin guiones",
+                      "example": "30500010084"
+                    },
+                    "nombre": {
+                      "type": "string",
+                      "description": "Razón social",
+                      "example": "Banco Macro SA"
+                    },
+                    "id": {
+                      "type": "integer",
+                      "description": "Identificador de la presentación en la CNV",
+                      "example": 3596746
+                    },
+                    "tipo": {
+                      "type": "string",
+                      "nullable": true,
+                      "enum": [
+                        "consolidado",
+                        "individual",
+                        null
+                      ],
+                      "description": "Tipo de balance",
+                      "example": "consolidado"
+                    },
+                    "fechaCierre": {
+                      "type": "string",
+                      "format": "date",
+                      "nullable": true,
+                      "description": "Fecha de cierre del período",
+                      "example": "2026-09-30"
+                    },
+                    "fechaDesde": {
+                      "type": "string",
+                      "format": "date",
+                      "nullable": true,
+                      "description": "Inicio del período informado"
+                    },
+                    "fechaHasta": {
+                      "type": "string",
+                      "format": "date",
+                      "nullable": true,
+                      "description": "Fin del período informado"
+                    },
+                    "periodicidad": {
+                      "type": "string",
+                      "nullable": true,
+                      "enum": [
+                        "anual",
+                        "semestral",
+                        "trimestral",
+                        "especial",
+                        null
+                      ],
+                      "description": "Periodicidad de la presentación",
+                      "example": "trimestral"
+                    },
+                    "fechaPublicacion": {
+                      "type": "string",
+                      "format": "date-time",
+                      "nullable": true,
+                      "description": "Fecha y hora de publicación en la CNV (hora argentina, -03:00)",
+                      "example": "2026-11-26T18:46:00-03:00"
+                    },
+                    "formulario": {
+                      "type": "string",
+                      "enum": [
+                        "niif",
+                        "bancos",
+                        "pymes",
+                        "seguros",
+                        "comerciales",
+                        "otro"
+                      ],
+                      "description": "Formulario de la CNV. El plan de cuentas de los bancos difiere del de las demás empresas.",
+                      "example": "bancos"
+                    },
+                    "norma": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Norma contable informada",
+                      "example": "NIIF"
+                    },
+                    "moneda": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Moneda declarada por la entidad (ARS, USD, EUR o código de la CNV)",
+                      "example": "ARS"
+                    },
+                    "unidadOriginal": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Unidad en la que informó la entidad ($, Miles de $ o Millones de $). Los montos ya están convertidos a unidades completas.",
+                      "example": "Miles de $"
+                    },
+                    "vigente": {
+                      "type": "boolean",
+                      "description": "True en la presentación que prevalece cuando la entidad presentó varias veces para el mismo tipo y fechaCierre (la más reciente con montos).",
+                      "example": true
+                    },
+                    "advertencias": {
+                      "type": "array",
+                      "description": "Alertas sobre los datos; los valores de la fuente no se modifican. sin_cuentas: no se informaron montos. unidad_desconocida: no se reconoce la unidad. moneda_sospechosa: se declaró una moneda extranjera, aunque los montos suelen estar en pesos. unidad_sospechosa: el activo difiere más de 100 veces del de cierres cercanos. monto_ilegible: algún monto no se pudo interpretar. no_cuadra: el activo difiere de pasivo más patrimonio neto. sin_fecha_cierre: falta la fecha de cierre. cierre_no_es_fin_de_mes: el cierre no es fin de mes. cierre_posterior_a_publicacion: el cierre es posterior a la publicación.",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "sin_cuentas",
+                          "unidad_desconocida",
+                          "moneda_sospechosa",
+                          "unidad_sospechosa",
+                          "monto_ilegible",
+                          "no_cuadra",
+                          "sin_fecha_cierre",
+                          "cierre_no_es_fin_de_mes",
+                          "cierre_posterior_a_publicacion"
+                        ]
+                      }
+                    },
+                    "activo": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Total del activo. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                      "example": 26475398786000
+                    },
+                    "pasivo": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Total del pasivo. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                      "example": 19739640847000
+                    },
+                    "patrimonioNeto": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Patrimonio neto. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                      "example": 6735757939000
+                    },
+                    "resultado": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Resultado. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                      "example": 455088057000
+                    },
+                    "resultadoIntegral": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "Resultado integral. Acumulado desde el inicio del ejercicio hasta fechaCierre. En la moneda del balance (ARS), en unidades completas y sin ajustar por inflación.",
+                      "example": 440380221000
+                    },
+                    "roe": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "resultado / patrimonioNeto, en decimal (0.0676 = 6,76%). Calculado por la API, sin anualizar. Los ratios declarados por la entidad están en `cuentas`.",
+                      "example": 0.0676
+                    },
+                    "roa": {
+                      "type": "number",
+                      "nullable": true,
+                      "description": "resultado / activo, en decimal. Calculado por la API, sin anualizar. Los ratios declarados por la entidad están en `cuentas`.",
+                      "example": 0.0172
+                    },
+                    "enlace": {
+                      "type": "string",
+                      "format": "uri",
+                      "nullable": true,
+                      "description": "Presentación original en la CNV",
+                      "example": "https://aif2.cnv.gov.ar/presentations/publicview/03b0aa06-0da8-4487-b4d5-aed6d429c37c"
+                    },
+                    "empleados": {
+                      "type": "integer",
+                      "nullable": true,
+                      "description": "Cantidad de empleados",
+                      "example": 8025
+                    },
+                    "cantidadAcciones": {
+                      "type": "integer",
+                      "nullable": true,
+                      "description": "Cantidad de acciones",
+                      "example": 639413408
+                    },
+                    "auditor": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Auditor firmante"
+                    },
+                    "estudioAuditor": {
+                      "type": "string",
+                      "nullable": true,
+                      "description": "Estudio de auditoría"
+                    },
+                    "cuentas": {
+                      "type": "array",
+                      "description": "Cuentas informadas",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "codigo",
+                          "rubro",
+                          "tipo",
+                          "monto",
+                          "montoOriginal"
+                        ],
+                        "properties": {
+                          "codigo": {
+                            "type": "string",
+                            "description": "Código de la cuenta en el formulario de la CNV",
+                            "example": "1999999"
+                          },
+                          "rubro": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Nombre de la cuenta",
+                            "example": "TOTAL DEL ACTIVO"
+                          },
+                          "tipo": {
+                            "type": "string",
+                            "enum": [
+                              "monto",
+                              "indice",
+                              "por_accion"
+                            ],
+                            "description": "monto: convertido a unidades completas. indice y por_accion: no se convierten.",
+                            "example": "monto"
+                          },
+                          "monto": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Valor de la cuenta",
+                            "example": 26475398786000
+                          },
+                          "montoOriginal": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Texto tal como figura en la fuente",
+                            "example": "26475398786"
+                          }
+                        },
+                        "title": "CuentaBalance"
+                      }
+                    }
+                  },
+                  "title": "DetalleBalance"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-balances-cuit-presentacionId",
+        "x-data-source": [
+          "[CNV - Comisión Nacional de Valores](https://www.cnv.gov.ar/SitioWeb)"
+        ]
+      }
+    },
     "/v1/finanzas/mcp": {
       "get": {
         "summary": "Proveedores financieros con MCP para agentes de IA",

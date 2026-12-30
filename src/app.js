@@ -63,6 +63,10 @@ import ejecutarComisionesBrokers from '@/finanzas/brokers/comisiones/comisiones-
 import ejecutarAlternativasFal, {
   ejecutarRegistroCnvFal,
 } from '@/finanzas/fal/fal.comando.js'
+import ejecutarBalances, {
+  ejecutarBalancesHistorico,
+  ejecutarBalancesReprocesar,
+} from '@/finanzas/balances/balances.comando.js'
 import ejecutarProveedoresMcp from '@/finanzas/mcp/mcp.comando.js'
 import cuentasRemuneradasUsdComando from '@/finanzas/cuentas-remuneradas-usd/cuentas-remuneradas-usd.comando.js'
 import prestamosPersonalesComando from '@/finanzas/creditos/prestamos-personales/prestamos-personales.comando.js'
@@ -537,6 +541,18 @@ export async function iniciar(comando) {
 
     case 'fal-cnv':
       await ejecutarRegistroCnvFal()
+      break
+
+    case '/v1/finanzas/balances':
+      await ejecutarBalances()
+      break
+
+    case 'balances-historico':
+      await ejecutarBalancesHistorico()
+      break
+
+    case 'balances-reprocesar':
+      await ejecutarBalancesReprocesar()
       break
 
     case '/v1/finanzas/mcp':
