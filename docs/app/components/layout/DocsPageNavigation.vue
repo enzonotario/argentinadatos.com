@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { surround } = useDocsNavigation()
+const { surround, currentPath } = useDocsNavigation()
 const prev = computed(() => surround.value[0])
 const next = computed(() => surround.value[1])
 </script>
@@ -7,6 +7,7 @@ const next = computed(() => surround.value[1])
 <template>
   <footer v-if="prev || next" class="VPDocFooter">
     <Ads />
+    <EndpointExplorer v-if="currentPath === '/docs'" />
     <nav class="prev-next" aria-label="Navegación entre páginas">
       <div class="pager">
         <DocsLink v-if="prev" class="pager-link prev" :to="prev.to">
