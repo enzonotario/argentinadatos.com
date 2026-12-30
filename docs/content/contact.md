@@ -3,7 +3,6 @@ title: 'Contact'
 description: 'Cómo contactar al mantenedor de ArgentinaDatos y dónde reportar issues.'
 aside: false
 outline: false
-sidebar: false
 prev: false
 next: false
 ---

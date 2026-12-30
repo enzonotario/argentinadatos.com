@@ -15,7 +15,7 @@ export const staticPageLayouts: Record<string, PageLayoutOptions> = {
   '/docs': {
     next: { title: 'Feriados', to: '/docs/operations/get-feriados' },
   },
-  '/docs/sponsors': { sidebar: false, prev: false, next: false },
+  '/docs/sponsors': { prev: false, next: false },
 }
 
 export function parseFrontmatterLayout(source: string): PageLayoutOptions {

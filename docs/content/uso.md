@@ -3,7 +3,6 @@ title: 'Uso de los datos'
 description: 'Condiciones de uso de los datos que sirve la API de ArgentinaDatos: copia local, cita, fuentes de terceros y frecuencia de consulta.'
 aside: false
 outline: false
-sidebar: false
 prev: false
 next: false
 ---

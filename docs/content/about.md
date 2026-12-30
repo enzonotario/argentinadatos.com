@@ -3,7 +3,6 @@ title: 'About'
 description: 'Qué es ArgentinaDatos: API pública de datos de Argentina, mantenimiento y alcance.'
 aside: false
 outline: false
-sidebar: false
 prev: false
 next: false
 ---

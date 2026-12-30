@@ -3,7 +3,6 @@ title: 'Aviso Legal'
 description: 'Aviso Legal'
 aside: false
 outline: false
-sidebar: false
 prev: false
 next: false
 ---

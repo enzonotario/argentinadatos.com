@@ -3,7 +3,6 @@ title: 'Privacidad'
 description: 'Aviso sobre los datos de conexión de la API y los sitios de ArgentinaDatos: qué hay, para qué, quién los trata y por cuánto tiempo.'
 aside: false
 outline: false
-sidebar: false
 prev: false
 next: false
 ---

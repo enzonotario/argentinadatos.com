@@ -3,7 +3,6 @@ title: 'Deprecation policy'
 description: 'Cómo ArgentinaDatos versiona la API y señala deprecaciones o retiros de endpoints.'
 aside: false
 outline: false
-sidebar: false
 prev: false
 next: false
 ---
