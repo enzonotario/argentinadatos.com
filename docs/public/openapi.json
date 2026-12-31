@@ -6617,6 +6617,299 @@
         ]
       }
     },
+    "/v1/finanzas/bancos/comisiones": {
+      "get": {
+        "summary": "Comisiones bancarias (BCRA)",
+        "tags": [
+          "Finanzas",
+          "Bancos"
+        ],
+        "description": "Comisiones y cargos máximos de cajas de ahorro, cuentas corrientes, tarjetas de crédito y paquetes, por entidad, informados al BCRA. Los importes incluyen IVA. Una fila por entidad y producto.",
+        "responses": {
+          "200": {
+            "description": "Comisiones por entidad y producto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "title": "ComisionesBancos",
+                  "required": [
+                    "fechaInformacion",
+                    "periodo",
+                    "enlace",
+                    "productos",
+                    "comisiones"
+                  ],
+                  "properties": {
+                    "fechaInformacion": {
+                      "type": "string",
+                      "format": "date",
+                      "description": "Fecha de la información enviada por las entidades al BCRA",
+                      "example": "2026-11-30"
+                    },
+                    "periodo": {
+                      "type": "string",
+                      "description": "Mes de publicación (AAAA-MM)",
+                      "example": "2026-12"
+                    },
+                    "enlace": {
+                      "type": "string",
+                      "format": "uri",
+                      "description": "URL de la fuente"
+                    },
+                    "productos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "enum": [
+                              "caja-ahorro",
+                              "cuenta-corriente",
+                              "tarjeta-black",
+                              "tarjeta-platinum",
+                              "tarjeta-gold",
+                              "tarjeta-internacional",
+                              "tarjeta-nacional",
+                              "paquete-previsional",
+                              "paquete-black",
+                              "paquete-platinum",
+                              "paquete-gold",
+                              "paquete-basico"
+                            ]
+                          },
+                          "nombre": {
+                            "type": "string",
+                            "description": "Nombre del producto",
+                            "example": "Caja de ahorro"
+                          },
+                          "categoria": {
+                            "type": "string",
+                            "enum": [
+                              "cuentas",
+                              "tarjetas",
+                              "paquetes"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "comisiones": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "codigoEntidad": {
+                            "type": "string",
+                            "description": "Código de entidad BCRA",
+                            "example": "17"
+                          },
+                          "entidad": {
+                            "type": "string",
+                            "description": "Denominación legal informada por el BCRA",
+                            "example": "BANCO BBVA ARGENTINA S.A."
+                          },
+                          "nombreComercial": {
+                            "type": "string",
+                            "description": "Nombre comercial",
+                            "example": "BBVA"
+                          },
+                          "logo": {
+                            "type": "string",
+                            "format": "uri",
+                            "nullable": true,
+                            "description": "URL del logo"
+                          },
+                          "producto": {
+                            "type": "string",
+                            "description": "Id del producto",
+                            "example": "caja-ahorro"
+                          },
+                          "conceptos": {
+                            "type": "object",
+                            "description": "Importes máximos por concepto. Las claves dependen del producto; `null` indica que no aplica. En pesos, salvo `cajeroExteriorUsd`.",
+                            "properties": {
+                              "mantenimientoMensual": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Mantenimiento mensual de la cuenta, tarjeta o paquete",
+                                "example": 0
+                              },
+                              "tarjetaDebitoApertura": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Tarjeta de débito al abrir la cuenta"
+                              },
+                              "tarjetaDebitoAdicional": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Tarjeta de débito adicional"
+                              },
+                              "reposicionTarjetaDebito": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Reposición de tarjeta de débito por robo o extravío",
+                                "example": 12995
+                              },
+                              "cajeroSucursalPropia": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Cajero en sucursales de la entidad"
+                              },
+                              "cajeroFueraSucursal": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Cajero de la entidad fuera de sucursales"
+                              },
+                              "cajeroOtraEntidadMismaRed": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Cajero de otra entidad, misma red",
+                                "example": 6700
+                              },
+                              "cajeroOtraEntidadOtraRed": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Cajero de otra entidad, distinta red",
+                                "example": 6700
+                              },
+                              "cajeroExterior": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Cajero en el exterior, cuando la entidad lo informa en pesos",
+                                "example": 10925
+                              },
+                              "cajeroExteriorUsd": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Cajero en el exterior, cuando la entidad lo informa en dólares"
+                              },
+                              "talonario50Cheques": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Talonario de 50 cheques"
+                              },
+                              "emision": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Emisión de la tarjeta de crédito"
+                              },
+                              "renovacionAnual": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Renovación anual de la tarjeta de crédito"
+                              },
+                              "reposicion": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Reposición o reimpresión de la tarjeta de crédito"
+                              },
+                              "tarjetaAdicional": {
+                                "type": "number",
+                                "nullable": true,
+                                "description": "Tarjeta de crédito adicional"
+                              }
+                            }
+                          },
+                          "tea": {
+                            "type": "number",
+                            "nullable": true,
+                            "description": "Tasa efectiva anual informada, en decimal",
+                            "example": 0.0005
+                          },
+                          "observaciones": {
+                            "type": "string",
+                            "nullable": true,
+                            "description": "Bonificaciones y aclaraciones de la entidad"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "x-examples": {
+                    "Example 1": {
+                      "fechaInformacion": "2026-11-30",
+                      "periodo": "2026-12",
+                      "enlace": "https://www.bcra.gob.ar/comisiones-cargos/",
+                      "productos": [
+                        {
+                          "id": "caja-ahorro",
+                          "nombre": "Caja de ahorro",
+                          "categoria": "cuentas"
+                        }
+                      ],
+                      "comisiones": [
+                        {
+                          "codigoEntidad": "17",
+                          "entidad": "BANCO BBVA ARGENTINA S.A.",
+                          "nombreComercial": "BBVA",
+                          "logo": "https://api.argentinadatos.com/static/logos/bbva.png",
+                          "producto": "caja-ahorro",
+                          "conceptos": {
+                            "mantenimientoMensual": 0,
+                            "tarjetaDebitoApertura": 0,
+                            "tarjetaDebitoAdicional": 0,
+                            "reposicionTarjetaDebito": 12995,
+                            "cajeroSucursalPropia": 0,
+                            "cajeroFueraSucursal": 0,
+                            "cajeroOtraEntidadMismaRed": 6700,
+                            "cajeroOtraEntidadOtraRed": 6700,
+                            "cajeroExterior": 10925,
+                            "cajeroExteriorUsd": null
+                          },
+                          "tea": 0.0005,
+                          "observaciones": null
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found (unknown path or path o recurso).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed. The static API only supports GET (and HEAD).",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server or CDN failure.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get-finanzas-bancos-comisiones",
+        "x-data-source": [
+          "[BCRA — Comisiones, cargos y tasas](https://www.bcra.gob.ar/comisiones-cargos/)"
+        ]
+      }
+    },
     "/v1/finanzas/brokers/comisiones": {
       "get": {
         "summary": "Comisiones de brokers",

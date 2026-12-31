@@ -29,6 +29,7 @@ import { extraerPrestamosPersonales } from '@/finanzas/creditos/prestamos-person
 import { guardarPrestamosPersonales } from '@/finanzas/creditos/prestamos-personales/guardado/guardarPrestamosPersonales.js'
 import { extraerPrestamosPersonalesBcra } from '@/finanzas/creditos/prestamos-personales-bcra/extraccion/extraerPrestamosPersonalesBcra.js'
 import { guardarPrestamosPersonalesBcra } from '@/finanzas/creditos/prestamos-personales-bcra/guardado/guardarPrestamosPersonalesBcra.js'
+import ejecutarComisionesBancos from '@/finanzas/bancos/comisiones/comisiones-bancos.comando.js'
 import remComando from '@/finanzas/rem/rem.comando.js'
 import letrasComando from '@/finanzas/letras/letras.comando.js'
 import ejecutarBonosCer from '@/finanzas/bonos-cer/bonosCer.comando.js'
@@ -54,6 +55,7 @@ export async function cronFinanzas() {
   await creditosHipotecariosUva()
   await prestamosPersonales()
   await prestamosPersonalesBcra()
+  await ejecutarComisionesBancos()
   await rem()
   await letras()
   await ejecutarBonosCer()

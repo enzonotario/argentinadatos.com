@@ -103,6 +103,7 @@ export const documentedOperations: readonly string[] = [
   'get-finanzas-balances-cuit-presentacionId',
   'get-finanzas-balances-entidades',
   'get-finanzas-balances-ultimos',
+  'get-finanzas-bancos-comisiones',
   'get-finanzas-brokers-comisiones',
   'get-finanzas-cauciones-ars',
   'get-finanzas-cauciones-usd',

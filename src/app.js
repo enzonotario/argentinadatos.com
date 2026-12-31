@@ -59,6 +59,7 @@ import presupuestoNacionalComando from '@/finanzas/presupuesto/presupuestoNacion
 import proyectoPresupuestoComando from '@/finanzas/presupuesto/proyectoPresupuesto.comando.js'
 import ejecutarRemesas from '@/finanzas/remesas/remesas.comando.js'
 import ejecutarComisionesCobro from '@/finanzas/cobros/comisiones/comisiones-cobro.comando.js'
+import ejecutarComisionesBancos from '@/finanzas/bancos/comisiones/comisiones-bancos.comando.js'
 import ejecutarComisionesBrokers from '@/finanzas/brokers/comisiones/comisiones-brokers.comando.js'
 import ejecutarAlternativasFal, {
   ejecutarRegistroCnvFal,
@@ -529,6 +530,10 @@ export async function iniciar(comando) {
 
     case '/v1/finanzas/cobros/comisiones':
       await ejecutarComisionesCobro()
+      break
+
+    case '/v1/finanzas/bancos/comisiones':
+      await ejecutarComisionesBancos()
       break
 
     case '/v1/finanzas/brokers/comisiones':

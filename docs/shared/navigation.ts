@@ -126,6 +126,7 @@ export const navigationGroups: GroupDefinition[] = [
       },
       finanzasGroup('Remesas'),
       finanzasGroup('Cobros'),
+      finanzasGroup('Bancos'),
       finanzasGroup('Brokers'),
       finanzasGroup('FAL'),
       finanzasGroup('Balances'),
