@@ -1,7 +1,9 @@
 import { logGrupo, logError, logMensaje } from '@/log.js'
 import axios from 'axios'
 
-export const MORPHO_GRAPHQL_URL = 'https://api.morpho.org/graphql'
+const MORPHO_API_URL = 'https://api.morpho.org'
+const MERKL_API_URL = 'https://api.merkl.xyz/v4/opportunities'
+const TIMEOUT = 20000
 
 export const MORPHO_VAULTS = [
   {
@@ -30,18 +32,6 @@ export const MORPHO_VAULTS = [
   },
 ]
 
-const VAULT_QUERY = `
-query($address: String!, $chainId: Int!) {
-  vaultV2ByAddress(address: $address, chainId: $chainId) {
-    name
-    symbol
-    netApy
-    netApyExcludingRewards
-    avgNetApy
-  }
-}
-`
-
 function normalizarNetApy(raw) {
   if (raw === undefined || raw === null) return null
   let value = Number(raw)
@@ -51,34 +41,52 @@ function normalizarNetApy(raw) {
   return Number(value.toFixed(4))
 }
 
-export async function fetchMorphoVaultNetApy(address, chainId) {
-  const respuesta = await axios.post(
-    MORPHO_GRAPHQL_URL,
-    {
-      query: VAULT_QUERY,
-      variables: { address, chainId },
-    },
-    {
-      headers: { 'Content-Type': 'application/json' },
-      timeout: 20000,
-    },
+async function fetchMorphoApy(address, chainId) {
+  const { data } = await axios.get(
+    `${MORPHO_API_URL}/v1/vaults-v2/${chainId}:${address}/apy-averages`,
+    { params: { lookback: 'one_hour' }, timeout: TIMEOUT },
   )
-
-  const vault = respuesta?.data?.data?.vaultV2ByAddress
-  if (!vault) {
-    throw new Error(
-      `Morpho vaultV2ByAddress vacío para ${address} chainId=${chainId}`,
+  const apy = data?.data?.apy
+  if (typeof apy !== 'number') {
+    throw new TypeError(
+      `Morpho apy inválido para ${address} chainId=${chainId}: ${apy}`,
     )
   }
+  return apy
+}
 
-  const tna = normalizarNetApy(vault.netApy)
+// La API REST de Morpho no incluye las recompensas de Merkl, que son casi todo
+// el rendimiento de estos vaults. Si Merkl falla se lanza el error, para no
+// publicar solo el rendimiento base.
+async function fetchMerklApr(address, chainId) {
+  const { data } = await axios.get(MERKL_API_URL, {
+    params: { identifier: address, chainId },
+    timeout: TIMEOUT,
+  })
+  if (!Array.isArray(data)) {
+    throw new TypeError(
+      `Respuesta de Merkl inválida para ${address} chainId=${chainId}`,
+    )
+  }
+  return data
+    .filter(oportunidad => oportunidad.status === 'LIVE')
+    .reduce((total, oportunidad) => total + oportunidad.apr / 100, 0)
+}
+
+export async function fetchMorphoVaultNetApy(address, chainId) {
+  const [apy, recompensas] = await Promise.all([
+    fetchMorphoApy(address, chainId),
+    fetchMerklApr(address, chainId),
+  ])
+
+  const tna = normalizarNetApy(apy + recompensas)
   if (tna == null) {
     throw new Error(
-      `Morpho netApy inválido para ${address} chainId=${chainId}: ${vault.netApy}`,
+      `Morpho netApy inválido para ${address} chainId=${chainId}: ${apy} + ${recompensas}`,
     )
   }
 
-  return { tna, name: vault.name, symbol: vault.symbol }
+  return { tna }
 }
 
 export async function extraerMorpho() {
@@ -90,12 +98,11 @@ export async function extraerMorpho() {
   const resultados = await Promise.all(
     MORPHO_VAULTS.map(async vault => {
       try {
-        const { tna, name } = await fetchMorphoVaultNetApy(
+        const { tna } = await fetchMorphoVaultNetApy(
           vault.address,
           vault.chainId,
         )
         logMensaje(log, `OK ${vault.entidad}`, {
-          name,
           tna,
           chainId: vault.chainId,
         })
