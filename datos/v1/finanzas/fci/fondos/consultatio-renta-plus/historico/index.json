@@ -2,7 +2,7 @@
   "fondoId": "535",
   "claseId": "1082",
   "nombre": "Consultatio Renta Plus",
-  "fechaActualizacion": "2026-12-29T23:58:04.000Z",
+  "fechaActualizacion": "2026-12-31T00:12:14.000Z",
   "historico": [
     {
       "slug": "consultatio-renta-plus",
@@ -26914,6 +26914,22 @@
       "retornoDiario": -0.113036,
       "retornoAcumulado": 5193.984229,
       "flujoEstimado": 727.43161,
+      "origen": "cnv-excel"
+    },
+    {
+      "slug": "consultatio-renta-plus",
+      "fondoId": "535",
+      "claseId": "1082",
+      "nombre": "Consultatio Renta Plus",
+      "fecha": "2026-12-30",
+      "categoria": "Renta Fija",
+      "categoriaKey": "rentaFija",
+      "horizonte": "Mediano Plazo",
+      "valorCuotaparte": 609060.236,
+      "patrimonio": 197205140954.83,
+      "retornoDiario": 0.518646,
+      "retornoAcumulado": 5221.441243,
+      "flujoEstimado": -950.146973,
       "origen": "cnv-excel"
     }
   ]
