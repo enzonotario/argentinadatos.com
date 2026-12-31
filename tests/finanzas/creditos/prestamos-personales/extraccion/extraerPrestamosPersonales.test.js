@@ -44,6 +44,13 @@ vi.mock(
 )
 
 vi.mock(
+  '@/finanzas/creditos/prestamos-personales/extraccion/extraerEfectivoSi.js',
+  () => ({
+    extraerEfectivoSi: vi.fn(async () => [{ entidad: 'EFECTIVOSI', tna: 1.39 }]),
+  }),
+)
+
+vi.mock(
   '@/finanzas/creditos/prestamos-personales/extraccion/extraerGalicia.js',
   () => ({
     extraerGalicia: vi.fn(async () => [
@@ -88,7 +95,7 @@ describe('extraerPrestamosPersonales', () => {
   it('aplana resultados de bancos con tasas por tramo', async () => {
     const items = await extraerPrestamosPersonales()
 
-    expect(items).toHaveLength(15)
+    expect(items).toHaveLength(16)
     expect(items.map((i) => i.entidad)).toEqual([
       'BANCOR',
       'BBVA',
@@ -98,6 +105,7 @@ describe('extraerPrestamosPersonales', () => {
       'CIUDAD',
       'CIUDAD',
       'CIUDAD',
+      'EFECTIVOSI',
       'GALICIA',
       'GALICIA',
       'GALICIA',

@@ -304,6 +304,102 @@
     }
   },
   {
+    "entidad": "EFECTIVOSI",
+    "nombreComercial": "Efectivo Sí",
+    "producto": "Préstamo por descuento de haberes",
+    "tna": 1.39,
+    "tea": 2.7291,
+    "cftTna": null,
+    "cftTea": 3.8325,
+    "tipoTasa": "fija",
+    "moneda": "ARS",
+    "requiereCliente": null,
+    "condiciones": "Descuento de haberes",
+    "enlace": "https://www.efectivosi.com.ar/cargos-comisiones",
+    "vigenciaDesde": null,
+    "vigenciaHasta": null,
+    "metadata": {
+      "plazoMesesEjemplo": 12,
+      "plazoMinMeses": 1,
+      "plazoMaxMeses": 60,
+      "tasasPorPlazo": [
+        {
+          "plazoMinMeses": 1,
+          "plazoMaxMeses": 60,
+          "tna": 1.39,
+          "tea": 2.7291,
+          "cftTea": 3.8325
+        }
+      ],
+      "montoMax": 10000000,
+      "cargoCancelacionAnticipada": 0.1
+    }
+  },
+  {
+    "entidad": "EFECTIVOSI",
+    "nombreComercial": "Efectivo Sí",
+    "producto": "Préstamo ANSES",
+    "tna": 1.445,
+    "tea": 2.9174,
+    "cftTna": null,
+    "cftTea": 4.1227,
+    "tipoTasa": "fija",
+    "moneda": "ARS",
+    "requiereCliente": null,
+    "condiciones": "Titulares de haberes de ANSES",
+    "enlace": "https://www.efectivosi.com.ar/cargos-comisiones",
+    "vigenciaDesde": null,
+    "vigenciaHasta": null,
+    "metadata": {
+      "plazoMesesEjemplo": 12,
+      "plazoMinMeses": 1,
+      "plazoMaxMeses": 60,
+      "tasasPorPlazo": [
+        {
+          "plazoMinMeses": 1,
+          "plazoMaxMeses": 60,
+          "tna": 1.445,
+          "tea": 2.9174,
+          "cftTea": 4.1227
+        }
+      ],
+      "montoMax": 9500000,
+      "cargoCancelacionAnticipada": 0.1
+    }
+  },
+  {
+    "entidad": "EFECTIVOSI",
+    "nombreComercial": "Efectivo Sí",
+    "producto": "Anticipo recurrente",
+    "tna": 1.145,
+    "tea": 1.987,
+    "cftTna": null,
+    "cftTea": 2.7139,
+    "tipoTasa": "fija",
+    "moneda": "ARS",
+    "requiereCliente": null,
+    "condiciones": "Se devuelve en 1 cuota",
+    "enlace": "https://www.efectivosi.com.ar/cargos-comisiones",
+    "vigenciaDesde": null,
+    "vigenciaHasta": null,
+    "metadata": {
+      "plazoMesesEjemplo": 1,
+      "plazoMinMeses": 1,
+      "plazoMaxMeses": 1,
+      "tasasPorPlazo": [
+        {
+          "plazoMinMeses": 1,
+          "plazoMaxMeses": 1,
+          "tna": 1.145,
+          "tea": 1.987,
+          "cftTea": 2.7139
+        }
+      ],
+      "montoMax": 400000,
+      "cargoCancelacionAnticipada": 0
+    }
+  },
+  {
     "entidad": "GALICIA",
     "nombreComercial": "Galicia",
     "producto": "Préstamo personal Éminent",

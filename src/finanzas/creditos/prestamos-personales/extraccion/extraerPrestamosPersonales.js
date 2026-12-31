@@ -3,6 +3,7 @@ import { extraerBbva } from './extraerBbva.js'
 import { extraerBna } from './extraerBna.js'
 import { extraerChubut } from './extraerChubut.js'
 import { extraerCiudad } from './extraerCiudad.js'
+import { extraerEfectivoSi } from './extraerEfectivoSi.js'
 import { extraerGalicia } from './extraerGalicia.js'
 import { extraerHipotecario } from './extraerHipotecario.js'
 import { extraerMacro } from './extraerMacro.js'
@@ -23,6 +24,7 @@ export async function extraerPrestamosPersonales() {
       extraerBna(),
       extraerChubut(),
       extraerCiudad(),
+      extraerEfectivoSi(),
       extraerGalicia(),
       extraerHipotecario(),
       extraerMacro(),
