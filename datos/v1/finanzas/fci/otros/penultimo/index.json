@@ -60,8 +60,8 @@
     "tea": 0.1502,
     "tope": 2000000,
     "fecha": "2026-12-31",
-    "condiciones": "**CUENTA REMUNERADA EN PESOS**: La cuenta remunerada en pesos permitirá al cliente generar intereses sobre su saldo. La tasa nominal anual (TNA) de esta cuenta es del 14% y el saldo máximo remunerado es de $2.000.000. El interés se calcula mensualmente, y la cuenta queda sujeta a la normativa del Banco Central de la República Argentina. Para acceder a este beneficio, es necesario que se perciban los haberes a través del BNA y que la cuenta mantenga un saldo igual o superior a $10.000. Aunque este producto es exclusivo para clientes que sean titulares de la cuenta y que cobren sus haberes en el BNA. **VALIDEZ: Hasta el 31/12/2024**.",
-    "condicionesCorto": "Clientes que cobran sus haberes en el BNA.",
+    "condiciones": "**CUENTA REMUNERADA EN PESOS:** Ofrecida exclusivamente para clientes que perciban sus haberes a través de esta entidad y tengan acreditación mensual de sus sueldos. La tasa nominal anual (TNA) es del 14% y el saldo máximo remunerado es de $2.000.000. Los intereses se acreditan mensualmente y están sujetos a mantenimiento de la cuenta y requisitos adicionales que serán comunicados al cliente.",
+    "condicionesCorto": "Aplica solo a clientes que perciben sus haberes en BNA.",
     "plazoMinDias": 0,
     "plazoMaxDias": 0
   },
@@ -116,7 +116,7 @@
     "tope": 750000,
     "fecha": "2026-12-31",
     "condiciones": "Tené en cuenta que esta bonificación es una iniciativa propia de fiwind y no tiene fecha de vigencia garantizada: puede ser modificada o descontinuada en cualquier momento.",
-    "condicionesCorto": "La bonificación puede ser modificada o descontinuada sin aviso.",
+    "condicionesCorto": "Bonificación sin vigencia garantizada, puede cambiar o ser eliminada.",
     "plazoMinDias": 0,
     "plazoMaxDias": 0
   },
@@ -148,8 +148,8 @@
     "tea": 0.2213,
     "tope": 30000000,
     "fecha": "2026-12-31",
-    "condiciones": "Podés guardar hasta $30.000.000 y generar rendimientos. Podés mantener tu dinero creciendo durante 7, 14 o 28 días, con distintos porcentajes de TNA.",
-    "condicionesCorto": "plazo elegible entre 7 y 28 días",
+    "condiciones": "Podés guardar desde $1.000 hasta $30.000.000, sin contar los rendimientos.",
+    "condicionesCorto": "Plazo elegible entre 7 y 28 días.",
     "plazoMinDias": 14,
     "plazoMaxDias": 27
   },
@@ -159,8 +159,8 @@
     "tea": 0.2213,
     "tope": 30000000,
     "fecha": "2026-12-31",
-    "condiciones": "Podés guardar hasta $30.000.000 y generar rendimientos. Podés mantener tu dinero creciendo durante 7, 14 o 28 días, con distintos porcentajes de TNA.",
-    "condicionesCorto": "plazo elegible entre 7 y 28 días",
+    "condiciones": "Podés guardar desde $1.000 hasta $30.000.000, sin contar los rendimientos.",
+    "condicionesCorto": "Plazo elegible entre 7 y 28 días.",
     "plazoMinDias": 28,
     "plazoMaxDias": 28
   },
@@ -170,8 +170,8 @@
     "tea": 0.2213,
     "tope": 30000000,
     "fecha": "2026-12-31",
-    "condiciones": "Podés guardar hasta $30.000.000 y generar rendimientos. Podés mantener tu dinero creciendo durante 7, 14 o 28 días, con distintos porcentajes de TNA.",
-    "condicionesCorto": "plazo elegible entre 7 y 28 días",
+    "condiciones": "Podés guardar desde $1.000 hasta $30.000.000, sin contar los rendimientos.",
+    "condicionesCorto": "Plazo elegible entre 7 y 28 días.",
     "plazoMinDias": 7,
     "plazoMaxDias": 13
   },
@@ -226,7 +226,7 @@
     "tope": 1000000,
     "fecha": "2026-12-31",
     "condiciones": "Si acumulás $50.000 en ciertas operaciones este mes, tu tasa sube hasta 20% TNA.",
-    "condicionesCorto": "Acumula $50.000 en ciertas operaciones este mes.",
+    "condicionesCorto": "Acumulá $50.000 en ciertas operaciones este mes.",
     "plazoMinDias": 0,
     "plazoMaxDias": 0
   },
@@ -237,7 +237,7 @@
     "tope": 1000000,
     "fecha": "2026-12-31",
     "condiciones": "Si sumás $500.000 sube hasta 24% TNA. ¡La más alta del mercado!",
-    "condicionesCorto": "Acumula $500.000 en ciertas operaciones este mes.",
+    "condicionesCorto": "Acumulá $500.000 en ciertas operaciones.",
     "plazoMinDias": 0,
     "plazoMaxDias": 0
   }
